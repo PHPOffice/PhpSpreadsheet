@@ -39,6 +39,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - Mpdf Writer invalid paper size. [Issue #5122](https://github.com/PHPOffice/PhpSpreadsheet/issues/5122) [PR #5125](https://github.com/PHPOffice/PhpSpreadsheet/pull/5125)
 - `VLOOKUP()` and `HLOOKUP()` with an exact match no longer match an empty cell, so an empty lookup value returns `#N/A` as in Excel. [Issue #5086](https://github.com/PHPOffice/PhpSpreadsheet/issues/5086) [PR #5096](https://github.com/PHPOffice/PhpSpreadsheet/pull/5096)
 - Text such as `== Notes ==` or `=> see above` is stored as a string instead of a formula that cannot be calculated, which made saving fail. [Issue #4710](https://github.com/PHPOffice/PhpSpreadsheet/issues/4710) [PR #5140](https://github.com/PHPOffice/PhpSpreadsheet/pull/5140)
+- `SUMIF()` and `AVERAGEIF()` with a sum or average range of another shape than the criteria range use the cells which start at its top left cell and have the shape of the criteria range, as in Excel, instead of pairing the cells in reading order. [Issue #1622](https://github.com/PHPOffice/PhpSpreadsheet/issues/1622) [PR #5161](https://github.com/PHPOffice/PhpSpreadsheet/pull/5161)
 
 ## 2026-11-21 - 5.12.0
 
