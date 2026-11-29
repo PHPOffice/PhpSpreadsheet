@@ -90,10 +90,6 @@ class FractionFormatter extends BaseFormatter
             }
         }
 
-        if ($q1 === 0) {
-            return [0, 1];
-        }
-
         $coefficient = (int) floor(($maxDenominator - $q0) / $q1);
         $candidateNumerator = $p0 + $coefficient * $p1;
         $candidateDenominator = $q0 + $coefficient * $q1;
