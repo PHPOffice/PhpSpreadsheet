@@ -44,6 +44,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - Text such as `== Notes ==` or `=> see above` is stored as a string instead of a formula that cannot be calculated, which made saving fail. [Issue #4710](https://github.com/PHPOffice/PhpSpreadsheet/issues/4710) [PR #5140](https://github.com/PHPOffice/PhpSpreadsheet/pull/5140)
 - `COUNTIF()`, and `COUNTIFS()` with one criteria pair, count empty cells for `""`, `"="` or `"<>value"`, as multi-pair `COUNTIFS()` and `SUMIF()` already do.
 - A criterion such as `">0"`, `"<m"` or `"<TRUE"` in `COUNTIF()`, `SUMIF()` and the other functions that take criteria only matches values of the same type, as in Excel, so a text cell is no longer counted as greater than 0. [Issue #3802](https://github.com/PHPOffice/PhpSpreadsheet/issues/3802) [PR #5144](https://github.com/PHPOffice/PhpSpreadsheet/pull/5144)
+- `TREND()` and `GROWTH()` return a column of values instead of a row of one-element arrays, so a spilled forecast no longer throws and `SUM(TREND(...))` adds every value; a single number for new_x is accepted.
 
 ## 2026-11-21 - 5.12.0
 
