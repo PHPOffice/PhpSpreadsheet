@@ -33,6 +33,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Fixed
 
+- The Xlsx Reader no longer keeps its `ZipArchive` once it has closed the file, so a reader can be serialized after `canRead()`, `listWorksheetNames()` or `listWorksheetInfo()` on PHP 8.6, which made `ZipArchive` unserializable. This broke queued imports that serialize the reader, such as Laravel-Excel's chunked imports.
 - IF and IFS with an array condition (e.g. `SUM(IF(A1:A4>3,A1:A4,0))`) now evaluate element by element instead of using only one element. [Issue #5089](https://github.com/PHPOffice/PhpSpreadsheet/issues/5089) [PR #5111](https://github.com/PHPOffice/PhpSpreadsheet/pull/5111)
 - A cyclic formula no longer loops forever when a cell it refers to falls back to its cached value, such as a reference to an external workbook. [Issue #4791](https://github.com/PHPOffice/PhpSpreadsheet/issues/4791) [PR #5114](https://github.com/PHPOffice/PhpSpreadsheet/pull/5114)
 - `LOG10` is no longer mistaken for a cell reference when references are adjusted, so inserting or removing rows or columns, named formulas, conditional formatting wizards and the Ods Writer keep the function name instead of writing `=LOG12(A3)` or `[.LOG10]`. [Issue #5104](https://github.com/PHPOffice/PhpSpreadsheet/issues/5104) [PR #5105](https://github.com/PHPOffice/PhpSpreadsheet/pull/5105)
