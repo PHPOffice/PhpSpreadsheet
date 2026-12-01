@@ -65,7 +65,7 @@ class ColumnDimensionTest extends TestCase
             $sheet->getColumnDimension('0');
             self::fail('Expected exception not thrown');
         } catch (Exception $e) {
-            self::assertSame('Invalid column 0', $e->getMessage());
+            self::assertSame('Invalid column string index 0', $e->getMessage());
         }
         self::assertSame([], $sheet->getColumnDimensions());
         $spreadsheet->disconnectWorksheets();
