@@ -1430,16 +1430,16 @@
         },
         {
             "name": "mitoteam/jpgraph",
-            "version": "10.5.5",
+            "version": "v10.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mitoteam/jpgraph.git",
-                "reference": "3d42a9f427cbf2fc2683a7631d9f9e992ccc7f06"
+                "reference": "ac99ac2f98907705f8634ff2358b8e231cf790ee"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mitoteam/jpgraph/zipball/3d42a9f427cbf2fc2683a7631d9f9e992ccc7f06",
-                "reference": "3d42a9f427cbf2fc2683a7631d9f9e992ccc7f06",
+                "url": "https://api.github.com/repos/mitoteam/jpgraph/zipball/ac99ac2f98907705f8634ff2358b8e231cf790ee",
+                "reference": "ac99ac2f98907705f8634ff2358b8e231cf790ee",
                 "shasum": ""
             },
             "require": {
@@ -1472,16 +1472,16 @@
                     "role": "Composer package maintenance, PHP-compatibility patches"
                 }
             ],
-            "description": "JpGraph library composer package with PHP 8.5 support",
+            "description": "JpGraph library composer package with PHP 8.6 support",
             "homepage": "https://github.com/mitoteam/jpgraph",
             "keywords": [
                 "jpgraph"
             ],
             "support": {
                 "issues": "https://github.com/mitoteam/jpgraph/issues",
-                "source": "https://github.com/mitoteam/jpgraph/tree/10.5.5"
+                "source": "https://github.com/mitoteam/jpgraph/tree/v10.6.0"
             },
-            "time": "2026-10-09T07:25:02+00:00"
+            "time": "2026-11-24T08:47:37+00:00"
         },
         {
             "name": "mpdf/mpdf",
@@ -3699,8 +3699,7 @@
                 "issues": "https://github.com/MyIntervals/PHP-CSS-Parser/issues",
                 "source": "https://github.com/MyIntervals/PHP-CSS-Parser/tree/v9.5.0"
             },
-            "time": "2026-09-20T15:02:00+00:00",
-            "published-time": "2026-09-20T15:20:25+00:00"
+            "time": "2026-09-20T15:02:00+00:00"
         },
         {
             "name": "sebastian/cli-parser",
@@ -5293,8 +5292,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-04T08:27:22+00:00",
-            "published-time": "2026-11-04T11:28:00+00:00"
+            "time": "2026-11-04T08:27:22+00:00"
         },
         {
             "name": "symfony/finder",
@@ -6482,5 +6480,5 @@
     "platform-overrides": {
         "php": "8.2.99"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
