@@ -43,6 +43,20 @@ class CoordinateTest extends TestCase
         Coordinate::columnIndexFromString('');
     }
 
+    #[DataProvider('providerColumnStringInvalid')]
+    public function testColumnIndexFromStringInvalid(string $string): void
+    {
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessage('Invalid column string index ' . $string);
+
+        Coordinate::columnIndexFromString($string);
+    }
+
+    public static function providerColumnStringInvalid(): array
+    {
+        return [['0'], ['1'], ['A1'], ['1A'], ['$A'], ['A-'], ['AÉ']];
+    }
+
     #[DataProvider('providerColumnIndex')]
     public function testStringFromColumnIndex(mixed $expectedResult, int $columnIndex): void
     {
