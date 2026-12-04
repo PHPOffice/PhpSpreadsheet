@@ -21,7 +21,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Changed
 
-- Nothing yet.
+- Git will now treat all text files as if they have Unix line endings.
 
 ### Moved
 
