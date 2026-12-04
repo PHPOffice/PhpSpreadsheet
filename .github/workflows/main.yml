@@ -88,9 +88,6 @@ jobs:
     name: PHPWin ${{ matrix.php-version }}
 
     steps:
-      - name: Set line ending to Unix
-        run: git config --global core.autocrlf false
-
       - name: Checkout
         uses: actions/checkout@v7
 
