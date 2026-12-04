@@ -696,7 +696,7 @@ class ReferenceHelper
             // Getting a cell makes it the current cell of its collection, and a cell object knows
             // its coordinate only through that, so the current cell is put back afterwards.
             $currentCoordinate = $cellCollection->getCurrentCoordinate();
-            foreach ($cellCollection->getCoordinates() as $coordinate) {
+            foreach ($cellCollection->getFormulaCoordinates() as $coordinate) {
                 $cell = $cellCollection->get($coordinate);
                 if ($cell === null || $cell->getDataType() !== DataType::TYPE_FORMULA) {
                     continue;

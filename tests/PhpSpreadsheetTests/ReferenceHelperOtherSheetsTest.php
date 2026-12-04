@@ -6,6 +6,8 @@ namespace PhpOffice\PhpSpreadsheetTests;
 
 use PhpOffice\PhpSpreadsheet\Calculation\Calculation;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
+use PhpOffice\PhpSpreadsheet\Collection\Memory\SimpleCache3;
+use PhpOffice\PhpSpreadsheet\Settings;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -223,6 +225,116 @@ class ReferenceHelperOtherSheetsTest extends TestCase
 
         self::assertSame(['A1', 'B1', 'A2', 'B2'], $seen);
         self::assertSame('=Data!A7', $report->getCell('B2')->getValue());
+    }
+
+    public function testFormulaCellsRemainTrackedAcrossValueChangesAndDeletion(): void
+    {
+        $this->spreadsheet = new Spreadsheet();
+        $data = $this->spreadsheet->getActiveSheet()->setTitle('Data');
+        $report = $this->spreadsheet->createSheet()->setTitle('Report');
+        $report->getCell('A1')->setValue('=Data!A3');
+        $report->getCell('B1')->setValue('=Data!A3');
+        $report->getCell('A1')->setValueExplicit('=Data!A3', DataType::TYPE_STRING);
+
+        $data->insertNewRowBefore(2);
+
+        self::assertSame('=Data!A3', $report->getCell('A1')->getValue());
+        self::assertSame('=Data!A4', $report->getCell('B1')->getValue());
+
+        $report->getCell('A1')->setValue('=Data!A3');
+        $report->getCell('B1')->setValue(5);
+        $data->insertNewRowBefore(2);
+
+        self::assertSame('=Data!A4', $report->getCell('A1')->getValue());
+        self::assertSame(5, $report->getCell('B1')->getValue());
+
+        $report->getCellCollection()->delete('A1');
+        $report->getCell('C1')->setValue('=Data!A3');
+        $data->insertNewRowBefore(2);
+
+        self::assertFalse($report->cellExists('A1'));
+        self::assertSame('=Data!A4', $report->getCell('C1')->getValue());
+    }
+
+    public function testFormulaCellsRemainTrackedAfterMoveCloneAndSerialization(): void
+    {
+        $previousCache = Settings::getCache();
+        Settings::setCache(new SimpleCache3());
+        $serialized = null;
+
+        try {
+            $this->spreadsheet = new Spreadsheet();
+            $data = $this->spreadsheet->getActiveSheet()->setTitle('Data');
+            $report = $this->spreadsheet->createSheet()->setTitle('Report');
+            $report->getCell('B2')->setValue('=Data!A3');
+            $report->insertNewRowBefore(2);
+            self::assertSame('=Data!A3', $report->getCell('B3')->getValue());
+
+            $copy = clone $report;
+            $copy->setTitle('Copy');
+            $this->spreadsheet->addSheet($copy);
+            $serialized = unserialize(serialize($this->spreadsheet));
+            self::assertInstanceOf(Spreadsheet::class, $serialized);
+
+            $data->insertNewRowBefore(2);
+            self::assertSame('=Data!A4', $report->getCell('B3')->getValue());
+            self::assertSame('=Data!A4', $copy->getCell('B3')->getValue());
+
+            $serializedData = $serialized->getSheetByName('Data');
+            self::assertNotNull($serializedData);
+            $serializedData->insertNewRowBefore(2);
+            self::assertSame('=Data!A4', $serialized->getSheetByName('Report')?->getCell('B3')->getValue());
+            self::assertSame('=Data!A4', $serialized->getSheetByName('Copy')?->getCell('B3')->getValue());
+        } finally {
+            if ($serialized instanceof Spreadsheet) {
+                $serialized->disconnectWorksheets();
+            }
+            $this->spreadsheet?->disconnectWorksheets();
+            $this->spreadsheet = null;
+            Settings::setCache($previousCache);
+        }
+    }
+
+    public function testFormulaCellsRemainTrackedAfterSheetRename(): void
+    {
+        $this->spreadsheet = new Spreadsheet();
+        $data = $this->spreadsheet->getActiveSheet()->setTitle('Data');
+        $report = $this->spreadsheet->createSheet()->setTitle('Report');
+        $report->getCell('A1')->setValue('=Data!A3');
+
+        $data->setTitle('Source');
+        self::assertSame('=Source!A3', $report->getCell('A1')->getValue());
+
+        $data->insertNewRowBefore(2);
+        self::assertSame('=Source!A4', $report->getCell('A1')->getValue());
+    }
+
+    public function testFormulaTrackingWithSerializedCellCache(): void
+    {
+        $previousCache = Settings::getCache();
+        Settings::setCache(new SerializedCellCache());
+
+        try {
+            $this->spreadsheet = new Spreadsheet();
+            $data = $this->spreadsheet->getActiveSheet()->setTitle('Data');
+            $report = $this->spreadsheet->createSheet()->setTitle('Report');
+            $report->getCell('A1')->setValue('=Data!A3');
+            $report->getCell('B1')->setValue(5);
+
+            $data->insertNewRowBefore(2);
+            self::assertSame('=Data!A4', $report->getCell('A1')->getValue());
+            self::assertSame(5, $report->getCell('B1')->getValue());
+
+            $report->getCell('A1')->setValue(7);
+            $report->getCell('C1')->setValue('=Data!A3');
+            $data->insertNewRowBefore(2);
+            self::assertSame(7, $report->getCell('A1')->getValue());
+            self::assertSame('=Data!A4', $report->getCell('C1')->getValue());
+        } finally {
+            $this->spreadsheet?->disconnectWorksheets();
+            $this->spreadsheet = null;
+            Settings::setCache($previousCache);
+        }
     }
 
     /** @return int[][] */
