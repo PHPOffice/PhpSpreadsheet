@@ -42,7 +42,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - Mpdf Writer invalid paper size. [Issue #5122](https://github.com/PHPOffice/PhpSpreadsheet/issues/5122) [PR #5125](https://github.com/PHPOffice/PhpSpreadsheet/pull/5125)
 - `VLOOKUP()` and `HLOOKUP()` with an exact match no longer match an empty cell, so an empty lookup value returns `#N/A` as in Excel. [Issue #5086](https://github.com/PHPOffice/PhpSpreadsheet/issues/5086) [PR #5096](https://github.com/PHPOffice/PhpSpreadsheet/pull/5096)
 - Text such as `== Notes ==` or `=> see above` is stored as a string instead of a formula that cannot be calculated, which made saving fail. [Issue #4710](https://github.com/PHPOffice/PhpSpreadsheet/issues/4710) [PR #5140](https://github.com/PHPOffice/PhpSpreadsheet/pull/5140)
-- Inserting or deleting rows or columns now recognises an unquoted worksheet name with non-ASCII letters, such as `数据!A3` or `Données!A3`: a reference to the worksheet itself is adjusted, a reference to another worksheet is left alone, and a name such as `销售额Q1` is no longer rewritten. [Issue #5171](https://github.com/PHPOffice/PhpSpreadsheet/issues/5171)
+- Inserting or deleting rows or columns now recognises an unquoted worksheet name with non-ASCII letters, such as `数据!A3` or `Données!A3`: a reference to the worksheet itself is adjusted, a reference to another worksheet is left alone, and a name such as `销售额Q1` is no longer rewritten. [Issue #5171](https://github.com/PHPOffice/PhpSpreadsheet/issues/5171) [PR #5173](https://github.com/PHPOffice/PhpSpreadsheet/pull/5173)
 
 ## 2026-11-21 - 5.12.0
 
