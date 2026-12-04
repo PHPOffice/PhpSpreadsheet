@@ -33,6 +33,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Fixed
 
+- With array return mode (which Xlsx Reader turns on for files with dynamic-array metadata), `SUM`, `MIN` and `MAX` ignore text in a single-cell reference, as Excel does, instead of returning #VALUE! for `=SUM(A1,A2)`. [Issue #5084](https://github.com/PHPOffice/PhpSpreadsheet/issues/5084) [PR #5098](https://github.com/PHPOffice/PhpSpreadsheet/pull/5098)
 - Inserting or deleting rows or columns now adjusts named ranges whose value has no leading `=`, which is how the Xlsx Reader loads them; like the ones with `=`, only their absolute parts move. [Issue #4804](https://github.com/PHPOffice/PhpSpreadsheet/issues/4804) [PR #5078](https://github.com/PHPOffice/PhpSpreadsheet/pull/5078)
 - IF and IFS with an array condition (e.g. `SUM(IF(A1:A4>3,A1:A4,0))`) now evaluate element by element instead of using only one element. [Issue #5089](https://github.com/PHPOffice/PhpSpreadsheet/issues/5089) [PR #5111](https://github.com/PHPOffice/PhpSpreadsheet/pull/5111)
 - A cyclic formula no longer loops forever when a cell it refers to falls back to its cached value, such as a reference to an external workbook. [Issue #4791](https://github.com/PHPOffice/PhpSpreadsheet/issues/4791) [PR #5114](https://github.com/PHPOffice/PhpSpreadsheet/pull/5114)
