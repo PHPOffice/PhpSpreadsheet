@@ -18,6 +18,7 @@ class ReferenceHelper
     /**    Regular Expressions      */
     private const SHEETNAME_PART = '((\w*|\'[^!]*\')!)';
     private const SHEETNAME_PART_WITH_SLASHES = '/' . self::SHEETNAME_PART . '/';
+    private const SHEETNAME_PART_UNICODE = '/(([\w\pM]*|\'[^!]*\')!)/u';
     const REFHELPER_REGEXP_CELLREF = self::SHEETNAME_PART . '?(?<![:a-z1-9_\.\$])(\$?[a-z]{1,3}\$?\d+)(?=[^:!\d\'(])';
     const REFHELPER_REGEXP_CELLRANGE = self::SHEETNAME_PART . '?(\$?[a-z]{1,3}\$?\d+):(\$?[a-z]{1,3}\$?\d+)';
     const REFHELPER_REGEXP_ROWRANGE = self::SHEETNAME_PART . '?(\$?\d+):(\$?\d+)';
@@ -794,7 +795,25 @@ class ReferenceHelper
         bool $includeAbsoluteReferences = false,
         bool $onlyAbsoluteReferences = false
     ): string {
-        $callback = fn (array $matches): string => (strcasecmp(trim($matches[2], "'"), $worksheetName) === 0) ? (($matches[2][0] === "'") ? "'\u{fffc}'!" : "'\u{fffb}'!") : "'\u{fffd}'!";
+        // Names are matched as Unicode text when there is text which is not ASCII. Nothing changes for callers
+        // which give no worksheet name (copied formulas, shared formulas), nor for text which is not UTF-8.
+        $unicodeNames = $worksheetName !== ''
+            && preg_match('/[\x80-\xff]/', $worksheetName . $formula) === 1
+            && mb_check_encoding([$worksheetName, $formula], 'UTF-8');
+        $sheetNamePattern = $unicodeNames ? self::SHEETNAME_PART_UNICODE : self::SHEETNAME_PART_WITH_SLASHES;
+        $tokenModifiers = $unicodeNames ? 'iu' : 'i';
+        $nameCharacters = $unicodeNames ? '\pL\pM' : 'A-Z';
+        // The same caseless matching as for the references which are replaced below.
+        $ownNamePattern = $unicodeNames ? '/\A' . preg_quote($worksheetName, '/') . '\z/iu' : '';
+        $callback = function (array $matches) use ($unicodeNames, $ownNamePattern, $worksheetName): string {
+            $name = trim($matches[2], "'");
+            $ownName = $unicodeNames ? preg_match($ownNamePattern, $name) === 1 : strcasecmp($name, $worksheetName) === 0;
+            if (!$ownName) {
+                return "'\u{fffd}'!";
+            }
+
+            return str_starts_with($matches[2], "'") ? "'\u{fffc}'!" : "'\u{fffb}'!";
+        };
         if (
             $this->cellReferenceHelper === null
             || $this->cellReferenceHelper->refreshRequired($beforeCellAddress, $numberOfColumns, $numberOfRows)
@@ -812,7 +831,7 @@ class ReferenceHelper
                 $adjustCount = 0;
                 $newCellTokens = $cellTokens = [];
                 //    Search for row ranges (e.g. 'Sheet1'!3:5 or 3:5) with or without $ absolutes (e.g. $3:5)
-                $formulaBlockx = ' ' . (preg_replace_callback(self::SHEETNAME_PART_WITH_SLASHES, $callback, $formulaBlock) ?? $formulaBlock) . ' ';
+                $formulaBlockx = ' ' . (preg_replace_callback($sheetNamePattern, $callback, $formulaBlock) ?? $formulaBlock) . ' ';
                 $matchCount = preg_match_all('/' . self::REFHELPER_REGEXP_ROWRANGE . '/mui', $formulaBlockx, $matches, PREG_SET_ORDER);
                 if ($matchCount > 0) {
                     foreach ($matches as $match) {
@@ -829,14 +848,14 @@ class ReferenceHelper
                                 $cellIndex = "{$column}{$row}";
 
                                 $newCellTokens[$cellIndex] = preg_quote($toString, '/');
-                                $cellTokens[$cellIndex] = '/(?<!\d\$\!)' . preg_quote($fromString, '/') . '(?!\d)/i';
+                                $cellTokens[$cellIndex] = '/(?<!\d\$\!)' . preg_quote($fromString, '/') . '(?!\d)/' . $tokenModifiers;
                                 ++$adjustCount;
                             }
                         }
                     }
                 }
                 //    Search for column ranges (e.g. 'Sheet1'!C:E or C:E) with or without $ absolutes (e.g. $C:E)
-                $formulaBlockx = ' ' . (preg_replace_callback(self::SHEETNAME_PART_WITH_SLASHES, $callback, $formulaBlock) ?? $formulaBlock) . ' ';
+                $formulaBlockx = ' ' . (preg_replace_callback($sheetNamePattern, $callback, $formulaBlock) ?? $formulaBlock) . ' ';
                 $matchCount = preg_match_all('/' . self::REFHELPER_REGEXP_COLRANGE . '/mui', $formulaBlockx, $matches, PREG_SET_ORDER);
                 if ($matchCount > 0) {
                     foreach ($matches as $match) {
@@ -853,14 +872,14 @@ class ReferenceHelper
                                 $cellIndex = "{$column}{$row}";
 
                                 $newCellTokens[$cellIndex] = preg_quote($toString, '/');
-                                $cellTokens[$cellIndex] = '/(?<![A-Z\$\!])' . preg_quote($fromString, '/') . '(?![A-Z])/i';
+                                $cellTokens[$cellIndex] = '/(?<![' . $nameCharacters . '\$\!])' . preg_quote($fromString, '/') . '(?![A-Z])/' . $tokenModifiers;
                                 ++$adjustCount;
                             }
                         }
                     }
                 }
                 //    Search for cell ranges (e.g. 'Sheet1'!A3:C5 or A3:C5) with or without $ absolutes (e.g. $A1:C$5)
-                $formulaBlockx = ' ' . (preg_replace_callback(self::SHEETNAME_PART_WITH_SLASHES, $callback, "$formulaBlock") ?? "$formulaBlock") . ' ';
+                $formulaBlockx = ' ' . (preg_replace_callback($sheetNamePattern, $callback, "$formulaBlock") ?? "$formulaBlock") . ' ';
                 $matchCount = preg_match_all('/' . self::REFHELPER_REGEXP_CELLRANGE . '/mui', $formulaBlockx, $matches, PREG_SET_ORDER);
                 if ($matchCount > 0) {
                     foreach ($matches as $match) {
@@ -878,7 +897,7 @@ class ReferenceHelper
                                 $cellIndex = "{$column}{$row}";
 
                                 $newCellTokens[$cellIndex] = preg_quote($toString, '/');
-                                $cellTokens[$cellIndex] = '/(?<![A-Z]\$\!)' . preg_quote($fromString, '/') . '(?!\d)/i';
+                                $cellTokens[$cellIndex] = '/(?<![A-Z]\$\!)' . preg_quote($fromString, '/') . '(?!\d)/' . $tokenModifiers;
                                 ++$adjustCount;
                             }
                         }
@@ -886,7 +905,7 @@ class ReferenceHelper
                 }
                 //    Search for cell references (e.g. 'Sheet1'!A3 or C5) with or without $ absolutes (e.g. $A1 or C$5)
 
-                $formulaBlockx = ' ' . (preg_replace_callback(self::SHEETNAME_PART_WITH_SLASHES, $callback, $formulaBlock) ?? $formulaBlock) . ' ';
+                $formulaBlockx = ' ' . (preg_replace_callback($sheetNamePattern, $callback, $formulaBlock) ?? $formulaBlock) . ' ';
                 $matchCount = preg_match_all('/' . self::REFHELPER_REGEXP_CELLREF . '/mui', $formulaBlockx, $matches, PREG_SET_ORDER);
 
                 if ($matchCount > 0) {
@@ -906,7 +925,7 @@ class ReferenceHelper
                                 $cellIndex = $row . $rowAdditionalIndex . $column . $columnAdditionalIndex;
 
                                 $newCellTokens[$cellIndex] = preg_quote($toString, '/');
-                                $cellTokens[$cellIndex] = '/(?<![A-Z\$\!])' . preg_quote($fromString, '/') . '(?![\d(])/i';
+                                $cellTokens[$cellIndex] = '/(?<![' . $nameCharacters . '\$\!])' . preg_quote($fromString, '/') . '(?![\d(])/' . $tokenModifiers;
                                 ++$adjustCount;
                             }
                         }
