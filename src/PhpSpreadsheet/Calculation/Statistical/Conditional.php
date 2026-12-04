@@ -10,6 +10,7 @@ use PhpOffice\PhpSpreadsheet\Calculation\Database\DSum;
 use PhpOffice\PhpSpreadsheet\Calculation\Exception as CalcException;
 use PhpOffice\PhpSpreadsheet\Calculation\Functions;
 use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
+use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Shared\StringHelper;
 
 class Conditional
@@ -348,9 +349,8 @@ class Conditional
      */
     private static function databaseFromRangeAndValue(array $range, array $valueRange = []): array
     {
+        $valueRange = Functions::flattenArray(self::alignValueRange($range, $valueRange));
         $range = Functions::flattenArray($range);
-
-        $valueRange = Functions::flattenArray($valueRange);
         if (empty($valueRange)) {
             $valueRange = $range;
         }
@@ -358,5 +358,47 @@ class Conditional
         $database = array_map(null, array_merge([self::CONDITION_COLUMN_NAME], $range), array_merge([self::VALUE_COLUMN_NAME], $valueRange));
 
         return $database;
+    }
+
+    /**
+     * Excel uses the cells which start at the top left cell of the value range
+     * and have the same size and shape as the range.
+     *
+     * @param mixed[] $range
+     * @param mixed[] $valueRange
+     *
+     * @return mixed[]
+     */
+    private static function alignValueRange(array $range, array $valueRange): array
+    {
+        $firstRow = array_key_first($range);
+        $firstValueRow = array_key_first($valueRange);
+        if (!is_int($firstRow) || !is_int($firstValueRow) || !is_array($range[$firstRow]) || !is_array($valueRange[$firstValueRow])) {
+            return $valueRange;
+        }
+        $firstColumn = array_key_first($range[$firstRow]);
+        $firstValueColumn = array_key_first($valueRange[$firstValueRow]);
+        if (!is_string($firstColumn) || !is_string($firstValueColumn)) {
+            return $valueRange;
+        }
+        $rowOffset = $firstValueRow - $firstRow;
+        $columnOffset = Coordinate::columnIndexFromString($firstValueColumn) - Coordinate::columnIndexFromString($firstColumn);
+        $valueColumns = [];
+        foreach (array_keys($range[$firstRow]) as $column) {
+            $valueColumns[$column] = Coordinate::stringFromColumnIndex(Coordinate::columnIndexFromString((string) $column) + $columnOffset);
+        }
+
+        $aligned = [];
+        foreach ($range as $row => $columns) {
+            if (!is_int($row) || !is_array($columns)) {
+                return $valueRange;
+            }
+            $valueRow = $valueRange[$row + $rowOffset] ?? [];
+            foreach (array_keys($columns) as $column) {
+                $aligned[] = is_array($valueRow) ? ($valueRow[$valueColumns[$column] ?? ''] ?? null) : null;
+            }
+        }
+
+        return $aligned;
     }
 }
