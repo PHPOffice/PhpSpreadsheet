@@ -21,7 +21,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Changed
 
-- Nothing yet.
+- Git will now treat all text files as if they have Unix line endings.
 
 ### Moved
 
@@ -34,12 +34,17 @@ Some earlier branches remain supported and security fixes are applied to them; i
 ### Fixed
 
 - Xlsx Writer links rich-data parts for in-cell images even when only an inactive sheet contains them. [Issue #5142](https://github.com/PHPOffice/PhpSpreadsheet/issues/5142) [PR #5146](https://github.com/PHPOffice/PhpSpreadsheet/pull/5146)
+- OFFSET whose reference argument is the result of INDEX, CHOOSE or IF now anchors on the referenced cell and sheet rather than on the calling cell. [Issue #5090](https://github.com/PHPOffice/PhpSpreadsheet/issues/5090) [PR #5110](https://github.com/PHPOffice/PhpSpreadsheet/pull/5110)
+- With array return mode (which Xlsx Reader turns on for files with dynamic-array metadata), `SUM`, `MIN` and `MAX` ignore text in a single-cell reference, as Excel does, instead of returning #VALUE! for `=SUM(A1,A2)`. [Issue #5084](https://github.com/PHPOffice/PhpSpreadsheet/issues/5084) [PR #5098](https://github.com/PHPOffice/PhpSpreadsheet/pull/5098)
+- Inserting or deleting rows or columns now adjusts named ranges whose value has no leading `=`, which is how the Xlsx Reader loads them; like the ones with `=`, only their absolute parts move. [Issue #4804](https://github.com/PHPOffice/PhpSpreadsheet/issues/4804) [PR #5078](https://github.com/PHPOffice/PhpSpreadsheet/pull/5078)
 - IF and IFS with an array condition (e.g. `SUM(IF(A1:A4>3,A1:A4,0))`) now evaluate element by element instead of using only one element. [Issue #5089](https://github.com/PHPOffice/PhpSpreadsheet/issues/5089) [PR #5111](https://github.com/PHPOffice/PhpSpreadsheet/pull/5111)
 - A cyclic formula no longer loops forever when a cell it refers to falls back to its cached value, such as a reference to an external workbook. [Issue #4791](https://github.com/PHPOffice/PhpSpreadsheet/issues/4791) [PR #5114](https://github.com/PHPOffice/PhpSpreadsheet/pull/5114)
 - `LOG10` is no longer mistaken for a cell reference when references are adjusted, so inserting or removing rows or columns, named formulas, conditional formatting wizards and the Ods Writer keep the function name instead of writing `=LOG12(A3)` or `[.LOG10]`. [Issue #5104](https://github.com/PHPOffice/PhpSpreadsheet/issues/5104) [PR #5105](https://github.com/PHPOffice/PhpSpreadsheet/pull/5105)
 - Mpdf Writer invalid paper size. [Issue #5122](https://github.com/PHPOffice/PhpSpreadsheet/issues/5122) [PR #5125](https://github.com/PHPOffice/PhpSpreadsheet/pull/5125)
 - `VLOOKUP()` and `HLOOKUP()` with an exact match no longer match an empty cell, so an empty lookup value returns `#N/A` as in Excel. [Issue #5086](https://github.com/PHPOffice/PhpSpreadsheet/issues/5086) [PR #5096](https://github.com/PHPOffice/PhpSpreadsheet/pull/5096)
 - Text such as `== Notes ==` or `=> see above` is stored as a string instead of a formula that cannot be calculated, which made saving fail. [Issue #4710](https://github.com/PHPOffice/PhpSpreadsheet/issues/4710) [PR #5140](https://github.com/PHPOffice/PhpSpreadsheet/pull/5140)
+- `COUNTIF()`, and `COUNTIFS()` with one criteria pair, count empty cells for `""`, `"="` or `"<>value"`, as multi-pair `COUNTIFS()` and `SUMIF()` already do.
+- A criterion such as `">0"`, `"<m"` or `"<TRUE"` in `COUNTIF()`, `SUMIF()` and the other functions that take criteria only matches values of the same type, as in Excel, so a text cell is no longer counted as greater than 0. [Issue #3802](https://github.com/PHPOffice/PhpSpreadsheet/issues/3802) [PR #5144](https://github.com/PHPOffice/PhpSpreadsheet/pull/5144)
 
 ## 2026-11-21 - 5.12.0
 
