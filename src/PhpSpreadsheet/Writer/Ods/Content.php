@@ -26,6 +26,12 @@ use PhpOffice\PhpSpreadsheet\Writer\Ods\Cell\Style;
  */
 class Content extends WriterPart
 {
+    /**
+     * Control characters which are not allowed in XML 1.0.
+     * An Ods file containing them cannot be opened, so they are left out.
+     */
+    public const INVALID_XML_CHARACTERS = '/[\x00-\x08\x0B\x0C\x0E-\x1F]/';
+
     private Formula $formulaConvertor;
 
     private Drawing $drawingWriter;
@@ -342,7 +348,7 @@ class Content extends WriterPart
                         );
                         $objWriter->writeAttribute(
                             'office:string-value',
-                            $formulaValue
+                            Preg::replace(self::INVALID_XML_CHARACTERS, '', $formulaValue)
                         );
                         $this->writeCellText($objWriter, $cell, $formulaValue);
 
@@ -487,6 +493,7 @@ class Content extends WriterPart
      */
     private function writeCellText(XMLWriter $objWriter, Cell $cell, string $text): void
     {
+        $text = Preg::replace(self::INVALID_XML_CHARACTERS, '', $text);
         // getHyperlink() would add an empty hyperlink to a cell that has none
         $url = $cell->hasHyperlink() ? $cell->getHyperlink()->getUrl() : '';
         if ($url === '') {
