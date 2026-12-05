@@ -41,11 +41,12 @@ Excel does not support dates before either 1900-01-01 (Windows default) or 1904-
 
 ## Weird Fractions
 
-Similar fraction formats have inconsistent results in Excel. For example, if a cell contains the value 1 and the cell's format is `0 0/0`, it will display as `1 0/1`. But, if the cell's format is `? ??/???`, it will display as `1`. See [this issue](https://github.com/PHPOffice/PhpSpreadsheet/issues/3625), which has remained open because, in the absence of usable documentation, we aren't sure how to handle things. [This pr](https://github.com/PHPOffice/PhpSpreadsheet/pull/5060), planned for release 5.11, makes a reasonable guess as to how it should be handled - the formatting matches Excel's in many new cases, except that Excel sometimes adds some padding which is still not accounted for.
+Similar fraction formats have inconsistent results in Excel. For example, if a cell contains the value 1 and the cell's format is `0 0/0`, it will display as `1 0/1`. But, if the cell's format is `? ??/???`, it will display as `1`. See [this issue](https://github.com/PHPOffice/PhpSpreadsheet/issues/3625), which has remained open because, in the absence of usable documentation, we aren't sure how to handle things. [This PR](https://github.com/PHPOffice/PhpSpreadsheet/pull/5060), planned for release 5.11, makes a reasonable guess as to how it should be handled - the formatting matches Excel's in many new cases, except that Excel sometimes adds some padding which is still not accounted for.
 
 ## COUNTIF and Text Cells
 
-In Excel, COUNTIF appears to ignore text cells, behavior which doesn't seem to be documented anywhere. See [this issue](https://github.com/PHPOffice/PhpSpreadsheet/issues/3802), which remains open because, in the absence of usable documentation, we aren't sure how to handle things.
+In Excel, COUNTIF appears to ignore text cells, behavior which doesn't seem to be documented anywhere. See [this issue](https://github.com/PHPOffice/PhpSpreadsheet/issues/3802), which remained open for a long time because, in the absence of usable documentation, we weren't sure how to handle things.
+[This PR](https://github.com/PHPOffice/PhpSpreadsheet/pull/5144), planned for release 5.13 produces results which seem to match Excel, and the explanation for why seems reasonable, but there is still no "official" documentation.
 
 ## SORT on Different DataTypes
 
@@ -53,4 +54,7 @@ Excel appears to sort so that numbers are lowest in sort order, strings are next
 In addition, if your sort includes a numeric string with a leading plus or minus sign, the plus sign will be considered part of the string (so that `"+1"` will sort before `"0"`), but the minus sign will be ignored (so that `"-3"` will sort between `"25"` and `"40"`).
 For LibreOffice, numeric strings beginning with `-` will sort (in string order) before numeric strings beginning with `+` which will sort before unsigned numeric strings.
 There might be nuances I haven't thought of yet. PhpSpreadsheet will not necessarily duplicate Excel's/Libre's behavior. The best advice we can offer is to make sure that arrays you wish to sort consist of a single datatype, and don't contain numeric strings.
-Samples samples/LookupRef/SortExcel and SortExcelCols are added to give an idea of how you might emulate Excel's behavior. I am not yet convinced that there is a use case for adding it as a class member in the src tree.
+Samples
+ [SortExcelArray](https://github.com/PHPOffice/PhpSpreadsheet/blob/master/samples/LookupRef/SortExcelArray.php)
+and [SortExcelCols](https://github.com/PHPOffice/PhpSpreadsheet/blob/master/samples/LookupRef/SortExcelCols.php)
+are added to give an idea of how you might emulate Excel's behavior. I am not yet convinced that there is a use case for adding it as a class member in the src tree.
