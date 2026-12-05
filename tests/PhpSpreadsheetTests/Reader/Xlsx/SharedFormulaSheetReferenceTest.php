@@ -6,6 +6,8 @@ namespace PhpOffice\PhpSpreadsheetTests\Reader\Xlsx;
 
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
 use PhpOffice\PhpSpreadsheet\Shared\File;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx as XlsxWriter;
 use PHPUnit\Framework\TestCase;
 use ZipArchive;
 
@@ -26,7 +28,7 @@ class SharedFormulaSheetReferenceTest extends TestCase
         $this->outfile = File::temporaryFilename();
         self::createFile($this->outfile, [
             'B' => 'Data!A1*1',
-            'C' => '&apos;My Data&apos;!A1*1',
+            'C' => "'My Data'!A1*1",
             'D' => 'SUM(Data!A1:A2)',
             'E' => 'Data!$A$1',
             'F' => 'Data!$A1+Data!A$1',
@@ -52,8 +54,8 @@ class SharedFormulaSheetReferenceTest extends TestCase
     {
         $this->outfile = File::temporaryFilename();
         self::createFile($this->outfile, [
-            'B' => 'IF(Data!A1=&quot;A1&quot;,&quot;B2&quot;,&quot;Data!C3&quot;)',
-            'C' => '&quot;12:30&quot;&amp;A1',
+            'B' => 'IF(Data!A1="A1","B2","Data!C3")',
+            'C' => '"12:30"&A1',
         ]);
 
         $spreadsheet = (new Xlsx())->load($this->outfile);
@@ -68,61 +70,52 @@ class SharedFormulaSheetReferenceTest extends TestCase
 
     /**
      * Sheet S has 1, 2, 3 in column A and, for each entry of $formulas,
-     * a formula shared by rows 1 to 3 of that column.
+     * a formula shared by rows 1 to 3 of that column, the way Excel saves
+     * a formula that was filled down. Sheets Data and My Data have
+     * 10, 20, 30, 40 and 100, 200, 300, 400 in column A.
      *
-     * @param array<string, string> $formulas formula in row 1 by column, XML-escaped
+     * @param array<string, string> $formulas formula in row 1 by column, without the leading =
      */
     private static function createFile(string $filename, array $formulas): void
     {
-        $rows = '';
-        for ($row = 1; $row <= 3; ++$row) {
-            $rows .= "<row r=\"$row\"><c r=\"A$row\"><v>$row</v></c>";
-            $sharedIndex = 0;
-            foreach ($formulas as $column => $formula) {
-                $text = ($row === 1) ? $formula : '';
-                $rows .= "<c r=\"$column$row\"><f t=\"shared\" ref=\"{$column}1:{$column}3\" si=\"$sharedIndex\">$text</f></c>";
-                ++$sharedIndex;
-            }
-            $rows .= '</row>';
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet()->setTitle('S');
+        $sheet->fromArray([[1], [2], [3]]);
+        foreach ($formulas as $column => $formula) {
+            $sheet->setCellValue("{$column}1", "=$formula");
         }
-        $main = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
-        $relationships = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
-        $packageRelationships = 'http://schemas.openxmlformats.org/package/2006/relationships';
-        $values = static fn (int $factor): string => implode('', array_map(
-            static fn (int $row): string => "<row r=\"$row\"><c r=\"A$row\"><v>" . ($row * $factor) . '</v></c></row>',
-            [1, 2, 3, 4]
-        ));
+        $spreadsheet->createSheet()->setTitle('Data')->fromArray([[10], [20], [30], [40]]);
+        $spreadsheet->createSheet()->setTitle('My Data')->fromArray([[100], [200], [300], [400]]);
+        $writer = new XlsxWriter($spreadsheet);
+        $writer->setPreCalculateFormulas(false);
+        $writer->save($filename);
+        $spreadsheet->disconnectWorksheets();
 
+        // The Writer saves every formula on its own. Make each formula in
+        // row 1 the master of a shared formula and add rows 2 and 3 as the
+        // cells that share it.
         $zip = new ZipArchive();
-        $zip->open($filename, ZipArchive::CREATE | ZipArchive::OVERWRITE);
-        $zip->addFromString('[Content_Types].xml', '<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
-            . '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
-            . '<Default Extension="xml" ContentType="application/xml"/>'
-            . '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
-            . '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
-            . '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
-            . '<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
-            . '<Override PartName="/xl/worksheets/sheet3.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
-            . '</Types>');
-        $zip->addFromString('_rels/.rels', "<?xml version=\"1.0\"?><Relationships xmlns=\"$packageRelationships\">"
-            . "<Relationship Id=\"rId1\" Type=\"$relationships/officeDocument\" Target=\"xl/workbook.xml\"/>"
-            . '</Relationships>');
-        $zip->addFromString('xl/workbook.xml', "<?xml version=\"1.0\"?><workbook xmlns=\"$main\" xmlns:r=\"$relationships\"><sheets>"
-            . '<sheet name="S" sheetId="1" r:id="rId1"/><sheet name="Data" sheetId="2" r:id="rId2"/><sheet name="My Data" sheetId="3" r:id="rId3"/>'
-            . '</sheets></workbook>');
-        $zip->addFromString('xl/_rels/workbook.xml.rels', "<?xml version=\"1.0\"?><Relationships xmlns=\"$packageRelationships\">"
-            . "<Relationship Id=\"rId1\" Type=\"$relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/>"
-            . "<Relationship Id=\"rId2\" Type=\"$relationships/worksheet\" Target=\"worksheets/sheet2.xml\"/>"
-            . "<Relationship Id=\"rId3\" Type=\"$relationships/worksheet\" Target=\"worksheets/sheet3.xml\"/>"
-            . "<Relationship Id=\"rId4\" Type=\"$relationships/styles\" Target=\"styles.xml\"/>"
-            . '</Relationships>');
-        $zip->addFromString('xl/styles.xml', "<?xml version=\"1.0\"?><styleSheet xmlns=\"$main\">"
-            . '<fonts count="1"><font/></fonts><fills count="1"><fill/></fills><borders count="1"><border/></borders>'
-            . '<cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="1"><xf/></cellXfs>'
-            . '</styleSheet>');
-        $zip->addFromString('xl/worksheets/sheet1.xml', "<?xml version=\"1.0\"?><worksheet xmlns=\"$main\"><sheetData>$rows</sheetData></worksheet>");
-        $zip->addFromString('xl/worksheets/sheet2.xml', "<?xml version=\"1.0\"?><worksheet xmlns=\"$main\"><sheetData>" . $values(10) . '</sheetData></worksheet>');
-        $zip->addFromString('xl/worksheets/sheet3.xml', "<?xml version=\"1.0\"?><worksheet xmlns=\"$main\"><sheetData>" . $values(100) . '</sheetData></worksheet>');
+        $zip->open($filename);
+        $xml = (string) $zip->getFromName('xl/worksheets/sheet1.xml');
+        $sharedIndex = 0;
+        $sharingCells = ['2' => '', '3' => ''];
+        foreach (array_keys($formulas) as $column) {
+            $xml = (string) preg_replace(
+                "~(<c r=\"{$column}1\"[^>]*>)<f>~",
+                "\${1}<f t=\"shared\" ref=\"{$column}1:{$column}3\" si=\"$sharedIndex\">",
+                $xml
+            );
+            foreach (array_keys($sharingCells) as $row) {
+                $sharingCells[$row] .= "<c r=\"$column$row\"><f t=\"shared\" si=\"$sharedIndex\"/></c>";
+            }
+            ++$sharedIndex;
+        }
+        $xml = (string) preg_replace_callback(
+            '~(<row r="([23])"[^>]*>.*?)</row>~',
+            static fn (array $match): string => $match[1] . $sharingCells[$match[2]] . '</row>',
+            $xml
+        );
+        $zip->addFromString('xl/worksheets/sheet1.xml', $xml);
         $zip->close();
     }
 }
