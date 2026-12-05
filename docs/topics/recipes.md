@@ -817,7 +817,7 @@ Code                     | Meaning
 `&P`                     | Code for "current page #"
 `&N`                     | Code for "total pages"
 `&font size`             | Code for "text font size", where font size is a font size in points.
-`&K`                     | Code for "text font color" - RGB Color is specified as RRGGBB Theme Color is specifed as TTSNN where TT is the theme color Id, S is either "+" or "-" of the tint/shade value, NN is the tint/shade value.
+`&K`                     | Code for "text font color" - RGB Color is specified as RRGGBB Theme Color is specified as TTSNN where TT is the theme color Id, S is either "+" or "-" of the tint/shade value, NN is the tint/shade value.
 `&S`                     | Code for "text strikethrough" on / off
 `&X`                     | Code for "text super script" on / off
 `&Y`                     | Code for "text subscript" on / off
