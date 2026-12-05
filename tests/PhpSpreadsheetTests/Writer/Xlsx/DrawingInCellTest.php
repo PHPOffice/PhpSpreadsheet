@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace PhpOffice\PhpSpreadsheetTests\Writer\Xlsx;
 
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
+use PhpOffice\PhpSpreadsheet\Shared\File;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx as XlsxWriter;
 use PhpOffice\PhpSpreadsheetTests\Functional\AbstractFunctional;
 
 class DrawingInCellTest extends AbstractFunctional
@@ -42,6 +44,36 @@ class DrawingInCellTest extends AbstractFunctional
         }
 
         $reloadedSpreadsheet->disconnectWorksheets();
+    }
+
+    public function testWorkbookRelationshipsIncludePicturesInCellOnInactiveSheet(): void
+    {
+        $spreadsheet = new Spreadsheet();
+        $spreadsheet->getActiveSheet()->setTitle('First');
+        $worksheet = $spreadsheet->createSheet();
+        $worksheet->setTitle('Images');
+
+        $objDrawing = new Drawing();
+        $objDrawing->setPath('tests/data/Writer/XLSX/blue_square.png');
+        $worksheet->getCell('A1')->setValue($objDrawing);
+        $spreadsheet->setActiveSheetIndex(0);
+
+        $outputFile = File::temporaryFilename();
+
+        try {
+            $writer = new XlsxWriter($spreadsheet);
+            $writer->save($outputFile);
+
+            $data = file_get_contents('zip://' . $outputFile . '#xl/_rels/workbook.xml.rels');
+            self::assertNotFalse($data);
+            self::assertStringContainsString('richData/rdrichvalue.xml', $data);
+            self::assertStringContainsString('richData/rdrichvaluestructure.xml', $data);
+            self::assertStringContainsString('richData/rdRichValueTypes.xml', $data);
+            self::assertStringContainsString('richData/richValueRel.xml', $data);
+        } finally {
+            $spreadsheet->disconnectWorksheets();
+            @unlink($outputFile);
+        }
     }
 
     public function testPictureInCell(): void
