@@ -163,7 +163,7 @@ class Rels extends WriterPart
             ++$i; //increment i if needed for another relation
         }
 
-        if ($spreadsheet->getActiveSheet()->getInCellDrawingCollection()->count() > 0) {
+        if ($spreadsheet->hasInCellDrawings()) {
             $i = ($i + 1 + 3);
             $this->writeRelationship($objWriter, $i, Namespaces::RELATIONSHIPS_RICH_VALUE, 'richData/rdrichvalue.xml');
             $this->writeRelationship($objWriter, ++$i, Namespaces::RELATIONSHIPS_RICH_VALUE_STRUCTURE, 'richData/rdrichvaluestructure.xml');
