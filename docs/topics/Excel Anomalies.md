@@ -57,4 +57,5 @@ There might be nuances I haven't thought of yet. PhpSpreadsheet will not necessa
 Samples
  [SortExcelArray](https://github.com/PHPOffice/PhpSpreadsheet/blob/master/samples/LookupRef/SortExcelArray.php)
 and [SortExcelCols](https://github.com/PHPOffice/PhpSpreadsheet/blob/master/samples/LookupRef/SortExcelCols.php)
+in conjunction with [SortExcel](https://github.com/PHPOffice/PhpSpreadsheet/blob/master/samples/templates/SortExcel.php)
 are added to give an idea of how you might emulate Excel's behavior. I am not yet convinced that there is a use case for adding it as a class member in the src tree.
