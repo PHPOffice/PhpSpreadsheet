@@ -22,6 +22,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 ### Changed
 
 - Git will now treat all text files as if they have Unix line endings.
+- Rename parameter in BaseReader::setReadDataOnly() from $readCellValuesOnly to $readDataOnly to match IReader interface. [Issue #5175](https://github.com/PHPOffice/PhpSpreadsheet/issues/5175) [PR #5176](https://github.com/PHPOffice/PhpSpreadsheet/pull/5176)
 
 ### Moved
 
