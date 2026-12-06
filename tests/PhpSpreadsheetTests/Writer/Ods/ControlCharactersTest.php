@@ -6,6 +6,7 @@ namespace PhpOffice\PhpSpreadsheetTests\Writer\Ods;
 
 use DOMDocument;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Exception as WriterException;
 use PhpOffice\PhpSpreadsheet\Writer\Ods as OdsWriter;
 use PhpOffice\PhpSpreadsheetTests\Functional\AbstractFunctional;
 
@@ -50,5 +51,63 @@ class ControlCharactersTest extends AbstractFunctional
         self::assertStringContainsString('<text:p>ab</text:p>', $data);
         self::assertStringContainsString('<dc:creator>author</dc:creator>', $data);
         self::assertStringContainsString('xlink:href="https://example.com/ab"', $data);
+    }
+
+    public function testMetaIsValidXml(): void
+    {
+        $spreadsheet = new Spreadsheet();
+        $properties = $spreadsheet->getProperties();
+        $properties->setCreator("cre\x01ator");
+        $properties->setTitle("ti\x02tle");
+        $properties->setDescription("des\x03cription");
+        $properties->setSubject("sub\x04ject");
+        $properties->setKeywords("key\x05words");
+        $properties->setLanguage("en\x06-US");
+        $properties->setCompany("com\x07pany");
+        $properties->setCategory("cat\x0Begory");
+        $properties->setCustomProperty("cus\x0Ctom", "val\x0Eue");
+        $data = (new OdsWriter\Meta(new OdsWriter($spreadsheet)))->write();
+        $spreadsheet->disconnectWorksheets();
+
+        $dom = new DOMDocument();
+        self::assertTrue(@$dom->loadXML($data));
+        self::assertStringContainsString('<meta:initial-creator>creator</meta:initial-creator>', $data);
+        self::assertStringContainsString('<dc:creator>creator</dc:creator>', $data);
+        self::assertStringContainsString('<dc:title>title</dc:title>', $data);
+        self::assertStringContainsString('<dc:description>description</dc:description>', $data);
+        self::assertStringContainsString('<dc:subject>subject</dc:subject>', $data);
+        self::assertStringContainsString('<meta:keyword>keywords</meta:keyword>', $data);
+        self::assertStringContainsString('<dc:language>en-US</dc:language>', $data);
+        self::assertStringContainsString('<meta:user-defined meta:name="Company">company</meta:user-defined>', $data);
+        self::assertStringContainsString('<meta:user-defined meta:name="category">category</meta:user-defined>', $data);
+        self::assertStringContainsString('<meta:user-defined meta:name="custom">value</meta:user-defined>', $data);
+    }
+
+    public function testMetaRoundTrip(): void
+    {
+        $spreadsheet = new Spreadsheet();
+        $spreadsheet->getProperties()->setCreator("cre\x01ator")->setTitle("ti\x02tle");
+        $spreadsheet->getActiveSheet()->setCellValue('A1', 'x');
+
+        $reloaded = $this->writeAndReload($spreadsheet, 'Ods');
+        $spreadsheet->disconnectWorksheets();
+        self::assertSame('creator', $reloaded->getProperties()->getCreator());
+        self::assertSame('title', $reloaded->getProperties()->getTitle());
+        $reloaded->disconnectWorksheets();
+    }
+
+    public function testControlCharacterInWorksheetTitleIsRejected(): void
+    {
+        $spreadsheet = new Spreadsheet();
+        $spreadsheet->getActiveSheet()->setTitle("she\x01et");
+        $writer = new OdsWriter($spreadsheet);
+
+        try {
+            $this->expectException(WriterException::class);
+            $this->expectExceptionMessage('Worksheet 1 title contains control characters');
+            $writer->save('php://memory');
+        } finally {
+            $spreadsheet->disconnectWorksheets();
+        }
     }
 }
