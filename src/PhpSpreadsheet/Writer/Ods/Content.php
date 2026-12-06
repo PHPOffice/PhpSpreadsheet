@@ -495,7 +495,9 @@ class Content extends WriterPart
     {
         $text = Preg::replace(self::INVALID_XML_CHARACTERS, '', $text);
         // getHyperlink() would add an empty hyperlink to a cell that has none
-        $url = $cell->hasHyperlink() ? $cell->getHyperlink()->getUrl() : '';
+        $url = $cell->hasHyperlink()
+            ? Preg::replace(self::INVALID_XML_CHARACTERS, '', $cell->getHyperlink()->getUrl())
+            : '';
         if ($url === '') {
             $objWriter->writeElement('text:p', $text);
 

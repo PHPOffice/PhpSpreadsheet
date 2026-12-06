@@ -18,7 +18,7 @@ class ControlCharactersTest extends AbstractFunctional
         $sheet->setCellValue('A1', "a\x01b\x1Fc\x0Bd");
         $sheet->setCellValue('A2', "tab\there\nline");
         $sheet->setCellValue('A3', "link\x02");
-        $sheet->getCell('A3')->getHyperlink()->setUrl('https://example.com/');
+        $sheet->getCell('A3')->getHyperlink()->setUrl("https://example.com/a\x05b");
         $sheet->setCellValue('A4', '=CHAR(1)&"x"');
         $sheet->getComment('A1')->setAuthor("auth\x03or")->getText()->createText("com\x04ment");
 
@@ -28,7 +28,7 @@ class ControlCharactersTest extends AbstractFunctional
         self::assertSame('abcd', $sheet->getCell('A1')->getValue());
         self::assertSame("tab\there\nline", $sheet->getCell('A2')->getValue());
         self::assertSame('link', $sheet->getCell('A3')->getValue());
-        self::assertSame('https://example.com/', $sheet->getCell('A3')->getHyperlink()->getUrl());
+        self::assertSame('https://example.com/ab', $sheet->getCell('A3')->getHyperlink()->getUrl());
         self::assertSame('x', $sheet->getCell('A4')->getOldCalculatedValue());
         self::assertSame('comment', $sheet->getComment('A1')->getText()->getPlainText());
         $reloaded->disconnectWorksheets();
@@ -40,6 +40,8 @@ class ControlCharactersTest extends AbstractFunctional
         $sheet = $spreadsheet->getActiveSheet();
         $sheet->setCellValue('A1', "a\x01b");
         $sheet->getComment('A1')->setAuthor("auth\x03or")->getText()->createText("com\x04ment");
+        $sheet->setCellValue('A2', 'link');
+        $sheet->getCell('A2')->getHyperlink()->setUrl("https://example.com/a\x05b");
         $data = (new OdsWriter\Content(new OdsWriter($spreadsheet)))->write();
         $spreadsheet->disconnectWorksheets();
 
@@ -47,5 +49,6 @@ class ControlCharactersTest extends AbstractFunctional
         self::assertTrue(@$dom->loadXML($data));
         self::assertStringContainsString('<text:p>ab</text:p>', $data);
         self::assertStringContainsString('<dc:creator>author</dc:creator>', $data);
+        self::assertStringContainsString('xlink:href="https://example.com/ab"', $data);
     }
 }
