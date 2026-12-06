@@ -33,6 +33,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Fixed
 
+- The Xlsx Reader no longer keeps its `ZipArchive` once it has closed the file, so a reader can be serialized after `canRead()`, `listWorksheetNames()` or `listWorksheetInfo()` on PHP 8.6, which made `ZipArchive` unserializable. This broke queued imports that serialize the reader, such as Laravel-Excel's chunked imports.
 - Fraction number formats now limit variable denominators by their placeholder count and round numerators correctly for fixed denominators. [Issue #5138](https://github.com/PHPOffice/PhpSpreadsheet/issues/5138) [PR #5147](https://github.com/PHPOffice/PhpSpreadsheet/pull/5147)
 - Xlsx Writer links rich-data parts for in-cell images even when only an inactive sheet contains them. [Issue #5142](https://github.com/PHPOffice/PhpSpreadsheet/issues/5142) [PR #5146](https://github.com/PHPOffice/PhpSpreadsheet/pull/5146)
 - OFFSET whose reference argument is the result of INDEX, CHOOSE or IF now anchors on the referenced cell and sheet rather than on the calling cell. [Issue #5090](https://github.com/PHPOffice/PhpSpreadsheet/issues/5090) [PR #5110](https://github.com/PHPOffice/PhpSpreadsheet/pull/5110)
