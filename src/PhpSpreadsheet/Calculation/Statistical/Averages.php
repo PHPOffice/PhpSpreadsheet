@@ -118,7 +118,17 @@ class Averages extends AggregateBase
         $aCount = 0;
         // Loop through arguments
         foreach (Functions::flattenArrayIndexed($args) as $k => $arg) {
-            if (is_numeric($arg)) {
+            if (Functions::isCellValue($k)) {
+                // Cell references: empty cells are ignored, text counts as 0
+                if ($arg === null) {
+                    continue;
+                }
+                if (is_bool($arg)) {
+                    $arg = (int) $arg;
+                } elseif (!is_int($arg) && !is_float($arg)) {
+                    $arg = 0;
+                }
+            } elseif (is_numeric($arg)) {
                 // do nothing
             } elseif (is_bool($arg)) {
                 $arg = (int) $arg;
