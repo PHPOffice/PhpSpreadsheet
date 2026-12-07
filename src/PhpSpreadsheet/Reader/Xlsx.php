@@ -129,6 +129,7 @@ class Xlsx extends BaseReader
 
             $zip->close();
         }
+        unset($this->zip);
 
         return $result;
     }
@@ -320,6 +321,7 @@ class Xlsx extends BaseReader
         }
 
         $zip->close();
+        unset($this->zip);
 
         return $worksheetNames;
     }
@@ -445,6 +447,7 @@ class Xlsx extends BaseReader
         }
 
         $zip->close();
+        unset($this->zip);
 
         return $worksheetInfo;
     }
@@ -2087,6 +2090,7 @@ class Xlsx extends BaseReader
         $excel->setUnparsedLoadedData($unparsedLoadedData);
 
         $zip->close();
+        unset($this->zip);
 
         return $excel;
     }
