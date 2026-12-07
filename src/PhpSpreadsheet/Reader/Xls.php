@@ -1708,6 +1708,7 @@ class Xls extends XlsBase
         if ($rec_name === null) {
             throw new PhpSpreadsheetException('Unsupported BIFF version');
         }
+        /** @var string $rec_name */
         $this->sheets[] = [
             'name' => $rec_name,
             'offset' => $rec_offset,

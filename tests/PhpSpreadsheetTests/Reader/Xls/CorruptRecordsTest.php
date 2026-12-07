@@ -39,10 +39,11 @@ class CorruptRecordsTest extends TestCase
 
         try {
             $reader = new Xls();
-            $reader->load($filename);
-            $this->addToAssertionCount(1);
-        } catch (SpreadsheetException) {
-            $this->addToAssertionCount(1);
+            $spreadsheet = $reader->load($filename);
+            self::assertGreaterThanOrEqual(1, $spreadsheet->getSheetCount());
+            $spreadsheet->disconnectWorksheets();
+        } catch (SpreadsheetException $e) {
+            self::assertNotSame('', $e->getMessage());
         } finally {
             restore_error_handler();
         }
