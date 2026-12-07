@@ -37,7 +37,9 @@ class PercentageFormatter extends BaseFormatter
         }
 
         $wholePartSize += $decimalPartSize + (int) ($decimalPartSize > 0);
-        $replacement = "0{$wholePartSize}.{$decimalPartSize}";
+        // Argument number (1$) so that a format with more than one digit group, e.g. "0 0%", does not need more arguments than the one value.
+        // \$ is a literal dollar in the preg_replace replacement below.
+        $replacement = '1\$0' . "{$wholePartSize}.{$decimalPartSize}";
         $mask = (string) preg_replace('/[#0,]+\.?[?#0,]*/ui', "%{$replacement}F{$placeHolders}", $format);
 
         /** @var float $valueFloat */
