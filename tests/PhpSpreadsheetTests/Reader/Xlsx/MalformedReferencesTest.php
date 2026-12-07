@@ -81,6 +81,9 @@ class MalformedReferencesTest extends TestCase
         $file = $this->build($damage);
         $warnings = [];
         set_error_handler(function (int $errno, string $errstr) use (&$warnings): bool {
+            if ((error_reporting() & $errno) === 0) {
+                return false; // silenced with @
+            }
             $warnings[] = $errstr;
 
             return true;
