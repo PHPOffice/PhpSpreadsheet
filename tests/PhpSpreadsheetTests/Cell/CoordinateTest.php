@@ -27,12 +27,17 @@ class CoordinateTest extends TestCase
         return require 'tests/data/ColumnString.php';
     }
 
-    public function testColumnIndexFromStringTooLong(): void
+    public function testColumnIndexFromStringMaximum(): void
+    {
+        self::assertSame(16384, Coordinate::columnIndexFromString('XFD'));
+    }
+
+    public function testColumnIndexFromStringBeyondMaximum(): void
     {
         $this->expectException(Exception::class);
         $this->expectExceptionMessage('Column string index can not be beyond XFD');
 
-        Coordinate::columnIndexFromString('ABCD');
+        Coordinate::columnIndexFromString('XFE');
     }
 
     public function testColumnIndexFromStringTooShort(): void
@@ -47,14 +52,14 @@ class CoordinateTest extends TestCase
     public function testColumnIndexFromStringInvalid(string $string): void
     {
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage('Invalid column string index ' . $string);
+        $this->expectExceptionMessage('Column string index is not valid: ' . $string);
 
         Coordinate::columnIndexFromString($string);
     }
 
     public static function providerColumnStringInvalid(): array
     {
-        return [['0'], ['1'], ['A1'], ['1A'], ['$A'], ['A-'], ['AÉ']];
+        return [['0'], ['1'], ['A1'], ['1A'], ['$A'], ['A-'], ['AÉ'], ['AAAA'], ['ABCD']];
     }
 
     #[DataProvider('providerColumnIndex')]
