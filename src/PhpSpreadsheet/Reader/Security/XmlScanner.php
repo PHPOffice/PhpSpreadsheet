@@ -47,6 +47,7 @@ class XmlScanner
         if ($charset !== 'UTF-8') {
             $testStart = '/^.{0,4}\s*<?xml/s';
             $startWithXml1 = preg_match($testStart, $xml);
+
             try {
                 $xml = self::forceString(mb_convert_encoding($xml, 'UTF-8', $charset));
             } catch (ValueError) {
