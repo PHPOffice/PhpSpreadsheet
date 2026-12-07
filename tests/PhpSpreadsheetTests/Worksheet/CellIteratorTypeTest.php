@@ -14,7 +14,7 @@ final class CellIteratorTypeTest extends TypeInferenceTestCase
      */
     public static function dataFileAsserts(): iterable
     {
-        yield from self::gatherAssertTypes(__DIR__ . '/cell-iterator-types.php');
+        yield from self::gatherAssertTypes(__DIR__ . '/CellIteratorTypes.php');
     }
 
     #[DataProvider('dataFileAsserts')]
