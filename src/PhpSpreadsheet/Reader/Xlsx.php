@@ -611,6 +611,9 @@ class Xlsx extends BaseReader
                     $xmlTheme = $xmlTheme->children($drawingNS);
                     $themeName = (string) $xmlThemeName['name'];
 
+                    if (!isset($xmlTheme->themeElements->clrScheme, $xmlTheme->themeElements->fontScheme)) {
+                        break; // damaged theme part, keep the default theme
+                    }
                     $colourScheme = self::getAttributes($xmlTheme->themeElements->clrScheme);
                     $colourSchemeName = (string) $colourScheme['name'];
                     $excel->getTheme()->setThemeColorName($colourSchemeName);
@@ -2152,7 +2155,7 @@ class Xlsx extends BaseReader
                 switch ($cellDataType) {
                     case DataType::TYPE_STRING:
                         if ((string) $c->v != '') {
-                            $value = $sharedStrings[(int) ($c->v)];
+                            $value = $sharedStrings[(int) ($c->v)] ?? ''; // index beyond the shared strings table
 
                             if ($value instanceof RichText) {
                                 $value = clone $value;
