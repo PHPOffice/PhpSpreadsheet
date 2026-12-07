@@ -181,4 +181,12 @@ class XmlScannerTest extends TestCase
             ['utf16be.bom.xlsx'],
         ];
     }
+
+    public function testUnknownEncodingNameIsReaderException(): void
+    {
+        $scanner = XmlScanner::getInstance(new Xlsx());
+        $this->expectException(ReaderException::class);
+        $this->expectExceptionMessage('Unsupported XML encoding');
+        $scanner->scan('<?xml version="1.0" encoding="not-an-encoding"?><a/>');
+    }
 }

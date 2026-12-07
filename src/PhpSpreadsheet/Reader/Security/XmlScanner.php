@@ -3,6 +3,7 @@
 namespace PhpOffice\PhpSpreadsheet\Reader\Security;
 
 use PhpOffice\PhpSpreadsheet\Reader;
+use ValueError;
 
 class XmlScanner
 {
@@ -46,7 +47,11 @@ class XmlScanner
         if ($charset !== 'UTF-8') {
             $testStart = '/^.{0,4}\s*<?xml/s';
             $startWithXml1 = preg_match($testStart, $xml);
-            $xml = self::forceString(mb_convert_encoding($xml, 'UTF-8', $charset));
+            try {
+                $xml = self::forceString(mb_convert_encoding($xml, 'UTF-8', $charset));
+            } catch (ValueError) {
+                throw new Reader\Exception("Unsupported XML encoding $charset");
+            }
             if ($startWithXml1 === 1 && preg_match($testStart, $xml) !== 1) {
                 throw new Reader\Exception('Double encoding not permitted');
             }
