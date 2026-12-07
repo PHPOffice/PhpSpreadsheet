@@ -112,6 +112,8 @@ class Slk extends BaseReader
             $rowData = explode("\t", str_replace('¤', ';', str_replace(';', "\t", str_replace(';;', '¤', rtrim($rowData)))));
 
             $dataType = array_shift($rowData);
+            // An empty field (";;" at the start of a field or a trailing ";") carries no record letter.
+            $rowData = array_values(array_filter($rowData, static fn (string $datum): bool => $datum !== ''));
             if ($dataType == 'B') {
                 foreach ($rowData as $rowDatum) {
                     switch ($rowDatum[0]) {
@@ -533,6 +535,8 @@ class Slk extends BaseReader
             $rowData = explode("\t", str_replace('¤', ';', str_replace(';', "\t", str_replace(';;', '¤', rtrim($rowDataTxt)))));
 
             $dataType = array_shift($rowData);
+            // An empty field (";;" at the start of a field or a trailing ";") carries no record letter.
+            $rowData = array_values(array_filter($rowData, static fn (string $datum): bool => $datum !== ''));
             if ($dataType == 'P') {
                 //    Read shared styles
                 $this->processPRecord($rowData, $spreadsheet);
