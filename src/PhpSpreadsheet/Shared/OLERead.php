@@ -323,7 +323,10 @@ class OLERead
 
         $len = strlen($data);
         if ($len < $pos + 4) {
-            $data .= str_repeat("\0", $pos + 4 - $len);
+            // Bytes past the end read as zero. Do not pad $data itself up to $pos:
+            // a header can point billions of bytes past the end of the file.
+            $data = str_pad(substr($data, $pos, 4), 4, "\0");
+            $pos = 0;
         }
 
         // FIX: represent numbers correctly on 64-bit system

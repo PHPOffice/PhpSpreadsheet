@@ -58,4 +58,22 @@ class OLEReadTest extends TestCase
             unlink($filename);
         }
     }
+
+    public function testHeaderBlockFarPastEndOfFile(): void
+    {
+        $data = (string) file_get_contents('tests/data/Reader/XLS/sample.xls', false, null, 0, 1024);
+        // Directory start sector (offset 0x30) far past the end of the file.
+        $data = substr_replace($data, pack('V', 0x30000000), 0x30, 4);
+        $filename = (string) tempnam(sys_get_temp_dir(), 'ole');
+        file_put_contents($filename, $data);
+        $memory = memory_get_usage();
+        try {
+            $this->expectException(ReaderException::class);
+            (new OLERead())->read($filename);
+        } finally {
+            unlink($filename);
+            // Reading past the end must not allocate memory up to the claimed offset.
+            self::assertLessThan(64 * 1024 * 1024, memory_get_peak_usage() - $memory);
+        }
+    }
 }
