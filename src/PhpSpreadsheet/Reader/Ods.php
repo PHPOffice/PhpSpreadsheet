@@ -2100,10 +2100,10 @@ class Ods extends BaseReader
                     "Zip member $fileName expands to {$stat['size']} bytes, over the limit"
                 );
             }
-            $retVal = simplexml_load_string(
-                $this->getSecurityScannerOrThrow()
-                    ->scan($zip->getFromName($fileName))
-            );
+            $contents = $this->getSecurityScannerOrThrow()
+                ->scan((string) $zip->getFromName($fileName));
+            // An empty part is not XML; loadXML() and XMLReader::xml() throw ValueError for it.
+            $retVal = $contents === '' ? false : simplexml_load_string($contents);
         }
 
         return $retVal;
@@ -2119,10 +2119,10 @@ class Ods extends BaseReader
                     "Zip member $fileName expands to {$stat['size']} bytes, over the limit"
                 );
             }
-            $retVal = $dom->loadXML(
-                $this->getSecurityScannerOrThrow()
-                    ->scan($zip->getFromName($fileName))
-            );
+            $contents = $this->getSecurityScannerOrThrow()
+                ->scan((string) $zip->getFromName($fileName));
+            // An empty part is not XML; loadXML() and XMLReader::xml() throw ValueError for it.
+            $retVal = $contents === '' ? false : $dom->loadXML($contents);
         }
 
         return $retVal;
@@ -2138,10 +2138,10 @@ class Ods extends BaseReader
                     "Zip member $fileName expands to {$stat['size']} bytes, over the limit"
                 );
             }
-            $retVal = $xml->xml(
-                $this->getSecurityScannerOrThrow()
-                    ->scan($zip->getFromName($fileName))
-            );
+            $contents = $this->getSecurityScannerOrThrow()
+                ->scan((string) $zip->getFromName($fileName));
+            // An empty part is not XML; loadXML() and XMLReader::xml() throw ValueError for it.
+            $retVal = $contents === '' ? false : $xml->xml($contents);
         }
 
         return (bool) $retVal;

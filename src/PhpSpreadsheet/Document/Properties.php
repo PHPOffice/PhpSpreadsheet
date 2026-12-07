@@ -3,6 +3,7 @@
 namespace PhpOffice\PhpSpreadsheet\Document;
 
 use DateTime;
+use Exception;
 use PhpOffice\PhpSpreadsheet\Shared\IntOrFloat;
 
 class Properties
@@ -156,7 +157,12 @@ class Properties
                 $timestamp = (string) preg_replace('/[.][0-9]*$/', '', $timestamp);
                 $timestamp = (string) preg_replace('/^(\d{4})- (\d)/', '$1-0$2', $timestamp);
                 $timestamp = (string) preg_replace('/^(\d{4}-\d{2})- (\d)/', '$1-0$2', $timestamp);
-                $timestamp = (float) (new DateTime($timestamp))->format('U');
+                try {
+                    $timestamp = (float) (new DateTime($timestamp))->format('U');
+                } catch (Exception) {
+                    // Not a date. Keep the current time, as for null.
+                    $timestamp = (float) (new DateTime())->format('U');
+                }
             }
         }
 
