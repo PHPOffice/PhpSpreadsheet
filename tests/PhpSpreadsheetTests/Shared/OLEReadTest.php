@@ -50,6 +50,7 @@ class OLEReadTest extends TestCase
         $data = substr_replace($data, pack('V', 3145729), 0x2C, 4);
         $filename = (string) tempnam(sys_get_temp_dir(), 'ole');
         file_put_contents($filename, $data);
+
         try {
             $this->expectException(ReaderException::class);
             $this->expectExceptionMessage('Invalid OLE header');
@@ -67,6 +68,7 @@ class OLEReadTest extends TestCase
         $filename = (string) tempnam(sys_get_temp_dir(), 'ole');
         file_put_contents($filename, $data);
         $memory = memory_get_usage();
+
         try {
             $this->expectException(ReaderException::class);
             (new OLERead())->read($filename);
