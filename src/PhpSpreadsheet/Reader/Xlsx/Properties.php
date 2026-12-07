@@ -20,6 +20,9 @@ class Properties
 
     private function extractPropertyData(string $propertyData): ?SimpleXMLElement
     {
+        if ($propertyData === '') {
+            return null; // part missing or relationship target empty
+        }
         // okay to omit namespace because everything will be processed by xpath
         $obj = simplexml_load_string(
             $this->securityScanner->scan($propertyData)
