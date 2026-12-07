@@ -108,7 +108,7 @@ class RowCellIterator2Test extends TestCase
         }
         $numCreatedCells = $numEmptyCells = 0;
         foreach ($iterator as $cell) {
-            $numCreatedCells += (int) (!self::isCellNull($cell) && $cell->getValue() === null);
+            $numCreatedCells += (int) (!self::isCellNull($cell) && $cell->getValue() === null); //* @phpstan-ignore method.nonObject (Too tough for Phpstan to figure out dynamic property)
             $numEmptyCells += (int) self::isCellNull($cell);
         }
         self::assertSame($expectedCreatedResult, $numCreatedCells);

@@ -7,7 +7,10 @@ use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Exception as PhpSpreadsheetException;
 
 /**
- * @extends CellIterator<string>
+ * @template TCell of ?Cell = Cell
+ * @template TCreateNew of bool = true
+ *
+ * @extends CellIterator<string, TCell, TCreateNew>
  */
 class RowCellIterator extends CellIterator
 {
@@ -38,6 +41,12 @@ class RowCellIterator extends CellIterator
      * @param int $rowIndex The row that we want to iterate
      * @param string $startColumn The column address at which to start iterating
      * @param ?string $endColumn Optionally, the column address at which to stop iterating
+     *
+     * @phpstan-self-out (
+     *     $ifNotExists is true
+     *         ? self<Cell, true>
+     *         : ($iterateOnlyExistingCells is true ? self<Cell, false> : self<Cell|null, false>)
+     * )
      */
     public function __construct(Worksheet $worksheet, int $rowIndex = 1, string $startColumn = 'A', ?string $endColumn = null, bool $iterateOnlyExistingCells = false)
     {
@@ -55,9 +64,9 @@ class RowCellIterator extends CellIterator
      *
      * @param string $startColumn The column address at which to start iterating
      *
-     * @return $this
+     * @phpstan-return self<TCell>
      */
-    public function resetStart(string $startColumn = 'A'): static
+    public function resetStart(string $startColumn = 'A'): self
     {
         $this->startColumnIndex = Coordinate::columnIndexFromString($startColumn);
         $this->adjustForExistingOnlyRange();
@@ -71,9 +80,9 @@ class RowCellIterator extends CellIterator
      *
      * @param ?string $endColumn The column address at which to stop iterating
      *
-     * @return $this
+     * @phpstan-return self<TCell>
      */
-    public function resetEnd(?string $endColumn = null): static
+    public function resetEnd(?string $endColumn = null): self
     {
         if (!$endColumn) {
             $endColumn = $this->worksheet->getParent()?->getUseHighestDataColumn()
@@ -91,9 +100,9 @@ class RowCellIterator extends CellIterator
      *
      * @param string $column The column address to set the current pointer at
      *
-     * @return $this
+     * @phpstan-return self<TCell>
      */
-    public function seek(string $column = 'A'): static
+    public function seek(string $column = 'A'): self
     {
         $columnId = Coordinate::columnIndexFromString($column);
         if ($this->onlyExistingCells && !($this->cellCollection->has($column . $this->rowIndex))) {
@@ -120,15 +129,16 @@ class RowCellIterator extends CellIterator
      */
     public function current(): ?Cell
     {
+        $cell = null;
         $cellAddress = Coordinate::stringFromColumnIndex($this->currentColumnIndex) . $this->rowIndex;
+        if ($this->cellCollection->has($cellAddress)) {
+            $cell = $this->cellCollection->get($cellAddress);
+        } elseif ($this->ifNotExists === self::IF_NOT_EXISTS_CREATE_NEW) {
+            $cell = $this->worksheet->createNewCell($cellAddress);
+        }
 
-        return $this->cellCollection->has($cellAddress)
-            ? $this->cellCollection->get($cellAddress)
-            : (
-                $this->ifNotExists === self::IF_NOT_EXISTS_CREATE_NEW
-                ? $this->worksheet->createNewCell($cellAddress)
-                : null
-            );
+        /** @var TCell $cell */
+        return $cell;
     }
 
     /**
