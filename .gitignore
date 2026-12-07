@@ -12,3 +12,8 @@
 
 ## mkdocs output
 /site
+
+# pooch / benchmark
+.venv-agent/
+composer-audit.txt
+python-audit.txt
