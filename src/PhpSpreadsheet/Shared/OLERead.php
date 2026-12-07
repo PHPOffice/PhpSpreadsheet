@@ -99,6 +99,16 @@ class OLERead
         // Total number of sectors used by MSAT
         $this->numExtensionBlocks = self::getInt4d($this->data, self::NUM_EXTENSION_BLOCK_POS);
 
+        // Neither the SAT nor the MSAT can use more sectors than the file holds.
+        // Without this check a small file can claim billions and keep the loops below busy.
+        $maxSectors = intdiv(strlen($this->data), self::BIG_BLOCK_SIZE);
+        if (
+            $this->numBigBlockDepotBlocks < 0 || $this->numBigBlockDepotBlocks > $maxSectors
+            || $this->numExtensionBlocks < 0 || $this->numExtensionBlocks > $maxSectors
+        ) {
+            throw new ReaderException('Invalid OLE header: sector counts exceed file size');
+        }
+
         $bigBlockDepotBlocks = [];
         $pos = self::BIG_BLOCK_DEPOT_BLOCKS_POS;
 
