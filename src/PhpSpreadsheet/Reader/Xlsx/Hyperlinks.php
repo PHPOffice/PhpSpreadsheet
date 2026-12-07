@@ -9,6 +9,8 @@ use SimpleXMLElement;
 
 class Hyperlinks
 {
+    private const MAX_EXPANDED_CELLS = 100000;
+
     private Worksheet $worksheet;
 
     /** @var string[] */
@@ -42,7 +44,7 @@ class Hyperlinks
         $linkRel = Xlsx::getAttributes($hyperlink, Namespaces::SCHEMA_OFFICE_DOCUMENT);
 
         $attributes = Xlsx::getAttributes($hyperlink);
-        foreach (Coordinate::extractAllCellReferencesInRange($attributes->ref) as $cellReference) {
+        foreach (self::cellReferences((string) $attributes->ref, $worksheet) as $cellReference) {
             $cell = $worksheet->getCell($cellReference);
 
             $hyperlinkUrl = '';
@@ -66,5 +68,31 @@ class Hyperlinks
                 $cell->getHyperlink()->setDisplay((string) $attributes['display']);
             }
         }
+    }
+
+    /**
+     * Expand a hyperlink range into cell references. A range larger than
+     * MAX_EXPANDED_CELLS (e.g. a whole-sheet range in a tiny hostile file)
+     * is limited to the part of it that lies inside the sheet's used area,
+     * so that reading it cannot exhaust memory.
+     *
+     * @return string[]
+     */
+    public static function cellReferences(string $range, Worksheet $worksheet): array
+    {
+        if (Coordinate::coordinateIsRange($range) && !str_contains($range, ',') && !str_contains($range, ' ')) {
+            [$start, $end] = Coordinate::rangeBoundaries($range);
+            if (($end[0] - $start[0] + 1) * ($end[1] - $start[1] + 1) > self::MAX_EXPANDED_CELLS) {
+                $endColumn = min($end[0], Coordinate::columnIndexFromString($worksheet->getHighestColumn()));
+                $endRow = min($end[1], $worksheet->getHighestRow());
+                if ($endColumn < $start[0] || $endRow < $start[1]) {
+                    return [];
+                }
+                $range = Coordinate::stringFromColumnIndex($start[0]) . $start[1] . ':'
+                    . Coordinate::stringFromColumnIndex($endColumn) . $endRow;
+            }
+        }
+
+        return Coordinate::extractAllCellReferencesInRange($range);
     }
 }
