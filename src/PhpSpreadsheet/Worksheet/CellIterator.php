@@ -7,6 +7,10 @@ use PhpOffice\PhpSpreadsheet\Cell\Cell;
 use PhpOffice\PhpSpreadsheet\Collection\Cells;
 
 /**
+ * This iterator will return ?Cell unless $onlyExistingCells is false (default)
+ * and $ifNotExists is IF_NOT_EXISTS_RETURN_NULL (not default).
+ * Otherwise, it will return Cell.
+ *
  * @template TKey of int|string
  * @template TCell of ?Cell
  * @template TCreateNew of bool = true

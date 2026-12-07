@@ -7,6 +7,10 @@ use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Exception as PhpSpreadsheetException;
 
 /**
+ * This iterator will return ?Cell unless $onlyExistingCells is false (default)
+ * and $ifNotExists is IF_NOT_EXISTS_RETURN_NULL (not default).
+ * Otherwise, it will return Cell.
+ *
  * @template TCell of ?Cell = Cell
  * @template TCreateNew of bool = true
  *
