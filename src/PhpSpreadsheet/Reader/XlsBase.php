@@ -207,7 +207,7 @@ class XlsBase extends BaseReader
     protected static function readUnicodeStringShort(string $subData): array
     {
         // offset: 0: size: 1; length of the string (character count)
-        $characterCount = ord($subData[0]);
+        $characterCount = ord($subData[0] ?? '');
 
         $string = self::readUnicodeString(substr($subData, 1), $characterCount);
 
@@ -248,7 +248,7 @@ class XlsBase extends BaseReader
     {
         // offset: 0: size: 1; option flags
         // bit: 0; mask: 0x01; character compression (0 = compressed 8-bit, 1 = uncompressed 16-bit)
-        $isCompressed = !((0x01 & ord($subData[0])) >> 0);
+        $isCompressed = !((0x01 & ord($subData[0] ?? '')) >> 0);
 
         // bit: 2; mask: 0x04; Asian phonetic settings
         //$hasAsian = (0x04) & ord($subData[0]) >> 2;
@@ -370,7 +370,7 @@ class XlsBase extends BaseReader
 
     protected static function confirmPos(string $data, int $pos): void
     {
-        if ($pos >= strlen($data)) {
+        if ($pos < 0 || $pos >= strlen($data)) {
             throw new PhpSpreadsheetException('File appears to be corrupt'); // @codeCoverageIgnore
         }
     }

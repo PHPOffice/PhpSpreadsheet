@@ -499,7 +499,10 @@ class LoadSpreadsheet extends Xls
                             if ($escherWorkbook) {
                                 /** @var BSE[] */
                                 $BSECollection = $escherWorkbook->getDggContainerOrThrow()->getBstoreContainerOrThrow()->getBSECollection();
-                                $BSE = $BSECollection[$BSEindex - 1];
+                                $BSE = $BSECollection[$BSEindex - 1] ?? null;
+                                if ($BSE === null) {
+                                    continue 2;
+                                }
                                 $blipType = $BSE->getBlipType();
 
                                 // need check because some blip types are not supported by Escher reader such as PICT
@@ -683,7 +686,11 @@ class LoadSpreadsheet extends Xls
 
                         $localOnly = ($definedName['scope'] === 0) ? false : true;
 
-                        $scope = ($definedName['scope'] === 0) ? null : $xls->spreadsheet->getSheetByName($xls->sheets[$definedName['scope'] - 1]['name']);
+                        $scopeSheetName = ($definedName['scope'] === 0) ? null : ($xls->sheets[$definedName['scope'] - 1]['name'] ?? null);
+                        if ($definedName['scope'] !== 0 && $scopeSheetName === null) {
+                            continue;
+                        }
+                        $scope = ($scopeSheetName === null) ? null : $xls->spreadsheet->getSheetByName($scopeSheetName);
 
                         $xls->spreadsheet->addNamedRange(new NamedRange((string) $definedName['name'], $docSheet, $extractedRange, $localOnly, $scope));
                     }

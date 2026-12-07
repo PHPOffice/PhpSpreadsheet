@@ -176,7 +176,7 @@ class Xls extends XlsBase
     /**
      * Panes are frozen? (in sheet currently being read). See WINDOW2 record.
      */
-    protected bool $frozen;
+    protected bool $frozen = false;
 
     /**
      * Fit printout to number of pages? (in sheet currently being read). See SHEETPR record.
@@ -1705,7 +1705,9 @@ class Xls extends XlsBase
             $string = $this->readByteStringShort(substr($recordData, 6));
             $rec_name = $string['value'];
         }
-        /** @var string $rec_name */
+        if ($rec_name === null) {
+            throw new PhpSpreadsheetException('Unsupported BIFF version');
+        }
         $this->sheets[] = [
             'name' => $rec_name,
             'offset' => $rec_offset,
@@ -2818,8 +2820,8 @@ class Xls extends XlsBase
             $index = self::getInt4d($recordData, 6);
 
             // cache SST entry locally to avoid repeated array lookups
-            $sstValue = $this->sst[$index]['value'];
-            $fmtRuns = $this->sst[$index]['fmtRuns'];
+            $sstValue = $this->sst[$index]['value'] ?? '';
+            $fmtRuns = $this->sst[$index]['fmtRuns'] ?? [];
 
             // add cell
             if ($fmtRuns && !$this->readDataOnly) {
@@ -3546,7 +3548,9 @@ class Xls extends XlsBase
         $denumerator = self::getUInt2d($recordData, 2);
 
         // set the zoom scale (in percent)
-        $this->phpSheet->getSheetView()->setZoomScale($numerator * 100 / $denumerator);
+        if ($denumerator !== 0) {
+            $this->phpSheet->getSheetView()->setZoomScale($numerator * 100 / $denumerator);
+        }
     }
 
     /**
