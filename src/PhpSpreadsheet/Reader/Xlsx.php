@@ -513,6 +513,9 @@ class Xlsx extends BaseReader
     private function fileExistsInArchive(ZipArchive $archive, string $fileName = ''): bool
     {
         $fileName = File::realpath($fileName, true);
+        if ($fileName === '') {
+            return false;
+        }
 
         // Sadly, some 3rd party xlsx generators don't use consistent case for filenaming
         //    so we need to load case-insensitively from the zip file
@@ -533,6 +536,9 @@ class Xlsx extends BaseReader
         // has no path (i.e.files in root of the zip archive)
         $fileName = Preg::replace('/^\.\//', '', $fileName);
         $fileName = File::realpath($fileName, true);
+        if ($fileName === '') {
+            return '';
+        }
 
         // Sadly, some 3rd party xlsx generators don't use consistent case for filenaming
         //    so we need to load case-insensitively from the zip file
@@ -677,7 +683,7 @@ class Xlsx extends BaseReader
             $rel = self::getAttributes($relx);
             $relTarget = (string) $rel['Target'];
             // issue 3553
-            if ($relTarget[0] === '/') {
+            if (str_starts_with($relTarget, '/')) {
                 $relTarget = substr($relTarget, 1);
             }
             $relType = (string) $rel['Type'];
@@ -1208,7 +1214,7 @@ class Xlsx extends BaseReader
                                         $commentx = $comment->attributes();
                                         /** @var array{ref: scalar, authorId?: scalar}  $commentx */
                                         $commentModel = $docSheet->getComment((string) $commentx['ref']);
-                                        if (isset($commentx['authorId'])) {
+                                        if (isset($commentx['authorId'], $authors[(int) $commentx['authorId']])) {
                                             $commentModel->setAuthor($authors[(int) $commentx['authorId']]);
                                         }
                                         /** @var SimpleXMLElement */
@@ -1493,7 +1499,10 @@ class Xlsx extends BaseReader
                                     $fileDrawing = null;
                                     foreach ($xmlSheetNS->drawing as $drawing) {
                                         $drawingRelId = self::getArrayItemString(self::getAttributes($drawing, $xmlNamespaceBase), 'id');
-                                        $fileDrawing = $drawings[$drawingRelId];
+                                        $fileDrawing = $drawings[$drawingRelId] ?? null;
+                                        if ($fileDrawing === null) {
+                                            continue; // relationship id not defined
+                                        }
                                         $drawingFilename = dirname($fileDrawing) . '/_rels/' . basename($fileDrawing) . '.rels';
                                         $relsDrawing = $this->loadZip($drawingFilename, Namespaces::RELATIONSHIPS);
 

@@ -22,6 +22,14 @@ class ColumnAndRowAttributes extends BaseParserClass
         $this->worksheetXml = $worksheetXml;
     }
 
+    /** A style index which does not exist in the workbook is ignored (file is corrupt or hostile). */
+    private function isKnownXfIndex(int $xfIndex): bool
+    {
+        $spreadsheet = $this->worksheet->getParent();
+
+        return $spreadsheet === null || $spreadsheet->getCellXfByIndexOrNull($xfIndex) !== null;
+    }
+
     /**
      * Set Worksheet column attributes by attributes array passed.
      *
@@ -30,7 +38,7 @@ class ColumnAndRowAttributes extends BaseParserClass
      */
     private function setColumnAttributes(string $columnAddress, array $columnAttributes): void
     {
-        if (isset($columnAttributes['xfIndex'])) {
+        if (isset($columnAttributes['xfIndex']) && $this->isKnownXfIndex($columnAttributes['xfIndex'])) {
             $this->worksheet->getColumnDimension($columnAddress)->setXfIndex($columnAttributes['xfIndex']);
         }
         if (isset($columnAttributes['visible'])) {
@@ -56,7 +64,7 @@ class ColumnAndRowAttributes extends BaseParserClass
      */
     private function setRowAttributes(int $rowNumber, array $rowAttributes): void
     {
-        if (isset($rowAttributes['xfIndex'])) {
+        if (isset($rowAttributes['xfIndex']) && $this->isKnownXfIndex($rowAttributes['xfIndex'])) {
             $this->worksheet->getRowDimension($rowNumber)
                 ->setXfIndex($rowAttributes['xfIndex']);
         }
