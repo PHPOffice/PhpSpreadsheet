@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace PhpOffice\PhpSpreadsheetTests\Reader\Xlsx;
 
 use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Worksheet\MemoryDrawing;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use ReflectionMethod;
 use ZipArchive;
 
 /**
@@ -97,5 +99,17 @@ class MalformedReferencesTest extends TestCase
         self::assertSame('x', $spreadsheet->getActiveSheet()->getCell('A1')->getValue());
         self::assertSame([], $warnings);
         $spreadsheet->disconnectWorksheets();
+    }
+
+    public function testEmptyPathIsNotFoundInArchive(): void
+    {
+        $file = $this->build([]);
+        $zip = new ZipArchive();
+        self::assertTrue($zip->open($file));
+        $reader = new Xlsx();
+        $method = new ReflectionMethod($reader, 'fileExistsInArchive');
+        self::assertFalse($method->invoke($reader, $zip, ''));
+        self::assertTrue($method->invoke($reader, $zip, 'xl/workbook.xml'));
+        $zip->close();
     }
 }
