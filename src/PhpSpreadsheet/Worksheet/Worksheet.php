@@ -3698,7 +3698,8 @@ class Worksheet
      */
     public static function extractSheetTitle(?string $range, bool $returnRange = false, bool $unapostrophize = false): array|null|string
     {
-        if (empty($range)) {
+        // not empty(): "0" is a valid range string (e.g. the 0 in 0:0)
+        if ($range === null || $range === '') {
             return $returnRange ? [null, null] : null;
         }
 
