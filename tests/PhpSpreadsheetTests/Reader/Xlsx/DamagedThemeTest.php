@@ -65,7 +65,7 @@ class DamagedThemeTest extends TestCase
         try {
             $reloaded = IOFactory::createReader('Xlsx')->load($filename);
             self::assertSame([], $warnings);
-            self::assertSame('', (string) $reloaded->getActiveSheet()->getCell('A1')->getValue());
+            self::assertEmpty($reloaded->getActiveSheet()->getCell('A1')->getValue());
             $reloaded->disconnectWorksheets();
         } finally {
             restore_error_handler();
