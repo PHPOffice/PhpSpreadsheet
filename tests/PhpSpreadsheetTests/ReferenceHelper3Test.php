@@ -133,4 +133,28 @@ class ReferenceHelper3Test extends TestCase
         self::assertSame(7, $sheet->getCell('C6')->getCalculatedValue());
         $spreadsheet->disconnectWorksheets();
     }
+
+    public function testLocalDefinedNamesAsRangeEndpoints(): void
+    {
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+        $spreadsheet->addNamedRange(new NamedRange('AboveCell', $sheet, 'A1048576', true));
+        $spreadsheet->addNamedRange(new NamedRange('BelowCell', $sheet, '$A2', true));
+        $sheet->fromArray([
+            [1],
+            [2],
+            [3],
+            [4],
+            [null, '=SUM(BelowCell:A7)'],
+            [6],
+            [7],
+            [8],
+            [9],
+            ['=SUM(A2:AboveCell)'],
+        ], null, 'A1', true);
+
+        self::assertSame(13, $sheet->getCell('B5')->getCalculatedValue());
+        self::assertSame(39, $sheet->getCell('A10')->getCalculatedValue());
+        $spreadsheet->disconnectWorksheets();
+    }
 }

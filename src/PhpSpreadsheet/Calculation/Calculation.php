@@ -1292,7 +1292,7 @@ class Calculation extends CalculationLocale
                         && is_string($lastOutput['value'] ?? null)
                         && $this->spreadsheet !== null
                     ) {
-                        $definedName = $this->spreadsheet->getNamedRange($lastOutput['value']);
+                        $definedName = $this->spreadsheet->getNamedRange($lastOutput['value'], $pCellParent);
                         if ($definedName !== null) {
                             $address = self::adjustDefinedNameAddress($definedName->getValue(), $cell);
                             if (!str_contains($address, ':')) {
@@ -1545,9 +1545,9 @@ class Calculation extends CalculationLocale
                             !is_numeric($val)
                             && ((ctype_alpha($val) === false || strlen($val) > 3))
                             && (preg_match('/^' . self::CALCULATION_REGEXP_DEFINEDNAME . '$/mui', $val) !== false)
-                            && ($this->spreadsheet === null || $this->spreadsheet->getNamedRange($val) !== null)
+                            && ($this->spreadsheet === null || $this->spreadsheet->getNamedRange($val, $pCellParent) !== null)
                         ) {
-                            $namedRange = ($this->spreadsheet === null) ? null : $this->spreadsheet->getNamedRange($val);
+                            $namedRange = ($this->spreadsheet === null) ? null : $this->spreadsheet->getNamedRange($val, $pCellParent);
                             if ($namedRange !== null) {
                                 $stackItemType = 'Defined Name';
                                 // a relative reference in a defined name is anchored to the cell the
