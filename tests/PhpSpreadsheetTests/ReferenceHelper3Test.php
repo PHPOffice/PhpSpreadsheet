@@ -111,4 +111,26 @@ class ReferenceHelper3Test extends TestCase
         }
         $spreadsheet->disconnectWorksheets();
     }
+
+    public function testSumBelowCellAsRangeStart(): void
+    {
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+        $spreadsheet->addNamedRange(new NamedRange('BelowCell', $sheet, '$A2'));
+        $sheet->fromArray([
+            [1],
+            [2],
+            [3],
+            [4],
+            [null, '=SUM(BelowCell:A7)'],
+            [6],
+            [7],
+        ], null, 'A1', true);
+
+        $sheet->setCellValue('C6', '=SUM(BelowCell:A7)');
+
+        self::assertSame(13, $sheet->getCell('B5')->getCalculatedValue());
+        self::assertSame(7, $sheet->getCell('C6')->getCalculatedValue());
+        $spreadsheet->disconnectWorksheets();
+    }
 }

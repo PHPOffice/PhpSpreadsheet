@@ -1283,6 +1283,26 @@ class Calculation extends CalculationLocale
                 //    We have to explicitly deny a tilde, union or intersect because they are legal
                 return $this->raiseFormulaError("Formula Error: Illegal character '~'"); //        on the stack but not in the input expression
             } elseif ((isset(self::CALCULATION_OPERATORS[$opCharacter]) || $isOperandOrFunction) && $expectingOperator) {    //    Are we putting an operator on the stack?
+                if ($opCharacter === ':') {
+                    $lastOutputIndex = count($output) - 1;
+                    $lastOutput = $output[$lastOutputIndex] ?? null;
+                    if (
+                        is_array($lastOutput)
+                        && ($lastOutput['type'] ?? null) === 'Defined Name'
+                        && is_string($lastOutput['value'] ?? null)
+                        && $this->spreadsheet !== null
+                    ) {
+                        $definedName = $this->spreadsheet->getNamedRange($lastOutput['value']);
+                        if ($definedName !== null) {
+                            $address = self::adjustDefinedNameAddress($definedName->getValue(), $cell);
+                            if (!str_contains($address, ':')) {
+                                $lastOutput['value'] = $address;
+                                $output[$lastOutputIndex] = $lastOutput;
+                            }
+                        }
+                    }
+                }
+
                 while (self::swapOperands($stack, $opCharacter)) {
                     $output[] = $stack->pop(); //    Swap operands and higher precedence operators from the stack to the output
                 }
@@ -1530,18 +1550,10 @@ class Calculation extends CalculationLocale
                             $namedRange = ($this->spreadsheet === null) ? null : $this->spreadsheet->getNamedRange($val);
                             if ($namedRange !== null) {
                                 $stackItemType = 'Defined Name';
-                                $address = $namedRange->getValue();
-                                if ($cell !== null) {
-                                    // a relative reference in a defined name is anchored to the cell the
-                                    // name was defined from, so it shifts with the cell evaluating it,
-                                    // exactly as when the name is used outside a range (evaluateDefinedName)
-                                    $address = ReferenceHelper::getInstance()->updateFormulaReferencesAnyWorksheet(
-                                        $address,
-                                        Coordinate::columnIndexFromString($cell->getColumn()) - 1,
-                                        $cell->getRow() - 1,
-                                    );
-                                }
-                                $address = str_replace('$', '', $address);
+                                // a relative reference in a defined name is anchored to the cell the
+                                // name was defined from, so it shifts with the cell evaluating it,
+                                // exactly as when the name is used outside a range (evaluateDefinedName)
+                                $address = self::adjustDefinedNameAddress($namedRange->getValue(), $cell);
                                 $stackItemReference = $val;
                                 if (str_contains($address, ':')) {
                                     // We'll need to manipulate the stack for an actual named range rather than a named cell
@@ -1727,6 +1739,19 @@ class Calculation extends CalculationLocale
         }
 
         return $output;
+    }
+
+    private static function adjustDefinedNameAddress(string $address, ?Cell $cell): string
+    {
+        if ($cell !== null) {
+            $address = ReferenceHelper::getInstance()->updateFormulaReferencesAnyWorksheet(
+                $address,
+                Coordinate::columnIndexFromString($cell->getColumn()) - 1,
+                $cell->getRow() - 1,
+            );
+        }
+
+        return str_replace('$', '', $address);
     }
 
     /** @param mixed[] $operandData */
@@ -1948,16 +1973,7 @@ class Calculation extends CalculationLocale
                                 /** @var string[] $operand1Data */
                                 $definedName = $this->spreadsheet->getNamedRange($operand1Data['reference']);
                                 if ($definedName !== null) {
-                                    $address = $definedName->getValue();
-                                    if ($cell !== null) {
-                                        // see the corresponding adjustment when the name follows the range operator
-                                        $address = ReferenceHelper::getInstance()->updateFormulaReferencesAnyWorksheet(
-                                            $address,
-                                            Coordinate::columnIndexFromString($cell->getColumn()) - 1,
-                                            $cell->getRow() - 1,
-                                        );
-                                    }
-                                    $operand1Data['reference'] = $operand1Data['value'] = str_replace('$', '', $address);
+                                    $operand1Data['reference'] = $operand1Data['value'] = str_replace('$', '', $definedName->getValue());
                                 }
                             }
                         }
