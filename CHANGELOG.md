@@ -34,6 +34,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Fixed
 
+- A relative defined name used as an endpoint of a range (for example `=SUM(A2:Above)`) now receives the same caller-relative adjustment as a standalone use of the name, instead of resolving to its raw definition and making the engine iterate over almost the whole sheet. [Issue #3697](https://github.com/PHPOffice/PhpSpreadsheet/issues/3697) [PR #5191](https://github.com/PHPOffice/PhpSpreadsheet/pull/5191)
 - `Coordinate::columnIndexFromString()` throws an exception for a column that contains anything other than letters, such as `0`, instead of a PHP warning and a wrong result. `Worksheet::getColumnDimension()` no longer stores such a column, so a later save does not fail. [Issue #5109](https://github.com/PHPOffice/PhpSpreadsheet/issues/5109) [PR #5124](https://github.com/PHPOffice/PhpSpreadsheet/pull/5124)
 - The Xlsx Reader no longer keeps its `ZipArchive` once it has closed the file, so a reader can be serialized after `canRead()`, `listWorksheetNames()` or `listWorksheetInfo()` on PHP 8.6, which made `ZipArchive` unserializable. This broke queued imports that serialize the reader, such as Laravel-Excel's chunked imports.
 - Fraction number formats now limit variable denominators by their placeholder count and round numerators correctly for fixed denominators. [Issue #5138](https://github.com/PHPOffice/PhpSpreadsheet/issues/5138) [PR #5147](https://github.com/PHPOffice/PhpSpreadsheet/pull/5147)
