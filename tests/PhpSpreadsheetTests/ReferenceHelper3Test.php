@@ -81,7 +81,7 @@ class ReferenceHelper3Test extends TestCase
         $spreadsheet->disconnectWorksheets();
     }
 
-    protected static bool $sumFormulaWorking = false;
+    protected static bool $sumFormulaWorking = true;
 
     public function testSumAboveCell(): void
     {

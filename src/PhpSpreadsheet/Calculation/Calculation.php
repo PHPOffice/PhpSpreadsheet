@@ -1530,7 +1530,18 @@ class Calculation extends CalculationLocale
                             $namedRange = ($this->spreadsheet === null) ? null : $this->spreadsheet->getNamedRange($val);
                             if ($namedRange !== null) {
                                 $stackItemType = 'Defined Name';
-                                $address = str_replace('$', '', $namedRange->getValue());
+                                $address = $namedRange->getValue();
+                                if ($cell !== null) {
+                                    // a relative reference in a defined name is anchored to the cell the
+                                    // name was defined from, so it shifts with the cell evaluating it,
+                                    // exactly as when the name is used outside a range (evaluateDefinedName)
+                                    $address = ReferenceHelper::getInstance()->updateFormulaReferencesAnyWorksheet(
+                                        $address,
+                                        Coordinate::columnIndexFromString($cell->getColumn()) - 1,
+                                        $cell->getRow() - 1,
+                                    );
+                                }
+                                $address = str_replace('$', '', $address);
                                 $stackItemReference = $val;
                                 if (str_contains($address, ':')) {
                                     // We'll need to manipulate the stack for an actual named range rather than a named cell
@@ -1937,7 +1948,16 @@ class Calculation extends CalculationLocale
                                 /** @var string[] $operand1Data */
                                 $definedName = $this->spreadsheet->getNamedRange($operand1Data['reference']);
                                 if ($definedName !== null) {
-                                    $operand1Data['reference'] = $operand1Data['value'] = str_replace('$', '', $definedName->getValue());
+                                    $address = $definedName->getValue();
+                                    if ($cell !== null) {
+                                        // see the corresponding adjustment when the name follows the range operator
+                                        $address = ReferenceHelper::getInstance()->updateFormulaReferencesAnyWorksheet(
+                                            $address,
+                                            Coordinate::columnIndexFromString($cell->getColumn()) - 1,
+                                            $cell->getRow() - 1,
+                                        );
+                                    }
+                                    $operand1Data['reference'] = $operand1Data['value'] = str_replace('$', '', $address);
                                 }
                             }
                         }
