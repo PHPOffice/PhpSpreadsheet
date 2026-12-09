@@ -42,7 +42,7 @@ class Workbook extends BIFFwriter
     /**
      * Array containing the colour palette.
      *
-     * @var array<int, array{int, int, int, int}>
+     * @var array<int<8, 63>, array{int, int, int, int}>
      */
     private array $palette;
 
@@ -123,7 +123,7 @@ class Workbook extends BIFFwriter
     /**
      * Color cache.
      *
-     * @var int[]
+     * @var array<string, int<8, 63>>
      */
     private array $colors;
 
@@ -139,7 +139,7 @@ class Workbook extends BIFFwriter
      * @param int $str_total Total number of strings
      * @param int $str_unique Total number of unique strings
      * @param array<string, int> $str_table String Table
-     * @param int[] $colors Colour Table
+     * @param array<string, int<8, 63>> $colors Colour Table
      * @param Parser $parser The formula parser created for the Workbook
      */
     public function __construct(Spreadsheet $spreadsheet, int &$str_total, int &$str_unique, array &$str_table, array &$colors, Parser $parser)
