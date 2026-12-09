@@ -89,7 +89,7 @@ class Worksheet extends BIFFwriter
     /**
      * Color cache.
      *
-     * @var mixed[]
+     * @var int[]
      */
     private array $colors;
 
@@ -142,7 +142,7 @@ class Worksheet extends BIFFwriter
      * @param int $str_total Total number of strings
      * @param int $str_unique Total number of unique strings
      * @param array<string, int> $str_table String Table
-     * @param mixed[] $colors Colour Table
+     * @param int[] $colors Colour Table
      * @param Parser $parser The formula parser created for the Workbook
      * @param bool $preCalculateFormulas Flag indicating whether formulas should be calculated or just written
      * @param \PhpOffice\PhpSpreadsheet\Worksheet\Worksheet $phpSheet The worksheet to write
@@ -1460,7 +1460,7 @@ class Worksheet extends BIFFwriter
             0x00000000, // unused
             0x00000000, // unused
             0x00000014, // size of record data
-            $this->colors[$this->phpSheet->getTabColor()->getRGB()], // color index
+            $this->tabColorIndex(),
             0x0000        // unused
         );
 
@@ -1469,6 +1469,13 @@ class Worksheet extends BIFFwriter
         $record = 0x0862; // Record identifier
         $header = pack('vv', $record, $length);
         $this->append($header . $recordData);
+    }
+
+    private function tabColorIndex(): int
+    {
+        $tabColor = ColorNormalizer::normalize($this->phpSheet->getTabColor()->getRGB());
+
+        return $this->colors[$tabColor];
     }
 
     private static function protectionBitsDefaultFalse(?bool $value, int $shift): int
