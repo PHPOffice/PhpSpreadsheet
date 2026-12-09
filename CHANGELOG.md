@@ -21,7 +21,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Changed
 
-- Nothing yet.
+- Performance: the Xlsx Reader parses a worksheet's relationships part once when loading its tables, instead of once for every table on the sheet. [PR #xxxx](https://github.com/PHPOffice/PhpSpreadsheet/pull/xxxx)
 
 ### Moved
 
