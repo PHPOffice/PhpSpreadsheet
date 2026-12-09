@@ -45,7 +45,7 @@ class Column
      * @param int $startRow The row number at which to start iterating
      * @param ?int $endRow Optionally, the row number at which to stop iterating
      *
-     * @phpstan-return ($iterateOnlyExistingCells is true ? ColumnCellIterator<Cell> : ColumnCellIterator<Cell>)
+     * @return ColumnCellIterator<Cell>
      */
     public function getCellIterator(int $startRow = 1, ?int $endRow = null, bool $iterateOnlyExistingCells = false): ColumnCellIterator
     {
