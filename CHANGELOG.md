@@ -23,6 +23,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 - Git will now treat all text files as if they have Unix line endings.
 - Rename parameter in BaseReader::setReadDataOnly() from $readCellValuesOnly to $readDataOnly to match IReader interface. [Issue #5175](https://github.com/PHPOffice/PhpSpreadsheet/issues/5175) [PR #5176](https://github.com/PHPOffice/PhpSpreadsheet/pull/5176)
+- Performance: the Xlsx Reader parses a worksheet's relationships part once when loading its tables, instead of once for every table on the sheet. [PR #xxxx](https://github.com/PHPOffice/PhpSpreadsheet/pull/xxxx)
 
 ### Moved
 

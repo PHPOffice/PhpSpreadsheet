@@ -2814,30 +2814,35 @@ class Xlsx extends BaseReader
         array $tableStyles,
         array $dxfs
     ): void {
+        $relationsFileName = dirname("$dir/$fileWorksheet") . '/_rels/' . basename($fileWorksheet) . '.rels';
+        if (!isset($xmlSheet->tableParts->tablePart) || $zip->locateName($relationsFileName) === false) {
+            return;
+        }
+
+        // Parse the worksheet's relationships once, rather than once for every table on the sheet.
+        $relsTableReferences = $this->loadZip($relationsFileName, Namespaces::RELATIONSHIPS);
+        /** @var array<string, string[]> $targetsById */
+        $targetsById = [];
+        foreach ($relsTableReferences->Relationship as $relationship) {
+            $relationshipAttributes = self::getAttributes($relationship, '');
+            $targetsById[(string) $relationshipAttributes['Id']][] = (string) $relationshipAttributes['Target'];
+        }
+
         foreach ($xmlSheet->tableParts->tablePart as $tablePart) {
             $relation = self::getAttributes($tablePart, Namespaces::SCHEMA_OFFICE_DOCUMENT);
             $tablePartRel = (string) $relation['id'];
-            $relationsFileName = dirname("$dir/$fileWorksheet") . '/_rels/' . basename($fileWorksheet) . '.rels';
 
-            if ($zip->locateName($relationsFileName) !== false) {
-                $relsTableReferences = $this->loadZip($relationsFileName, Namespaces::RELATIONSHIPS);
-                foreach ($relsTableReferences->Relationship as $relationship) {
-                    $relationshipAttributes = self::getAttributes($relationship, '');
+            foreach ($targetsById[$tablePartRel] ?? [] as $relationshipFileName) {
+                if (substr($relationshipFileName, 0, 1) === '/') {
+                    $relationshipFilePath = substr($relationshipFileName, 1);
+                } else {
+                    $relationshipFilePath = dirname("$dir/$fileWorksheet") . '/' . $relationshipFileName;
+                }
+                $relationshipFilePath = File::realpath($relationshipFilePath);
 
-                    if ((string) $relationshipAttributes['Id'] === $tablePartRel) {
-                        $relationshipFileName = (string) $relationshipAttributes['Target'];
-                        if (substr($relationshipFileName, 0, 1) === '/') {
-                            $relationshipFilePath = substr($relationshipFileName, 1);
-                        } else {
-                            $relationshipFilePath = dirname("$dir/$fileWorksheet") . '/' . $relationshipFileName;
-                        }
-                        $relationshipFilePath = File::realpath($relationshipFilePath);
-
-                        if ($this->fileExistsInArchive($this->zip, $relationshipFilePath)) {
-                            $tableXml = $this->loadZip($relationshipFilePath, $namespaceTable);
-                            (new TableReader($docSheet, $tableXml))->load($tableStyles, $dxfs);
-                        }
-                    }
+                if ($this->fileExistsInArchive($this->zip, $relationshipFilePath)) {
+                    $tableXml = $this->loadZip($relationshipFilePath, $namespaceTable);
+                    (new TableReader($docSheet, $tableXml))->load($tableStyles, $dxfs);
                 }
             }
         }
