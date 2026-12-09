@@ -55,4 +55,8 @@ return [
     'issue 4996 named date still valid' => ['46283', '18 Sep 2026'],
     'issue 4996 us named date still valid' => ['46283', 'Sep 18, 2026'],
     'issue 4996 ordinal named date still valid' => ['46283', '18th Sep 2026'],
+    'date and time keeps the date' => [46085.416666666667, '2026-03-04 10:00'],
+    'us date and time keeps the date' => [46387.416666666667, '12/31/2026 10:00'],
+    'named date and pm time keeps the date' => [46085.770833333333, 'March 4, 2026 6:30 PM'],
+    'pm time without a date stays a time' => [0.9375, '10:30 PM'],
 ];

@@ -418,6 +418,10 @@ abstract class Coordinate
             't' => 20, 'u' => 21, 'v' => 22, 'w' => 23, 'x' => 24, 'y' => 25, 'z' => 26,
         ];
 
+        if (isset($columnAddress[0]) && preg_match('/^[a-z]{1,3}$/i', $columnAddress) !== 1) {
+            throw new Exception('Column string index is not valid: ' . $columnAddress);
+        }
+
         //    We also use the language construct isset() rather than the more costly strlen() function to match the
         //       length of $columnAddress for improved performance
         if (isset($columnAddress[0])) {

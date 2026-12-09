@@ -130,7 +130,7 @@ class CharacterConvert
         if ($ansi) {
             $result = iconv('UTF-8', self::$oneByteCharacterSet . '//IGNORE', $character);
 
-            return ($result !== '') ? ord("$result") : 63; // question mark
+            return (is_string($result) && strlen($result) === 1) ? ord($result) : 63; // question mark
         }
 
         return $result;
