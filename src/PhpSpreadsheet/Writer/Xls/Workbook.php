@@ -275,7 +275,9 @@ class Workbook extends BIFFwriter
      */
     public function addColor(string $rgb, int $default = 0): int
     {
-        $rgb = ColorNormalizer::normalize($rgb);
+        // Excel/Biff colors are case-insensitive. Normalizing here keeps a single cache
+        // entry (and a single palette slot) for variants such as FFFFFF and ffffff.
+        $rgb = strtoupper($rgb);
 
         if (!isset($this->colors[$rgb])) {
             $color

@@ -1473,7 +1473,7 @@ class Worksheet extends BIFFwriter
 
     private function tabColorIndex(): int
     {
-        $tabColor = ColorNormalizer::normalize($this->phpSheet->getTabColor()->getRGB());
+        $tabColor = strtoupper($this->phpSheet->getTabColor()->getRGB());
 
         return $this->colors[$tabColor];
     }
