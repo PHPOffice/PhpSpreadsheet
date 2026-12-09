@@ -2610,12 +2610,12 @@ class FunctionArray extends CalculationBase
         ],
         'WRAPCOLS' => [
             'category' => Category::CATEGORY_MATH_AND_TRIG,
-            'functionCall' => [Functions::class, 'DUMMY'],
+            'functionCall' => [LookupRef\WrapRowsCols::class, 'wrapCols'],
             'argumentCount' => '2-3',
         ],
         'WRAPROWS' => [
             'category' => Category::CATEGORY_MATH_AND_TRIG,
-            'functionCall' => [Functions::class, 'DUMMY'],
+            'functionCall' => [LookupRef\WrapRowsCols::class, 'wrapRows'],
             'argumentCount' => '2-3',
         ],
         'XIRR' => [
