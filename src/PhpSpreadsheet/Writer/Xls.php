@@ -55,7 +55,7 @@ class Xls extends BaseWriter
     /**
      * Color cache. Mapping between RGB value and color index.
      *
-     * @var array<string, int<8, 63>>
+     * @var mixed[]
      */
     private array $colors;
 

@@ -89,7 +89,7 @@ class Worksheet extends BIFFwriter
     /**
      * Color cache.
      *
-     * @var array<string, int<8, 63>>
+     * @var int[]
      */
     private array $colors;
 
@@ -142,7 +142,7 @@ class Worksheet extends BIFFwriter
      * @param int $str_total Total number of strings
      * @param int $str_unique Total number of unique strings
      * @param array<string, int> $str_table String Table
-     * @param array<string, int<8, 63>> $colors Colour Table
+     * @param int[] $colors Colour Table
      * @param Parser $parser The formula parser created for the Workbook
      * @param bool $preCalculateFormulas Flag indicating whether formulas should be calculated or just written
      * @param \PhpOffice\PhpSpreadsheet\Worksheet\Worksheet $phpSheet The worksheet to write
