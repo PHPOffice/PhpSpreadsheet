@@ -57,6 +57,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - A criterion such as `">0"`, `"<m"` or `"<TRUE"` in `COUNTIF()`, `SUMIF()` and the other functions that take criteria only matches values of the same type, as in Excel, so a text cell is no longer counted as greater than 0. [Issue #3802](https://github.com/PHPOffice/PhpSpreadsheet/issues/3802) [PR #5144](https://github.com/PHPOffice/PhpSpreadsheet/pull/5144)
 - `TREND()` and `GROWTH()` return a column of values instead of a row of one-element arrays, so a spilled forecast no longer throws and `SUM(TREND(...))` adds every value; a single number for new_x is accepted.
 - Xls Writer keeps a tab color that was set in lowercase, such as `c0c0c0`, instead of losing it with a PHP warning. [Issue #5192](https://github.com/PHPOffice/PhpSpreadsheet/issues/5192)
+- The Xlsx writer groups adjacent columns with the same formatting so that saving whole-column styles does not inflate the file. [Issue #5153](https://github.com/PHPOffice/PhpSpreadsheet/issues/5153) [PR #5159](https://github.com/PHPOffice/PhpSpreadsheet/pull/5159)
 
 ## 2026-11-21 - 5.12.0
 
