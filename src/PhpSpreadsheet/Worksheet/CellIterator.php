@@ -7,9 +7,15 @@ use PhpOffice\PhpSpreadsheet\Cell\Cell;
 use PhpOffice\PhpSpreadsheet\Collection\Cells;
 
 /**
- * @template TKey
+ * This iterator will return ?Cell when $onlyExistingCells is false (default)
+ * and $ifNotExists is IF_NOT_EXISTS_RETURN_NULL (not default).
+ * Otherwise, it will return Cell.
  *
- * @implements NativeIterator<TKey, Cell>
+ * @template TKey of int|string
+ * @template TCell of ?Cell
+ * @template TCreateNew of bool = true
+ *
+ * @implements NativeIterator<TKey, TCell>
  */
 abstract class CellIterator implements NativeIterator
 {
@@ -55,6 +61,15 @@ abstract class CellIterator implements NativeIterator
         return $this->ifNotExists;
     }
 
+    /**
+     * Set what to do if a cell does not exist.
+     *
+     * @phpstan-self-out (
+     *     $ifNotExists is self::IF_NOT_EXISTS_CREATE_NEW
+     *         ? static<TKey, Cell, true>
+     *         : static<TKey, Cell|null, false>
+     * )
+     */
     public function setIfNotExists(bool $ifNotExists = self::IF_NOT_EXISTS_CREATE_NEW): void
     {
         $this->ifNotExists = $ifNotExists;
@@ -75,6 +90,12 @@ abstract class CellIterator implements NativeIterator
 
     /**
      * Set the iterator to loop only existing cells.
+     *
+     * @phpstan-self-out (
+     *     $value is true
+     *         ? static<TKey, Cell, TCreateNew>
+     *         : (TCreateNew is true ? static<TKey, Cell, true> : static<TKey, Cell|null, false>)
+     * )
      */
     public function setIterateOnlyExistingCells(bool $value): void
     {
@@ -82,4 +103,11 @@ abstract class CellIterator implements NativeIterator
 
         $this->adjustForExistingOnlyRange();
     }
+
+    /**
+     * Return the current cell.
+     *
+     * @return TCell
+     */
+    abstract public function current(): ?Cell;
 }
