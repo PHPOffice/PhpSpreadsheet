@@ -1460,9 +1460,9 @@ class Worksheet
 
         // Fetch dimensions
         if (!isset($this->columnDimensions[$column])) {
+            $columnIndex = Coordinate::columnIndexFromString($column);
             $this->columnDimensions[$column] = new ColumnDimension($column);
 
-            $columnIndex = Coordinate::columnIndexFromString($column);
             if ($this->cachedHighestColumn < $columnIndex) {
                 $this->cachedHighestColumn = $columnIndex;
             }

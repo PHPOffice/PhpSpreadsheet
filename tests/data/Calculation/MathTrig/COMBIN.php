@@ -134,4 +134,5 @@ return [
     ['#NUM!', 0, 1],
     ['#VALUE!', 1, true],
     ['#VALUE!', 1, null],
+    ['#NUM!', 1E+20, 1],
 ];

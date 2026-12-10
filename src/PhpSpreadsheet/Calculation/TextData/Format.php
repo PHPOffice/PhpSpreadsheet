@@ -214,6 +214,16 @@ class Format
                 /** @var DateTimeInterface|float|int|string */
                 $timeValue = Functions::scalar(DateTimeExcel\TimeValue::fromString($value));
                 if ($timeValue !== ExcelError::VALUE()) {
+                    // A date before the time ("2026-03-04 10:00") adds its serial;
+                    // TIMEVALUE alone drops it. Time-only text has nothing left once
+                    // the time is removed.
+                    $datePart = trim(Preg::replace('/\d{1,2}:\d{1,2}(:\d{1,2}(\.\d+)?)?(\s*[ap]\.?m\.?)?/i', '', $value));
+                    if ($datePart !== '' && is_numeric($timeValue)) {
+                        $dateValue = Functions::scalar(DateTimeExcel\DateValue::fromString($value));
+                        if (is_numeric($dateValue)) {
+                            $timeValue = (float) $dateValue + (float) $timeValue;
+                        }
+                    }
                     Functions::setReturnDateType($dateSetting);
 
                     return $timeValue;
