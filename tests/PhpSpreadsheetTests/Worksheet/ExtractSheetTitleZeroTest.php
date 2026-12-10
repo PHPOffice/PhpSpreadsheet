@@ -7,6 +7,7 @@ namespace PhpOffice\PhpSpreadsheetTests\Worksheet;
 use PhpOffice\PhpSpreadsheet\Calculation\Exception as CalcException;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class ExtractSheetTitleZeroTest extends TestCase
@@ -20,18 +21,27 @@ class ExtractSheetTitleZeroTest extends TestCase
         self::assertNull(Worksheet::extractSheetTitle(null));
     }
 
-    public function testFormulaWithZeroAfterColonIsCalculationException(): void
+    #[DataProvider('providerInvalidTimestampFormulas')]
+    public function testInvalidTimestampFormulaThrowsInternalCalculationError(string $formula): void
     {
         $spreadsheet = new Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
-        $sheet->setCellValue('A1', '=1900-01-01T00:00:00Z');
-        // was TypeError: Spreadsheet::getSheetByName(null)
+        $sheet->setCellValue('A1', $formula);
         $this->expectException(CalcException::class);
+        $this->expectExceptionMessage('internal error');
 
         try {
             $sheet->getCell('A1')->getCalculatedValue();
         } finally {
             $spreadsheet->disconnectWorksheets();
         }
+    }
+
+    public static function providerInvalidTimestampFormulas(): array
+    {
+        return [
+            'zero after colon' => ['=1900-01-01T00:00:00Z'],
+            'positive value after colon' => ['=1900-01-01T01:01:01Z'],
+        ];
     }
 }
