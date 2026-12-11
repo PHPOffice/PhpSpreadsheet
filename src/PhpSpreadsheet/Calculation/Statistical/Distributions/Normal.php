@@ -104,7 +104,30 @@ class Normal
      *    email                : nickersonm@yahoo.com
      *
      */
+    /**
+     * The inverse of the standard normal cumulative distribution.
+     *
+     * Acklam's approximation has a relative error of up to 1.15E-9. One step of
+     * Halley's method with the complementary error function brings it to about
+     * the precision of ERFC, as Acklam suggests.
+     */
     private static function inverseNcdf(float $p): float
+    {
+        if ($p > 0.5) {
+            // 1 - $p is exact here, and the lower tail keeps the precision that p close to 1 would lose
+            return -self::inverseNcdf(1 - $p);
+        }
+
+        $x = self::acklamInverseNcdf($p);
+        /** @var float */
+        $erfc = Engineering\ErfC::ERFC(-$x / M_SQRT2);
+        $e = 0.5 * $erfc - $p;
+        $u = $e * self::SQRT2PI * exp($x * $x / 2);
+
+        return $x - $u / (1 + $x * $u / 2);
+    }
+
+    private static function acklamInverseNcdf(float $p): float
     {
         //    Inverse ncdf approximation by Peter J. Acklam, implementation adapted to
         //    PHP by Michael Nickerson, using Dr. Thomas Ziegler's C implementation as
