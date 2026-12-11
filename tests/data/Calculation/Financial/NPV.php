@@ -70,4 +70,16 @@ return [
         1,
         2,
     ],
+    'rate is an empty cell' => [
+        3,
+        null,
+        1,
+        2,
+    ],
+    'rate is TRUE' => [
+        1,
+        true,
+        1,
+        2,
+    ],
 ];
