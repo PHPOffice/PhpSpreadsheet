@@ -41,4 +41,33 @@ return [
         3500,
         4100,
     ],
+    'rate of -1 divides by zero' => [
+        '#DIV/0!',
+        -1,
+        1,
+        2,
+    ],
+    'rate of -1 with a zero value' => [
+        '#DIV/0!',
+        -1,
+        0,
+    ],
+    'rate is text' => [
+        '#VALUE!',
+        'abc',
+        1,
+        2,
+    ],
+    'rate is an error' => [
+        '#N/A',
+        '=NA()',
+        1,
+        2,
+    ],
+    'rate of -2' => [
+        1,
+        -2,
+        1,
+        2,
+    ],
 ];
