@@ -66,6 +66,8 @@ behaviour. Note that you can both insert rows and columns.
 If you want to "anchor" a specific cell for a formula, then you prefix the column and/or the row with a `$` symbol, exactly as you would in MS Excel itself.
 So if a formula contains "SUM(E$4:E9)", and you insert 2 new rows after row 1, the formula will be adjusted to read "SUM(E$4:E11)", with the `$` fixing row 4 as the start of the range.
 
+Formulas on the other worksheets of the workbook are adjusted in the same way, where they refer to the worksheet in which the rows or columns are inserted or removed.
+
 
 
 ## Calculation Cache

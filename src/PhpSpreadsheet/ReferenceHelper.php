@@ -671,8 +671,50 @@ class ReferenceHelper
             $this->updateDefinedNames($worksheet, $beforeCellAddress, $numberOfColumns, $numberOfRows);
         }
 
+        // Update workbook: formulas on other worksheets
+        $this->updateFormulasOnOtherSheets($worksheet, $beforeCellAddress, $numberOfColumns, $numberOfRows);
+
         // Garbage collect
         $worksheet->garbageCollect();
+    }
+
+    /**
+     * Update the formulas on the other worksheets of the workbook which refer to the worksheet being edited.
+     */
+    private function updateFormulasOnOtherSheets(Worksheet $worksheet, string $beforeCellAddress, int $numberOfColumns, int $numberOfRows): void
+    {
+        $spreadsheet = $worksheet->getParent();
+        if ($spreadsheet === null || $spreadsheet->getSheetCount() < 2) {
+            return;
+        }
+        $title = $worksheet->getTitle();
+        foreach ($spreadsheet->getAllSheets() as $otherSheet) {
+            if ($otherSheet === $worksheet) {
+                continue;
+            }
+            $cellCollection = $otherSheet->getCellCollection();
+            // Getting a cell makes it the current cell of its collection, and a cell object knows
+            // its coordinate only through that, so the current cell is put back afterwards.
+            $currentCoordinate = $cellCollection->getCurrentCoordinate();
+            foreach ($cellCollection->getFormulaCoordinates() as $coordinate) {
+                $cell = $cellCollection->get($coordinate);
+                if ($cell === null || $cell->getDataType() !== DataType::TYPE_FORMULA) {
+                    continue;
+                }
+                $formula = $cell->getValueString();
+                // Most formulas do not mention the edited worksheet, and need no further work.
+                if (stripos($formula, $title) === false) {
+                    continue;
+                }
+                $newFormula = $this->updateFormulaReferences($formula, $beforeCellAddress, $numberOfColumns, $numberOfRows, $title, true, false, true);
+                if ($newFormula !== $formula) {
+                    $cell->setValue($newFormula);
+                }
+            }
+            if ($currentCoordinate !== null) {
+                $cellCollection->get($currentCoordinate);
+            }
+        }
     }
 
     private function updatePrintAreas(Worksheet $worksheet, string $beforeCellAddress, int $numberOfColumns, int $numberOfRows): void
@@ -762,9 +804,13 @@ class ReferenceHelper
         return $this->updateCellReference($printArea);
     }
 
-    private static function matchSheetName(?string $match, string $worksheetName): bool
+    private static function matchSheetName(?string $match, string $worksheetName, bool $onlyQualifiedReferences): bool
     {
-        return $match === null || $match === '' || $match === "'\u{fffc}'" || $match === "'\u{fffb}'" || strcasecmp(trim($match, "'"), $worksheetName) === 0;
+        if ($match === null || $match === '') {
+            return !$onlyQualifiedReferences;
+        }
+
+        return $match === "'\u{fffc}'" || $match === "'\u{fffb}'" || strcasecmp(trim($match, "'"), $worksheetName) === 0;
     }
 
     private static function sheetnameBeforeCells(string $match, string $worksheetName, string $cells): string
@@ -782,6 +828,8 @@ class ReferenceHelper
      * @param int $numberOfColumns Number of columns to insert
      * @param int $numberOfRows Number of rows to insert
      * @param string $worksheetName Worksheet name/title
+     * @param bool $onlyQualifiedReferences Update only the references which name the worksheet,
+     *                                       as needed for a formula which is on another worksheet
      *
      * @return string Updated formula
      */
@@ -792,7 +840,8 @@ class ReferenceHelper
         int $numberOfRows = 0,
         string $worksheetName = '',
         bool $includeAbsoluteReferences = false,
-        bool $onlyAbsoluteReferences = false
+        bool $onlyAbsoluteReferences = false,
+        bool $onlyQualifiedReferences = false
     ): string {
         $callback = fn (array $matches): string => (strcasecmp(trim($matches[2], "'"), $worksheetName) === 0) ? (($matches[2][0] === "'") ? "'\u{fffc}'!" : "'\u{fffb}'!") : "'\u{fffd}'!";
         if (
@@ -821,7 +870,7 @@ class ReferenceHelper
                         $modified4 = substr($this->updateCellReference('$A' . $match[4], $includeAbsoluteReferences, $onlyAbsoluteReferences, false), 2);
 
                         if ($match[3] . ':' . $match[4] !== $modified3 . ':' . $modified4) {
-                            if (self::matchSheetName($match[2], $worksheetName)) {
+                            if (self::matchSheetName($match[2], $worksheetName, $onlyQualifiedReferences)) {
                                 $toString = self::sheetnameBeforeCells($match[2], $worksheetName, "$modified3:$modified4");
                                 //    Max worksheet size is 1,048,576 rows by 16,384 columns in Excel 2007, so our adjustments need to be at least one digit more
                                 $column = 100000;
@@ -845,7 +894,7 @@ class ReferenceHelper
                         $modified4 = substr($this->updateCellReference($match[4] . '$1', $includeAbsoluteReferences, $onlyAbsoluteReferences, false), 0, -2);
 
                         if ($match[3] . ':' . $match[4] !== $modified3 . ':' . $modified4) {
-                            if (self::matchSheetName($match[2], $worksheetName)) {
+                            if (self::matchSheetName($match[2], $worksheetName, $onlyQualifiedReferences)) {
                                 $toString = self::sheetnameBeforeCells($match[2], $worksheetName, "$modified3:$modified4");
                                 //    Max worksheet size is 1,048,576 rows by 16,384 columns in Excel 2007, so our adjustments need to be at least one digit more
                                 $column = Coordinate::columnIndexFromString(trim($match[3], '$')) + 100000;
@@ -869,7 +918,7 @@ class ReferenceHelper
                         $modified4 = $this->updateCellReference($match[4], $includeAbsoluteReferences, $onlyAbsoluteReferences, false);
 
                         if ($match[3] . $match[4] !== $modified3 . $modified4) {
-                            if (self::matchSheetName($match[2], $worksheetName)) {
+                            if (self::matchSheetName($match[2], $worksheetName, $onlyQualifiedReferences)) {
                                 $toString = self::sheetnameBeforeCells($match[2], $worksheetName, "$modified3:$modified4");
                                 [$column, $row] = Coordinate::coordinateFromString($match[3]);
                                 //    Max worksheet size is 1,048,576 rows by 16,384 columns in Excel 2007, so our adjustments need to be at least one digit more
@@ -895,7 +944,7 @@ class ReferenceHelper
 
                         $modified3 = $this->updateCellReference($match[3], $includeAbsoluteReferences, $onlyAbsoluteReferences, null);
                         if ($match[3] !== $modified3) {
-                            if (self::matchSheetName($match[2], $worksheetName)) {
+                            if (self::matchSheetName($match[2], $worksheetName, $onlyQualifiedReferences)) {
                                 $toString = self::sheetnameBeforeCells($match[2], $worksheetName, "$modified3");
                                 [$column, $row] = Coordinate::coordinateFromString($match[3]);
                                 $columnAdditionalIndex = $column[0] === '$' ? 1 : 0;
