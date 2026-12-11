@@ -23,27 +23,22 @@ class Variances extends VarianceBase
     {
         $returnValue = ExcelError::DIV0();
 
-        $summerA = $summerB = 0.0;
+        $values = [];
 
         // Loop through arguments
         $aArgs = Functions::flattenArray($args);
-        $aCount = 0;
         foreach ($aArgs as $arg) {
             $arg = self::datatypeAdjustmentBooleans($arg);
 
             // Is it a numeric value?
             if ((is_numeric($arg)) && (!is_string($arg))) {
-                $summerA += ($arg * $arg);
-                $summerB += $arg;
-                ++$aCount;
+                $values[] = $arg;
             }
         }
 
+        $aCount = count($values);
         if ($aCount > 1) {
-            $summerA *= $aCount;
-            $summerB *= $summerB;
-
-            return ($summerA - $summerB) / ($aCount * ($aCount - 1));
+            return self::sumOfSquaredDeviations($values) / ($aCount - 1);
         }
 
         return $returnValue;
@@ -65,11 +60,10 @@ class Variances extends VarianceBase
     {
         $returnValue = ExcelError::DIV0();
 
-        $summerA = $summerB = 0.0;
+        $values = [];
 
         // Loop through arguments
         $aArgs = Functions::flattenArrayIndexed($args);
-        $aCount = 0;
         foreach ($aArgs as $k => $arg) {
             if ((is_string($arg)) && (Functions::isValue($k))) {
                 return ExcelError::VALUE();
@@ -78,18 +72,14 @@ class Variances extends VarianceBase
                 // Is it a numeric value?
                 if ((is_numeric($arg)) || (is_bool($arg)) || ((is_string($arg) && ($arg != '')))) {
                     $arg = self::datatypeAdjustmentAllowStrings($arg);
-                    $summerA += ($arg * $arg);
-                    $summerB += $arg;
-                    ++$aCount;
+                    $values[] = $arg;
                 }
             }
         }
 
+        $aCount = count($values);
         if ($aCount > 1) {
-            $summerA *= $aCount;
-            $summerB *= $summerB;
-
-            return ($summerA - $summerB) / ($aCount * ($aCount - 1));
+            return self::sumOfSquaredDeviations($values) / ($aCount - 1);
         }
 
         return $returnValue;
@@ -112,27 +102,22 @@ class Variances extends VarianceBase
         // Return value
         $returnValue = ExcelError::DIV0();
 
-        $summerA = $summerB = 0.0;
+        $values = [];
 
         // Loop through arguments
         $aArgs = Functions::flattenArray($args);
-        $aCount = 0;
         foreach ($aArgs as $arg) {
             $arg = self::datatypeAdjustmentBooleans($arg);
 
             // Is it a numeric value?
             if ((is_numeric($arg)) && (!is_string($arg))) {
-                $summerA += ($arg * $arg);
-                $summerB += $arg;
-                ++$aCount;
+                $values[] = $arg;
             }
         }
 
+        $aCount = count($values);
         if ($aCount > 0) {
-            $summerA *= $aCount;
-            $summerB *= $summerB;
-
-            return ($summerA - $summerB) / ($aCount * $aCount);
+            return self::sumOfSquaredDeviations($values) / $aCount;
         }
 
         return $returnValue;
@@ -154,11 +139,10 @@ class Variances extends VarianceBase
     {
         $returnValue = ExcelError::DIV0();
 
-        $summerA = $summerB = 0.0;
+        $values = [];
 
         // Loop through arguments
         $aArgs = Functions::flattenArrayIndexed($args);
-        $aCount = 0;
         foreach ($aArgs as $k => $arg) {
             if ((is_string($arg)) && (Functions::isValue($k))) {
                 return ExcelError::VALUE();
@@ -167,18 +151,14 @@ class Variances extends VarianceBase
                 // Is it a numeric value?
                 if ((is_numeric($arg)) || (is_bool($arg)) || ((is_string($arg) && ($arg != '')))) {
                     $arg = self::datatypeAdjustmentAllowStrings($arg);
-                    $summerA += ($arg * $arg);
-                    $summerB += $arg;
-                    ++$aCount;
+                    $values[] = $arg;
                 }
             }
         }
 
+        $aCount = count($values);
         if ($aCount > 0) {
-            $summerA *= $aCount;
-            $summerB *= $summerB;
-
-            return ($summerA - $summerB) / ($aCount * $aCount);
+            return self::sumOfSquaredDeviations($values) / $aCount;
         }
 
         return $returnValue;
