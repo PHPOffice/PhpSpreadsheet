@@ -1571,7 +1571,7 @@ class Calculation extends CalculationLocale
                                 $returnRef = $refSheet === null;
                             }
 
-                            if (ctype_digit($val) && $val <= AddressRange::MAX_ROW) {
+                            if (ctype_digit($val) && $val <= AddressRange::MAX_ROW && $val > 0) {
                                 //    Row range
                                 $stackItemType = 'Row Reference';
                                 $valx = $val;
