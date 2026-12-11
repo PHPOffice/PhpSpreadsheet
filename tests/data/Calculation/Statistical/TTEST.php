@@ -89,6 +89,20 @@ return [
         2,
         1,
     ],
+    'unequal variance, no variation' => [
+        '#DIV/0!',
+        [2, 2, 2],
+        [2, 2],
+        2,
+        3,
+    ],
+    'equal variance, no variation' => [
+        '#DIV/0!',
+        [2, 2, 2],
+        [2, 2],
+        2,
+        2,
+    ],
     'tails is 3' => [
         '#NUM!',
         [1, 2, 4],
