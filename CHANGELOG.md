@@ -22,7 +22,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 ### Changed
 
 - Git will now treat all text files as if they have Unix line endings.
-- Styling whole rows or columns no longer restyles each existing cell in them one by one. Each cell's style is mapped once alongside the row or column style, about 5 times faster on a sheet of 128,000 cells.
+- Styling whole rows or columns no longer restyles each existing cell in them one by one. Each cell's style is mapped once alongside the row or column style, about 5 times faster on a sheet of 128,000 cells. [PR #5214](https://github.com/PHPOffice/PhpSpreadsheet/pull/5214)
 - Rename parameter in BaseReader::setReadDataOnly() from $readCellValuesOnly to $readDataOnly to match IReader interface. [Issue #5175](https://github.com/PHPOffice/PhpSpreadsheet/issues/5175) [PR #5176](https://github.com/PHPOffice/PhpSpreadsheet/pull/5176)
 
 ### Moved
