@@ -211,7 +211,8 @@ class StudentT
             return $e->getMessage();
         }
 
-        if ($degrees <= 0) {
+        // the inverse of 0 is infinite
+        if ($degrees <= 0 || $probability == 0.0) {
             return ExcelError::NAN();
         }
 
@@ -248,7 +249,8 @@ class StudentT
             return $e->getMessage();
         }
 
-        if ($degrees < 1) {
+        // the inverse of 0 and 1 is infinite
+        if ($degrees < 1 || $probability == 0.0 || $probability == 1.0) {
             return ExcelError::NAN();
         }
         if ($probability == 0.5) {
