@@ -13,7 +13,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Added
 
-- `Worksheet::getCellXfIndex()` and `Worksheet::setCellXfIndex()` read and set a cell's style index without creating the cell unless its style changes.
+- `Worksheet::getCellXfIndex()` and `Worksheet::setCellXfIndex()` read and set a cell's style index without creating the cell unless its style changes. [PR #5213](https://github.com/PHPOffice/PhpSpreadsheet/pull/5213)
 - Spreadsheet::setUseHighestDataColumn, so that toArray, row cell iterators and column iterators without an explicit end stop at the highest data column and row. [Issue #5102](https://github.com/PHPOffice/PhpSpreadsheet/issues/5102) [PR #5113](https://github.com/PHPOffice/PhpSpreadsheet/pull/5113)
 
 ### Removed
@@ -23,7 +23,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 ### Changed
 
 - Git will now treat all text files as if they have Unix line endings.
-- Styling a cell range no longer creates every cell in it to read its style, and only creates a cell whose style actually changes. In a benchmark of repeated range styling this halved memory and cut time by around 60%.
+- Styling a cell range no longer creates every cell in it to read its style, and only creates a cell whose style actually changes. In a benchmark of repeated range styling this halved memory and cut time by around 60%. [PR #5213](https://github.com/PHPOffice/PhpSpreadsheet/pull/5213)
 - Rename parameter in BaseReader::setReadDataOnly() from $readCellValuesOnly to $readDataOnly to match IReader interface. [Issue #5175](https://github.com/PHPOffice/PhpSpreadsheet/issues/5175) [PR #5176](https://github.com/PHPOffice/PhpSpreadsheet/pull/5176)
 
 ### Moved
@@ -39,7 +39,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - `TYPE()` reports text for strings such as `#` and `#hashtag` that do not match an error code. [Issue #5088](https://github.com/PHPOffice/PhpSpreadsheet/issues/5088) [PR #5172](https://github.com/PHPOffice/PhpSpreadsheet/pull/5172)
 - `Coordinate::columnIndexFromString()` throws an exception for a column that contains anything other than letters, such as `0`, instead of a PHP warning and a wrong result. `Worksheet::getColumnDimension()` no longer stores such a column, so a later save does not fail. [Issue #5109](https://github.com/PHPOffice/PhpSpreadsheet/issues/5109) [PR #5124](https://github.com/PHPOffice/PhpSpreadsheet/pull/5124)
 - `INT()` of a number at or beyond 2^63, such as `1E+20`, returns the floored value instead of a wrapped-around integer. [PR #5177](https://github.com/PHPOffice/PhpSpreadsheet/pull/5177)
-- `Worksheet::isCellLocked()` reports a missing cell as unlocked when the default style is unlocked, and ignores a row style index of 0 as cell creation does.
+- `Worksheet::isCellLocked()` reports a missing cell as unlocked when the default style is unlocked, and ignores a row style index of 0 as cell creation does. [PR #5213](https://github.com/PHPOffice/PhpSpreadsheet/pull/5213)
 - AVERAGEA ignores empty cells and counts text cells as 0, as Excel does, instead of returning #VALUE! for a range with a blank or text cell. [PR #5179](https://github.com/PHPOffice/PhpSpreadsheet/pull/5179)
 - The Xlsx Reader no longer keeps its `ZipArchive` once it has closed the file, so a reader can be serialized after `canRead()`, `listWorksheetNames()` or `listWorksheetInfo()` on PHP 8.6, which made `ZipArchive` unserializable. This broke queued imports that serialize the reader, such as Laravel-Excel's chunked imports.
 - Fraction number formats now limit variable denominators by their placeholder count and round numerators correctly for fixed denominators. [Issue #5138](https://github.com/PHPOffice/PhpSpreadsheet/issues/5138) [PR #5147](https://github.com/PHPOffice/PhpSpreadsheet/pull/5147)
