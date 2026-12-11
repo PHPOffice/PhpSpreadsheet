@@ -86,4 +86,20 @@ return [
         ],
     ],
     'no arguments' => ['exception'],
+    'root at 0, not the pole at -100%' => [
+        0.0,
+        [-100, 200, -100],
+    ],
+    'root at 0 with roots at 0 and 50%' => [
+        0.0,
+        [-100, 250, -150],
+    ],
+    'root at the guess, not the pole at -100%' => [
+        0.1,
+        [-100, 230, -132],
+    ],
+    'exact root at the guess' => [
+        0.1,
+        [-1000, 100, 100, 100, 1100],
+    ],
 ];
