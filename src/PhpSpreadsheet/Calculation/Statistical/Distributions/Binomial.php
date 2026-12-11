@@ -55,11 +55,54 @@ class Binomial
         if ($cumulative) {
             return self::calculateCumulativeBinomial($value, $trials, $probability);
         }
-        /** @var float $comb */
-        $comb = Combinations::withoutRepetition($trials, $value);
 
-        return $comb * $probability ** $value
-            * (1 - $probability) ** ($trials - $value);
+        return self::probabilityMass($value, $trials, $probability);
+    }
+
+    /**
+     * The probability of exactly $value successes in $trials trials.
+     */
+    private static function probabilityMass(int $value, int $trials, float $probability): float
+    {
+        if ($probability == 0.0) {
+            return $value === 0 ? 1.0 : 0.0;
+        }
+        if ($probability == 1.0) {
+            return $value === $trials ? 1.0 : 0.0;
+        }
+
+        $comb = Combinations::withoutRepetition($trials, $value);
+        $successes = $probability ** $value;
+        $failures = (1 - $probability) ** ($trials - $value);
+        if (is_float($comb) && is_finite($comb) && $successes >= PHP_FLOAT_MIN && $failures >= PHP_FLOAT_MIN) {
+            return $comb * $successes * $failures;
+        }
+
+        // The coefficient overflows (more than 170 trials) or a power underflows: use logarithms.
+        return exp(
+            self::logCombinations($trials, $value)
+            + $value * log($probability) + ($trials - $value) * log1p(-$probability)
+        );
+    }
+
+    /**
+     * The natural logarithm of the number of combinations of $value items out of $trials.
+     */
+    private static function logCombinations(int $trials, int $value): float
+    {
+        $value = min($value, $trials - $value);
+        if ($value > 10000) {
+            return GammaBase::logGamma($trials + 1.0) - GammaBase::logGamma($value + 1.0)
+                - GammaBase::logGamma($trials - $value + 1.0);
+        }
+
+        // a sum of small logarithms is more accurate than a difference of large ones
+        $logComb = 0.0;
+        for ($i = 1; $i <= $value; ++$i) {
+            $logComb += log(($trials - $value + $i) / $i);
+        }
+
+        return $logComb;
     }
 
     /**
@@ -220,10 +263,7 @@ class Binomial
     {
         $summer = 0;
         for ($i = 0; $i <= $value; ++$i) {
-            /** @var float $comb */
-            $comb = Combinations::withoutRepetition($trials, $i);
-            $summer += $comb * $probability ** $i
-                * (1 - $probability) ** ($trials - $i);
+            $summer += self::probabilityMass($i, $trials, $probability);
         }
 
         return $summer;
