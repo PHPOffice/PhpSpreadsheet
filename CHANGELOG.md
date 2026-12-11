@@ -60,7 +60,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - `TREND()` and `GROWTH()` return a column of values instead of a row of one-element arrays, so a spilled forecast no longer throws and `SUM(TREND(...))` adds every value; a single number for new_x is accepted.
 - Xls Writer keeps a tab color that was set in lowercase, such as `c0c0c0`, instead of losing it with a PHP warning. [Issue #5192](https://github.com/PHPOffice/PhpSpreadsheet/issues/5192)
 - The Xlsx writer groups adjacent columns with the same formatting so that saving whole-column styles does not inflate the file. [Issue #5153](https://github.com/PHPOffice/PhpSpreadsheet/issues/5153) [PR #5159](https://github.com/PHPOffice/PhpSpreadsheet/pull/5159)
-- `IRR()` returns 0 or the guess when it is already the rate, and no longer widens its search to -100% or below, where it found the pole of NPV instead of a rate: `IRR({-100,200,-100})` is 0 instead of -0.99999999.
+- `IRR()` returns 0 or the guess when it is already the rate, and no longer widens its search to -100% or below, where it found the pole of NPV instead of a rate: `IRR({-100,200,-100})` is 0 instead of -0.99999999. [PR #5209](https://github.com/PHPOffice/PhpSpreadsheet/pull/5209)
 
 ## 2026-11-21 - 5.12.0
 
