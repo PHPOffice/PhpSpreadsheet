@@ -86,6 +86,13 @@ class Spreadsheet implements JsonSerializable
     private array $cellXfCollection = [];
 
     /**
+     * Index into the cellXf collection by style hash code, built on first lookup.
+     *
+     * @var null|array<string, int>
+     */
+    private ?array $cellXfIndexByHashCode = null;
+
+    /**
      * CellStyleXf collection.
      *
      * @var Style[]
@@ -1226,6 +1233,7 @@ class Spreadsheet implements JsonSerializable
 
         $currentCollection = $this->cellXfCollection;
         $this->cellXfCollection = [];
+        $this->cellXfIndexByHashCode = null;
         foreach ($currentCollection as $item) {
             $clone = $item->exportArray();
             $style = (new Style())->applyFromArray($clone);
@@ -1306,13 +1314,38 @@ class Spreadsheet implements JsonSerializable
      */
     public function getCellXfByHashCode(string $hashcode): bool|Style
     {
-        foreach ($this->cellXfCollection as $cellXf) {
-            if ($cellXf->getHashCode() === $hashcode) {
-                return $cellXf;
-            }
+        $cellXf = $this->findCellXfByHashCode($hashcode);
+        if ($cellXf === null && isset($this->cellXfIndexByHashCode[$hashcode])) {
+            $this->cellXfIndexByHashCode = null;
+            $cellXf = $this->findCellXfByHashCode($hashcode);
         }
 
-        return false;
+        return $cellXf ?? false;
+    }
+
+    /**
+     * Looks the hash code up in the index, and confirms the style there still has that hash,
+     * since a stored style can be changed in place after it was indexed.
+     */
+    private function findCellXfByHashCode(string $hashcode): ?Style
+    {
+        $this->cellXfIndexByHashCode ??= $this->indexCellXfsByHashCode();
+        $cellXf = $this->cellXfCollection[$this->cellXfIndexByHashCode[$hashcode] ?? -1] ?? null;
+
+        return $cellXf?->getHashCode() === $hashcode ? $cellXf : null;
+    }
+
+    /**
+     * @return array<string, int>
+     */
+    private function indexCellXfsByHashCode(): array
+    {
+        $indexByHashCode = [];
+        foreach ($this->cellXfCollection as $index => $cellXf) {
+            $indexByHashCode[$cellXf->getHashCode()] ??= $index;
+        }
+
+        return $indexByHashCode;
     }
 
     /**
@@ -1342,6 +1375,9 @@ class Spreadsheet implements JsonSerializable
     {
         $this->cellXfCollection[] = $style;
         $style->setIndex(count($this->cellXfCollection) - 1);
+        if ($this->cellXfIndexByHashCode !== null) {
+            $this->cellXfIndexByHashCode[$style->getHashCode()] ??= $style->getIndex();
+        }
     }
 
     /**
@@ -1357,6 +1393,7 @@ class Spreadsheet implements JsonSerializable
 
         // first remove the cellXf
         array_splice($this->cellXfCollection, $cellStyleIndex, 1);
+        $this->cellXfIndexByHashCode = null;
 
         // then update cellXf indexes for cells
         foreach ($this->workSheetCollection as $worksheet) {
@@ -1485,6 +1522,7 @@ class Spreadsheet implements JsonSerializable
             $map[$index] = $countNeededCellXfs - 1;
         }
         $this->cellXfCollection = array_values($this->cellXfCollection);
+        $this->cellXfIndexByHashCode = null;
 
         // update the index for all cellXfs
         foreach ($this->cellXfCollection as $i => $cellXf) {
