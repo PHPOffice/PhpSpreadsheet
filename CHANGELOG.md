@@ -22,6 +22,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 ### Changed
 
 - Git will now treat all text files as if they have Unix line endings.
+- `Spreadsheet::getCellXfByHashCode()` looks styles up in an index instead of rehashing every stored style, so the time to add each new distinct style no longer grows with the number of styles. Applying 1,000 distinct font colours went from 10.3s to 0.5s. A stored style changed in place after it was indexed is no longer matched by its new hash, so an identical style may be stored twice, which Excel accepts.
 - Rename parameter in BaseReader::setReadDataOnly() from $readCellValuesOnly to $readDataOnly to match IReader interface. [Issue #5175](https://github.com/PHPOffice/PhpSpreadsheet/issues/5175) [PR #5176](https://github.com/PHPOffice/PhpSpreadsheet/pull/5176)
 
 ### Moved
