@@ -42,17 +42,26 @@ class Periodic
 
         // create an initial range, with a root somewhere between 0 and guess
         $x1 = 0.0;
-        $x2 = $guess;
+        $x2 = (float) $guess;
         $f1 = self::presentValue($x1, $values);
         $f2 = self::presentValue($x2, $values);
+        // 0 or the guess is already a root, as precise as the bisection below gives
+        if (abs($f1) < self::FINANCIAL_PRECISION) {
+            return $x1;
+        }
+        if (abs($f2) < self::FINANCIAL_PRECISION) {
+            return $x2;
+        }
         for ($i = 0; $i < self::FINANCIAL_MAX_ITERATIONS; ++$i) {
             if (($f1 * $f2) < 0.0) {
                 break;
             }
             if (abs($f1) < abs($f2)) {
-                $f1 = self::presentValue($x1 += 1.6 * ($x1 - $x2), $values);
+                $x1 = self::widenRange($x1, $x2);
+                $f1 = self::presentValue($x1, $values);
             } else {
-                $f2 = self::presentValue($x2 += 1.6 * ($x2 - $x1), $values);
+                $x2 = self::widenRange($x2, $x1);
+                $f2 = self::presentValue($x2, $values);
             }
         }
         if (($f1 * $f2) > 0.0) {
@@ -81,6 +90,17 @@ class Periodic
         }
 
         return ExcelError::VALUE();
+    }
+
+    /**
+     * Moves one end of the range searched by IRR away from the other end, but not to -100% or below:
+     * NPV has a pole at a rate of -1, where it changes sign without a root.
+     */
+    private static function widenRange(float $end, float $otherEnd): float
+    {
+        $next = $end + 1.6 * ($end - $otherEnd);
+
+        return $next > -1.0 ? $next : ($end - 1.0) / 2;
     }
 
     /**
