@@ -4,6 +4,7 @@ namespace PhpOffice\PhpSpreadsheet\Style;
 
 use PhpOffice\PhpSpreadsheet\Calculation\Functions;
 use PhpOffice\PhpSpreadsheet\Cell\AddressRange;
+use PhpOffice\PhpSpreadsheet\Cell\Cell;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Chart\ChartColor;
 use PhpOffice\PhpSpreadsheet\Exception;
@@ -54,25 +55,6 @@ class Style extends Supervisor
     protected bool $quotePrefix = false;
 
     protected bool $checkBox = false;
-
-    /**
-     * Internal cache for styles
-     * Used when applying style on range of cells (column or row) and cleared when
-     * all cells in range is styled.
-     *
-     * PhpSpreadsheet will always minimize the amount of styles used. So cells with
-     * same styles will reference the same Style instance. To check if two styles
-     * are similar Style::getHashCode() is used. This call is expensive. To minimize
-     * the need to call this method we can cache the internal PHP object id of the
-     * Style in the range. Style::getHashCode() will then only be called when we
-     * encounter a unique style.
-     *
-     * @see Style::applyFromArray()
-     * @see Style::getHashCode()
-     *
-     * @var null|array<string, mixed[]>
-     */
-    private static ?array $cachedStyles = null;
 
     /**
      * Create a new Style.
@@ -234,13 +216,8 @@ class Style extends Supervisor
             }
 
             // Calculate range outer borders
-            $rangeStart = Coordinate::coordinateFromString($rangeA);
-            $rangeEnd = Coordinate::coordinateFromString($rangeB);
             $rangeStartIndexes = Coordinate::indexesFromString($rangeA);
             $rangeEndIndexes = Coordinate::indexesFromString($rangeB);
-
-            $columnStart = $rangeStart[0];
-            $columnEnd = $rangeEnd[0];
 
             // Make sure we can loop upwards on rows and columns
             if ($rangeStartIndexes[0] > $rangeEndIndexes[0] && $rangeStartIndexes[1] > $rangeEndIndexes[1]) {
@@ -380,63 +357,28 @@ class Style extends Supervisor
             // Selection type, inspect
             if (preg_match(self::REGEX_WHOLE_COLUMN, $pRange)) {
                 $selectionType = 'COLUMN';
-
-                // Enable caching of styles
-                self::$cachedStyles = ['hashByObjId' => [], 'styleByHash' => []];
             } elseif (preg_match(self::REGEX_WHOLE_ROW, $pRange)) {
                 $selectionType = 'ROW';
-
-                // Enable caching of styles
-                self::$cachedStyles = ['hashByObjId' => [], 'styleByHash' => []];
             } else {
                 $selectionType = 'CELL';
             }
 
             // First loop through columns, rows, or cells to find out which styles are affected by this operation
-            $oldXfIndexes = $this->getOldXfIndexes($selectionType, $rangeStartIndexes, $rangeEndIndexes, $columnStart, $columnEnd, $styleArray);
+            // Whole rows and columns also restyle the cells that already exist in them
+            $oldXfIndexes = $this->getOldXfIndexes($selectionType, $rangeStartIndexes, $rangeEndIndexes);
+            foreach ($selectionType === 'CELL' ? [] : $this->existingCells($rangeStartIndexes, $rangeEndIndexes) as $cell) {
+                $oldXfIndexes[$cell->getXfIndex()] = true;
+            }
 
             // clone each of the affected styles, apply the style array, and add the new styles to the workbook
             $workbook = $this->getActiveSheet()->getParentOrThrow();
             $newXfIndexes = [];
             foreach ($oldXfIndexes as $oldXfIndex => $dummy) {
-                $style = $workbook->getCellXfByIndex($oldXfIndex);
+                $newStyle = clone $workbook->getCellXfByIndex($oldXfIndex);
+                $newStyle->applyFromArray($styleArray);
 
-                // $cachedStyles is set when applying style for a range of cells, either column or row
-                if (self::$cachedStyles === null) {
-                    // Clone the old style and apply style-array
-                    $newStyle = clone $style;
-                    $newStyle->applyFromArray($styleArray);
-
-                    // Look for existing style we can use instead (reduce memory usage)
-                    $existingStyle = $workbook->getCellXfByHashCode($newStyle->getHashCode());
-                } else {
-                    // Style cache is stored by Style::getHashCode(). But calling this method is
-                    // expensive. So we cache the php obj id -> hash.
-                    $objId = spl_object_id($style);
-
-                    // Look for the original HashCode
-                    $styleHash = self::$cachedStyles['hashByObjId'][$objId] ?? null;
-                    if ($styleHash === null) {
-                        // This object_id is not cached, store the hashcode in case encounter again
-                        $styleHash = self::$cachedStyles['hashByObjId'][$objId] = $style->getHashCode();
-                    }
-
-                    // Find existing style by hash.
-                    /** @var string $styleHash */
-                    $existingStyle = self::$cachedStyles['styleByHash'][$styleHash] ?? null;
-
-                    if (!$existingStyle) {
-                        // The old style combined with the new style array is not cached, so we create it now
-                        $newStyle = clone $style;
-                        $newStyle->applyFromArray($styleArray);
-
-                        // Look for similar style in workbook to reduce memory usage
-                        $existingStyle = $workbook->getCellXfByHashCode($newStyle->getHashCode());
-
-                        // Cache the new style by original hashcode
-                        self::$cachedStyles['styleByHash'][$styleHash] = $existingStyle instanceof self ? $existingStyle : $newStyle;
-                    }
-                }
+                // Look for existing style we can use instead (reduce memory usage)
+                $existingStyle = $workbook->getCellXfByHashCode($newStyle->getHashCode());
 
                 if ($existingStyle) {
                     // there is already such cell Xf in our collection
@@ -459,9 +401,6 @@ class Style extends Supervisor
                         $columnDimension->setXfIndex($newXfIndexes[$oldXfIndex]);
                     }
 
-                    // Disable caching of styles
-                    self::$cachedStyles = null;
-
                     break;
                 case 'ROW':
                     for ($row = $rangeStartIndexes[1]; $row <= $rangeEndIndexes[1]; ++$row) {
@@ -471,9 +410,6 @@ class Style extends Supervisor
                         /** @var int[] $newXfIndexes */
                         $rowDimension->setXfIndex($newXfIndexes[$oldXfIndex]);
                     }
-
-                    // Disable caching of styles
-                    self::$cachedStyles = null;
 
                     break;
                 case 'CELL':
@@ -486,6 +422,10 @@ class Style extends Supervisor
                     }
 
                     break;
+            }
+            foreach ($selectionType === 'CELL' ? [] : $this->existingCells($rangeStartIndexes, $rangeEndIndexes) as $cell) {
+                /** @var int[] $newXfIndexes */
+                $cell->setXfIndex($newXfIndexes[$cell->getXfIndex()]);
             }
         } else {
             // not a supervisor, just apply the style array directly on style object
@@ -537,11 +477,10 @@ class Style extends Supervisor
     /**
      * @param mixed[] $rangeStart
      * @param mixed[] $rangeEnd
-     * @param mixed[] $styleArray
      *
      * @return mixed[]
      */
-    private function getOldXfIndexes(string $selectionType, array $rangeStart, array $rangeEnd, string $columnStart, string $columnEnd, array $styleArray): array
+    private function getOldXfIndexes(string $selectionType, array $rangeStart, array $rangeEnd): array
     {
         $oldXfIndexes = [];
         switch ($selectionType) {
@@ -549,14 +488,6 @@ class Style extends Supervisor
                 for ($col = $rangeStart[0]; $col <= $rangeEnd[0]; ++$col) {
                     /** @var int $col */
                     $oldXfIndexes[$this->getActiveSheet()->getColumnDimensionByColumn($col)->getXfIndex()] = true;
-                }
-                foreach ($this->getActiveSheet()->getColumnIterator($columnStart, $columnEnd) as $columnIterator) {
-                    $cellIterator = $columnIterator->getCellIterator();
-                    $cellIterator->setIterateOnlyExistingCells(true);
-                    foreach ($cellIterator as $columnCell) {
-                        $columnCell->getStyle()
-                            ->applyFromArray($styleArray);
-                    }
                 }
 
                 break;
@@ -567,18 +498,6 @@ class Style extends Supervisor
                         $oldXfIndexes[0] = true; // row without explicit style should be formatted based on default style
                     } else {
                         $oldXfIndexes[$this->getActiveSheet()->getRowDimension($row)->getXfIndex()] = true;
-                    }
-                }
-                /** @var float|int */
-                $temp1 = $rangeStart[1];
-                /** @var float|int */
-                $temp2 = $rangeEnd[1];
-                foreach ($this->getActiveSheet()->getRowIterator((int) $temp1, (int) $temp2) as $rowIterator) {
-                    $cellIterator = $rowIterator->getCellIterator();
-                    $cellIterator->setIterateOnlyExistingCells(true);
-                    foreach ($cellIterator as $rowCell) {
-                        $rowCell->getStyle()
-                            ->applyFromArray($styleArray);
                     }
                 }
 
@@ -596,6 +515,33 @@ class Style extends Supervisor
         }
 
         return $oldXfIndexes;
+    }
+
+    /**
+     * Find the cells that already exist in a range, without creating any.
+     *
+     * @param mixed[] $rangeStart [column index, row]
+     * @param mixed[] $rangeEnd [column index, row]
+     *
+     * @return iterable<Cell>
+     */
+    private function existingCells(array $rangeStart, array $rangeEnd): iterable
+    {
+        /** @var int[] $rangeStart */
+        /** @var int[] $rangeEnd */
+        $sheet = $this->getActiveSheet();
+        $cells = $sheet->getCellCollection();
+        $lastColumn = min($rangeEnd[0], Coordinate::columnIndexFromString($sheet->getHighestColumn()));
+        $lastRow = min($rangeEnd[1], $sheet->getHighestRow());
+        for ($col = $rangeStart[0]; $col <= $lastColumn; ++$col) {
+            $column = Coordinate::stringFromColumnIndex($col);
+            for ($row = $rangeStart[1]; $row <= $lastRow; ++$row) {
+                $cell = $cells->get($column . $row);
+                if ($cell !== null) {
+                    yield $cell;
+                }
+            }
+        }
     }
 
     /**
