@@ -10,4 +10,6 @@ return [
     ['#VALUE!', 'NaN'],
     ['#NUM!', -0.9],
     ['#NUM!', 1.9],
+    'probability 0' => ['#NUM!', 0],
+    'probability 1' => ['#NUM!', 1],
 ];

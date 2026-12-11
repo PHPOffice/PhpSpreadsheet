@@ -13,4 +13,6 @@ return [
     ['#VALUE!', 42, 'NaN', 1.5, true],
     ['#VALUE!', 42, 40, 'NaN', true],
     ['#VALUE!', 42, 40, 1.5, 'NaN'],
+    'standard deviation 0 cumulative' => ['#NUM!', 1, 0, 0, true],
+    'standard deviation 0' => ['#NUM!', 1, 0, 0, false],
 ];
