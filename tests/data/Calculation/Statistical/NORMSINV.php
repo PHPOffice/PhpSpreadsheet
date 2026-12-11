@@ -10,4 +10,8 @@ return [
     ['#VALUE!', 'NaN'],
     ['#NUM!', -0.9],
     ['#NUM!', 1.9],
+    'precision, central region' => [-1.6448536269514729, 0.05],
+    'precision, upper half' => [1.6448536269514722, 0.95],
+    'precision, far lower tail' => [-33.79958617269484, 1.0E-250],
+    'precision, close to 1' => [7.0344869100478356, 0.999999999999],
 ];
