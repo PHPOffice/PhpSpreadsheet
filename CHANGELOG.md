@@ -60,6 +60,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - `TREND()` and `GROWTH()` return a column of values instead of a row of one-element arrays, so a spilled forecast no longer throws and `SUM(TREND(...))` adds every value; a single number for new_x is accepted.
 - Xls Writer keeps a tab color that was set in lowercase, such as `c0c0c0`, instead of losing it with a PHP warning. [Issue #5192](https://github.com/PHPOffice/PhpSpreadsheet/issues/5192)
 - The Xlsx writer groups adjacent columns with the same formatting so that saving whole-column styles does not inflate the file. [Issue #5153](https://github.com/PHPOffice/PhpSpreadsheet/issues/5153) [PR #5159](https://github.com/PHPOffice/PhpSpreadsheet/pull/5159)
+- `VAR()`, `VARA()`, `VARP()`, `VARPA()` and the `STDEV` functions that use them are computed from the mean, so values with a large common offset no longer lose all precision (`VAR(1000000001,1000000002,1000000003)` gave 0 instead of 1, and `STDEV` of larger values gave `#NUM!`).
 
 ## 2026-11-21 - 5.12.0
 

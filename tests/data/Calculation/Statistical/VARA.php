@@ -15,4 +15,8 @@ return [
         0.333333333333,
         [true, false, 1],
     ],
+    'values with a large common offset' => [
+        1,
+        [1000000001, 1000000002, 1000000003],
+    ],
 ];
