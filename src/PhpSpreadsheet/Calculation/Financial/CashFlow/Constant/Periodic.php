@@ -5,6 +5,7 @@ namespace PhpOffice\PhpSpreadsheet\Calculation\Financial\CashFlow\Constant;
 use PhpOffice\PhpSpreadsheet\Calculation\Exception;
 use PhpOffice\PhpSpreadsheet\Calculation\Financial\CashFlow\CashFlowValidations;
 use PhpOffice\PhpSpreadsheet\Calculation\Financial\Constants as FinancialConstants;
+use PhpOffice\PhpSpreadsheet\Calculation\Financial\Helpers;
 use PhpOffice\PhpSpreadsheet\Calculation\Functions;
 use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
 
@@ -151,9 +152,9 @@ class Periodic
         int $type
     ): float {
         if ($rate != 0) {
-            return -$presentValue
-                * (1 + $rate) ** $numberOfPeriods - $payment * (1 + $rate * $type) * ((1 + $rate) ** $numberOfPeriods - 1)
-                    / $rate;
+            $growth = Helpers::compoundGrowth($rate, $numberOfPeriods);
+
+            return -$presentValue * (1 + $growth) - $payment * (1 + $rate * $type) * $growth / $rate;
         }
 
         return -$presentValue - $payment * $numberOfPeriods;
@@ -167,8 +168,9 @@ class Periodic
         int $type
     ): float {
         if ($rate != 0.0) {
-            return (-$payment * (1 + $rate * $type)
-                    * (((1 + $rate) ** $numberOfPeriods - 1) / $rate) - $futureValue) / (1 + $rate) ** $numberOfPeriods;
+            $growth = Helpers::compoundGrowth($rate, $numberOfPeriods);
+
+            return (-$payment * (1 + $rate * $type) * ($growth / $rate) - $futureValue) / (1 + $growth);
         }
 
         return -$futureValue - $payment * $numberOfPeriods;

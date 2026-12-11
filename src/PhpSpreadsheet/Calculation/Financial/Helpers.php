@@ -58,4 +58,19 @@ class Helpers
     {
         return $date->format('d') === $date->format('t');
     }
+
+    /**
+     * (1 + rate) ** periods - 1, the growth of 1 compounded over the periods.
+     *
+     * For a rate close to 0, computing (1 + rate) ** periods first loses most of the digits
+     * of the rate when 1 is added to it, so it is computed with log1p() and expm1().
+     */
+    public static function compoundGrowth(float $rate, float $periods): float
+    {
+        if ($rate > -1.0) {
+            return expm1($periods * log1p($rate));
+        }
+
+        return (1 + $rate) ** $periods - 1;
+    }
 }
