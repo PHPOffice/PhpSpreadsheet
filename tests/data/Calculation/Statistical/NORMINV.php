@@ -14,4 +14,7 @@ return [
     ['#VALUE!', 'NaN', 2.5, 0.2],
     ['#VALUE!', 0.25, 'NaN', 0.2],
     ['#VALUE!', 0.25, 2.5, 'NaN'],
+    'standard deviation 0' => ['#NUM!', 0.5, 2.2, 0],
+    'probability 0' => ['#NUM!', 0, 2.2, 3.3],
+    'probability 1' => ['#NUM!', 1, 2.2, 3.3],
 ];

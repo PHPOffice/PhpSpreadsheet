@@ -48,7 +48,7 @@ class Normal
             return $e->getMessage();
         }
 
-        if ($stdDev < 0) {
+        if ($stdDev <= 0) {
             return ExcelError::NAN();
         }
 
@@ -89,7 +89,8 @@ class Normal
             return $e->getMessage();
         }
 
-        if ($stdDev < 0) {
+        // the inverse of 0 and 1 is infinite
+        if ($stdDev <= 0 || $probability == 0.0 || $probability == 1.0) {
             return ExcelError::NAN();
         }
 
