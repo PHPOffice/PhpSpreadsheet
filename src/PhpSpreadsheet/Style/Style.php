@@ -4,6 +4,7 @@ namespace PhpOffice\PhpSpreadsheet\Style;
 
 use PhpOffice\PhpSpreadsheet\Calculation\Functions;
 use PhpOffice\PhpSpreadsheet\Cell\AddressRange;
+use PhpOffice\PhpSpreadsheet\Cell\Cell;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Chart\ChartColor;
 use PhpOffice\PhpSpreadsheet\Exception;
@@ -362,12 +363,12 @@ class Style extends Supervisor
                 $selectionType = 'CELL';
             }
 
-            // Whole rows and columns style their dimension records and the cells that already exist in them
-            $cellXfIndexes = $selectionType === 'CELL' ? [] : $this->existingCellXfIndexes($rangeStartIndexes, $rangeEndIndexes);
-
             // First loop through columns, rows, or cells to find out which styles are affected by this operation
-            $oldXfIndexes = $this->getOldXfIndexes($selectionType, $rangeStartIndexes, $rangeEndIndexes)
-                + array_fill_keys($cellXfIndexes, true);
+            // Whole rows and columns also restyle the cells that already exist in them
+            $oldXfIndexes = $this->getOldXfIndexes($selectionType, $rangeStartIndexes, $rangeEndIndexes);
+            foreach ($selectionType === 'CELL' ? [] : $this->existingCells($rangeStartIndexes, $rangeEndIndexes) as $cell) {
+                $oldXfIndexes[$cell->getXfIndex()] = true;
+            }
 
             // clone each of the affected styles, apply the style array, and add the new styles to the workbook
             $workbook = $this->getActiveSheet()->getParentOrThrow();
@@ -422,9 +423,9 @@ class Style extends Supervisor
 
                     break;
             }
-            foreach ($cellXfIndexes as $coordinate => $oldXfIndex) {
+            foreach ($selectionType === 'CELL' ? [] : $this->existingCells($rangeStartIndexes, $rangeEndIndexes) as $cell) {
                 /** @var int[] $newXfIndexes */
-                $this->getActiveSheet()->getCell($coordinate)->setXfIndex($newXfIndexes[$oldXfIndex]);
+                $cell->setXfIndex($newXfIndexes[$cell->getXfIndex()]);
             }
         } else {
             // not a supervisor, just apply the style array directly on style object
@@ -522,9 +523,9 @@ class Style extends Supervisor
      * @param mixed[] $rangeStart [column index, row]
      * @param mixed[] $rangeEnd [column index, row]
      *
-     * @return array<string, int> cellXf index of each existing cell, by coordinate
+     * @return iterable<Cell>
      */
-    private function existingCellXfIndexes(array $rangeStart, array $rangeEnd): array
+    private function existingCells(array $rangeStart, array $rangeEnd): iterable
     {
         /** @var int[] $rangeStart */
         /** @var int[] $rangeEnd */
@@ -532,18 +533,15 @@ class Style extends Supervisor
         $cells = $sheet->getCellCollection();
         $lastColumn = min($rangeEnd[0], Coordinate::columnIndexFromString($sheet->getHighestColumn()));
         $lastRow = min($rangeEnd[1], $sheet->getHighestRow());
-        $xfIndexes = [];
         for ($col = $rangeStart[0]; $col <= $lastColumn; ++$col) {
             $column = Coordinate::stringFromColumnIndex($col);
             for ($row = $rangeStart[1]; $row <= $lastRow; ++$row) {
                 $cell = $cells->get($column . $row);
                 if ($cell !== null) {
-                    $xfIndexes[$column . $row] = $cell->getXfIndex();
+                    yield $cell;
                 }
             }
         }
-
-        return $xfIndexes;
     }
 
     /**
