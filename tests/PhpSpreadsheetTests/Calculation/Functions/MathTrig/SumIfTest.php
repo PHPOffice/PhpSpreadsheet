@@ -44,6 +44,22 @@ class SumIfTest extends AllSetupTeardown
         return require 'tests/data/Calculation/MathTrig/SUMIF.php';
     }
 
+    public function testSumRangeOfAnotherShape(): void
+    {
+        // Excel sums the cells which start at the top left cell of sum_range
+        // and have the same size and shape as range (issue 1622).
+        $sheet = $this->getSheet();
+        $sheet->fromArray([
+            ['x', 10, 1000],
+            ['y', 20, 2000],
+            ['x', 30, 3000],
+        ]);
+        $sheet->getCell('E1')->setValue('=SUMIF(A1:A3,"x",B1:C3)');
+        $sheet->getCell('E2')->setValue('=SUMIF(A1:A3,"y",C1:D3)');
+        self::assertSame(40.0, $sheet->getCell('E1')->getCalculatedValue());
+        self::assertSame(2000.0, $sheet->getCell('E2')->getCalculatedValue());
+    }
+
     public function testOutliers(): void
     {
         $sheet = $this->getSheet();
