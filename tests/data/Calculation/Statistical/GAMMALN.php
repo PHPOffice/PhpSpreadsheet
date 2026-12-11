@@ -40,6 +40,18 @@ return [
         1051287.7089736569,
         100000,
     ],
+    'just above the limit of the Stirling correction' => [
+        5.2528523806864675E+78,
+        3.0E+76,
+    ],
+    'Value = 1E+100' => [
+        2.292585092994046E+102,
+        1.0E+100,
+    ],
+    'Value = 1E+300' => [
+        6.897755278982137E+302,
+        1.0E+300,
+    ],
     'lnGamma itself overflows a double' => [
         '#NUM!',
         1.0E+306,

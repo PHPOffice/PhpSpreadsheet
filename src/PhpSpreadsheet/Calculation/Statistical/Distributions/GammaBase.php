@@ -474,16 +474,17 @@ abstract class GammaBase
         // ---------------------------------
         $res = 0.0;
         if ($y <= self::LG_FRTBIG) {
+            // the correction to Stirling's formula, which is negligible above LG_FRTBIG
             $res = self::LG_C[6];
             $ysq = $y * $y;
             for ($i = 0; $i < 6; ++$i) {
                 $res = $res / $ysq + self::LG_C[$i];
             }
             $res /= $y;
-            $corr = log($y);
-            $res = $res + log(self::SQRT2PI) - 0.5 * $corr;
-            $res += $y * ($corr - 1.0);
         }
+        $corr = log($y);
+        $res = $res + log(self::SQRT2PI) - 0.5 * $corr;
+        $res += $y * ($corr - 1.0);
 
         return $res;
     }
