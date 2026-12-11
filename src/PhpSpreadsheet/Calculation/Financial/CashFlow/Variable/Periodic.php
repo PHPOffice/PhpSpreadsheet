@@ -3,6 +3,7 @@
 namespace PhpOffice\PhpSpreadsheet\Calculation\Financial\CashFlow\Variable;
 
 use PhpOffice\PhpSpreadsheet\Calculation\Functions;
+use PhpOffice\PhpSpreadsheet\Calculation\Information\ErrorValue;
 use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
 
 class Periodic
@@ -42,24 +43,24 @@ class Periodic
 
         // create an initial range, with a root somewhere between 0 and guess
         $x1 = 0.0;
-        $x2 = $guess;
-        $f1 = self::presentValue($x1, $values);
-        $f2 = self::presentValue($x2, $values);
+        $x2 = (float) $guess;
+        $f1 = self::discountedSum($x1, $values);
+        $f2 = self::discountedSum($x2, $values);
         for ($i = 0; $i < self::FINANCIAL_MAX_ITERATIONS; ++$i) {
             if (($f1 * $f2) < 0.0) {
                 break;
             }
             if (abs($f1) < abs($f2)) {
-                $f1 = self::presentValue($x1 += 1.6 * ($x1 - $x2), $values);
+                $f1 = self::discountedSum($x1 += 1.6 * ($x1 - $x2), $values);
             } else {
-                $f2 = self::presentValue($x2 += 1.6 * ($x2 - $x1), $values);
+                $f2 = self::discountedSum($x2 += 1.6 * ($x2 - $x1), $values);
             }
         }
         if (($f1 * $f2) > 0.0) {
             return ExcelError::VALUE();
         }
 
-        $f = self::presentValue($x1, $values);
+        $f = self::discountedSum($x1, $values);
         if ($f < 0.0) {
             $rtb = $x1;
             $dx = $x2 - $x1;
@@ -71,7 +72,7 @@ class Periodic
         for ($i = 0; $i < self::FINANCIAL_MAX_ITERATIONS; ++$i) {
             $dx *= 0.5;
             $x_mid = $rtb + $dx;
-            $f_mid = self::presentValue($x_mid, $values);
+            $f_mid = self::discountedSum($x_mid, $values);
             if ($f_mid <= 0.0) {
                 $rtb = $x_mid;
             }
@@ -142,20 +143,41 @@ class Periodic
      *
      * @param array<mixed> $args
      */
-    public static function presentValue(mixed $rate, ...$args): int|float
+    public static function presentValue(mixed $rate, ...$args): float|string
     {
-        $returnValue = 0;
-
-        /** @var float */
         $rate = Functions::flattenSingleValue($rate);
-        $aArgs = Functions::flattenArray($args);
+        if ($rate === null || is_bool($rate)) {
+            $rate = (int) $rate;
+        }
+        if (is_string($rate) && ErrorValue::isError($rate)) {
+            return $rate;
+        }
+        if (!is_numeric($rate)) {
+            return ExcelError::VALUE();
+        }
+        $rate = (float) $rate;
+        if ($rate == -1.0) {
+            // every value would be divided by 0 ** $i
+            return ExcelError::DIV0();
+        }
 
-        // Calculate
-        $countArgs = count($aArgs);
+        return self::discountedSum($rate, Functions::flattenArray($args));
+    }
+
+    /**
+     * The sum of the numeric values, each discounted at the rate for its period.
+     *
+     * @param mixed[] $values
+     */
+    private static function discountedSum(float $rate, array $values): float
+    {
+        $returnValue = 0.0;
+        $values = array_values($values);
+        $countArgs = count($values);
         for ($i = 1; $i <= $countArgs; ++$i) {
             // Is it a numeric value?
-            if (is_numeric($aArgs[$i - 1])) {
-                $returnValue += $aArgs[$i - 1] / (1 + $rate) ** $i;
+            if (is_numeric($values[$i - 1])) {
+                $returnValue += $values[$i - 1] / (1 + $rate) ** $i;
             }
         }
 
