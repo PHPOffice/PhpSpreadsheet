@@ -552,12 +552,18 @@ class StringHelper
     /**
      * Convert a UTF-8 encoded string to title/proper case
      * (uppercase every first character in each word, lower case all other characters).
+     * As in Excel's PROPER, a letter starts a word whenever the character before it is not a letter,
+     * so "HELLO.THERE" becomes "Hello.There" and "don't" becomes "Don'T".
      *
      * @param string $textValue UTF-8 encoded string
      */
     public static function strToTitle(string $textValue): string
     {
-        return mb_convert_case($textValue, MB_CASE_TITLE, 'UTF-8');
+        return Preg::replaceCallback(
+            '/(?<![\p{L}\p{M}])\p{L}/u',
+            fn (array $matches): string => mb_convert_case($matches[0], MB_CASE_TITLE, 'UTF-8'),
+            mb_strtolower($textValue, 'UTF-8')
+        );
     }
 
     public static function mbIsUpper(string $character): bool
