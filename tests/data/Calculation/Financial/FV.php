@@ -129,4 +129,8 @@ return [
         120.00000000714,
         [1E-12, 120, -1, 0, 0],
     ],
+    'rate of -100% or less uses the plain growth factor' => [
+        100.0,
+        [-2, 3, -100],
+    ],
 ];
