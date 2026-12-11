@@ -4,6 +4,7 @@ namespace PhpOffice\PhpSpreadsheet\Calculation\Statistical\Distributions;
 
 use PhpOffice\PhpSpreadsheet\Calculation\ArrayEnabled;
 use PhpOffice\PhpSpreadsheet\Calculation\Exception;
+use PhpOffice\PhpSpreadsheet\Calculation\Functions;
 use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
 
 /**
@@ -175,6 +176,106 @@ class StudentT
 
         /** @var float|string $result */
         return $result;
+    }
+
+    /**
+     * T.TEST and TTEST.
+     *
+     * Returns the probability associated with a Student's t-test, whether two samples are likely
+     * to have come from two populations with the same mean.
+     *
+     * @param mixed $array1 The first data set
+     * @param mixed $array2 The second data set
+     * @param mixed $tails 1 for a one-tailed distribution, 2 for a two-tailed distribution
+     * @param mixed $type 1 for a paired test, 2 for two samples with equal variance,
+     *                      3 for two samples with unequal variance
+     */
+    public static function test(mixed $array1, mixed $array2, mixed $tails, mixed $type): float|string
+    {
+        $array1 = Functions::flattenArray($array1);
+        $array2 = Functions::flattenArray($array2);
+
+        try {
+            $tails = DistributionValidations::validateInt(Functions::flattenSingleValue($tails));
+            $type = DistributionValidations::validateInt(Functions::flattenSingleValue($type));
+        } catch (Exception $e) {
+            return $e->getMessage();
+        }
+
+        if (($tails !== 1 && $tails !== 2) || $type < 1 || $type > 3) {
+            return ExcelError::NAN();
+        }
+
+        if ($type === 1) {
+            // a paired test needs the same number of data points in both data sets
+            if (count($array1) !== count($array2)) {
+                return ExcelError::NA();
+            }
+            $differences = [];
+            foreach (array_map(null, array_values($array1), array_values($array2)) as [$value1, $value2]) {
+                if ((is_int($value1) || is_float($value1)) && (is_int($value2) || is_float($value2))) {
+                    $differences[] = $value1 - $value2;
+                }
+            }
+            $count = count($differences);
+            if ($count < 2) {
+                return ExcelError::DIV0();
+            }
+            $standardError = sqrt(self::sampleVariance($differences) / $count);
+            $difference = array_sum($differences) / $count;
+            $degrees = $count - 1.0;
+        } else {
+            $values1 = array_values(array_filter($array1, fn ($value): bool => is_int($value) || is_float($value)));
+            $values2 = array_values(array_filter($array2, fn ($value): bool => is_int($value) || is_float($value)));
+            $count1 = count($values1);
+            $count2 = count($values2);
+            if ($count1 < 2 || $count2 < 2) {
+                return ExcelError::DIV0();
+            }
+            /** @var float[] $values1 */
+            /** @var float[] $values2 */
+            $variance1 = self::sampleVariance($values1);
+            $variance2 = self::sampleVariance($values2);
+            $difference = array_sum($values1) / $count1 - array_sum($values2) / $count2;
+            if ($type === 2) {
+                $degrees = $count1 + $count2 - 2.0;
+                $pooled = (($count1 - 1) * $variance1 + ($count2 - 1) * $variance2) / $degrees;
+                $standardError = sqrt($pooled * (1 / $count1 + 1 / $count2));
+            } else {
+                // Welch's test, with the Welch-Satterthwaite degrees of freedom, which need not be an integer
+                $term1 = $variance1 / $count1;
+                $term2 = $variance2 / $count2;
+                $standardError = sqrt($term1 + $term2);
+                $degrees = $standardError > 0.0
+                    ? ($term1 + $term2) ** 2 / ($term1 ** 2 / ($count1 - 1) + $term2 ** 2 / ($count2 - 1))
+                    : 1.0;
+            }
+        }
+
+        if ($standardError == 0.0) {
+            return ExcelError::DIV0();
+        }
+        $t = abs($difference) / $standardError;
+
+        // P(T > t) for Student's t distribution with $degrees degrees of freedom
+        $oneTail = 0.5 * Beta::incompleteBeta($degrees / ($degrees + $t * $t), $degrees / 2, 0.5);
+
+        return $tails * $oneTail;
+    }
+
+    /**
+     * @param array<float|int> $values at least two values
+     */
+    private static function sampleVariance(array $values): float
+    {
+        $count = count($values);
+        $mean = array_sum($values) / $count;
+        $squares = 0.0;
+        foreach ($values as $value) {
+            $squares += ($value - $mean) ** 2;
+        }
+
+        return $squares / ($count - 1);
     }
 
     /**
