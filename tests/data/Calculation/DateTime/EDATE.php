@@ -24,4 +24,7 @@ return [
     [ExcelError::VALUE(), 'Invalid', 12],
     [ExcelError::VALUE(), true, 12],
     [ExcelError::VALUE(), '2020-01-01', false],
+    'negative fraction of months is truncated' => [45275.0, '15-Jan-2024', -1.9],
+    'positive fraction of months is truncated' => [45337.0, '15-Jan-2024', 1.9],
+    'negative fraction under one month' => [45306.0, '15-Jan-2024', -0.5],
 ];
