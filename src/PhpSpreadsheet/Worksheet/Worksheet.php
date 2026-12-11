@@ -1375,29 +1375,43 @@ class Worksheet
             $this->cachedHighestRow = $row;
         }
 
-        // Cell needs appropriate xfIndex from dimensions records
-        //    but don't create dimension records if they don't already exist
-        $rowDimension = $this->rowDimensions[$row] ?? null;
-        $columnDimension = $this->columnDimensions[$columnString] ?? null;
-
-        $xfSet = false;
-        if ($rowDimension !== null) {
-            $rowXf = (int) $rowDimension->getXfIndex();
-            if ($rowXf > 0) {
-                // then there is a row dimension with explicit style, assign it to the cell
-                $cell->setXfIndex($rowXf);
-                $xfSet = true;
-            }
-        }
-        if (!$xfSet && $columnDimension !== null) {
-            $colXf = (int) $columnDimension->getXfIndex();
-            if ($colXf > 0) {
-                // then there is a column dimension, assign it to the cell
-                $cell->setXfIndex($colXf);
-            }
+        $dimensionXf = $this->getXfIndex($row, $columnString);
+        if ($dimensionXf > 0) {
+            $cell->setXfIndex($dimensionXf);
         }
 
         return $cell;
+    }
+
+    /**
+     * Get the cellXf index of a cell without creating it.
+     * A missing cell reports the index it would inherit from its row or column.
+     *
+     * @param string $coordinate Coordinate of the cell on this sheet, eg: 'A1'
+     */
+    public function getCellXfIndex(string $coordinate): int
+    {
+        $cell = $this->getCellOrNull($coordinate);
+        if ($cell !== null) {
+            return $cell->getXfIndex();
+        }
+        [, $row, $column] = Coordinate::indexesFromString($coordinate);
+
+        return $this->getXfIndex($row, $column);
+    }
+
+    /**
+     * Set the cellXf index of a cell, creating the cell only when its style actually changes.
+     *
+     * @param string $coordinate Coordinate of the cell on this sheet, eg: 'A1'
+     */
+    public function setCellXfIndex(string $coordinate, int $xfIndex): void
+    {
+        if ($this->getCellXfIndex($coordinate) === $xfIndex) {
+            return;
+        }
+        $cell = $this->getCellOrNull($coordinate) ?? $this->createNewCell($coordinate);
+        $cell->setXfIndex($xfIndex);
     }
 
     /**
@@ -4179,12 +4193,12 @@ class Worksheet
             return $this->getCell($coordinate)->isLocked();
         }
         $spreadsheet = $this->parent;
-        $xfIndex = $this->getXfIndex($coordinate);
-        if ($spreadsheet === null || $xfIndex === null) {
+        if ($spreadsheet === null) {
             return true;
         }
+        [, $row, $column] = Coordinate::indexesFromString($coordinate);
 
-        return $spreadsheet->getCellXfByIndex($xfIndex)->getProtection()->getLocked() !== StyleProtection::PROTECTION_UNPROTECTED;
+        return $spreadsheet->getCellXfByIndex($this->getXfIndex($row, $column))->getProtection()->getLocked() !== StyleProtection::PROTECTION_UNPROTECTED;
     }
 
     /**
@@ -4201,19 +4215,18 @@ class Worksheet
         return false;
     }
 
-    private function getXfIndex(string $coordinate): ?int
+    /**
+     * The cellXf index a new cell inherits: the row style, else the column style, else the default.
+     * Dimension records are not created if they don't already exist.
+     */
+    private function getXfIndex(int $row, string $column): int
     {
-        [$column, $row] = Coordinate::coordinateFromString($coordinate);
-        $row = (int) $row;
-        $xfIndex = null;
-        if ($this->rowDimensionExists($row)) {
-            $xfIndex = $this->getRowDimension($row)->getXfIndex();
-        }
-        if ($xfIndex === null && $this->ColumnDimensionExists($column)) {
-            $xfIndex = $this->getColumnDimension($column)->getXfIndex();
+        $rowXf = (int) ($this->rowDimensions[$row] ?? null)?->getXfIndex();
+        if ($rowXf > 0) {
+            return $rowXf;
         }
 
-        return $xfIndex;
+        return (int) ($this->columnDimensions[$column] ?? null)?->getXfIndex();
     }
 
     private string $backgroundImage = '';
