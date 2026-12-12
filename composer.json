@@ -15,6 +15,16 @@
         "platform": {
             "php": "8.2.99"
         },
+        "policy": {
+            "advisories": {
+                "ignore-id": {
+                    "PKSA-2q83-1815-s24b": {
+                        "on-audit": false,
+                        "reason": "Only fixed in TCPDF 7, which is not supported yet"
+                    }
+                }
+            }
+        },
         "process-timeout": 600,
         "sort-packages": true,
         "allow-plugins": {
