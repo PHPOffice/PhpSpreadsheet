@@ -3,11 +3,13 @@
 namespace PhpOffice\PhpSpreadsheet\Calculation\Logical;
 
 use PhpOffice\PhpSpreadsheet\Calculation\ArrayEnabled;
+use PhpOffice\PhpSpreadsheet\Calculation\BinaryComparison;
 use PhpOffice\PhpSpreadsheet\Calculation\Exception;
 use PhpOffice\PhpSpreadsheet\Calculation\Functions;
 use PhpOffice\PhpSpreadsheet\Calculation\Information\ErrorValue;
 use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
 use PhpOffice\PhpSpreadsheet\Calculation\Information\Value;
+use PhpOffice\PhpSpreadsheet\Shared\StringHelper;
 
 class Conditional
 {
@@ -95,6 +97,9 @@ class Conditional
 
         if (count($arguments) > 0) {
             $targetValue = Functions::flattenSingleValue($arguments[0]);
+            if (ErrorValue::isError($targetValue, true)) {
+                return $targetValue;
+            }
             $argc = count($arguments) - 1;
             $switchCount = floor($argc / 2);
             $hasDefaultClause = $argc % 2 !== 0;
@@ -103,7 +108,11 @@ class Conditional
             $switchSatisfied = false;
             if ($switchCount > 0) {
                 for ($index = 0; $index < $switchCount; ++$index) {
-                    if ($targetValue == Functions::flattenSingleValue($arguments[$index * 2 + 1])) {
+                    $value = Functions::flattenSingleValue($arguments[$index * 2 + 1]);
+                    if (ErrorValue::isError($value, true)) {
+                        return $value;
+                    }
+                    if (self::switchValueMatches($targetValue, $value)) {
                         $result = $arguments[$index * 2 + 2];
                         $switchSatisfied = true;
 
@@ -118,6 +127,27 @@ class Conditional
         }
 
         return $result;
+    }
+
+    /**
+     * Excel only matches values of the same type in SWITCH:
+     * a number never matches text or a boolean, and text is compared without regard to case.
+     * An empty cell is treated as 0.
+     */
+    private static function switchValueMatches(mixed $targetValue, mixed $value): bool
+    {
+        $targetValue ??= 0;
+        $value ??= 0;
+        if (is_bool($targetValue) || is_bool($value)) {
+            return $targetValue === $value;
+        }
+        if (is_string($targetValue) || is_string($value)) {
+            return is_string($targetValue)
+                && is_string($value)
+                && StringHelper::strToUpper($targetValue) === StringHelper::strToUpper($value);
+        }
+
+        return BinaryComparison::compare($targetValue, $value, '=') === true;
     }
 
     /**
