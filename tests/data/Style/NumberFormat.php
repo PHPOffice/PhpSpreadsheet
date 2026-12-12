@@ -1772,4 +1772,69 @@ return [
         '\\\server\share\1',
         '"Path: "@',
     ],
+    'zeros in literal after number' => [
+        '12.50 / 1000 pcs',
+        12.5,
+        '#,##0.00" / 1000 pcs"',
+    ],
+    'zero in literal before number' => [
+        'Top 10: 10',
+        10,
+        '"Top 10: "0',
+    ],
+    'percentage in literal is not a percentage format' => [
+        '5.00 (incl. 20% VAT)',
+        5,
+        '0.00" (incl. 20% VAT)"',
+    ],
+    'percent sign after space in literal' => [
+        '5.00 at 5 %',
+        5,
+        '0.00" at 5 %"',
+    ],
+    'percentage format with percentage in literal' => [
+        '50% of 100%',
+        0.5,
+        '0%" of 100%"',
+    ],
+    'percentage format with comma in literal' => [
+        '50%, rounded',
+        0.5,
+        '0%", rounded"',
+    ],
+    'zero and comma in literal do not scale number' => [
+        '5 of 100, total',
+        5,
+        '0" of 100, total"',
+    ],
+    'zeros in literals of negative section' => [
+        '-5 of 10',
+        -5,
+        '0" of 10";-0" of 10"',
+    ],
+    'asterisk and underscore in literal' => [
+        '5* a_b',
+        5,
+        '0"* a_b"',
+    ],
+    'escaped zero' => [
+        '50',
+        5,
+        '0\0',
+    ],
+    'escaped quotes' => [
+        '"5.00"',
+        5,
+        '\"0.00\"',
+    ],
+    'escaped backslash before literal' => [
+        '5\ 10',
+        5,
+        '0\\\" 10"',
+    ],
+    'zeros in literal of date format' => [
+        '2020 (100%) 06',
+        44000,
+        'yyyy" (100%) "mm',
+    ],
 ];
