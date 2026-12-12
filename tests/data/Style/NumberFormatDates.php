@@ -68,6 +68,41 @@ return [
         43270.603472222,
         'hh:mm:ss\ AM/PM',
     ],
+    '12-hour clock with quoted literal before AM/PM' => [
+        '2:29 PM',
+        43270.603472222,
+        'h:mm" "AM/PM',
+    ],
+    '12-hour clock with quoted literal in front' => [
+        'at 2:29 PM',
+        43270.603472222,
+        '"at "h:mm AM/PM',
+    ],
+    '12-hour clock with AM/PM in front' => [
+        'PM 2:29',
+        43270.603472222,
+        'AM/PM h:mm',
+    ],
+    '24-hour clock with AM/PM only in quoted literal' => [
+        '14:29 (not AM/PM)',
+        43270.603472222,
+        'h:mm "(not AM/PM)"',
+    ],
+    'A/P in the morning' => [
+        '7:35 A',
+        43270.315972222,
+        'h:mm A/P',
+    ],
+    'A/P in the afternoon' => [
+        '02:29:00 P',
+        43270.603472222,
+        'hh:mm:ss\ A/P',
+    ],
+    'A/P when time is rounded up to noon' => [
+        '12:00 P',
+        43270.499999,
+        'h:mm A/P',
+    ],
     [
         '8/20/2018',
         43332,
