@@ -10,6 +10,11 @@ use Throwable;
 class DateFormatter
 {
     /**
+     * Stands for A or P, which have no PHP equivalent.
+     */
+    private const ONE_LETTER_SUFFIX = "\x02";
+
+    /**
      * Search/replace values to convert Excel date/time format masks to PHP format masks.
      */
     private const DATE_FORMAT_REPLACEMENTS = [
@@ -17,6 +22,8 @@ class DateFormatter
         '\\' => '',
         //    12-hour suffix
         'am/pm' => 'A',
+        //    12-hour suffix with one letter
+        'a/p' => self::ONE_LETTER_SUFFIX,
         //    4-digit year
         'e' => 'Y',
         'yyyy' => 'Y',
@@ -154,6 +161,22 @@ class DateFormatter
         return $format;
     }
 
+    /**
+     * AM/PM or A/P sets the 12-hour clock for the whole format, not only for the block it is in.
+     *
+     * @param string[] $blocks Non-quoted blocks have an even key
+     */
+    private static function is12Hour(array $blocks): bool
+    {
+        foreach ($blocks as $key => $block) {
+            if ($key % 2 === 0 && (str_contains($block, 'am/pm') || str_contains($block, 'a/p'))) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     /** @param float|int $value value to be formatted */
     public static function format(mixed $value, string $format): string
     {
@@ -175,10 +198,11 @@ class DateFormatter
         // Only process the non-quoted blocks for date format characters
 
         $blocks = explode('"', $format);
+        $is12Hour = self::is12Hour($blocks);
         foreach ($blocks as $key => &$block) {
             if ($key % 2 == 0) {
                 $block = strtr($block, self::DATE_FORMAT_REPLACEMENTS);
-                if (!strpos($block, 'A')) {
+                if (!$is12Hour) {
                     // 24-hour time format
                     // when [h]:mm format, the [h] should replace to the hours of the value * 24
                     $seekingBracket = true;
@@ -238,6 +262,7 @@ class DateFormatter
         }
 
         $format = str_replace(self::MINUTES_NO_LEADING_ZERO, (string) (int) $dateObj->format('i'), $format);
+        $format = str_replace(self::ONE_LETTER_SUFFIX, '\\' . $dateObj->format('A')[0], $format);
 
         return $dateObj->format($format);
     }
