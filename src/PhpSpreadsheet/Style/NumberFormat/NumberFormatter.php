@@ -137,8 +137,42 @@ class NumberFormatter extends BaseFormatter
         return $s;
     }
 
+    /**
+     * Remove the leading zeros that were added for a #, which only stands for significant digits.
+     *
+     * @param string $format Format with 0 in place of # and ?
+     * @param string $mask The same format before that replacement
+     */
+    private static function removeOptionalZeros(string $value, string $format, string $mask): string
+    {
+        // Keep one digit before the decimal point, even if there is no 0 in the mask
+        $decimalPoint = strpos($format, '.');
+        $lastDigit = strrpos(($decimalPoint === false) ? $format : substr($format, 0, $decimalPoint), '0');
+
+        $result = '';
+        $position = 0;
+        for ($i = 0; $i < $lastDigit; ++$i) {
+            $isOptional = $mask[$i] === '#' && $format[$i] === '0';
+            if ($format[$i] === '0' && !$isOptional) {
+                break;
+            }
+            if (($value[$position] ?? '') === '-' && $mask[$i] !== '-') {
+                $result .= '-';
+                ++$position;
+            }
+            if (!$isOptional) {
+                $result .= $mask[$i];
+            } elseif (($value[$position] ?? '') !== '0') {
+                break;
+            }
+            ++$position;
+        }
+
+        return $result . substr($value, $position);
+    }
+
     /** @param string[] $matches */
-    private static function formatStraightNumericValue(mixed $value, string $format, array $matches, bool $useThousands): string
+    private static function formatStraightNumericValue(mixed $value, string $format, string $mask, array $matches, bool $useThousands): string
     {
         /** @var float $valueFloat */
         $valueFloat = $value;
@@ -171,7 +205,7 @@ class NumberFormatter extends BaseFormatter
                 $value *= 10 ** strlen(explode('.', $format)[1]); //* @phpstan-ignore assignOp.invalid ($value may be mixed)
             }
 
-            $result = self::complexNumberFormatMask($value, $format);
+            $result = self::removeOptionalZeros(self::complexNumberFormatMask($value, $format), $format, $mask);
             if (str_contains($result, 'E')) {
                 // This is a hack and doesn't match Excel.
                 // It will, at least, be an accurate representation,
@@ -183,13 +217,16 @@ class NumberFormatter extends BaseFormatter
             return $result;
         }
 
-        $sprintf_pattern = "%0$minWidth." . strlen($right) . 'F';
-
         /** @var float $valueFloat */
         $valueFloat = $value;
-        $value = self::adjustSeparators(sprintf($sprintf_pattern, round($valueFloat, strlen($right))));
+        $rounded = round($valueFloat, strlen($right));
+        if ($rounded < 0 && !str_contains($mask, '?')) {
+            ++$minWidth; // the minus sign doesn't take the place of a digit
+        }
+        $sprintf_pattern = "%0$minWidth." . strlen($right) . 'F';
+        $value = self::adjustSeparators(sprintf($sprintf_pattern, $rounded));
 
-        return self::pregReplace(self::NUMBER_REGEX, $value, $format);
+        return self::removeOptionalZeros(self::pregReplace(self::NUMBER_REGEX, $value, $format), $format, $mask);
     }
 
     /** @param float|int|numeric-string $value value to be formatted */
@@ -215,10 +252,12 @@ class NumberFormatter extends BaseFormatter
             $value = $value / $scale;
             $paddingPlaceholder = (str_contains($format, '?'));
 
-            // Replace # or ? with 0
-            $format = self::pregReplace('/[\#\?](?=(?:[^"]*"[^"]*")*[^"]*\Z)/', '0', $format);
             // Remove locale code [$-###] for an LCID
             $format = self::pregReplace('/\[\$\-.*\]/', '', $format);
+            $mask = str_replace(['"', '*'], '', $format);
+
+            // Replace # or ? with 0
+            $format = self::pregReplace('/[\#\?](?=(?:[^"]*"[^"]*")*[^"]*\Z)/', '0', $format);
 
             $n = '/\[[^\]]+\]/';
             $m = self::pregReplace($n, '', $format);
@@ -227,7 +266,7 @@ class NumberFormatter extends BaseFormatter
             $format = self::makeString(str_replace(['"', '*'], '', $format));
             if (preg_match(self::NUMBER_REGEX, $m, $matches)) {
                 // There are placeholders for digits, so inject digits from the value into the mask
-                $value = self::formatStraightNumericValue($value, $format, $matches, $useThousands);
+                $value = self::formatStraightNumericValue($value, $format, $mask, $matches, $useThousands);
                 if ($paddingPlaceholder === true) {
                     $value = self::padValue($value, $baseFormat);
                 }
