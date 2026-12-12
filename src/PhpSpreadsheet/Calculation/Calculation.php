@@ -2403,7 +2403,7 @@ class Calculation extends CalculationLocale
                     if ($functionName !== 'MKMATRIX') {
                         $this->debugLog->writeDebugLog('Evaluation Result for %s() function call is %s', self::localeFunc($functionName), $this->showTypeDetails($result));
                     }
-                    $stack->push('Value', self::wrapResult($result), self::referenceReturnedByFunction($functionName, $args, $argReferences));
+                    $stack->push('Value', self::wrapResult($result), self::referenceReturnedByFunction($functionName, $args, $argReferences, $pCellWorksheet, $originalCoordinate));
                     if (isset($storeKey)) {
                         $branchStore[$storeKey] = $result;
                     }
@@ -2968,11 +2968,15 @@ class Calculation extends CalculationLocale
     /**
      * INDEX, CHOOSE and IF can return a reference rather than a value,
      * which functions like OFFSET need in order to anchor on the right cell.
+     * OFFSET and INDIRECT can return one too: OFFSET derives a new reference
+     * from its first argument, INDIRECT derives one from a text string.
      *
      * @param mixed[] $args Evaluated arguments, in order
      * @param array<int, ?string> $argReferences Reference (if any) of each argument, keyed by position
+     * @param ?Worksheet $worksheet Worksheet holding the cell being calculated
+     * @param ?string $cellCoordinate Coordinate of the cell being calculated
      */
-    private static function referenceReturnedByFunction(string $functionName, array $args, array $argReferences): ?string
+    private static function referenceReturnedByFunction(string $functionName, array $args, array $argReferences, ?Worksheet $worksheet, ?string $cellCoordinate): ?string
     {
         $args = array_values($args);
         if ($functionName === 'CHOOSE') {
@@ -2987,6 +2991,10 @@ class Calculation extends CalculationLocale
             }
         } elseif ($functionName === 'INDEX') {
             return self::indexReference($args, $argReferences[0] ?? null);
+        } elseif ($functionName === 'OFFSET') {
+            return self::offsetReference($args, $argReferences[0] ?? null);
+        } elseif ($functionName === 'INDIRECT') {
+            return self::indirectReference($args, $worksheet, $cellCoordinate);
         }
 
         return null;
@@ -3028,6 +3036,95 @@ class Calculation extends CalculationLocale
         $end = Coordinate::stringFromColumnIndex($endColumn) . $endRow;
 
         return $m[1] . ($start === $end ? $start : "$start:$end");
+    }
+
+    /**
+     * Reproduce the addressing OFFSET() performed, without reading any cells, so
+     * that the reference it returned can be handed on. Mirrors Offset::OFFSET().
+     *
+     * @param mixed[] $args
+     */
+    private static function offsetReference(array $args, ?string $reference): ?string
+    {
+        if (
+            $reference === null
+            || preg_match('/^(.*!)?\$?([A-Za-z]{1,3})\$?(\d{1,7})(?::\$?([A-Za-z]{1,3})\$?(\d{1,7}))?$/', $reference, $m) !== 1
+        ) {
+            return null;
+        }
+
+        $rows = Functions::flattenSingleValue($args[1] ?? 0);
+        $columns = Functions::flattenSingleValue($args[2] ?? 0);
+        $height = Functions::flattenSingleValue($args[3] ?? null);
+        $width = Functions::flattenSingleValue($args[4] ?? null);
+        if (!is_numeric($rows) || !is_numeric($columns) || ($height !== null && !is_numeric($height)) || ($width !== null && !is_numeric($width))) {
+            return null;
+        }
+
+        try {
+            [$startColumn, $startRow] = Coordinate::indexesFromString($m[2] . $m[3]);
+            $endColumn = Coordinate::columnIndexFromString(($m[4] ?? '') === '' ? $m[2] : $m[4]) - 1;
+            $endRow = ($m[5] ?? '') === '' ? (int) $m[3] : (int) $m[5];
+
+            $startRow += (int) $rows;
+            $startColumn += (int) $columns - 1;
+            if ($startRow <= 0 || $startColumn < 0) {
+                return null;
+            }
+
+            $endColumn = $width === null
+                ? $endColumn + (int) $columns
+                : $startColumn + (int) $width - 1;
+            $endRow = $height === null
+                ? $endRow + (int) $rows
+                : $startRow + (int) $height - 1;
+            if ($endRow <= 0 || $endColumn < 0) {
+                return null;
+            }
+
+            $start = Coordinate::stringFromColumnIndex($startColumn + 1) . $startRow;
+            $end = Coordinate::stringFromColumnIndex($endColumn + 1) . $endRow;
+        } catch (Throwable) {
+            return null;
+        }
+
+        return $m[1] . ($start === $end ? $start : "$start:$end");
+    }
+
+    /**
+     * INDIRECT resolves a reference from a text string but hands back only the
+     * values it found, so the reference is resolved again here, where the
+     * worksheet it belongs to is still known.
+     *
+     * @param mixed[] $args
+     */
+    private static function indirectReference(array $args, ?Worksheet $worksheet, ?string $cellCoordinate): ?string
+    {
+        if ($worksheet === null || $cellCoordinate === null) {
+            return null;
+        }
+
+        $cellAddress = $args[0] ?? null;
+        if (!is_array($cellAddress) && !is_string($cellAddress) && $cellAddress !== null) {
+            // Anything else cannot name a reference, so INDIRECT() errors anyway.
+            return null;
+        }
+
+        // Evaluating a function detaches the cell it was handed and leaves the
+        // worksheet cursor wherever its last cell was, so work from the worksheet
+        // and coordinate captured before that happened. Positioning the cursor on
+        // the cell being calculated also gives relative addresses their base.
+        $baseCell = $worksheet->getCell($cellCoordinate);
+
+        try {
+            [$referencedWorksheet, $reference] = LookupRef\Indirect::resolveReference($cellAddress, $args[1] ?? null, $baseCell);
+        } catch (Throwable) {
+            return null;
+        }
+
+        // A null worksheet means the address named a worksheet which does not
+        // exist, so there is no reference to hand on.
+        return $referencedWorksheet === null ? null : $reference;
     }
 
     /**
