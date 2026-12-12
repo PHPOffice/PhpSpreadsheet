@@ -10,6 +10,12 @@ class NumberFormatter extends BaseFormatter
     private const NUMBER_REGEX = '/(0+)(\.?)(0*)/';
 
     /**
+     * Splits a format into what is in front of the digits, the digits with their separators, and what follows.
+     * Square brackets, such as [$€-40C], are not part of the digits.
+     */
+    private const DIGITS_REGEX = '/^((?:\[[^\]]*\]|[^0\[])*)(0(?:[^\[]*0)?)((?:\[[^\]]*\]|[^0\[])*)$/s';
+
+    /**
      * @param string[] $numbers
      * @param string[] $masks
      *
@@ -167,11 +173,17 @@ class NumberFormatter extends BaseFormatter
             return sprintf("%{$size}.{$decimals}E", $valueFloat);
         }
         if (preg_match('/0([^\d\.]+)0/', $format) || substr_count($format, '.') > 1) {
-            if ($valueFloat == floor($valueFloat) && substr_count($format, '.') === 1) {
-                $value *= 10 ** strlen(explode('.', $format)[1]); //* @phpstan-ignore assignOp.invalid ($value may be mixed)
+            // Only use the part from the first digit to the last one. Anything around it is text or a currency.
+            [$prefix, $digits, $suffix] = ['', $format, ''];
+            if (preg_match(self::DIGITS_REGEX, $format, $parts) === 1) {
+                [, $prefix, $digits, $suffix] = $parts;
             }
 
-            $result = self::complexNumberFormatMask($value, $format);
+            if ($valueFloat == floor($valueFloat) && substr_count($digits, '.') === 1) {
+                $value *= 10 ** substr_count(explode('.', $digits)[1], '0'); //* @phpstan-ignore assignOp.invalid ($value may be mixed)
+            }
+
+            $result = self::complexNumberFormatMask($value, $digits);
             if (str_contains($result, 'E')) {
                 // This is a hack and doesn't match Excel.
                 // It will, at least, be an accurate representation,
@@ -179,8 +191,9 @@ class NumberFormatter extends BaseFormatter
                 // This is needed for absolute values >=1E18.
                 $result = self::f2s($valueFloat);
             }
+            $sign = str_starts_with($result, '-') ? '-' : '';
 
-            return $result;
+            return $sign . $prefix . substr($result, strlen($sign)) . $suffix;
         }
 
         $sprintf_pattern = "%0$minWidth." . strlen($right) . 'F';
