@@ -34,6 +34,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Fixed
 
+- `SWITCH()` only matches values of the same type, as Excel does, so `1` no longer matches `TRUE` or `"1"`; text is compared without regard to case, and an error in the expression or in a value that is reached is returned. [PR #5216](https://github.com/PHPOffice/PhpSpreadsheet/pull/5216)
 - `TYPE()` reports text for strings such as `#` and `#hashtag` that do not match an error code. [Issue #5088](https://github.com/PHPOffice/PhpSpreadsheet/issues/5088) [PR #5172](https://github.com/PHPOffice/PhpSpreadsheet/pull/5172)
 - `Coordinate::columnIndexFromString()` throws an exception for a column that contains anything other than letters, such as `0`, instead of a PHP warning and a wrong result. `Worksheet::getColumnDimension()` no longer stores such a column, so a later save does not fail. [Issue #5109](https://github.com/PHPOffice/PhpSpreadsheet/issues/5109) [PR #5124](https://github.com/PHPOffice/PhpSpreadsheet/pull/5124)
 - `INT()` of a number at or beyond 2^63, such as `1E+20`, returns the floored value instead of a wrapped-around integer. [PR #5177](https://github.com/PHPOffice/PhpSpreadsheet/pull/5177)
