@@ -118,6 +118,11 @@ return [
         '2.5',
         'yyyy-mm-dd hh:mm',
     ],
+    'minutes without colon' => [
+        '1554',
+        '1952-05-02 15:54',
+        'hhmm',
+    ],
     'datetime unparseable string' => [
         'xyz',
         'xyz',
