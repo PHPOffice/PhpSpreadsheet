@@ -3,6 +3,34 @@
 declare(strict_types=1);
 
 return [
+    'unquoted non-ASCII worksheet name' => [
+        '=数据!A3',
+        0,
+        1,
+        '数据',
+        '=数据!A4',
+    ],
+    'unquoted non-ASCII worksheet name with cell range' => [
+        '=SUM(数据!A3:C5)',
+        1,
+        1,
+        '数据',
+        '=SUM(数据!B4:D6)',
+    ],
+    'unquoted non-ASCII worksheet name with column range' => [
+        '=SUM(数据!B:C)',
+        1,
+        0,
+        '数据',
+        '=SUM(数据!C:D)',
+    ],
+    'unquoted non-ASCII worksheet name with row range' => [
+        '=SUM(数据!2:3)',
+        0,
+        1,
+        '数据',
+        '=SUM(数据!3:4)',
+    ],
     'function name that looks like a cell' => [
         '=LOG10(A1)',
         1,
