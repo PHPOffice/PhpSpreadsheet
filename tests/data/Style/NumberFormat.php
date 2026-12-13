@@ -1832,6 +1832,16 @@ return [
         5,
         '0\\\" 10"',
     ],
+    'escaped dots between digits' => [
+        '12.34.56',
+        123456,
+        '00\.00\.00',
+    ],
+    'more than one decimal point' => [
+        '12345.6789.1234',
+        123456789.1234,
+        '0000.0000.0000',
+    ],
     'zeros in literal of date format' => [
         '2020 (100%) 06',
         44000,
