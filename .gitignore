@@ -1,4 +1,5 @@
 /tests/codeCoverage
+/tests/tclibpdffonts
 /analysis
 /vendor/
 /phpunit.xml
