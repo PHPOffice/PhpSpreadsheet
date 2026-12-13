@@ -7,6 +7,7 @@ use DateTimeInterface;
 use PhpOffice\PhpSpreadsheet\Calculation\ArrayEnabled;
 use PhpOffice\PhpSpreadsheet\Calculation\Calculation;
 use PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel;
+use PhpOffice\PhpSpreadsheet\Calculation\Engine\FormattedNumber;
 use PhpOffice\PhpSpreadsheet\Calculation\Exception as CalcExp;
 use PhpOffice\PhpSpreadsheet\Calculation\Functions;
 use PhpOffice\PhpSpreadsheet\Calculation\Information\ErrorValue;
@@ -200,6 +201,11 @@ class Format
             }
             if (is_numeric($numberValue)) {
                 return (float) $numberValue;
+            }
+            // A percentage, such as "50%", as the formula engine reads it.
+            $percentValue = $value;
+            if (FormattedNumber::convertToNumberIfPercent($percentValue)) {
+                return (float) $percentValue;
             }
 
             // Reject text that is not a date/time before DateValue's permissive parser.
