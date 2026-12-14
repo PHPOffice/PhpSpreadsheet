@@ -102,6 +102,13 @@
         "squizlabs/php_codesniffer": "^3.7",
         "tecnickcom/tcpdf": "^6.5"
     },
+    "config": {
+        "audit": {
+            "ignore": {
+                "PKSA-2q83-1815-s24b": "TCPDF 6 is only used in the tests, and TCPDF 7 requires PHP 8.2"
+            }
+        }
+    },
     "suggest": {
         "ext-intl": "PHP Internationalization Functions, required for NumberFormatter Wizard",
         "mpdf/mpdf": "Option for rendering PDF with PDF Writer",

@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com)
 and this project adheres to [Semantic Versioning](https://semver.org). This is always true of the master branch. Some earlier branches, including the branch from which you are reading this file, remain supported and security fixes are applied to them; if the security fix represents a breaking change, it may have to be applied as a minor or patch version.
 
+## TBD - 3.10.11
+
+### End Of Support Notice
+
+No further changes,
+including security patches, will be applied to this branch.
+You are encouraged to upgrade to the master branch (release 5)
+as soon as possible.
+
 ## 2026-11-21 - 3.10.10
 
 ### End Of Support Notice
