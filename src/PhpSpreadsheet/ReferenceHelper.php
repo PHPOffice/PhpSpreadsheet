@@ -695,6 +695,9 @@ class ReferenceHelper
             return;
         }
         $title = $worksheet->getTitle();
+        // The names are compared as updateFormulaReferences compares them.
+        $titleUpper = StringHelper::strToUpper($title);
+        $quotedTitleUpper = str_replace("'", "''", $titleUpper);
         foreach ($spreadsheet->getAllSheets() as $otherSheet) {
             if ($otherSheet === $worksheet) {
                 continue;
@@ -710,7 +713,11 @@ class ReferenceHelper
                 }
                 $formula = $cell->getValueString();
                 // Most formulas do not mention the edited worksheet, and need no further work.
-                if (stripos($formula, $title) === false) {
+                if (!str_contains($formula, '!')) {
+                    continue;
+                }
+                $formulaUpper = StringHelper::strToUpper($formula);
+                if (!str_contains($formulaUpper, $titleUpper) && !str_contains($formulaUpper, $quotedTitleUpper)) {
                     continue;
                 }
                 $newFormula = $this->updateFormulaReferences($formula, $beforeCellAddress, $numberOfColumns, $numberOfRows, $title, true, false, true);

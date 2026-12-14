@@ -156,6 +156,10 @@ class ReferenceHelperOtherSheetsTest extends TestCase
             'name with space' => ['My Data', "='My Data'!A3", "='My Data'!A4"],
             'name which is a number' => ['2026', "='2026'!A3", "='2026'!A4"],
             'quoted non-ASCII name' => ['数据', "='数据'!A3", "='数据'!A4"],
+            'unquoted non-ASCII name' => ['数据', '=数据!A3', '=数据!A4'],
+            'name with an apostrophe' => ["O'Brien", "='O''Brien'!A3", "='O''Brien'!A4"],
+            'name in another case' => ['Data', '=DATA!A3', '=Data!A4'],
+            'non-ASCII name in another case' => ['Résumé', '=RÉSUMÉ!A3', '=Résumé!A4'],
         ];
     }
 
