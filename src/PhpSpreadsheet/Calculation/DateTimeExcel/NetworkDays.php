@@ -63,6 +63,14 @@ class NetworkDays
         }
 
         // Execute function
+        if ((int) Week::day($startDate, 2) === 7) {
+            // A Sunday start adds no working day. Start on the Monday after it
+            // instead, otherwise a range ending on a Sunday counts 5 days too many.
+            $startDate = floor($startDate) + 1;
+            if ($startDate > $endDate) {
+                return 0;
+            }
+        }
         $startDow = self::calcStartDow($startDate);
         $endDow = self::calcEndDow($endDate);
         $wholeWeekDays = (int) floor(($endDate - $startDate) / 7) * 5;
