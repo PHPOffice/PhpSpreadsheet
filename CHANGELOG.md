@@ -9,11 +9,11 @@ a breaking change.
 
 Some earlier branches remain supported and security fixes are applied to them; if the security fix represents a breaking change, it may have to be applied as a minor or patch version.
 
-## TBD - 5.13.0
+## TBD - 5.14.0
 
 ### Added
 
-- Spreadsheet::setUseHighestDataColumn, so that toArray, row cell iterators and column iterators without an explicit end stop at the highest data column and row. [Issue #5102](https://github.com/PHPOffice/PhpSpreadsheet/issues/5102) [PR #5113](https://github.com/PHPOffice/PhpSpreadsheet/pull/5113)
+- Nothing yet.
 
 ### Removed
 
@@ -21,8 +21,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Changed
 
-- Git will now treat all text files as if they have Unix line endings.
-- Rename parameter in BaseReader::setReadDataOnly() from $readCellValuesOnly to $readDataOnly to match IReader interface. [Issue #5175](https://github.com/PHPOffice/PhpSpreadsheet/issues/5175) [PR #5176](https://github.com/PHPOffice/PhpSpreadsheet/pull/5176)
+- Nothing yet.
 
 ### Moved
 
@@ -31,6 +30,22 @@ Some earlier branches remain supported and security fixes are applied to them; i
 ### Deprecated
 
 - Nothing yet.
+
+### Fixed
+
+- Nothing yet.
+
+## 2026-12-13 - 5.13.0
+
+### Added
+
+- Spreadsheet::setUseHighestDataColumn, so that toArray, row cell iterators and column iterators without an explicit end stop at the highest data column and row. [Issue #5102](https://github.com/PHPOffice/PhpSpreadsheet/issues/5102) [PR #5113](https://github.com/PHPOffice/PhpSpreadsheet/pull/5113)
+
+### Changed
+
+- Git will now treat all text files as if they have Unix line endings.
+- Rename parameter in BaseReader::setReadDataOnly() from $readCellValuesOnly to $readDataOnly to match IReader interface. [Issue #5175](https://github.com/PHPOffice/PhpSpreadsheet/issues/5175) [PR #5176](https://github.com/PHPOffice/PhpSpreadsheet/pull/5176)
+- Tcpdf V6 all versions now have security advisories. We will now use Tcpdf V7. Users will need to supply their own font library, and set an environment variable to point to it; no code changes should be needed. [PR #5224](https://github.com/PHPOffice/PhpSpreadsheet/pull/5224)
 
 ### Fixed
 
