@@ -33,7 +33,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Fixed
 
-- Nothing yet.
+- NETWORKDAYS counted 5 extra days for a range from a Sunday to a Sunday. [Issue #5228](https://github.com/PHPOffice/PhpSpreadsheet/issues/5228) [PR #5229](https://github.com/PHPOffice/PhpSpreadsheet/pull/5229)
 
 ## 2026-12-13 - 5.13.0
 
