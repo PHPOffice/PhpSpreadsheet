@@ -5,6 +5,7 @@ namespace PhpOffice\PhpSpreadsheet\Collection;
 use PhpOffice\PhpSpreadsheet\Cell\AddressRange;
 use PhpOffice\PhpSpreadsheet\Cell\Cell;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
+use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\Exception as PhpSpreadsheetException;
 use PhpOffice\PhpSpreadsheet\Settings;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
@@ -44,6 +45,13 @@ class Cells
      * @var int[]
      */
     private array $index = [];
+
+    /**
+     * Coordinates of cells whose data type is a formula.
+     *
+     * @var array<string, true>
+     */
+    private array $formulaCoordinates = [];
 
     /**
      * Flag to avoid sorting the index every time.
@@ -131,7 +139,7 @@ class Cells
             $this->currentCellIsDirty = false;
         }
 
-        unset($this->index[$cellCoordinate]);
+        unset($this->index[$cellCoordinate], $this->formulaCoordinates[$cellCoordinate]);
 
         // Clear index caches
         $this->indexKeysCache = null;
@@ -154,6 +162,16 @@ class Cells
         }
 
         return $this->indexKeysCache;
+    }
+
+    /**
+     * Get the coordinates of formula cells without loading every cell from the cache.
+     *
+     * @return string[]
+     */
+    public function getFormulaCoordinates(): array
+    {
+        return array_keys($this->formulaCoordinates);
     }
 
     /**
@@ -446,6 +464,11 @@ class Cells
         sscanf($cellCoordinate, '%[A-Z]%d', $column, $row);
         /** @var int $row */
         $this->index[$cellCoordinate] = (--$row * AddressRange::MAX_COLUMN_INT) + Coordinate::columnIndexFromString((string) $column);
+        if ($cell->getDataType() === DataType::TYPE_FORMULA) {
+            $this->formulaCoordinates[$cellCoordinate] = true;
+        } else {
+            unset($this->formulaCoordinates[$cellCoordinate]);
+        }
 
         // Clear index sorted flag and index caches
         $this->indexSorted = false;
@@ -505,6 +528,7 @@ class Cells
         $this->__destruct();
 
         $this->index = [];
+        $this->formulaCoordinates = [];
 
         // Clear index sorted flag and index caches
         $this->indexSorted = false;

@@ -678,8 +678,57 @@ class ReferenceHelper
             $this->updateDefinedNames($worksheet, $beforeCellAddress, $numberOfColumns, $numberOfRows);
         }
 
+        // Update workbook: formulas on other worksheets
+        $this->updateFormulasOnOtherSheets($worksheet, $beforeCellAddress, $numberOfColumns, $numberOfRows);
+
         // Garbage collect
         $worksheet->garbageCollect();
+    }
+
+    /**
+     * Update the formulas on the other worksheets of the workbook which refer to the worksheet being edited.
+     */
+    private function updateFormulasOnOtherSheets(Worksheet $worksheet, string $beforeCellAddress, int $numberOfColumns, int $numberOfRows): void
+    {
+        $spreadsheet = $worksheet->getParent();
+        if ($spreadsheet === null || $spreadsheet->getSheetCount() < 2) {
+            return;
+        }
+        $title = $worksheet->getTitle();
+        // The names are compared as updateFormulaReferences compares them.
+        $titleUpper = StringHelper::strToUpper($title);
+        $quotedTitleUpper = str_replace("'", "''", $titleUpper);
+        foreach ($spreadsheet->getAllSheets() as $otherSheet) {
+            if ($otherSheet === $worksheet) {
+                continue;
+            }
+            $cellCollection = $otherSheet->getCellCollection();
+            // Getting a cell makes it the current cell of its collection, and a cell object knows
+            // its coordinate only through that, so the current cell is put back afterwards.
+            $currentCoordinate = $cellCollection->getCurrentCoordinate();
+            foreach ($cellCollection->getFormulaCoordinates() as $coordinate) {
+                $cell = $cellCollection->get($coordinate);
+                if ($cell === null || $cell->getDataType() !== DataType::TYPE_FORMULA) {
+                    continue;
+                }
+                $formula = $cell->getValueString();
+                // Most formulas do not mention the edited worksheet, and need no further work.
+                if (!str_contains($formula, '!')) {
+                    continue;
+                }
+                $formulaUpper = StringHelper::strToUpper($formula);
+                if (!str_contains($formulaUpper, $titleUpper) && !str_contains($formulaUpper, $quotedTitleUpper)) {
+                    continue;
+                }
+                $newFormula = $this->updateFormulaReferences($formula, $beforeCellAddress, $numberOfColumns, $numberOfRows, $title, true, false, true);
+                if ($newFormula !== $formula) {
+                    $cell->setValue($newFormula);
+                }
+            }
+            if ($currentCoordinate !== null) {
+                $cellCollection->get($currentCoordinate);
+            }
+        }
     }
 
     private function updatePrintAreas(Worksheet $worksheet, string $beforeCellAddress, int $numberOfColumns, int $numberOfRows): void
@@ -839,6 +888,8 @@ class ReferenceHelper
      * @param int $numberOfColumns Number of columns to insert
      * @param int $numberOfRows Number of rows to insert
      * @param string $worksheetName Worksheet name/title
+     * @param bool $onlyQualifiedReferences Update only the references which name the worksheet,
+     *                                       as needed for a formula which is on another worksheet
      *
      * @return string Updated formula
      */
@@ -849,7 +900,8 @@ class ReferenceHelper
         int $numberOfRows = 0,
         string $worksheetName = '',
         bool $includeAbsoluteReferences = false,
-        bool $onlyAbsoluteReferences = false
+        bool $onlyAbsoluteReferences = false,
+        bool $onlyQualifiedReferences = false
     ): string {
         $formulaLength = mb_strlen($formula);
         if (str_starts_with($formula, '=')) {
@@ -877,6 +929,8 @@ class ReferenceHelper
             if (str_contains($formulaBlock, '!')) {
                 // Skip the whole sheet prefix even when it qualifies a defined name.
                 $pattern = '(?:(?<sheet>' . self::SHEETNAME . ')!)?' . $pattern . '|' . self::SHEETNAME . '!(*SKIP)(*F)';
+            } elseif ($onlyQualifiedReferences) {
+                continue;
             }
             preg_match_all('/' . $pattern . '/mui', $formulaBlock, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
             $offset = 0;
@@ -884,6 +938,9 @@ class ReferenceHelper
             foreach ($matches as $match) {
                 [$token, $start] = $match[0];
                 $sheetName = $match['sheet'][0] ?? '';
+                if ($sheetName === '' && $onlyQualifiedReferences) {
+                    continue;
+                }
                 if ($sheetName !== '' && StringHelper::strToUpper(Worksheet::unApostrophizeTitle($sheetName)) !== $sheetNameUpper) {
                     continue;
                 }

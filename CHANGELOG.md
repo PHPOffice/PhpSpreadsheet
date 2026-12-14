@@ -33,7 +33,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Fixed
 
-- Nothing yet.
+- Inserting or deleting rows or columns now also adjusts the formulas on other worksheets which refer to the changed worksheet. [Issue #3380](https://github.com/PHPOffice/PhpSpreadsheet/issues/3380) [PR #5170](https://github.com/PHPOffice/PhpSpreadsheet/pull/5170)
 
 ## 2026-12-13 - 5.13.0
 
