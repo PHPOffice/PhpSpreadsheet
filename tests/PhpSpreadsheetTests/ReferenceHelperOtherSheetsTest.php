@@ -7,6 +7,7 @@ namespace PhpOffice\PhpSpreadsheetTests;
 use PhpOffice\PhpSpreadsheet\Calculation\Calculation;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\Collection\Memory\SimpleCache3;
+use PhpOffice\PhpSpreadsheet\Exception as SpreadsheetException;
 use PhpOffice\PhpSpreadsheet\Settings;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
@@ -180,6 +181,28 @@ class ReferenceHelperOtherSheetsTest extends TestCase
         self::assertSame('="Data!A3"', $report->getCell('A2')->getValue());
         self::assertSame('=A5+SUM(B3:B5)', $report->getCell('A3')->getValue());
         self::assertSame(4, $report->getCell('A4')->getValue());
+    }
+
+    /**
+     * A formula which is too long to be adjusted is refused, as it is on the edited sheet itself,
+     * but only if it mentions the edited sheet.
+     */
+    public function testFormulaTooLongToAdjust(): void
+    {
+        $this->spreadsheet = new Spreadsheet();
+        $data = $this->spreadsheet->getActiveSheet()->setTitle('Data');
+        $report = $this->spreadsheet->createSheet()->setTitle('Report');
+        $this->spreadsheet->createSheet()->setTitle('Other');
+        $tooLong = str_repeat('+1', intdiv(Calculation::MAX_FORMULA_LENGTH, 2));
+        $report->getCell('A1')->setValueExplicit('=Other!A3' . $tooLong, DataType::TYPE_FORMULA);
+
+        $data->insertNewRowBefore(2);
+        self::assertSame('=Other!A3' . $tooLong, $report->getCell('A1')->getValue());
+
+        $report->getCell('A2')->setValueExplicit('=Data!A3' . $tooLong, DataType::TYPE_FORMULA);
+        $this->expectException(SpreadsheetException::class);
+        $this->expectExceptionMessage('Formula exceeds the maximum supported length');
+        $data->insertNewRowBefore(2);
     }
 
     public function testCellObjectOfOtherSheetIsStillUsable(): void
