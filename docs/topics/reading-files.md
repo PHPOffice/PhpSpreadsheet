@@ -397,7 +397,11 @@ $sheetname = 'Data Sheet #3';
 /**  Define a Read Filter class implementing \PhpOffice\PhpSpreadsheet\Reader\IReadFilter  */
 class MyReadFilter implements \PhpOffice\PhpSpreadsheet\Reader\IReadFilter
 {
-    public function readCell($columnAddress, $row, $worksheetName = '') {
+    public function readCell(
+        string $columnAddress,
+        int $row,
+        string $worksheetName = ''
+    ): bool {
         //  Read rows 1 to 7 and columns A to E only
         if ($row >= 1 && $row <= 7) {
             if (in_array($columnAddress,range('A','E'))) {
@@ -442,7 +446,11 @@ class MyReadFilter implements \PhpOffice\PhpSpreadsheet\Reader\IReadFilter
         $this->columns  = $columns;
     }
 
-    public function readCell($columnAddress, $row, $worksheetName = '') {
+    public function readCell(
+        string $columnAddress,
+        int $row,
+        string $worksheetName = ''
+    ): bool {
         //  Only read the rows and columns that were configured
         if ($row >= $this->startRow && $row <= $this->endRow) {
             if (in_array($columnAddress,$this->columns)) {
@@ -467,7 +475,14 @@ database.
 
 Read Filtering does not renumber cell rows and columns. If you filter to read only rows 100-200, cells that you read will still be numbered A100-A200, not A1-A101. Cells A1-A99 will not be loaded, but if you then try to call `getCell()` for a cell outside your loaded range, then PHPSpreadsheet will create a new cell with a null value.
 
-Methods such as `toArray()` assume that all cells in a spreadsheet has been loaded from A1, so will return null values for rows and columns that fall outside your filter range: it is recommended that you keep track of the range that your filter has requested, and use `rangeToArray()` instead.
+A read filter selects cells. Row heights and column widths can still affect
+`getHighestRow()` and `getHighestColumn()`. For example, if the last loaded
+cell is in row 30 but row 70 has a custom height, `getHighestRow()` can
+return 70. Use `getHighestDataRow()` and `getHighestDataColumn()` to find
+the last row and column with loaded cells.
+
+`toArray()` starts at A1, so it can include null values outside the filtered
+range. If you know the range you requested, use `rangeToArray()` instead.
 
 ```php
 $inputFileType = 'Xls';
