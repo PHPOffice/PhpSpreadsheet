@@ -581,10 +581,10 @@ class Xlsx extends BaseWriter
                 // VML Drawing relationships
                 $zipContent['xl/drawings/_rels/vmlDrawingHF' . ($i + 1) . '.vml.rels'] = $this->getWriterPartRels()->writeHeaderFooterDrawingRelationships($this->spreadSheet->getSheet($i));
 
-                // Media
+                // Media for header/footer
                 foreach ($this->spreadSheet->getSheet($i)->getHeaderFooter()->getImages() as $image) {
                     if ($image->getPath() !== '') {
-                        $zipContent['xl/media/' . $this->getDrawingMediaFilename($image)] = $this->getMetafilePng($image) ?? file_get_contents($image->getPath());
+                        $zipContent['xl/media/' . $this->getDrawingMediaFilename($image)] = $this->getMetafilePng($image) ?? $image->getContents();
                     }
                 }
             }
@@ -597,13 +597,13 @@ class Xlsx extends BaseWriter
         }
 
         // Add media
-        for ($i = 0; $i < $this->getDrawingHashTable()->count(); ++$i) {
-            if ($this->getDrawingHashTable()->getByIndex($i) instanceof WorksheetDrawing) {
-                $imagePath = $this->getDrawingHashTable()->getByIndex($i)->getPath();
+        foreach ($this->getDrawingHashTable()->toArray() as $drawing) {
+            if ($drawing instanceof WorksheetDrawing) {
+                $imagePath = $drawing->getPath();
                 if ($imagePath === '') {
                     continue;
                 }
-                $metafilePng = $this->getMetafilePng($this->getDrawingHashTable()->getByIndex($i));
+                $metafilePng = $this->getMetafilePng($drawing);
                 if ($metafilePng !== null) {
                     $imageContents = $metafilePng;
                 } elseif (str_contains($imagePath, 'zip://')) {
@@ -616,21 +616,21 @@ class Xlsx extends BaseWriter
                     $imageZip->close();
                     unset($imageZip);
                 } else {
-                    $imageContents = file_get_contents($imagePath);
+                    $imageContents = $drawing->getContents();
                 }
 
-                $zipContent['xl/media/' . $this->getDrawingMediaFilename($this->getDrawingHashTable()->getByIndex($i))] = $imageContents;
-            } elseif ($this->getDrawingHashTable()->getByIndex($i) instanceof MemoryDrawing) {
+                $zipContent['xl/media/' . $this->getDrawingMediaFilename($drawing)] = $imageContents;
+            } elseif ($drawing instanceof MemoryDrawing) {
                 ob_start();
-                $callable = $this->getDrawingHashTable()->getByIndex($i)->getRenderingFunction();
+                $callable = $drawing->getRenderingFunction();
                 call_user_func(
                     $callable,
-                    $this->getDrawingHashTable()->getByIndex($i)->getImageResource()
+                    $drawing->getImageResource()
                 );
                 $imageContents = ob_get_contents();
                 ob_end_clean();
 
-                $zipContent['xl/media/' . $this->getDrawingHashTable()->getByIndex($i)->getIndexedFilename()] = $imageContents;
+                $zipContent['xl/media/' . $drawing->getIndexedFilename()] = $imageContents;
             }
         }
 
@@ -977,20 +977,21 @@ class Xlsx extends BaseWriter
     private function processDrawing(WorksheetDrawing $drawing): string|null|false
     {
         $data = null;
-        $filename = $drawing->getPath();
-        if ($filename === '') {
+        $contents = $drawing->getContents();
+        if ($contents === null) {
             return null;
         }
         if ($drawing->isMetafile()) {
             // Windows Metafiles are converted to PNG
-            return Metafile::tryToPng($drawing->getContents());
+            return Metafile::tryToPng($contents);
         }
-        $imageData = getimagesize($filename);
+        $imageData = getimagesizefromstring($contents);
 
         if (!empty($imageData)) {
             switch ($imageData[2]) {
                 case 1: // GIF, not supported by BIFF8, we convert to PNG
-                    $image = imagecreatefromgif($filename);
+                case 6: // Windows DIB (BMP), we convert to PNG
+                    $image = imagecreatefromstring($contents);
                     if ($image !== false) {
                         ob_start();
                         imagepng($image);
@@ -1001,23 +1002,8 @@ class Xlsx extends BaseWriter
                     break;
 
                 case 2: // JPEG
-                    $data = file_get_contents($filename);
-
-                    break;
-
                 case 3: // PNG
-                    $data = file_get_contents($filename);
-
-                    break;
-
-                case 6: // Windows DIB (BMP), we convert to PNG
-                    $image = imagecreatefrombmp($filename);
-                    if ($image !== false) {
-                        ob_start();
-                        imagepng($image);
-                        $data = ob_get_contents();
-                        ob_end_clean();
-                    }
+                    $data = $contents;
 
                     break;
             }
