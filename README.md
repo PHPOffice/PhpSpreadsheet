@@ -10,15 +10,14 @@
 PhpSpreadsheet is a library written in pure PHP and offers a set of classes that
 allow you to read and write various spreadsheet file formats such as Excel and LibreOffice Calc.
 
-This branch (3.10.x) is maintained (for security and some bug fixes), but it is *not* the latest version of PhpSpreadsheet, and may therefore lack features and bug fixes found in the latest version.
+This branch (3.10.x) is no longer maintained.
 
-## End Of Support Notice
+### This Branch Is Now Out Of Support
 
-Security patches will continue to be applied to this branch
-until 2026-12-15. At that date, no further changes,
-including security patches, will be applied.
+No further changes,
+including security patches, will be applied to this branch.
 You are encouraged to upgrade to the master branch (release 5)
-before that date.
+as soon as possible.
 
 ## PHP Version Support
 

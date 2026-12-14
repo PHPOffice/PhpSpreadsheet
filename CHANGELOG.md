@@ -3,11 +3,11 @@
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com)
-and this project adheres to [Semantic Versioning](https://semver.org). This is always true of the master branch. Some earlier branches, including the branch from which you are reading this file, remain supported and security fixes are applied to them; if the security fix represents a breaking change, it may have to be applied as a minor or patch version.
+and this project adheres to [Semantic Versioning](https://semver.org). This is always true of the master branch. Some earlier branches, including the branch from which you are reading this file, are no longer supported.
 
-## TBD - 3.10.11
+## 2026-12-13 - 3.10.11
 
-### End Of Support Notice
+### This Branch Is Now Out Of Support
 
 No further changes,
 including security patches, will be applied to this branch.
