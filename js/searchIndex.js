@@ -366,6 +366,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/PhpOffice-PhpSpreadsheet-Calculation-Calculation.html#constant_RETURN_ARRAY_AS_ARRAY"
         },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Calculation\\Calculation\u003A\u003AMAX_FORMULA_LENGTH",
+            "name": "MAX_FORMULA_LENGTH",
+            "summary": "",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Calculation-Calculation.html#constant_MAX_FORMULA_LENGTH"
+        },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Calculation\\Calculation\u003A\u003AUNIONABLE_COMMAS",
             "name": "UNIONABLE_COMMAS",
             "summary": "",
@@ -13196,6 +13201,16 @@ Search.appendIndex(
             "summary": "Load\u0020Escher\u0020stream\u0020data.\u0020May\u0020be\u0020a\u0020partial\u0020Escher\u0020stream.",
             "url": "classes/PhpOffice-PhpSpreadsheet-Reader-Xls-Escher.html#method_load"
         },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Reader\\Xls\\Escher\u003A\u003AMAX_DECOMPRESSED_METAFILE_SIZE",
+            "name": "MAX_DECOMPRESSED_METAFILE_SIZE",
+            "summary": "",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Reader-Xls-Escher.html#constant_MAX_DECOMPRESSED_METAFILE_SIZE"
+        },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Reader\\Xls\\Escher\u003A\u003AMAX_TOTAL_DECOMPRESSED_METAFILE_SIZE",
+            "name": "MAX_TOTAL_DECOMPRESSED_METAFILE_SIZE",
+            "summary": "",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Reader-Xls-Escher.html#constant_MAX_TOTAL_DECOMPRESSED_METAFILE_SIZE"
+        },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Reader\\Xls\\Escher\u003A\u003ADGGCONTAINER",
             "name": "DGGCONTAINER",
             "summary": "",
@@ -14096,6 +14111,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/PhpOffice-PhpSpreadsheet-Reader-Xls.html#property_activeSheetSet"
         },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Reader\\Xls\u003A\u003A\u0024maxHyperlinkRangeCells",
+            "name": "maxHyperlinkRangeCells",
+            "summary": "Budget,\u0020per\u0020load,\u0020of\u0020cells\u0020which\u0020are\u0020linked\u0020by\u0020expanding\u0020hyperlinks\nwhose\u0020range\u0020covers\u0020more\u0020than\u0020one\u0020cell.\u0020A\u0020range\u0020which\u0020does\u0020not\u0020fit\nin\u0020what\u0020is\u0020left\u0020of\u0020it\u0020is\u0020linked\u0020on\u0020its\u0020first\u0020cell\u0020only.",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Reader-Xls.html#property_maxHyperlinkRangeCells"
+        },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Reader\\XlsBase",
             "name": "XlsBase",
             "summary": "",
@@ -14745,6 +14765,11 @@ Search.appendIndex(
             "name": "setHyperlinks",
             "summary": "",
             "url": "classes/PhpOffice-PhpSpreadsheet-Reader-Xlsx-Hyperlinks.html#method_setHyperlinks"
+        },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Reader\\Xlsx\\Hyperlinks\u003A\u003AgetRemainingRangeCells\u0028\u0029",
+            "name": "getRemainingRangeCells",
+            "summary": "Number\u0020of\u0020cells\u0020which\u0020may\u0020still\u0020be\u0020linked\u0020by\u0020expanding\u0020refs\u0020covering\u0020more\u0020than\u0020one\u0020cell.",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Reader-Xlsx-Hyperlinks.html#method_getRemainingRangeCells"
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Reader\\Xlsx\\Namespaces",
             "name": "Namespaces",
@@ -15535,6 +15560,11 @@ Search.appendIndex(
             "name": "parseHuge",
             "summary": "",
             "url": "classes/PhpOffice-PhpSpreadsheet-Reader-Xlsx.html#property_parseHuge"
+        },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Reader\\Xlsx\u003A\u003A\u0024maxHyperlinkRangeCells",
+            "name": "maxHyperlinkRangeCells",
+            "summary": "Budget,\u0020per\u0020load,\u0020of\u0020cells\u0020which\u0020are\u0020linked\u0020by\u0020expanding\u0020hyperlinks\nwhose\u0020ref\u0020covers\u0020more\u0020than\u0020one\u0020cell.\u0020A\u0020range\u0020which\u0020does\u0020not\u0020fit\nin\u0020what\u0020is\u0020left\u0020of\u0020it\u0020is\u0020linked\u0020on\u0020its\u0020first\u0020cell\u0020only.",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Reader-Xlsx.html#property_maxHyperlinkRangeCells"
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Reader\\Xml\\DataValidations",
             "name": "DataValidations",
@@ -16845,6 +16875,11 @@ Search.appendIndex(
             "name": "testFileNoThrow",
             "summary": "Same\u0020as\u0020assertFile,\u0020except\u0020return\u0020true\/false\u0020and\u0020don\u0027t\u0020throw\u0020Exception.",
             "url": "classes/PhpOffice-PhpSpreadsheet-Shared-File.html#method_testFileNoThrow"
+        },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Shared\\File\u003A\u003AgetContext\u0028\u0029",
+            "name": "getContext",
+            "summary": "Get\u0020context\u0020array\u0020for\u0020file_get_contents.",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Shared-File.html#method_getContext"
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Shared\\File\u003A\u003A\u0024useUploadTempDirectory",
             "name": "useUploadTempDirectory",
@@ -19220,6 +19255,16 @@ Search.appendIndex(
             "name": "setUsesCheckBoxStyle",
             "summary": "",
             "url": "classes/PhpOffice-PhpSpreadsheet-Spreadsheet.html#method_setUsesCheckBoxStyle"
+        },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Spreadsheet\u003A\u003AgetUseHighestDataColumn\u0028\u0029",
+            "name": "getUseHighestDataColumn",
+            "summary": "If\u0020true,\u0020toArray,\u0020row\u0020cell\u0020iterators\u0020and\u0020column\u0020iterators\u0020without\u0020an\u0020explicit\u0020end\nuse\u0020getHighestDataColumn\/Row\u0020instead\u0020of\u0020getHighestColumn\/Row.",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Spreadsheet.html#method_getUseHighestDataColumn"
+        },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Spreadsheet\u003A\u003AsetUseHighestDataColumn\u0028\u0029",
+            "name": "setUseHighestDataColumn",
+            "summary": "",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Spreadsheet.html#method_setUseHighestDataColumn"
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Spreadsheet\u003A\u003AVISIBILITY_VISIBLE",
             "name": "VISIBILITY_VISIBLE",
@@ -24891,10 +24936,10 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/PhpOffice-PhpSpreadsheet-Worksheet-BaseDrawing.html#method_getHyperlink"
         },                {
-            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Worksheet\\BaseDrawing\u003A\u003AsetSizesAndType\u0028\u0029",
-            "name": "setSizesAndType",
-            "summary": "Set\u0020Fact\u0020Sizes\u0020and\u0020Type\u0020of\u0020Image.",
-            "url": "classes/PhpOffice-PhpSpreadsheet-Worksheet-BaseDrawing.html#method_setSizesAndType"
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Worksheet\\BaseDrawing\u003A\u003AsetSizesAndTypeFromString\u0028\u0029",
+            "name": "setSizesAndTypeFromString",
+            "summary": "Set\u0020Fact\u0020Sizes\u0020and\u0020Type\u0020of\u0020Image\u0020passed\u0020as\u0020string\u0020rather\u0020than\u0020path.",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Worksheet-BaseDrawing.html#method_setSizesAndTypeFromString"
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Worksheet\\BaseDrawing\u003A\u003AgetType\u0028\u0029",
             "name": "getType",
@@ -25128,7 +25173,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Worksheet\\CellIterator",
             "name": "CellIterator",
-            "summary": "",
+            "summary": "This\u0020iterator\u0020will\u0020return\u0020\u003FCell\u0020when\u0020\u0024onlyExistingCells\u0020is\u0020false\u0020\u0028default\u0029\nand\u0020\u0024ifNotExists\u0020is\u0020IF_NOT_EXISTS_RETURN_NULL\u0020\u0028not\u0020default\u0029.",
             "url": "classes/PhpOffice-PhpSpreadsheet-Worksheet-CellIterator.html"
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Worksheet\\CellIterator\u003A\u003A__destruct\u0028\u0029",
@@ -25143,7 +25188,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Worksheet\\CellIterator\u003A\u003AsetIfNotExists\u0028\u0029",
             "name": "setIfNotExists",
-            "summary": "",
+            "summary": "Set\u0020what\u0020to\u0020do\u0020if\u0020a\u0020cell\u0020does\u0020not\u0020exist.",
             "url": "classes/PhpOffice-PhpSpreadsheet-Worksheet-CellIterator.html#method_setIfNotExists"
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Worksheet\\CellIterator\u003A\u003AgetIterateOnlyExistingCells\u0028\u0029",
@@ -25160,6 +25205,11 @@ Search.appendIndex(
             "name": "setIterateOnlyExistingCells",
             "summary": "Set\u0020the\u0020iterator\u0020to\u0020loop\u0020only\u0020existing\u0020cells.",
             "url": "classes/PhpOffice-PhpSpreadsheet-Worksheet-CellIterator.html#method_setIterateOnlyExistingCells"
+        },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Worksheet\\CellIterator\u003A\u003Acurrent\u0028\u0029",
+            "name": "current",
+            "summary": "Return\u0020the\u0020current\u0020cell.",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Worksheet-CellIterator.html#method_current"
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Worksheet\\CellIterator\u003A\u003ATREAT_NULL_VALUE_AS_EMPTY_CELL",
             "name": "TREAT_NULL_VALUE_AS_EMPTY_CELL",
@@ -25243,7 +25293,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Worksheet\\ColumnCellIterator",
             "name": "ColumnCellIterator",
-            "summary": "",
+            "summary": "This\u0020iterator\u0020will\u0020return\u0020\u003FCell\u0020when\u0020\u0024onlyExistingCells\u0020is\u0020false\u0020\u0028default\u0029\nand\u0020\u0024ifNotExists\u0020is\u0020IF_NOT_EXISTS_RETURN_NULL\u0020\u0028not\u0020default\u0029.",
             "url": "classes/PhpOffice-PhpSpreadsheet-Worksheet-ColumnCellIterator.html"
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Worksheet\\ColumnCellIterator\u003A\u003A__construct\u0028\u0029",
@@ -25641,10 +25691,10 @@ Search.appendIndex(
             "summary": "Set\u0020Path.",
             "url": "classes/PhpOffice-PhpSpreadsheet-Worksheet-Drawing.html#method_setPath"
         },                {
-            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Worksheet\\Drawing\u003A\u003AsetSizesAndType\u0028\u0029",
-            "name": "setSizesAndType",
-            "summary": "Set\u0020Fact\u0020Sizes\u0020and\u0020Type\u0020of\u0020Image,\u0020rendering\u0020Windows\u0020Metafiles\u0020\u0028WMF,\u0020EMF,\u0020EMF\u002B\u0029\u0020to\u0020know\u0020their\u0020sizes.",
-            "url": "classes/PhpOffice-PhpSpreadsheet-Worksheet-Drawing.html#method_setSizesAndType"
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Worksheet\\Drawing\u003A\u003AtryMeta\u0028\u0029",
+            "name": "tryMeta",
+            "summary": "Rendering\u0020Windows\u0020Metafiles\u0020\u0028WMF,\u0020EMF,\u0020EMF\u002B\u0029\u0020to\u0020know\u0020their\u0020sizes.",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Worksheet-Drawing.html#method_tryMeta"
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Worksheet\\Drawing\u003A\u003AisMetafile\u0028\u0029",
             "name": "isMetafile",
@@ -27793,7 +27843,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Worksheet\\RowCellIterator",
             "name": "RowCellIterator",
-            "summary": "",
+            "summary": "This\u0020iterator\u0020will\u0020return\u0020\u003FCell\u0020when\u0020\u0024onlyExistingCells\u0020is\u0020false\u0020\u0028default\u0029\nand\u0020\u0024ifNotExists\u0020is\u0020IF_NOT_EXISTS_RETURN_NULL\u0020\u0028not\u0020default\u0029.",
             "url": "classes/PhpOffice-PhpSpreadsheet-Worksheet-RowCellIterator.html"
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Worksheet\\RowCellIterator\u003A\u003A__construct\u0028\u0029",
@@ -31106,6 +31156,11 @@ Search.appendIndex(
             "summary": "Get\u0020drawing\u0020writer\u0020instance.",
             "url": "classes/PhpOffice-PhpSpreadsheet-Writer-Ods-Content.html#method_getDrawingWriter"
         },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Writer\\Ods\\Content\u003A\u003AINVALID_XML_CHARACTERS",
+            "name": "INVALID_XML_CHARACTERS",
+            "summary": "Control\u0020characters\u0020which\u0020are\u0020not\u0020allowed\u0020in\u0020XML\u00201.0.",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Writer-Ods-Content.html#constant_INVALID_XML_CHARACTERS"
+        },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Writer\\Ods\\Content\u003A\u003A\u0024additionalNumberFormats",
             "name": "additionalNumberFormats",
             "summary": "",
@@ -31366,20 +31421,10 @@ Search.appendIndex(
             "summary": "Save\u0020Spreadsheet\u0020to\u0020file.",
             "url": "classes/PhpOffice-PhpSpreadsheet-Writer-Pdf-Mpdf.html#method_save"
         },                {
-            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Writer\\Pdf\\Mpdf\u003A\u003AspecialErrorHandler\u0028\u0029",
-            "name": "specialErrorHandler",
-            "summary": "Temporary\u0020handler\u0020for\u0020Php8.6\u0020mb_regex_encoding\u0020deprecation.",
-            "url": "classes/PhpOffice-PhpSpreadsheet-Writer-Pdf-Mpdf.html#method_specialErrorHandler"
-        },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Writer\\Pdf\\Mpdf\u003A\u003ASIMULATED_BODY_START",
             "name": "SIMULATED_BODY_START",
             "summary": "",
             "url": "classes/PhpOffice-PhpSpreadsheet-Writer-Pdf-Mpdf.html#constant_SIMULATED_BODY_START"
-        },                {
-            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Writer\\Pdf\\Mpdf\u003A\u003A\u0024temporaryVersionCheck",
-            "name": "temporaryVersionCheck",
-            "summary": "",
-            "url": "classes/PhpOffice-PhpSpreadsheet-Writer-Pdf-Mpdf.html#property_temporaryVersionCheck"
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Writer\\Pdf\\Tcpdf",
             "name": "Tcpdf",

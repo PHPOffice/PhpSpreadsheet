@@ -120,7 +120,7 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Reader/Xlsx/Hyperlinks.php"><a href="files/src-phpspreadsheet-reader-xlsx-hyperlinks.html"><abbr title="src/PhpSpreadsheet/Reader/Xlsx/Hyperlinks.php">Hyperlinks.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">10</span>
+    <span class="phpdocumentor-element-found-in__line">11</span>
 
     </aside>
 
@@ -159,6 +159,13 @@
     <span>
                                 &nbsp;: mixed    </span>
 </dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/PhpOffice-PhpSpreadsheet-Reader-Xlsx-Hyperlinks.html#method_getRemainingRangeCells">getRemainingRangeCells()</a>
+    <span>
+                                &nbsp;: int    </span>
+</dt>
+<dd>Number of cells which may still be linked by expanding refs covering more than one cell.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/PhpOffice-PhpSpreadsheet-Reader-Xlsx-Hyperlinks.html#method_readHyperlinks">readHyperlinks()</a>
@@ -200,14 +207,14 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Reader/Xlsx/Hyperlinks.php"><a href="files/src-phpspreadsheet-reader-xlsx-hyperlinks.html"><abbr title="src/PhpSpreadsheet/Reader/Xlsx/Hyperlinks.php">Hyperlinks.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">17</span>
+    <span class="phpdocumentor-element-found-in__line">23</span>
 
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__return-type"><a href="classes/PhpOffice-PhpSpreadsheet-Worksheet-Worksheet.html"><abbr title="\PhpOffice\PhpSpreadsheet\Worksheet\Worksheet">Worksheet</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$workSheet</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__return-type"><a href="classes/PhpOffice-PhpSpreadsheet-Worksheet-Worksheet.html"><abbr title="\PhpOffice\PhpSpreadsheet\Worksheet\Worksheet">Worksheet</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$workSheet</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__return-type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$maxRangeCells</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">PHP_INT_MAX</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -221,6 +228,15 @@
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-signature__argument__name">$maxRangeCells</span>
+                : <span class="phpdocumentor-signature__argument__return-type">int</span>
+                 = <span class="phpdocumentor-signature__argument__default-value">PHP_INT_MAX</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>number of cells which may be linked by expanding refs covering more than one cell</p>
+</section>
+
             </dd>
             </dl>
 
@@ -236,6 +252,45 @@
             -public
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_getRemainingRangeCells">
+        getRemainingRangeCells()
+        <a href="classes/PhpOffice-PhpSpreadsheet-Reader-Xlsx-Hyperlinks.html#method_getRemainingRangeCells" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Reader/Xlsx/Hyperlinks.php"><a href="files/src-phpspreadsheet-reader-xlsx-hyperlinks.html"><abbr title="src/PhpSpreadsheet/Reader/Xlsx/Hyperlinks.php">Hyperlinks.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">49</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Number of cells which may still be linked by expanding refs covering more than one cell.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">getRemainingRangeCells</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+    
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">int</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_readHyperlinks">
         readHyperlinks()
         <a href="classes/PhpOffice-PhpSpreadsheet-Reader-Xlsx-Hyperlinks.html#method_readHyperlinks" class="headerlink"><i class="fas fa-link"></i></a>
@@ -244,7 +299,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Reader/Xlsx/Hyperlinks.php"><a href="files/src-phpspreadsheet-reader-xlsx-hyperlinks.html"><abbr title="src/PhpSpreadsheet/Reader/Xlsx/Hyperlinks.php">Hyperlinks.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">22</span>
+    <span class="phpdocumentor-element-found-in__line">29</span>
 
     </aside>
 
@@ -288,7 +343,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Reader/Xlsx/Hyperlinks.php"><a href="files/src-phpspreadsheet-reader-xlsx-hyperlinks.html"><abbr title="src/PhpSpreadsheet/Reader/Xlsx/Hyperlinks.php">Hyperlinks.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">32</span>
+    <span class="phpdocumentor-element-found-in__line">39</span>
 
     </aside>
 
@@ -434,6 +489,7 @@
             <li>
                 <ul class="phpdocumentor-list -clean">
                                             <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Reader-Xlsx-Hyperlinks.html#method___construct">__construct()</a></li>
+                                            <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Reader-Xlsx-Hyperlinks.html#method_getRemainingRangeCells">getRemainingRangeCells()</a></li>
                                             <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Reader-Xlsx-Hyperlinks.html#method_readHyperlinks">readHyperlinks()</a></li>
                                             <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Reader-Xlsx-Hyperlinks.html#method_setHyperlinks">setHyperlinks()</a></li>
                                     </ul>

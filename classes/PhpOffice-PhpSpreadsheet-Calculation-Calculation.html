@@ -156,13 +156,13 @@
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/PhpOffice-PhpSpreadsheet-Calculation-Calculation.html#constant_CALCULATION_REGEXP_CELLREF">CALCULATION_REGEXP_CELLREF</a>
     <span>
-        &nbsp;= &#039;((([^\s,!&amp;%^\/\*\+&lt;&gt;=:`-]*)|(\&#039;(?:[^\&#039;]|\&#039;[^!])+?\&#039;)|(\&quot;(?:[^\&quot;]|\&quot;[^!])+?\&quot;))!)?\$?\b([a-z]{1,3})\$?(\d{1,7})(?![\w.])&#039;                            </span>
+        &nbsp;= &#039;((([^\s,!&amp;%^\/\*\+&lt;&gt;=:`-]{0,255})|(\&#039;(?:[^\&#039;]|\&#039;[^!])+?\&#039;)|(\&quot;(?:[^\&quot;]|\&quot;[^!])+?\&quot;))!)?\$?\b([a-z]{1,3})\$?(\d{1,7})(?![\w.])&#039;                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/PhpOffice-PhpSpreadsheet-Calculation-Calculation.html#constant_CALCULATION_REGEXP_CELLREF_RELATIVE">CALCULATION_REGEXP_CELLREF_RELATIVE</a>
     <span>
-        &nbsp;= &#039;((([^\s\(,!&amp;%^\/\*\+&lt;&gt;=:`-]*)|(\&#039;(?:[^\&#039;]|\&#039;[^!])+?\&#039;)|(\&quot;(?:[^\&quot;]|\&quot;[^!])+?\&quot;))!)?(\$?\b[a-z]{1,3})(\$?\d{1,7})(?![\w.])&#039;                            </span>
+        &nbsp;= &#039;((([^\s\(,!&amp;%^\/\*\+&lt;&gt;=:`-]{0,255})|(\&#039;(?:[^\&#039;]|\&#039;[^!])+?\&#039;)|(\&quot;(?:[^\&quot;]|\&quot;[^!])+?\&quot;))!)?(\$?\b[a-z]{1,3})(\$?\d{1,7})(?![\w.(])&#039;                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
@@ -174,7 +174,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/PhpOffice-PhpSpreadsheet-Calculation-Calculation.html#constant_CALCULATION_REGEXP_COLUMN_RANGE">CALCULATION_REGEXP_COLUMN_RANGE</a>
     <span>
-        &nbsp;= &#039;(((([^\s\(,!&amp;%^\/\*\+&lt;&gt;=:`-]*)|(\&#039;(?:[^\&#039;]|\&#039;[^!])+?\&#039;)|(\&quot;.(?:[^\&quot;]|\&quot;[^!])?\&quot;))!)?(\$?[a-z]{1,3})):(?![.*])&#039;                            </span>
+        &nbsp;= &#039;(((([^\s\(,!&amp;%^\/\*\+&lt;&gt;=:`-]{0,255})|(\&#039;(?:[^\&#039;]|\&#039;[^!])+?\&#039;)|(\&quot;.(?:[^\&quot;]|\&quot;[^!])?\&quot;))!)?(\$?[a-z]{1,3})):(?![.*])&#039;                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
@@ -186,7 +186,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/PhpOffice-PhpSpreadsheet-Calculation-Calculation.html#constant_CALCULATION_REGEXP_DEFINEDNAME">CALCULATION_REGEXP_DEFINEDNAME</a>
     <span>
-        &nbsp;= &#039;((([^\s,!&amp;%^\/\*\+&lt;&gt;=-]*)|(\&#039;(?:[^\&#039;]|\&#039;[^!])+?\&#039;)|(\&quot;(?:[^\&quot;]|\&quot;[^!])+?\&quot;))!)?([_\p{L}][_\p{L}\p{N}\.]*)&#039;                            </span>
+        &nbsp;= &#039;((([^\s,!&amp;%^\/\*\+&lt;&gt;=-]{0,255})|(\&#039;(?:[^\&#039;]|\&#039;[^!])+?\&#039;)|(\&quot;(?:[^\&quot;]|\&quot;[^!])+?\&quot;))!)?([_\p{L}][_\p{L}\p{N}\.]*)&#039;                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
@@ -217,7 +217,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/PhpOffice-PhpSpreadsheet-Calculation-Calculation.html#constant_CALCULATION_REGEXP_ROW_RANGE">CALCULATION_REGEXP_ROW_RANGE</a>
     <span>
-        &nbsp;= &#039;(((([^\s\(,!&amp;%^\/\*\+&lt;&gt;=:`-]*)|(\&#039;(?:[^\&#039;]|\&#039;[^!])+?\&#039;)|(\&quot;(?:[^\&quot;]|\&quot;[^!])+?\&quot;))!)?(\$?[1-9][0-9]{0,6})):(?![.*])&#039;                            </span>
+        &nbsp;= &#039;(((([^\s\(,!&amp;%^\/\*\+&lt;&gt;=:`-]{0,255})|(\&#039;(?:[^\&#039;]|\&#039;[^!])+?\&#039;)|(\&quot;(?:[^\&quot;]|\&quot;[^!])+?\&quot;))!)?(\$?[1-9][0-9]{0,6})):(?![.*])&#039;                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
@@ -272,6 +272,12 @@
     <a class="" href="classes/PhpOffice-PhpSpreadsheet-Calculation-CalculationLocale.html#constant_FORMULA_STRING_QUOTE">FORMULA_STRING_QUOTE</a>
     <span>
         &nbsp;= &#039;&quot;&#039;                            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -public">
+    <a class="" href="classes/PhpOffice-PhpSpreadsheet-Calculation-Calculation.html#constant_MAX_FORMULA_LENGTH">MAX_FORMULA_LENGTH</a>
+    <span>
+        &nbsp;= 8192                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
@@ -851,7 +857,7 @@ Retained for backward compatibility.</dd>
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">CALCULATION_REGEXP_CELLREF</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;((([^\s,!&amp;%^\/\*\+&lt;&gt;=:`-]*)|(\&#039;(?:[^\&#039;]|\&#039;[^!])+?\&#039;)|(\&quot;(?:[^\&quot;]|\&quot;[^!])+?\&quot;))!)?\$?\b([a-z]{1,3})\$?(\d{1,7})(?![\w.])&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;((([^\s,!&amp;%^\/\*\+&lt;&gt;=:`-]{0,255})|(\&#039;(?:[^\&#039;]|\&#039;[^!])+?\&#039;)|(\&quot;(?:[^\&quot;]|\&quot;[^!])+?\&quot;))!)?\$?\b([a-z]{1,3})\$?(\d{1,7})(?![\w.])&#039;</span>
 </code>
 
 
@@ -882,7 +888,7 @@ Retained for backward compatibility.</dd>
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">CALCULATION_REGEXP_CELLREF_RELATIVE</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;((([^\s\(,!&amp;%^\/\*\+&lt;&gt;=:`-]*)|(\&#039;(?:[^\&#039;]|\&#039;[^!])+?\&#039;)|(\&quot;(?:[^\&quot;]|\&quot;[^!])+?\&quot;))!)?(\$?\b[a-z]{1,3})(\$?\d{1,7})(?![\w.])&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;((([^\s\(,!&amp;%^\/\*\+&lt;&gt;=:`-]{0,255})|(\&#039;(?:[^\&#039;]|\&#039;[^!])+?\&#039;)|(\&quot;(?:[^\&quot;]|\&quot;[^!])+?\&quot;))!)?(\$?\b[a-z]{1,3})(\$?\d{1,7})(?![\w.(])&#039;</span>
 </code>
 
 
@@ -944,7 +950,7 @@ Retained for backward compatibility.</dd>
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">CALCULATION_REGEXP_COLUMN_RANGE</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;(((([^\s\(,!&amp;%^\/\*\+&lt;&gt;=:`-]*)|(\&#039;(?:[^\&#039;]|\&#039;[^!])+?\&#039;)|(\&quot;.(?:[^\&quot;]|\&quot;[^!])?\&quot;))!)?(\$?[a-z]{1,3})):(?![.*])&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;(((([^\s\(,!&amp;%^\/\*\+&lt;&gt;=:`-]{0,255})|(\&#039;(?:[^\&#039;]|\&#039;[^!])+?\&#039;)|(\&quot;.(?:[^\&quot;]|\&quot;[^!])?\&quot;))!)?(\$?[a-z]{1,3})):(?![.*])&#039;</span>
 </code>
 
 
@@ -1006,7 +1012,7 @@ Retained for backward compatibility.</dd>
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">CALCULATION_REGEXP_DEFINEDNAME</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;((([^\s,!&amp;%^\/\*\+&lt;&gt;=-]*)|(\&#039;(?:[^\&#039;]|\&#039;[^!])+?\&#039;)|(\&quot;(?:[^\&quot;]|\&quot;[^!])+?\&quot;))!)?([_\p{L}][_\p{L}\p{N}\.]*)&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;((([^\s,!&amp;%^\/\*\+&lt;&gt;=-]{0,255})|(\&#039;(?:[^\&#039;]|\&#039;[^!])+?\&#039;)|(\&quot;(?:[^\&quot;]|\&quot;[^!])+?\&quot;))!)?([_\p{L}][_\p{L}\p{N}\.]*)&#039;</span>
 </code>
 
 
@@ -1162,7 +1168,7 @@ Retained for backward compatibility.</dd>
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">CALCULATION_REGEXP_ROW_RANGE</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;(((([^\s\(,!&amp;%^\/\*\+&lt;&gt;=:`-]*)|(\&#039;(?:[^\&#039;]|\&#039;[^!])+?\&#039;)|(\&quot;(?:[^\&quot;]|\&quot;[^!])+?\&quot;))!)?(\$?[1-9][0-9]{0,6})):(?![.*])&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;(((([^\s\(,!&amp;%^\/\*\+&lt;&gt;=:`-]{0,255})|(\&#039;(?:[^\&#039;]|\&#039;[^!])+?\&#039;)|(\&quot;(?:[^\&quot;]|\&quot;[^!])+?\&quot;))!)?(\$?[1-9][0-9]{0,6})):(?![.*])&#039;</span>
 </code>
 
 
@@ -1453,6 +1459,37 @@ Retained for backward compatibility.</dd>
 
 </article>
                     <article class="phpdocumentor-element -constant -public ">
+    <h4 class="phpdocumentor-element__name" id="constant_MAX_FORMULA_LENGTH">
+        MAX_FORMULA_LENGTH
+        <a href="classes/PhpOffice-PhpSpreadsheet-Calculation-Calculation.html#constant_MAX_FORMULA_LENGTH" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">67</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">MAX_FORMULA_LENGTH</span>
+    = <span class="phpdocumentor-signature__default-value">8192</span>
+</code>
+
+
+    
+    
+    
+
+    
+
+</article>
+                    <article class="phpdocumentor-element -constant -public ">
     <h4 class="phpdocumentor-element__name" id="constant_RETURN_ARRAY_AS_ARRAY">
         RETURN_ARRAY_AS_ARRAY
         <a href="classes/PhpOffice-PhpSpreadsheet-Calculation-Calculation.html#constant_RETURN_ARRAY_AS_ARRAY" class="headerlink"><i class="fas fa-link"></i></a>
@@ -1556,7 +1593,7 @@ Retained for backward compatibility.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1175</span>
+    <span class="phpdocumentor-element-found-in__line">1193</span>
 
     </aside>
 
@@ -1603,7 +1640,7 @@ Retained for backward compatibility.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">166</span>
+    <span class="phpdocumentor-element-found-in__line">170</span>
 
     </aside>
 
@@ -1642,7 +1679,7 @@ Retained for backward compatibility.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">144</span>
+    <span class="phpdocumentor-element-found-in__line">148</span>
 
     </aside>
 
@@ -1681,7 +1718,7 @@ Retained for backward compatibility.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">108</span>
+    <span class="phpdocumentor-element-found-in__line">112</span>
 
     </aside>
 
@@ -2033,7 +2070,7 @@ Note that this is read for the locale subdirectory only when requested.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">271</span>
+    <span class="phpdocumentor-element-found-in__line">275</span>
 
     </aside>
 
@@ -2068,7 +2105,7 @@ Note that this is read for the locale subdirectory only when requested.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">208</span>
+    <span class="phpdocumentor-element-found-in__line">212</span>
 
     </aside>
 
@@ -2112,7 +2149,7 @@ Note that this is read for the locale subdirectory only when requested.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">798</span>
+    <span class="phpdocumentor-element-found-in__line">816</span>
 
     </aside>
 
@@ -2239,7 +2276,7 @@ Note that this is read for the locale subdirectory only when requested.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">3046</span>
+    <span class="phpdocumentor-element-found-in__line">3148</span>
 
     </aside>
 
@@ -2283,7 +2320,7 @@ Note that this is read for the locale subdirectory only when requested.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">510</span>
+    <span class="phpdocumentor-element-found-in__line">537</span>
 
     </aside>
 
@@ -2331,7 +2368,7 @@ Retained for backward compatibility.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">525</span>
+    <span class="phpdocumentor-element-found-in__line">552</span>
 
     </aside>
 
@@ -2387,7 +2424,7 @@ Retained for backward compatibility.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">661</span>
+    <span class="phpdocumentor-element-found-in__line">676</span>
 
     </aside>
 
@@ -2452,7 +2489,7 @@ Retained for backward compatibility.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">725</span>
+    <span class="phpdocumentor-element-found-in__line">740</span>
 
     </aside>
 
@@ -2526,7 +2563,7 @@ Retained for backward compatibility.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">823</span>
+    <span class="phpdocumentor-element-found-in__line">841</span>
 
     </aside>
 
@@ -2625,7 +2662,7 @@ larger should shrink.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">378</span>
+    <span class="phpdocumentor-element-found-in__line">382</span>
 
     </aside>
 
@@ -2660,7 +2697,7 @@ larger should shrink.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">424</span>
+    <span class="phpdocumentor-element-found-in__line">428</span>
 
     </aside>
 
@@ -2705,7 +2742,7 @@ larger should shrink.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">386</span>
+    <span class="phpdocumentor-element-found-in__line">390</span>
 
     </aside>
 
@@ -2740,7 +2777,7 @@ larger should shrink.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">460</span>
+    <span class="phpdocumentor-element-found-in__line">464</span>
 
     </aside>
 
@@ -2774,7 +2811,7 @@ larger should shrink.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">370</span>
+    <span class="phpdocumentor-element-found-in__line">374</span>
 
     </aside>
 
@@ -2809,7 +2846,7 @@ larger should shrink.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">455</span>
+    <span class="phpdocumentor-element-found-in__line">459</span>
 
     </aside>
 
@@ -2843,7 +2880,7 @@ larger should shrink.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">362</span>
+    <span class="phpdocumentor-element-found-in__line">366</span>
 
     </aside>
 
@@ -2878,7 +2915,7 @@ larger should shrink.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2717</span>
+    <span class="phpdocumentor-element-found-in__line">2754</span>
 
     </aside>
 
@@ -2958,7 +2995,7 @@ larger should shrink.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2792</span>
+    <span class="phpdocumentor-element-found-in__line">2829</span>
 
     </aside>
 
@@ -3031,7 +3068,7 @@ larger should shrink.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">253</span>
+    <span class="phpdocumentor-element-found-in__line">257</span>
 
     </aside>
 
@@ -3067,7 +3104,7 @@ larger should shrink.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">303</span>
+    <span class="phpdocumentor-element-found-in__line">307</span>
 
     </aside>
 
@@ -3110,7 +3147,7 @@ larger should shrink.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">442</span>
+    <span class="phpdocumentor-element-found-in__line">446</span>
 
     </aside>
 
@@ -3148,7 +3185,7 @@ larger should shrink.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">343</span>
+    <span class="phpdocumentor-element-found-in__line">347</span>
 
     </aside>
 
@@ -3187,7 +3224,7 @@ larger should shrink.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">263</span>
+    <span class="phpdocumentor-element-found-in__line">267</span>
 
     </aside>
 
@@ -3226,7 +3263,7 @@ larger should shrink.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">183</span>
+    <span class="phpdocumentor-element-found-in__line">187</span>
 
     </aside>
 
@@ -3355,7 +3392,7 @@ larger should shrink.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">416</span>
+    <span class="phpdocumentor-element-found-in__line">420</span>
 
     </aside>
 
@@ -3394,7 +3431,7 @@ larger should shrink.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">394</span>
+    <span class="phpdocumentor-element-found-in__line">398</span>
 
     </aside>
 
@@ -3472,7 +3509,7 @@ larger should shrink.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2866</span>
+    <span class="phpdocumentor-element-found-in__line">2903</span>
 
     </aside>
 
@@ -3511,7 +3548,7 @@ larger should shrink.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">222</span>
+    <span class="phpdocumentor-element-found-in__line">226</span>
 
     </aside>
 
@@ -3563,7 +3600,7 @@ or NULL to create a standalone calculation engine</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">335</span>
+    <span class="phpdocumentor-element-found-in__line">339</span>
 
     </aside>
 
@@ -3693,7 +3730,7 @@ or NULL to create a standalone calculation engine</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">872</span>
+    <span class="phpdocumentor-element-found-in__line">890</span>
 
     </aside>
 
@@ -3748,7 +3785,7 @@ or NULL to create a standalone calculation engine</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">3083</span>
+    <span class="phpdocumentor-element-found-in__line">3185</span>
 
     </aside>
 
@@ -3786,7 +3823,7 @@ or NULL to create a standalone calculation engine</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">3041</span>
+    <span class="phpdocumentor-element-found-in__line">3143</span>
 
     </aside>
 
@@ -3867,7 +3904,7 @@ or NULL to create a standalone calculation engine</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">693</span>
+    <span class="phpdocumentor-element-found-in__line">708</span>
 
     </aside>
 
@@ -3922,7 +3959,7 @@ or NULL to create a standalone calculation engine</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2852</span>
+    <span class="phpdocumentor-element-found-in__line">2889</span>
 
     </aside>
 
@@ -3973,7 +4010,7 @@ or NULL to create a standalone calculation engine</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">178</span>
+    <span class="phpdocumentor-element-found-in__line">182</span>
 
     </aside>
 
@@ -4069,7 +4106,7 @@ or NULL to create a standalone calculation engine</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">612</span>
+    <span class="phpdocumentor-element-found-in__line">632</span>
 
     </aside>
 
@@ -4168,7 +4205,7 @@ or NULL to create a standalone calculation engine</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">434</span>
+    <span class="phpdocumentor-element-found-in__line">438</span>
 
     </aside>
 
@@ -4220,7 +4257,7 @@ or NULL to create a standalone calculation engine</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">710</span>
+    <span class="phpdocumentor-element-found-in__line">725</span>
 
     </aside>
 
@@ -4271,7 +4308,7 @@ or NULL to create a standalone calculation engine</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">283</span>
+    <span class="phpdocumentor-element-found-in__line">287</span>
 
     </aside>
 
@@ -4326,7 +4363,7 @@ or NULL to create a standalone calculation engine</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">447</span>
+    <span class="phpdocumentor-element-found-in__line">451</span>
 
     </aside>
 
@@ -4374,7 +4411,7 @@ or NULL to create a standalone calculation engine</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">351</span>
+    <span class="phpdocumentor-element-found-in__line">355</span>
 
     </aside>
 
@@ -4423,7 +4460,7 @@ or NULL to create a standalone calculation engine</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">403</span>
+    <span class="phpdocumentor-element-found-in__line">407</span>
 
     </aside>
 
@@ -4474,7 +4511,7 @@ or NULL to create a standalone calculation engine</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">315</span>
+    <span class="phpdocumentor-element-found-in__line">319</span>
 
     </aside>
 
@@ -4580,7 +4617,7 @@ or NULL to create a standalone calculation engine</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">3034</span>
+    <span class="phpdocumentor-element-found-in__line">3136</span>
 
     </aside>
 
@@ -4807,7 +4844,7 @@ or NULL to create a standalone calculation engine</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">490</span>
+    <span class="phpdocumentor-element-found-in__line">517</span>
 
     </aside>
 
@@ -4852,7 +4889,7 @@ or NULL to create a standalone calculation engine</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">468</span>
+    <span class="phpdocumentor-element-found-in__line">472</span>
 
     </aside>
 
@@ -5039,7 +5076,7 @@ or NULL to create a standalone calculation engine</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Calculation.php"><a href="files/src-phpspreadsheet-calculation-calculation.html"><abbr title="src/PhpSpreadsheet/Calculation/Calculation.php">Calculation.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2694</span>
+    <span class="phpdocumentor-element-found-in__line">2732</span>
 
     </aside>
 
@@ -5389,6 +5426,7 @@ or NULL to create a standalone calculation engine</p>
                                                     <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Calculation-CalculationLocale.html#constant_FORMULA_OPEN_FUNCTION_BRACE">FORMULA_OPEN_FUNCTION_BRACE</a></li>
                                                     <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Calculation-CalculationLocale.html#constant_FORMULA_OPEN_MATRIX_BRACE">FORMULA_OPEN_MATRIX_BRACE</a></li>
                                                     <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Calculation-CalculationLocale.html#constant_FORMULA_STRING_QUOTE">FORMULA_STRING_QUOTE</a></li>
+                                                    <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Calculation-Calculation.html#constant_MAX_FORMULA_LENGTH">MAX_FORMULA_LENGTH</a></li>
                                                     <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Calculation-Calculation.html#constant_RETURN_ARRAY_AS_ARRAY">RETURN_ARRAY_AS_ARRAY</a></li>
                                                     <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Calculation-Calculation.html#constant_RETURN_ARRAY_AS_ERROR">RETURN_ARRAY_AS_ERROR</a></li>
                                                     <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Calculation-Calculation.html#constant_RETURN_ARRAY_AS_VALUE">RETURN_ARRAY_AS_VALUE</a></li>
