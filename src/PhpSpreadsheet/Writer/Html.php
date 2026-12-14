@@ -3,6 +3,7 @@
 namespace PhpOffice\PhpSpreadsheet\Writer;
 
 use Composer\Pcre\Preg;
+use finfo;
 use PhpOffice\PhpSpreadsheet\Calculation\Calculation;
 use PhpOffice\PhpSpreadsheet\Calculation\Exception as CalculationException;
 use PhpOffice\PhpSpreadsheet\Cell\Cell;
@@ -796,9 +797,10 @@ class Html extends BaseWriter
                     $imageData = ($png === null) ? 'data:,' : 'data:image/png;base64,' . base64_encode($png);
                 } elseif ($this->embedImages || str_starts_with($imageData, 'zip://')) {
                     $imageData = 'data:,';
-                    $picture = @file_get_contents($filename);
-                    if ($picture !== false) {
-                        $mimeContentType = (string) @mime_content_type($filename);
+                    $picture = $drawing->getContents();
+                    if ($picture !== null) {
+                        $finfo = new finfo(FILEINFO_MIME_TYPE);
+                        $mimeContentType = $finfo->buffer($picture) ?: 'application/octet-stream';
                         if (str_starts_with($mimeContentType, 'image/')) {
                             // base64 encode the binary data
                             $base64 = base64_encode($picture);
