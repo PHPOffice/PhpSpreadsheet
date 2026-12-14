@@ -757,6 +757,10 @@ These limits are fixed and cannot be configured by the application.
 
 The reader also validates array-formula matrix spans against the remaining worksheet rows and columns, and computes the end column directly. Invalid spans throw a reader exception before constructing the formula range.
 
+### Xlsx and Xls Hyperlink Ranges
+
+A hyperlink in an Xlsx or Xls file may cover a range of cells, and the reader stores it as a separate hyperlink for each cell in the range. The Xlsx and Xls readers do this for at most 2,500 cells per load, counted over all worksheets. A range which does not fit in what is left of this budget is linked on its first cell only; a later, smaller range may still fit. Hyperlinks on single cells are not limited. `readDataOnly=true` skips hyperlinks.
+
 ## A Brief Word about the Advanced Value Binder
 
 When loading data from a file that contains no formatting information,

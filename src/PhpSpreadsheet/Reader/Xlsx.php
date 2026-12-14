@@ -73,6 +73,15 @@ class Xlsx extends BaseReader
 
     private int $maxEncryptionSpinCount = AgileEncryption::MAX_SPIN_COUNT;
 
+    /**
+     * Budget, per load, of cells which are linked by expanding hyperlinks
+     * whose ref covers more than one cell. A range which does not fit
+     * in what is left of it is linked on its first cell only.
+     */
+    protected int $maxHyperlinkRangeCells = 2500;
+
+    private int $usedHyperlinkRangeCells = 0;
+
     public function setEncryptionPassword(string $encryptionPassword): self
     {
         $this->encryptionPassword = $encryptionPassword;
@@ -565,6 +574,7 @@ class Xlsx extends BaseReader
     protected function loadSpreadsheetFromFile(string $filename): Spreadsheet
     {
         File::assertFile($filename, self::INITIAL_FILE);
+        $this->usedHyperlinkRangeCells = 0;
 
         // Initialisations
         $excel = $this->newSpreadsheet();
@@ -1148,7 +1158,7 @@ class Xlsx extends BaseReader
 
                             // Add hyperlinks
                             if (!$this->readDataOnly) {
-                                $hyperlinkReader = new Hyperlinks($docSheet);
+                                $hyperlinkReader = new Hyperlinks($docSheet, $this->maxHyperlinkRangeCells - $this->usedHyperlinkRangeCells);
                                 // Locate hyperlink relations
                                 $relationsFileName = dirname("$dir/$fileWorksheet") . '/_rels/' . basename($fileWorksheet) . '.rels';
                                 if ($zip->locateName($relationsFileName) !== false) {
@@ -1159,6 +1169,7 @@ class Xlsx extends BaseReader
                                 // Loop through hyperlinks
                                 if ($xmlSheetNS && $xmlSheetNS->children($mainNS)->hyperlinks) {
                                     $hyperlinkReader->setHyperlinks($xmlSheetNS->children($mainNS)->hyperlinks);
+                                    $this->usedHyperlinkRangeCells = $this->maxHyperlinkRangeCells - $hyperlinkReader->getRemainingRangeCells();
                                 }
                             }
 
