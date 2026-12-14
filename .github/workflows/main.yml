@@ -35,8 +35,6 @@ jobs:
           php-version: ${{ matrix.php-version }}
           extensions: ctype, dom, fileinfo, gd, iconv, intl, libxml, mbstring, simplexml, xml, xmlreader, xmlwriter, zip, zlib
           coverage: none
-        env:
-          COMPOSER_ALLOW_PLUGINS: dealerdirect/phpcodesniffer-composer-installer
 
       - name: Get composer cache directory
         id: composer-cache
