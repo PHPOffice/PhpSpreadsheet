@@ -7,9 +7,16 @@ if (!defined('K_PATH_FONTS')) {
         . '/vendor/tecnickcom/tc-lib-pdf-font';
     $realpath1 = realpath($path1);
     if ($realpath1 !== false) {
-        $path = __DIR__ . '/..'
-            . '/tclibpdffonts/fonts/';
-        $path = realpath($path);
+        $expectedDirectory = __DIR__ . '/..' . '/tests' . '/tclibpdffonts';
+        if (!file_exists($expectedDirectory)) {
+            $expectedZip = $expectedDirectory . '.zip';
+            $z = new ZipArchive();
+            if ($z->open($expectedZip) === true) {
+                $z->extractTo($expectedDirectory);
+                $z->close();
+            }
+        }
+        $path = realpath("$expectedDirectory/fonts");
         if ($path !== false) {
             define(
                 'K_PATH_FONTS',
