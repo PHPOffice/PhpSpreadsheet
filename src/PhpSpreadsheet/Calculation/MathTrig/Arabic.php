@@ -27,6 +27,7 @@ class Arabic
      */
     private static function calculateArabic(array $roman, int &$sum = 0, int $subtract = 0): int
     {
+        /** @var string */
         $numeral = array_shift($roman);
         if (!isset(self::ROMAN_LOOKUP[$numeral])) {
             throw new Exception('Invalid character detected');
