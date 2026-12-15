@@ -1728,6 +1728,7 @@ class Calculation extends CalculationLocale
         $operand = $operandData['value'];
         if (($operandData['reference'] === null) && (is_array($operand))) {
             $rKeys = array_keys($operand);
+            /** @var int|string */
             $rowKey = array_shift($rKeys);
             if (is_array($operand[$rowKey]) === false) {
                 $operandData['value'] = $operand[$rowKey];

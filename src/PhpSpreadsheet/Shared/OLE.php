@@ -234,7 +234,7 @@ class OLE
             fclose($fh);
             $this->_list = [];
             $this->bbat = $this->sbat = [];
-            unset($this->root);
+            unset($this->root); //* @phpstan-ignore unset.possiblyHookedProperty (we do not use hooks)
 
             throw $exception;
         }
@@ -360,7 +360,7 @@ class OLE
     public function readPpsWks(int $blockId): bool
     {
         $this->_list = [];
-        unset($this->root);
+        unset($this->root); //* @phpstan-ignore unset.possiblyHookedProperty (we do not use hooks)
         $fh = $this->getStream($blockId);
 
         try {
