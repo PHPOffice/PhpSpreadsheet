@@ -9,11 +9,11 @@ a breaking change.
 
 Some earlier branches remain supported and security fixes are applied to them; if the security fix represents a breaking change, it may have to be applied as a minor or patch version.
 
-## TBD - 5.13.0
+## TBD - 5.14.0
 
 ### Added
 
-- Spreadsheet::setUseHighestDataColumn, so that toArray, row cell iterators and column iterators without an explicit end stop at the highest data column and row. [Issue #5102](https://github.com/PHPOffice/PhpSpreadsheet/issues/5102) [PR #5113](https://github.com/PHPOffice/PhpSpreadsheet/pull/5113)
+- Nothing yet.
 
 ### Removed
 
@@ -21,8 +21,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Changed
 
-- Git will now treat all text files as if they have Unix line endings.
-- Rename parameter in BaseReader::setReadDataOnly() from $readCellValuesOnly to $readDataOnly to match IReader interface. [Issue #5175](https://github.com/PHPOffice/PhpSpreadsheet/issues/5175) [PR #5176](https://github.com/PHPOffice/PhpSpreadsheet/pull/5176)
+- Nothing yet.
 
 ### Moved
 
@@ -34,9 +33,27 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Fixed
 
+- `UNICHAR()` of a surrogate code point (55296 to 57343) returns `#N/A`, as in Excel, instead of an empty string. [PR #5202](https://github.com/PHPOffice/PhpSpreadsheet/pull/5202)
+- `PROPER()` starts a new word after any character that is not a letter, as Excel does, so `HELLO.THERE` becomes `Hello.There` and `don't` becomes `Don'T`. [PR #5197](https://github.com/PHPOffice/PhpSpreadsheet/pull/5197)
+
+## 2026-12-13 - 5.13.0
+
+### Added
+
+- Spreadsheet::setUseHighestDataColumn, so that toArray, row cell iterators and column iterators without an explicit end stop at the highest data column and row. [Issue #5102](https://github.com/PHPOffice/PhpSpreadsheet/issues/5102) [PR #5113](https://github.com/PHPOffice/PhpSpreadsheet/pull/5113)
+
+### Changed
+
+- Git will now treat all text files as if they have Unix line endings.
+- Rename parameter in BaseReader::setReadDataOnly() from $readCellValuesOnly to $readDataOnly to match IReader interface. [Issue #5175](https://github.com/PHPOffice/PhpSpreadsheet/issues/5175) [PR #5176](https://github.com/PHPOffice/PhpSpreadsheet/pull/5176)
+- Tcpdf V6 all versions now have security advisories. We will now use Tcpdf V7. Users will need to supply their own font library, and set an environment variable to point to it; no code changes should be needed. [PR #5224](https://github.com/PHPOffice/PhpSpreadsheet/pull/5224)
+
+### Fixed
+
 - `TYPE()` reports text for strings such as `#` and `#hashtag` that do not match an error code. [Issue #5088](https://github.com/PHPOffice/PhpSpreadsheet/issues/5088) [PR #5172](https://github.com/PHPOffice/PhpSpreadsheet/pull/5172)
 - `Coordinate::columnIndexFromString()` throws an exception for a column that contains anything other than letters, such as `0`, instead of a PHP warning and a wrong result. `Worksheet::getColumnDimension()` no longer stores such a column, so a later save does not fail. [Issue #5109](https://github.com/PHPOffice/PhpSpreadsheet/issues/5109) [PR #5124](https://github.com/PHPOffice/PhpSpreadsheet/pull/5124)
 - `INT()` of a number at or beyond 2^63, such as `1E+20`, returns the floored value instead of a wrapped-around integer. [PR #5177](https://github.com/PHPOffice/PhpSpreadsheet/pull/5177)
+- AVERAGEA ignores empty cells and counts text cells as 0, as Excel does, instead of returning #VALUE! for a range with a blank or text cell. [PR #5179](https://github.com/PHPOffice/PhpSpreadsheet/pull/5179)
 - The Xlsx Reader no longer keeps its `ZipArchive` once it has closed the file, so a reader can be serialized after `canRead()`, `listWorksheetNames()` or `listWorksheetInfo()` on PHP 8.6, which made `ZipArchive` unserializable. This broke queued imports that serialize the reader, such as Laravel-Excel's chunked imports.
 - Fraction number formats now limit variable denominators by their placeholder count and round numerators correctly for fixed denominators. [Issue #5138](https://github.com/PHPOffice/PhpSpreadsheet/issues/5138) [PR #5147](https://github.com/PHPOffice/PhpSpreadsheet/pull/5147)
 - Xlsx Writer links rich-data parts for in-cell images even when only an inactive sheet contains them. [Issue #5142](https://github.com/PHPOffice/PhpSpreadsheet/issues/5142) [PR #5146](https://github.com/PHPOffice/PhpSpreadsheet/pull/5146)
@@ -60,7 +77,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - `TREND()` and `GROWTH()` return a column of values instead of a row of one-element arrays, so a spilled forecast no longer throws and `SUM(TREND(...))` adds every value; a single number for new_x is accepted.
 - Xls Writer keeps a tab color that was set in lowercase, such as `c0c0c0`, instead of losing it with a PHP warning. [Issue #5192](https://github.com/PHPOffice/PhpSpreadsheet/issues/5192)
 - The Xlsx writer groups adjacent columns with the same formatting so that saving whole-column styles does not inflate the file. [Issue #5153](https://github.com/PHPOffice/PhpSpreadsheet/issues/5153) [PR #5159](https://github.com/PHPOffice/PhpSpreadsheet/pull/5159)
-- `UNICHAR()` of a surrogate code point (55296 to 57343) returns `#N/A`, as in Excel, instead of an empty string. [PR #5202](https://github.com/PHPOffice/PhpSpreadsheet/pull/5202)
+- `VALUE()` of a percentage such as `"50%"` returns 0.5, as in Excel, instead of `#VALUE!`. [PR #5199](https://github.com/PHPOffice/PhpSpreadsheet/pull/5199)
 
 ## 2026-11-21 - 5.12.0
 

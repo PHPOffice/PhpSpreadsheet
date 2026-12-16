@@ -313,13 +313,7 @@ class Comment implements IComparable, Stringable
      */
     public function hasBackgroundImage(): bool
     {
-        $path = $this->backgroundImage->getPath();
-
-        if (empty($path)) {
-            return false;
-        }
-
-        return $this->backgroundImage->isMetafile() || getimagesize($path) !== false;
+        return $this->backgroundImage->getPath() !== '';
     }
 
     /**

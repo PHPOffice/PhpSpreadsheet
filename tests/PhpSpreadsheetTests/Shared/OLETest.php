@@ -153,7 +153,7 @@ class OLETest extends TestCase
                 break;
             }
         }
-        self::assertNotNull($encryptedPackage);
+        self::assertNotNull($encryptedPackage?->startBlock);
         $ole->bbat[$encryptedPackage->startBlock] = $encryptedPackage->startBlock;
         $output = tmpfile();
         self::assertNotFalse($output);
@@ -179,7 +179,7 @@ class OLETest extends TestCase
                 break;
             }
         }
-        self::assertNotNull($encryptedPackage);
+        self::assertNotNull($encryptedPackage?->startBlock);
         unset($ole->bbat[$encryptedPackage->startBlock]);
         $output = tmpfile();
         self::assertNotFalse($output);
