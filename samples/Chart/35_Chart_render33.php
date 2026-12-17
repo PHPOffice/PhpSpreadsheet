@@ -16,6 +16,7 @@ $inputFileNamesString = $helper->getTemporaryFolder() . '/33_Chart_create_*.xlsx
 if ((isset($argc)) && ($argc > 1)) {
     $inputFileNames = [];
     for ($i = 1; $i < $argc; ++$i) {
+        /** @var string[] $argv */
         $inputFileNames[] = __DIR__ . '/../templates/' . $argv[$i];
     }
 } else {

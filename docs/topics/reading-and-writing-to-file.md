@@ -124,7 +124,11 @@ the Excel file:
 ```php
 class MyReadFilter implements \PhpOffice\PhpSpreadsheet\Reader\IReadFilter {
 
-    public function readCell($columnAddress, $row, $worksheetName = '') {
+    public function readCell(
+        string $columnAddress,
+        int $row,
+        string $worksheetName = ''
+    ): bool {
         // Read title row and rows 20 - 30
         if ($row == 1 || ($row >= 20 && $row <= 30)) {
             return true;
@@ -340,7 +344,11 @@ in the Excel file:
 ```php
 class MyReadFilter implements \PhpOffice\PhpSpreadsheet\Reader\IReadFilter {
 
-    public function readCell($columnAddress, $row, $worksheetName = '') {
+    public function readCell(
+        string $columnAddress,
+        int $row,
+        string $worksheetName = ''
+    ): bool {
         // Read title row and rows 20 - 30
         if ($row == 1 || ($row >= 20 && $row <= 30)) {
             return true;
@@ -399,7 +407,11 @@ in the Excel file:
 ```php
 class MyReadFilter implements \PhpOffice\PhpSpreadsheet\Reader\IReadFilter {
 
-    public function readCell($columnAddress, $row, $worksheetName = '') {
+    public function readCell(
+        string $columnAddress,
+        int $row,
+        string $worksheetName = ''
+    ): bool {
         // Read title row and rows 20 - 30
         if ($row == 1 || ($row >= 20 && $row <= 30)) {
             return true;
@@ -436,34 +448,8 @@ $reader = new \PhpOffice\PhpSpreadsheet\Reader\Slk();
 $spreadsheet = $reader->load("05featuredemo.slk");
 ```
 
-#### Read specific cells only
-
-You can set the option setReadFilter on the reader, to instruct the
-reader to only load the cells which match a given rule. A read filter
-can be any class which implements
-`\PhpOffice\PhpSpreadsheet\Reader\IReadFilter`. By default, all cells are
-read using the `\PhpOffice\PhpSpreadsheet\Reader\DefaultReadFilter`.
-
-The following code will only read row 1 and rows 20 to 30 of any sheet
-in the SYLK file:
-
-```php
-class MyReadFilter implements \PhpOffice\PhpSpreadsheet\Reader\IReadFilter {
-
-    public function readCell($columnAddress, $row, $worksheetName = '') {
-        // Read title row and rows 20 - 30
-        if ($row == 1 || ($row >= 20 && $row <= 30)) {
-            return true;
-        }
-        return false;
-    }
-
-}
-
-$reader = new \PhpOffice\PhpSpreadsheet\Reader\Slk();
-$reader->setReadFilter( new MyReadFilter() );
-$spreadsheet = $reader->load("06largescale.slk");
-```
+The SYLK reader does not apply read filters. Calling `setReadFilter()`
+does not limit the cells loaded from an `.slk` file.
 
 ## Open/Libre Office (.ods)
 
@@ -495,7 +481,11 @@ in the Calc file:
 ```php
 class MyReadFilter implements \PhpOffice\PhpSpreadsheet\Reader\IReadFilter {
 
-    public function readCell($columnAddress, $row, $worksheetName = '') {
+    public function readCell(
+        string $columnAddress,
+        int $row,
+        string $worksheetName = ''
+    ): bool {
         // Read title row and rows 20 - 30
         if ($row == 1 || ($row >= 20 && $row <= 30)) {
             return true;
