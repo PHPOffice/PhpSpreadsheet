@@ -71,14 +71,14 @@ class UnparsedDataTest extends TestCase
         if (!$xmlWorkbook->workbookProtection) {
             self::fail('workbook.xml/workbookProtection not found!');
         } else {
-            self::assertEquals($xmlWorkbook->workbookProtection['workbookPassword'], 'CBEB', 'workbook.xml/workbookProtection[workbookPassword] is wrong!');
-            self::assertEquals($xmlWorkbook->workbookProtection['lockStructure'], 'true', 'workbook.xml/workbookProtection[lockStructure] is wrong!');
+            self::assertEquals('CBEB', $xmlWorkbook->workbookProtection['workbookPassword'], 'workbook.xml/workbookProtection[workbookPassword] is wrong!');
+            self::assertEquals('true', $xmlWorkbook->workbookProtection['lockStructure'], 'workbook.xml/workbookProtection[lockStructure] is wrong!');
 
             self::assertInstanceOf('SimpleXMLElement', $xmlWorkbook->sheets->sheet[0]);
             self::assertInstanceOf('SimpleXMLElement', $xmlWorkbook->sheets->sheet[1]);
-            self::assertEquals($xmlWorkbook->sheets->sheet[0]['state'], '', 'workbook.xml/sheets/sheet[0][state] is wrong!');
+            self::assertEquals('', $xmlWorkbook->sheets->sheet[0]['state'], 'workbook.xml/sheets/sheet[0][state] is wrong!');
             self::assertNotNull($xmlWorkbook->sheets->sheet[1]);
-            self::assertEquals($xmlWorkbook->sheets->sheet[1]['state'], 'hidden', 'workbook.xml/sheets/sheet[1][state] is wrong!');
+            self::assertEquals('hidden', $xmlWorkbook->sheets->sheet[1]['state'], 'workbook.xml/sheets/sheet[1][state] is wrong!');
         }
         unset($xmlWorkbook);
 
@@ -96,10 +96,10 @@ class UnparsedDataTest extends TestCase
         if (!$xmlWorksheet->sheetProtection) {
             self::fail('sheet1.xml/sheetProtection not found!');
         } else {
-            self::assertEquals($xmlWorksheet->sheetProtection['password'], 'CBEB', 'sheet1.xml/sheetProtection[password] is wrong!');
-            self::assertEquals($xmlWorksheet->sheetProtection['sheet'], '1', 'sheet1.xml/sheetProtection[sheet] is wrong!');
-            self::assertEquals($xmlWorksheet->sheetProtection['objects'], '1', 'sheet1.xml/sheetProtection[objects] is wrong!');
-            self::assertEquals($xmlWorksheet->sheetProtection['scenarios'], '1', 'sheet1.xml/sheetProtection[scenarios] is wrong!');
+            self::assertEquals('CBEB', $xmlWorksheet->sheetProtection['password'], 'sheet1.xml/sheetProtection[password] is wrong!');
+            self::assertEquals('1', $xmlWorksheet->sheetProtection['sheet'], 'sheet1.xml/sheetProtection[sheet] is wrong!');
+            self::assertEquals('1', $xmlWorksheet->sheetProtection['objects'], 'sheet1.xml/sheetProtection[objects] is wrong!');
+            self::assertEquals('1', $xmlWorksheet->sheetProtection['scenarios'], 'sheet1.xml/sheetProtection[scenarios] is wrong!');
         }
         unset($xmlWorksheet);
 

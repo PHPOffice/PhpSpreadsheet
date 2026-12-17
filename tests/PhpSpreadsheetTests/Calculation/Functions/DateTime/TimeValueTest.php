@@ -101,7 +101,7 @@ class TimeValueTest extends TestCase
         //    ... of the correct type
         self::assertInstanceOf(DateTimeInterface::class, $result);
         //    ... with the correct value
-        self::assertEquals($result->format('H:i:s'), '07:30:20');
+        self::assertEquals('07:30:20', $result->format('H:i:s'));
     }
 
     #[DataProvider('providerUnhappyTIMEVALUE')]

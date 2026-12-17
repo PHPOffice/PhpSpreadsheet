@@ -99,10 +99,10 @@ class NumberFormatTest extends TestCase
         StringHelper::setCurrencyCode('€');
         $fmt1 = '#,##0.000\ [$]';
         $rslt = NumberFormat::toFormattedString(12345.679, $fmt1);
-        self::assertEquals($rslt, '12,345.679 €');
+        self::assertEquals('12,345.679 €', $rslt);
         $fmt2 = '$ #,##0.000';
         $rslt = NumberFormat::toFormattedString(12345.679, $fmt2);
-        self::assertEquals($rslt, '$ 12,345.679');
+        self::assertEquals('$ 12,345.679', $rslt);
         StringHelper::setCurrencyCode($cur);
     }
 

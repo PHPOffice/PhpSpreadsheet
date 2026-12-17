@@ -119,7 +119,7 @@ class EDateTest extends TestCase
         //    ... of the correct type
         self::assertInstanceOf(DateTimeInterface::class, $result);
         //    ... with the correct value
-        self::assertEquals($result->format('d-M-Y'), '26-Dec-2011');
+        self::assertEquals('26-Dec-2011', $result->format('d-M-Y'));
     }
 
     /** @param mixed[] $expectedResult */

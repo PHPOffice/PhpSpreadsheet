@@ -162,7 +162,7 @@ class DateValueTest extends TestCase
         //    ... of the correct type
         self::assertInstanceOf(DateTimeInterface::class, $result);
         //    ... with the correct value
-        self::assertEquals($result->format('d-M-Y'), '31-Jan-2012');
+        self::assertEquals('31-Jan-2012', $result->format('d-M-Y'));
     }
 
     public function testDATEVALUEWith1904Calendar(): void

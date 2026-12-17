@@ -53,17 +53,17 @@ class HtmlTest extends TestCase
         $richText = $html->toRichTextObject($input);
         $elements = $richText->getRichTextElements();
 
-        self::assertSame(count($elements), 3);
+        self::assertSame(3, count($elements));
 
-        self::assertSame($elements[0]->getText(), 'Hello ');
+        self::assertSame('Hello ', $elements[0]->getText());
         self::assertNotNull($elements[0]->getFont());
         self::assertFalse($elements[0]->getFont()->getStrikethrough());
 
-        self::assertSame($elements[1]->getText(), 'test');
+        self::assertSame('test', $elements[1]->getText());
         self::assertNotNull($elements[1]->getFont());
         self::assertTrue($elements[1]->getFont()->getStrikethrough());
 
-        self::assertSame($elements[2]->getText(), 'world');
+        self::assertSame('world', $elements[2]->getText());
         self::assertNotNull($elements[2]->getFont());
         self::assertFalse($elements[2]->getFont()->getStrikethrough());
     }
