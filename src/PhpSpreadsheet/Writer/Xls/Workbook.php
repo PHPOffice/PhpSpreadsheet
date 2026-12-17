@@ -23,7 +23,7 @@ class Workbook extends BIFFwriter
     /**
      * Formula parser.
      */
-    private Parser $parser;
+    private readonly Parser $parser;
 
     /*
      * The BIFF file size for the workbook. Not currently used.
@@ -49,17 +49,17 @@ class Workbook extends BIFFwriter
     /**
      * The codepage indicates the text encoding used for strings.
      */
-    private int $codepage;
+    private readonly int $codepage;
 
     /**
      * The country code used for localization.
      */
-    private int $countryCode;
+    private readonly int $countryCode;
 
     /**
      * Workbook.
      */
-    private Spreadsheet $spreadsheet;
+    private readonly Spreadsheet $spreadsheet;
 
     /**
      * Fonts writers.

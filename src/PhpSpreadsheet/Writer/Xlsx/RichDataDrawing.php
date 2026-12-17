@@ -9,7 +9,7 @@ use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class RichDataDrawing
 {
-    public function __construct(private ?Xlsx $writer = null)
+    public function __construct(private readonly ?Xlsx $writer = null)
     {
     }
 

@@ -32,9 +32,9 @@ class Content extends WriterPart
      */
     public const INVALID_XML_CHARACTERS = '/[\x00-\x08\x0B\x0C\x0E-\x1F]/';
 
-    private Formula $formulaConvertor;
+    private readonly Formula $formulaConvertor;
 
-    private Drawing $drawingWriter;
+    private readonly Drawing $drawingWriter;
 
     private int $drawingIndex = 0;
 

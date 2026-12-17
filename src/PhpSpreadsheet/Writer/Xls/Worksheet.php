@@ -35,7 +35,7 @@ class Worksheet extends BIFFwriter
     /**
      * Formula parser.
      */
-    private Parser $parser;
+    private readonly Parser $parser;
 
     /**
      * Array containing format information for columns.
@@ -96,22 +96,22 @@ class Worksheet extends BIFFwriter
     /**
      * Index of first used row (at least 0).
      */
-    private int $firstRowIndex;
+    private readonly int $firstRowIndex;
 
     /**
      * Index of last used row. (no used rows means -1).
      */
-    private int $lastRowIndex;
+    private readonly int $lastRowIndex;
 
     /**
      * Index of first used column (at least 0).
      */
-    private int $firstColumnIndex;
+    private readonly int $firstColumnIndex;
 
     /**
      * Index of last used column (no used columns means -1).
      */
-    private int $lastColumnIndex;
+    private readonly int $lastColumnIndex;
 
     /**
      * Sheet object.
@@ -130,11 +130,11 @@ class Worksheet extends BIFFwriter
      */
     public array $fontHashIndex;
 
-    private bool $preCalculateFormulas;
+    private readonly bool $preCalculateFormulas;
 
     private int $printHeaders;
 
-    private ?Workbook $writerWorkbook;
+    private readonly ?Workbook $writerWorkbook;
 
     /**
      * Constructor.

@@ -18,17 +18,17 @@ use stdClass;
 
 class ConditionalStyles
 {
-    private Worksheet $worksheet;
+    private readonly Worksheet $worksheet;
 
-    private SimpleXMLElement $worksheetXml;
+    private readonly SimpleXMLElement $worksheetXml;
 
     /** @var string[] */
     private array $ns;
 
     /** @var Style[] */
-    private array $dxfs;
+    private readonly array $dxfs;
 
-    private StyleReader $styleReader;
+    private readonly StyleReader $styleReader;
 
     /** @param Style[] $dxfs */
     public function __construct(Worksheet $workSheet, SimpleXMLElement $worksheetXml, array $dxfs, StyleReader $styleReader)

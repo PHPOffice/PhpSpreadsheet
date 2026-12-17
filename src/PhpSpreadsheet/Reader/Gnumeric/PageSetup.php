@@ -10,7 +10,7 @@ use SimpleXMLElement;
 
 class PageSetup
 {
-    private Spreadsheet $spreadsheet;
+    private readonly Spreadsheet $spreadsheet;
 
     public function __construct(Spreadsheet $spreadsheet)
     {

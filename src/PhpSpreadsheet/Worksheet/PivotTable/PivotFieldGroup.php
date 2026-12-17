@@ -31,7 +31,7 @@ class PivotFieldGroup
     const GROUP_BY_QUARTERS = 'quarters';
     const GROUP_BY_YEARS = 'years';
 
-    private string $type;
+    private readonly string $type;
 
     /**
      * Numeric grouping: the width of each bucket.
