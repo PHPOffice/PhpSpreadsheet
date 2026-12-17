@@ -49,9 +49,7 @@ abstract class DefinedName
         bool $localOnly = false,
         ?Worksheet $scope = null
     ) {
-        if ($worksheet === null) {
-            $worksheet = $scope;
-        }
+        $worksheet ??= $scope;
 
         // Set local members
         $this->name = $name;

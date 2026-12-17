@@ -37,10 +37,8 @@ class Helpers
 
     public static function extractInt(mixed $value, int $minValue, int $gnumericNull = 0, bool $ooBoolOk = false): int
     {
-        if ($value === null) {
-            // usually 0, but sometimes 1 for Gnumeric
-            $value = (Functions::getCompatibilityMode() === Functions::COMPATIBILITY_GNUMERIC) ? $gnumericNull : 0;
-        }
+        // usually 0, but sometimes 1 for Gnumeric
+        $value ??= (Functions::getCompatibilityMode() === Functions::COMPATIBILITY_GNUMERIC) ? $gnumericNull : 0;
         if (is_bool($value) && ($ooBoolOk || Functions::getCompatibilityMode() !== Functions::COMPATIBILITY_OPENOFFICE)) {
             $value = (int) $value;
         }
@@ -57,9 +55,7 @@ class Helpers
 
     public static function extractFloat(mixed $value): float
     {
-        if ($value === null) {
-            $value = 0.0;
-        }
+        $value ??= 0.0;
         if (is_bool($value)) {
             $value = (float) $value;
         }

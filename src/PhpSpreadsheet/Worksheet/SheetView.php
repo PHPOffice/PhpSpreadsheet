@@ -185,9 +185,7 @@ class SheetView
     public function setView(?string $sheetViewType): static
     {
         // MS Excel 2007 allows setting the view to 'normal', 'pageLayout' or 'pageBreakPreview' via the user interface
-        if ($sheetViewType === null) {
-            $sheetViewType = self::SHEETVIEW_NORMAL;
-        }
+        $sheetViewType ??= self::SHEETVIEW_NORMAL;
         if (in_array($sheetViewType, self::SHEET_VIEW_TYPES)) {
             $this->sheetviewType = $sheetViewType;
         } else {

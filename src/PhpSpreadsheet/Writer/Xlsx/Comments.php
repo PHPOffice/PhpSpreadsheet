@@ -43,9 +43,7 @@ class Comments extends WriterPart
         $authors = [];
         $authorId = 0;
         foreach ($comments as $comment) {
-            if (!isset($authors[$comment->getAuthor()])) {
-                $authors[$comment->getAuthor()] = $authorId++;
-            }
+            $authors[$comment->getAuthor()] ??= $authorId++;
         }
 
         // comments

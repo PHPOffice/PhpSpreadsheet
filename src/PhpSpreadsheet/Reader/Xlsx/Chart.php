@@ -760,9 +760,7 @@ class Chart
                                     $this->readLineStyle($seriesDetails, $lineStyle);
                                 }
                                 if (isset($children->effectLst)) {
-                                    if ($lineStyle === null) {
-                                        $lineStyle = new GridLines();
-                                    }
+                                    $lineStyle ??= new GridLines();
                                     $this->readEffects($seriesDetails, $lineStyle);
                                 }
                                 if (isset($children->solidFill)) {

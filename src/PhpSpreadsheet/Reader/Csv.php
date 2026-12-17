@@ -208,9 +208,7 @@ class Csv extends BaseReader
         $this->delimiter = $inferenceEngine->infer();
 
         // If no delimiter could be detected, fall back to the default
-        if ($this->delimiter === null) {
-            $this->delimiter = $inferenceEngine->getDefaultDelimiter();
-        }
+        $this->delimiter ??= $inferenceEngine->getDefaultDelimiter();
 
         $this->skipBOM();
     }
