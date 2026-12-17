@@ -415,7 +415,7 @@ class Color extends Supervisor
 
         return md5(
             $this->argb
-            . (string) $this->theme
+            . $this->theme
             . __CLASS__
         );
     }
