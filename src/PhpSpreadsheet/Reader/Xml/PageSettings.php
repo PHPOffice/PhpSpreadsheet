@@ -25,7 +25,7 @@ class PageSettings
      *    footerMargin: float,
      * } &stdClass)
      */
-    private stdClass $printSettings;
+    private readonly stdClass $printSettings;
 
     public function __construct(SimpleXMLElement $xmlX)
     {

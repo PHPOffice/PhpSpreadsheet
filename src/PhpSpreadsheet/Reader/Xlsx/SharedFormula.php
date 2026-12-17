@@ -4,9 +4,9 @@ namespace PhpOffice\PhpSpreadsheet\Reader\Xlsx;
 
 class SharedFormula
 {
-    private string $master;
+    private readonly string $master;
 
-    private string $formula;
+    private readonly string $formula;
 
     public function __construct(string $master, string $formula)
     {

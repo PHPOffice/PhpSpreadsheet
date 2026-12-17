@@ -28,16 +28,16 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
  */
 class PivotTableBuilder
 {
-    private Worksheet $sourceWorksheet;
+    private readonly Worksheet $sourceWorksheet;
 
-    private string $sourceRange;
+    private readonly string $sourceRange;
 
     /**
      * Field names in source-column order, taken from the header row.
      *
      * @var string[]
      */
-    private array $fieldNames;
+    private readonly array $fieldNames;
 
     /**
      * Requested placements, in the order they were added.
