@@ -57,7 +57,7 @@ class CodePageTest extends TestCase
         try {
             CodePage::numberToName($invalidCodePage);
         } catch (Exception $e) {
-            self::assertEquals($e->getMessage(), 'Unknown codepage: 12345');
+            self::assertEquals('Unknown codepage: 12345', $e->getMessage());
 
             return;
         }
@@ -71,7 +71,7 @@ class CodePageTest extends TestCase
         try {
             CodePage::numberToName($unsupportedCodePage);
         } catch (Exception $e) {
-            self::assertEquals($e->getMessage(), 'Code page 720 not supported.');
+            self::assertEquals('Code page 720 not supported.', $e->getMessage());
 
             return;
         }

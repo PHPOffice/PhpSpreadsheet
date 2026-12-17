@@ -114,7 +114,7 @@ class CoordinateTest extends TestCase
             Coordinate::coordinateFromString($cellAddress);
         } catch (\Exception $e) {
             self::assertInstanceOf(Exception::class, $e);
-            self::assertEquals($e->getMessage(), 'Cell coordinate string can not be a range of cells');
+            self::assertEquals('Cell coordinate string can not be a range of cells', $e->getMessage());
 
             return;
         }
@@ -129,7 +129,7 @@ class CoordinateTest extends TestCase
             Coordinate::coordinateFromString($cellAddress);
         } catch (\Exception $e) {
             self::assertInstanceOf(Exception::class, $e);
-            self::assertEquals($e->getMessage(), 'Cell coordinate can not be zero-length string');
+            self::assertEquals('Cell coordinate can not be zero-length string', $e->getMessage());
 
             return;
         }
@@ -171,7 +171,7 @@ class CoordinateTest extends TestCase
             Coordinate::absoluteCoordinate($cellAddress);
         } catch (\Exception $e) {
             self::assertInstanceOf(Exception::class, $e);
-            self::assertEquals($e->getMessage(), 'Cell coordinate string can not be a range of cells');
+            self::assertEquals('Cell coordinate string can not be a range of cells', $e->getMessage());
 
             return;
         }
@@ -198,7 +198,7 @@ class CoordinateTest extends TestCase
             Coordinate::absoluteReference($cellAddress);
         } catch (\Exception $e) {
             self::assertInstanceOf(Exception::class, $e);
-            self::assertEquals($e->getMessage(), 'Cell coordinate string can not be a range of cells');
+            self::assertEquals('Cell coordinate string can not be a range of cells', $e->getMessage());
 
             return;
         }
