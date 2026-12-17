@@ -955,8 +955,8 @@ class ReferenceHelper
             PREG_OFFSET_CAPTURE
         );
 
-        $columnLengths = array_map('strlen', array_column($splitRanges[6], 0));
-        $rowLengths = array_map('strlen', array_column($splitRanges[7], 0));
+        $columnLengths = array_map(strlen(...), array_column($splitRanges[6], 0));
+        $rowLengths = array_map(strlen(...), array_column($splitRanges[7], 0));
         $columnOffsets = array_column($splitRanges[6], 1);
         $rowOffsets = array_column($splitRanges[7], 1);
 
@@ -996,9 +996,9 @@ class ReferenceHelper
             PREG_OFFSET_CAPTURE
         );
 
-        $fromColumnLengths = array_map('strlen', array_column($splitRanges[1], 0));
+        $fromColumnLengths = array_map(strlen(...), array_column($splitRanges[1], 0));
         $fromColumnOffsets = array_column($splitRanges[1], 1);
-        $toColumnLengths = array_map('strlen', array_column($splitRanges[2], 0));
+        $toColumnLengths = array_map(strlen(...), array_column($splitRanges[2], 0));
         $toColumnOffsets = array_column($splitRanges[2], 1);
 
         $fromColumns = $splitRanges[1];
@@ -1035,9 +1035,9 @@ class ReferenceHelper
             PREG_OFFSET_CAPTURE
         );
 
-        $fromRowLengths = array_map('strlen', array_column($splitRanges[1], 0));
+        $fromRowLengths = array_map(strlen(...), array_column($splitRanges[1], 0));
         $fromRowOffsets = array_column($splitRanges[1], 1);
-        $toRowLengths = array_map('strlen', array_column($splitRanges[2], 0));
+        $toRowLengths = array_map(strlen(...), array_column($splitRanges[2], 0));
         $toRowOffsets = array_column($splitRanges[2], 1);
 
         $fromRows = $splitRanges[1];
