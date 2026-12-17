@@ -366,7 +366,7 @@ class Functions
             $worksheet2 = $defined->getWorkSheet();
             if (!$defined->isFormula() && $worksheet2 !== null) {
                 $coordinate = "'" . $worksheet2->getTitle() . "'!"
-                    . (string) preg_replace('/^=/', '', str_replace('$', '', $defined->getValue()));
+                    . preg_replace('/^=/', '', str_replace('$', '', $defined->getValue()));
             }
         }
 
