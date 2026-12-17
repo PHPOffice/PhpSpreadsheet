@@ -1,4 +1,5 @@
 /tests/codeCoverage
+/tests/tclibpdffonts
 /analysis
 /vendor/
 /phpunit.xml
@@ -13,3 +14,4 @@
 
 ## mkdocs output
 /site
+/.phpbench/

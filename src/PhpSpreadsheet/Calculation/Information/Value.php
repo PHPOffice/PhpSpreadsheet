@@ -316,7 +316,7 @@ class Value
             return 64;
         } elseif (is_string($value)) {
             //    Errors
-            if (($value !== '') && ($value[0] == '#')) {
+            if (ErrorValue::isError($value)) {
                 return 16;
             }
 
