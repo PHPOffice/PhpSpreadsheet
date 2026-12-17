@@ -209,9 +209,7 @@ class AutoFilter implements Stringable
     {
         $this->testColumnInRange($column);
 
-        if (!isset($this->columns[$column])) {
-            $this->columns[$column] = new AutoFilter\Column($column, $this);
-        }
+        $this->columns[$column] ??= new AutoFilter\Column($column, $this);
 
         return $this->columns[$column];
     }

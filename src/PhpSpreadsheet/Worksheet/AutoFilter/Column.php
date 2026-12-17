@@ -283,9 +283,7 @@ class Column
      */
     public function getRule(int $index): Column\Rule
     {
-        if (!isset($this->ruleset[$index])) {
-            $this->ruleset[$index] = new Column\Rule($this);
-        }
+        $this->ruleset[$index] ??= new Column\Rule($this);
 
         return $this->ruleset[$index];
     }

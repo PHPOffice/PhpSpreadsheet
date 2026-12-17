@@ -16,9 +16,7 @@ class FloatsRetainedTest extends TestCase
     #[DataProvider('providerIntyFloatsRetainedByWriter')]
     public function testIntyFloatsRetainedByWriter(float|int $value, mixed $expected = null): void
     {
-        if ($expected === null) {
-            $expected = $value;
-        }
+        $expected ??= $value;
         $outputFilename = File::temporaryFilename();
         $spreadsheet = new Spreadsheet();
         $spreadsheet->getActiveSheet()

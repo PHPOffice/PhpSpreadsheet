@@ -1693,9 +1693,7 @@ class Spreadsheet implements JsonSerializable
      */
     public function setVisibility(?string $visibility): void
     {
-        if ($visibility === null) {
-            $visibility = self::VISIBILITY_VISIBLE;
-        }
+        $visibility ??= self::VISIBILITY_VISIBLE;
 
         if (in_array($visibility, self::WORKBOOK_VIEW_VISIBILITY_VALUES)) {
             $this->visibility = $visibility;

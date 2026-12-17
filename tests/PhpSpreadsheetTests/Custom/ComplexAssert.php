@@ -40,9 +40,7 @@ class ComplexAssert extends TestCase
             return true;
         }
 
-        if ($delta === null) {
-            $delta = $this->complexPrecision;
-        }
+        $delta ??= $this->complexPrecision;
         $expectedComplex = new Complex($expected);
         $actualComplex = new Complex($actual);
 
