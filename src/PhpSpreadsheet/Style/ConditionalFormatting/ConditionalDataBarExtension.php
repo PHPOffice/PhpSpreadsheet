@@ -67,9 +67,7 @@ class ConditionalDataBarExtension
             }
         }
         foreach (array_filter($this->axisColor) as $attrKey => $axisColorAttr) {
-            if (!isset($ret['axisColor'])) {
-                $ret['axisColor'] = [];
-            }
+            $ret['axisColor'] ??= [];
             $ret['axisColor'][$attrKey] = $axisColorAttr;
         }
 

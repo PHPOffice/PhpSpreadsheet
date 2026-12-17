@@ -394,9 +394,7 @@ class Worksheet extends BIFFwriter
                         $calculatedValue = $this->preCalculateFormulas ? $cell->getCalculatedValue() : null;
                         $calculatedValueString = $this->preCalculateFormulas ? $cell->getCalculatedValueString() : '';
                         if (self::WRITE_FORMULA_EXCEPTION == $this->writeFormula($row, $column, $cell->getValueString(), $xfIndex, $calculatedValue)) {
-                            if ($calculatedValue === null) {
-                                $calculatedValue = $cell->getCalculatedValue();
-                            }
+                            $calculatedValue ??= $cell->getCalculatedValue();
                             $calctype = gettype($calculatedValue);
                             match ($calctype) {
                                 'integer', 'double' => $this->writeNumber($row, $column, is_numeric($calculatedValue) ? ((float) $calculatedValue) : 0.0, $xfIndex),
@@ -698,9 +696,7 @@ class Worksheet extends BIFFwriter
         $str = StringHelper::UTF8toBIFF8UnicodeShort($str, $arrcRun);
 
         // check if string is already present
-        if (!isset($this->stringTable[$str])) {
-            $this->stringTable[$str] = $this->stringUnique++;
-        }
+        $this->stringTable[$str] ??= $this->stringUnique++;
         ++$this->stringTotal;
 
         $header = pack('vv', $record, $length);
@@ -726,9 +722,7 @@ class Worksheet extends BIFFwriter
         $str = StringHelper::UTF8toBIFF8UnicodeLong($str);
 
         // check if string is already present
-        if (!isset($this->stringTable[$str])) {
-            $this->stringTable[$str] = $this->stringUnique++;
-        }
+        $this->stringTable[$str] ??= $this->stringUnique++;
         ++$this->stringTotal;
 
         $header = pack('vv', $record, $length);

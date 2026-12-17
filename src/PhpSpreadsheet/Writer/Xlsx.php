@@ -567,9 +567,7 @@ class Xlsx extends BaseWriter
             if (isset($unparsedSheet['vmlDrawings'])) {
                 foreach ($unparsedSheet['vmlDrawings'] as $vmlDrawing) {
                     /** @var string[] $vmlDrawing */
-                    if (!isset($zipContent[$vmlDrawing['filePath']])) {
-                        $zipContent[$vmlDrawing['filePath']] = $vmlDrawing['content'];
-                    }
+                    $zipContent[$vmlDrawing['filePath']] ??= $vmlDrawing['content'];
                 }
             }
 

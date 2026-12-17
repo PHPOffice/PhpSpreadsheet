@@ -89,9 +89,7 @@ class Sample
             $category = str_replace('_', ' ', $info['dirname'] ?? '');
             $name = str_replace('_', ' ', (string) preg_replace('/(|\.php)/', '', $info['filename']));
             if (!in_array($category, ['.', 'bootstrap', 'templates']) && $name !== 'Header') {
-                if (!isset($files[$category])) {
-                    $files[$category] = [];
-                }
+                $files[$category] ??= [];
                 $files[$category][$name] = $file;
             }
         }
