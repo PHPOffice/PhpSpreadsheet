@@ -82,7 +82,7 @@ class CommentTest extends TestCase
         $test = new RichText();
         $test->addText(new TextElement('This is a test comment'));
         $comment->setText($test);
-        self::assertEquals('This is a test comment', (string) $comment);
+        self::assertSame('This is a test comment', (string) $comment);
     }
 
     public function testRemoveComment(): void
