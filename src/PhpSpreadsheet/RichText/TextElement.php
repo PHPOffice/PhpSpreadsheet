@@ -7,19 +7,16 @@ use PhpOffice\PhpSpreadsheet\Style\Font;
 class TextElement implements ITextElement
 {
     /**
-     * Text.
-     */
-    private string $text;
-
-    /**
      * Create a new TextElement instance.
      *
      * @param string $text Text
      */
-    public function __construct(string $text = '')
-    {
-        // Initialise variables
-        $this->text = $text;
+    public function __construct(
+        /**
+         * Text.
+         */
+        private string $text = '',
+    ) {
     }
 
     /**

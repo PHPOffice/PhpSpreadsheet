@@ -14,14 +14,10 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet as ActualWorksheet;
 
 class DefinedNames
 {
-    private XMLWriter $objWriter;
-
-    private Spreadsheet $spreadsheet;
-
-    public function __construct(XMLWriter $objWriter, Spreadsheet $spreadsheet)
-    {
-        $this->objWriter = $objWriter;
-        $this->spreadsheet = $spreadsheet;
+    public function __construct(
+        private XMLWriter $objWriter,
+        private Spreadsheet $spreadsheet,
+    ) {
     }
 
     public function write(): void

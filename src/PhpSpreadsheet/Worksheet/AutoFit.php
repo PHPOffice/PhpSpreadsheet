@@ -8,11 +8,9 @@ use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 
 class AutoFit
 {
-    protected Worksheet $worksheet;
-
-    public function __construct(Worksheet $worksheet)
-    {
-        $this->worksheet = $worksheet;
+    public function __construct(
+        protected Worksheet $worksheet,
+    ) {
     }
 
     /** @return mixed[] */
