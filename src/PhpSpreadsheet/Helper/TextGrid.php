@@ -153,7 +153,7 @@ class TextGrid
         }
         foreach ($this->columns as $column => $reference) {
             $this->gridDisplay .= '+-';
-            $this->gridDisplay .= str_pad((string) '', $columnWidths[$column] + 1, '-');
+            $this->gridDisplay .= str_pad('', $columnWidths[$column] + 1, '-');
         }
         $this->gridDisplay .= '+' . PHP_EOL;
     }

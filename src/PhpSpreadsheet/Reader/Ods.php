@@ -246,7 +246,7 @@ class Ods extends BaseReader
                                     $currCol,
                                     $mergeSize
                                 );
-                                $currCol += (int) $mergeSize;
+                                $currCol += $mergeSize;
                             }
                             if ($doread) {
                                 $xml->read();

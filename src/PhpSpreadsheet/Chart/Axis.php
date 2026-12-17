@@ -215,7 +215,7 @@ class Axis extends Properties
      */
     public function setAxisOrientation(string $orientation): void
     {
-        $this->axisOptions['orientation'] = (string) $orientation;
+        $this->axisOptions['orientation'] = $orientation;
     }
 
     public function getAxisType(): string
