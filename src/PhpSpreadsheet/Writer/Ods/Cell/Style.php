@@ -26,16 +26,11 @@ class Style
     public const TABLE_STYLE_PREFIX = 'ta';
     public const INDENT_TO_INCHES = 0.1043; // undocumented, used trial and error
 
-    private XMLWriter $writer;
-
-    /** @var array<string, callable> */
-    private array $additionalNumberFormats;
-
     /** @param array<string, callable> $additionalNumberFormats */
-    public function __construct(XMLWriter $writer, array $additionalNumberFormats = [])
-    {
-        $this->writer = $writer;
-        $this->additionalNumberFormats = $additionalNumberFormats;
+    public function __construct(
+        private XMLWriter $writer,
+        private array $additionalNumberFormats = [],
+    ) {
     }
 
     public function getWriter(): XMLWriter
