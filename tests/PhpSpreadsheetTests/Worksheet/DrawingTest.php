@@ -45,7 +45,7 @@ class DrawingTest extends TestCase
             $clonedWorksheet = clone $aSheet;
             $clonedDrawingCount = count($clonedWorksheet->getDrawingCollection());
 
-            self::assertEquals($originDrawingCount, $clonedDrawingCount);
+            self::assertSame($originDrawingCount, $clonedDrawingCount);
             self::assertNotSame($aSheet, $clonedWorksheet);
             self::assertNotSame($aSheet->getDrawingCollection(), $clonedWorksheet->getDrawingCollection());
             $spreadsheet->disconnectWorksheets();

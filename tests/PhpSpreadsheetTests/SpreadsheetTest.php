@@ -251,7 +251,7 @@ class SpreadsheetTest extends TestCase
         $sheet2->getCell('A1')->getStyle()->getFont()->setBold(true);
         $sheet2->getCell('B2')->getStyle()->getFont()->setSuperscript(true);
         $countXfs = count($spreadsheet2->getCellXfCollection());
-        self::assertEquals(3, $countXfs);
+        self::assertSame(3, $countXfs);
 
         $sheet3 = $spreadsheet2->addExternalSheet($sheet1);
         self::assertCount(5, $spreadsheet2->getCellXfCollection());
@@ -280,7 +280,7 @@ class SpreadsheetTest extends TestCase
         $sheet2->getCell('A1')->getStyle()->getFont()->setBold(true);
         $sheet2->getCell('B2')->getStyle()->getFont()->setSuperscript(true);
         $countXfs = count($spreadsheet2->getCellXfCollection());
-        self::assertEquals(3, $countXfs);
+        self::assertSame(3, $countXfs);
 
         $sheet3 = $spreadsheet2->addExternalSheet($sheet1);
         self::assertCount(5, $spreadsheet2->getCellXfCollection());

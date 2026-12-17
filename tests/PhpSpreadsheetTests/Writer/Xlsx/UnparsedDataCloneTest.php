@@ -52,7 +52,7 @@ class UnparsedDataCloneTest extends TestCase
             $zip->close();
         }
         unlink($resultFilename);
-        self::assertEquals('', $dupname);
+        self::assertSame('', $dupname);
     }
 
     /**

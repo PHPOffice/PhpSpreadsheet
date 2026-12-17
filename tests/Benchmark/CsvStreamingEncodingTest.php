@@ -85,7 +85,7 @@ class CsvStreamingEncodingTest extends TestCase
         self::assertEquals("\u{00C5}", $sheet->getCell('A1')->getValue());
         $val = $sheet->getCell('B1')->getValue();
         self::assertIsScalar($val);
-        self::assertEquals(1, (int) $val);
+        self::assertSame(1, (int) $val);
         $spreadsheet->disconnectWorksheets();
     }
 
