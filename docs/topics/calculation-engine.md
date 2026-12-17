@@ -1151,7 +1151,7 @@ $saveFormat = \PhpOffice\PhpSpreadsheet\Calculation\Functions::getReturnDateType
 );
 
 $retVal = call_user_func_array(
-    ['\PhpOffice\PhpSpreadsheet\Calculation\Functions', 'DATE'],
+    ['\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\Date', 'fromYMD'],
     [2008, 12, 31]
 );
 // $retVal = 39813.0
@@ -1161,7 +1161,7 @@ $retVal = call_user_func_array(
 );
 
 $retVal = call_user_func_array(
-    ['\PhpOffice\PhpSpreadsheet\Calculation\Functions', 'DATE'],
+    ['\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\Date', 'fromYMD'],
     [2008, 12, 31]
 );
 // $retVal = 1230681600
@@ -1259,41 +1259,41 @@ $retVal = $worksheet->getCell('D6')->getCalculatedValue();
 ```
 
 ```php
-$date1 = 1193317015; // PHP timestamp for 25-Oct-2007
-$date2 = 1449579415; // PHP timestamp for 8-Dec-2015
+$date1 = '25-Oct-2007';
+$date2 = '8-Dec-2015';
 
 $retVal = call_user_func_array(
-    ['\PhpOffice\PhpSpreadsheet\Calculation\Functions', 'DATEDIF'],
+    ['\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\Difference', 'interval'],
     [$date1, $date2, 'd']
 );
 // $retVal = 2966
 
 $retVal = call_user_func_array(
-    ['\PhpOffice\PhpSpreadsheet\Calculation\Functions', 'DATEDIF'],
+    ['\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\Difference', 'interval'],
     [$date1, $date2, 'm']
 );
 // $retVal = 97
 
 $retVal = call_user_func_array(
-    ['\PhpOffice\PhpSpreadsheet\Calculation\Functions', 'DATEDIF'],
+    ['\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\Difference', 'interval'],
     [$date1, $date2, 'y']
 );
 // $retVal = 8
 
 $retVal = call_user_func_array(
-    ['\PhpOffice\PhpSpreadsheet\Calculation\Functions', 'DATEDIF'],
+    ['\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\Difference', 'interval'],
     [$date1, $date2, 'ym']
 );
 // $retVal = 1
 
 $retVal = call_user_func_array(
-    ['\PhpOffice\PhpSpreadsheet\Calculation\Functions', 'DATEDIF'],
+    ['\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\Difference', 'interval'],
     [$date1, $date2, 'yd']
 );
 // $retVal = 44
 
 $retVal = call_user_func_array(
-    ['\PhpOffice\PhpSpreadsheet\Calculation\Functions', 'DATEDIF'],
+    ['\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\Difference', 'interval'],
     [$date1, $date2, 'md']
 );
 // $retVal = 13
@@ -1363,7 +1363,7 @@ $saveFormat = \PhpOffice\PhpSpreadsheet\Calculation\Functions::getReturnDateType
 );
 
 $retVal = call_user_func_array(
-    ['\PhpOffice\PhpSpreadsheet\Calculation\Functions', 'DATEVALUE'],
+    ['\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\DateValue', 'fromString'],
     ['31-Dec-2008']
 );
 // $retVal = 39813.0
@@ -1373,7 +1373,7 @@ $retVal = call_user_func_array(
 );
 
 $retVal = call_user_func_array(
-    ['\PhpOffice\PhpSpreadsheet\Calculation\Functions', 'DATEVALUE'],
+    ['\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\DateValue', 'fromString'],
     ['31-Dec-2008']
 );
 // $retVal = 1230681600
@@ -1438,7 +1438,7 @@ $retVal = $worksheet->getCell('B3')->getCalculatedValue();
 
 ```php
 $retVal = call_user_func_array(
-    ['\PhpOffice\PhpSpreadsheet\Calculation\Functions', 'DAYOFMONTH'],
+    ['\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\DateParts', 'day'],
     ['25-Dec-2008']
 );
 // $retVal = 25
@@ -1447,7 +1447,7 @@ $retVal = call_user_func_array(
 ##### Notes
 
 Note that the PhpSpreadsheet function is
-`\PhpOffice\PhpSpreadsheet\Calculation\Functions::DAYOFMONTH()` when the
+`\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\DateParts::day()` when the
 method is called statically.
 
 #### DAYS360
@@ -1520,17 +1520,17 @@ $retVal = $worksheet->getCell('E4')->getCalculatedValue();
 ```
 
 ```php
-$date1 = 37655.0; // Excel timestamp for 25-Oct-2007
-$date2 = 39233.0; // Excel timestamp for 8-Dec-2015
+$date1 = 37655.0; // Excel timestamp for 3-Feb-2003
+$date2 = 39233.0; // Excel timestamp for 31-May-2007
 
 $retVal = call_user_func_array(
-    ['\PhpOffice\PhpSpreadsheet\Calculation\Functions', 'DAYS360'],
+    ['\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\Days360', 'between'],
     [$date1, $date2]
 );
 // $retVal = 1558
 
 $retVal = call_user_func_array(
-    ['\PhpOffice\PhpSpreadsheet\Calculation\Functions', 'DAYS360'],
+    ['\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\Days360', 'between'],
     [$date1, $date2, TRUE]
 );
 // $retVal = 1557
@@ -1604,7 +1604,7 @@ $retVal = $worksheet->getCell('B3')->getCalculatedValue();
 );
 
 $retVal = call_user_func_array(
-    ['\PhpOffice\PhpSpreadsheet\Calculation\Functions', 'EDATE'],
+    ['\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\Month', 'adjust'],
     ['31-Oct-2008', 25]
 );
 // $retVal = 40512.0 (30-Nov-2010)
@@ -1675,10 +1675,10 @@ $retVal = $worksheet->getCell('B3')->getCalculatedValue();
 );
 
 $retVal = call_user_func_array(
-    ['\PhpOffice\PhpSpreadsheet\Calculation\Functions', 'EOMONTH'],
+    ['\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\Month', 'lastDay'],
     ['31-Oct-2008', 13]
 );
-// $retVal = 40147.0 (30-Nov-2010)
+// $retVal = 40147.0 (30-Nov-2009)
 ```
 
 ##### Notes
@@ -1733,7 +1733,7 @@ $retVal = $worksheet->getCell('B4')->getCalculatedValue();
 
 ```php
 $retVal = call_user_func_array(
-    ['\PhpOffice\PhpSpreadsheet\Calculation\Functions', 'HOUROFDAY'],
+    ['\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\TimeParts', 'hour'],
     ['09:30']
 );
 // $retVal = 9
@@ -1742,7 +1742,7 @@ $retVal = call_user_func_array(
 ##### Notes
 
 Note that the PhpSpreadsheet function is
-`\PhpOffice\PhpSpreadsheet\Calculation\Functions::HOUROFDAY()` when the
+`\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\TimeParts::hour()` when the
 method is called statically.
 
 #### MINUTE
@@ -1791,7 +1791,7 @@ $retVal = $worksheet->getCell('B4')->getCalculatedValue();
 
 ```php
 $retVal = call_user_func_array(
-    ['\PhpOffice\PhpSpreadsheet\Calculation\Functions', 'MINUTE'],
+    ['\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\TimeParts', 'minute'],
     ['09:30']
 );
 // $retVal = 30
@@ -1800,7 +1800,7 @@ $retVal = call_user_func_array(
 ##### Notes
 
 Note that the PhpSpreadsheet function is
-`\PhpOffice\PhpSpreadsheet\Calculation\Functions::MINUTE()` when the
+`\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\TimeParts::minute()` when the
 method is called statically.
 
 #### MONTH
@@ -1844,7 +1844,7 @@ $retVal = $worksheet->getCell('B3')->getCalculatedValue();
 
 ```php
 $retVal = call_user_func_array(
-    ['\PhpOffice\PhpSpreadsheet\Calculation\Functions', 'MONTHOFYEAR'],
+    ['\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\DateParts', 'month'],
     ['14-July-2008']
 );
 // $retVal = 7
@@ -1853,7 +1853,7 @@ $retVal = call_user_func_array(
 #### Notes
 
 Note that the PhpSpreadsheet function is
-`\PhpOffice\PhpSpreadsheet\Calculation\Functions::MONTHOFYEAR()` when the
+`\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\DateParts::month()` when the
 method is called statically.
 
 #### NETWORKDAYS
@@ -1923,7 +1923,7 @@ or an Excel timestamp value (real), depending on the value of
 ##### Notes
 
 Note that the PhpSpreadsheet function is
-`\PhpOffice\PhpSpreadsheet\Calculation\Functions::DATETIMENOW()` when the
+`\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\Current::now()` when the
 method is called statically.
 
 #### SECOND
@@ -1973,7 +1973,7 @@ $retVal = $worksheet->getCell('B4')->getCalculatedValue();
 
 ```php
 $retVal = call_user_func_array(
-    ['\PhpOffice\PhpSpreadsheet\Calculation\Functions', 'SECOND'],
+    ['\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\TimeParts', 'second'],
     ['09:30:17']
 );
 // $retVal = 17
@@ -1982,7 +1982,7 @@ $retVal = call_user_func_array(
 ##### Notes
 
 Note that the PhpSpreadsheet function is
-`\PhpOffice\PhpSpreadsheet\Calculation\Functions::SECOND()` when the
+`\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\TimeParts::second()` when the
 method is called statically.
 
 #### TIME
@@ -2057,16 +2057,16 @@ $retVal = $worksheet->getCell('B4')->getCalculatedValue();
 
 ```php
 $retVal = call_user_func_array(
-    ['\PhpOffice\PhpSpreadsheet\Calculation\Functions', 'WEEKDAY'],
+    ['\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\Week', 'day'],
     ['14-July-2008']
 );
-// $retVal = 7
+// $retVal = 2
 ```
 
 ##### Notes
 
 Note that the PhpSpreadsheet function is
-`\PhpOffice\PhpSpreadsheet\Calculation\Functions::WEEKDAY()` when the
+`\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\Week::day()` when the
 method is called statically.
 
 #### WEEKNUM
@@ -2117,7 +2117,7 @@ $retVal = $worksheet->getCell('B3')->getCalculatedValue();
 
 ```php
 $retVal = call_user_func_array(
-    ['\PhpOffice\PhpSpreadsheet\Calculation\Functions', 'YEAR'],
+    ['\PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\DateParts', 'year'],
     ['14-July-2001']
 );
 // $retVal = 2001
