@@ -53,7 +53,7 @@ class HtmlTest extends TestCase
         $richText = $html->toRichTextObject($input);
         $elements = $richText->getRichTextElements();
 
-        self::assertSame(3, count($elements));
+        self::assertCount(3, $elements);
 
         self::assertSame('Hello ', $elements[0]->getText());
         self::assertNotNull($elements[0]->getFont());
