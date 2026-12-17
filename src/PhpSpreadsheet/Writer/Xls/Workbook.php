@@ -54,7 +54,7 @@ class Workbook extends BIFFwriter
     /**
      * The country code used for localization.
      */
-    private readonly int $countryCode;
+    private int $countryCode;
 
     /**
      * Workbook.
