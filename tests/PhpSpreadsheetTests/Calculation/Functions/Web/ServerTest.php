@@ -44,7 +44,7 @@ class ServerTest extends TestCase
             self::assertSame(self::NEWVALUE, file_get_contents(self::REDIRECT));
         } catch (Exception $e) {
             $message = $e->getMessage();
-            if (str_contains($message, 'Connection refused')) {
+            if (str_contains($message, 'refused')) {
                 self::markTestSkipped('Unable to use web server');
             }
 

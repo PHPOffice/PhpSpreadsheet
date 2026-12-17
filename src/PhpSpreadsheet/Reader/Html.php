@@ -859,7 +859,7 @@ class Html extends BaseReader
     {
         foreach ($element->childNodes as $child) {
             if ($child instanceof DOMText) {
-                $domText = Preg::replace('/\s+/', ' ', trim($child->nodeValue ?? ''));
+                $domText = Preg::replace('/[\x09-\x0D\x20]+/', ' ', trim($child->nodeValue ?? ''));
                 if ($domText === "\u{a0}") {
                     $domText = '';
                 }
