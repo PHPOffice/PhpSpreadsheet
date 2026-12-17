@@ -16,15 +16,7 @@ use SimpleXMLElement;
 
 class Styles
 {
-    private Spreadsheet $spreadsheet;
-
-    protected bool $readDataOnly;
-
-    private int $maxRegionCells;
-
     private int $usedRegionCells = 0;
-
-    private int $maxRegionVisits;
 
     private int $usedRegionVisits = 0;
 
@@ -104,12 +96,12 @@ class Styles
      *                                visited to apply regions to cells which exist;
      *                                beyond that, such regions are not applied
      */
-    public function __construct(Spreadsheet $spreadsheet, bool $readDataOnly, int $maxRegionCells = PHP_INT_MAX, int $maxRegionVisits = PHP_INT_MAX)
-    {
-        $this->spreadsheet = $spreadsheet;
-        $this->readDataOnly = $readDataOnly;
-        $this->maxRegionCells = $maxRegionCells;
-        $this->maxRegionVisits = $maxRegionVisits;
+    public function __construct(
+        private Spreadsheet $spreadsheet,
+        protected bool $readDataOnly,
+        private int $maxRegionCells = PHP_INT_MAX,
+        private int $maxRegionVisits = PHP_INT_MAX,
+    ) {
     }
 
     public function read(SimpleXMLElement $sheet, int $maxRow, int $maxCol): void

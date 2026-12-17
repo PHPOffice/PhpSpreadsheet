@@ -14,14 +14,10 @@ use SimpleXMLElement;
  */
 class Sparklines extends BaseParserClass
 {
-    private Worksheet $worksheet;
-
-    private SimpleXMLElement $worksheetXml;
-
-    public function __construct(Worksheet $workSheet, SimpleXMLElement $worksheetXml)
-    {
-        $this->worksheet = $workSheet;
-        $this->worksheetXml = $worksheetXml;
+    public function __construct(
+        private Worksheet $worksheet,
+        private SimpleXMLElement $worksheetXml,
+    ) {
     }
 
     public function load(): void
