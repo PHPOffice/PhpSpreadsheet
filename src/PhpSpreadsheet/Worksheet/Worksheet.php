@@ -758,22 +758,23 @@ class Worksheet
             foreach ($this->getCoordinates(false) as $coordinate) {
                 $cell = $this->getCellOrNull($coordinate);
 
-                if ($cell !== null && isset($autoSizes[$this->cellCollection->getCurrentColumn()])) {
-                    //Determine if cell is in merge range
-                    /** @var string */
-                    $temp = $this->cellCollection->getCurrentCoordinate();
-                    $isMerged = isset($isMergeCell[$temp]);
+                if ($cell === null || !isset($autoSizes[$this->cellCollection->getCurrentColumn()])) {
+                    continue;
+                }
+                //Determine if cell is in merge range
+                /** @var string */
+                $temp = $this->cellCollection->getCurrentCoordinate();
+                $isMerged = isset($isMergeCell[$temp]);
 
-                    //By default merged cells should be ignored
-                    $isMergedButProceed = false;
+                //By default merged cells should be ignored
+                $isMergedButProceed = false;
 
-                    //The only exception is if it's a merge range value cell of a 'vertical' range (1 column wide)
-                    if ($isMerged && $cell->isMergeRangeValueCell()) {
-                        $range = (string) $cell->getMergeRange();
-                        $rangeBoundaries = Coordinate::rangeDimension($range);
-                        if ($rangeBoundaries[0] === 1) {
-                            $isMergedButProceed = true;
-                        }
+                //The only exception is if it's a merge range value cell of a 'vertical' range (1 column wide)
+                if ($isMerged && $cell->isMergeRangeValueCell()) {
+                    $range = (string) $cell->getMergeRange();
+                    $rangeBoundaries = Coordinate::rangeDimension($range);
+                    if ($rangeBoundaries[0] === 1) {
+                        $isMergedButProceed = true;
                     }
                 }
 
