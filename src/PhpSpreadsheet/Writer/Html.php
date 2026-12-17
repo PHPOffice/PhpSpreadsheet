@@ -1254,9 +1254,6 @@ class Html extends BaseWriter
         $css['color'] = '#' . $font->getColor()->getRGB();
         if (!$conditional) {
             $css['font-family'] = "'" . self::cssEscape((string) $font->getName()) . "'";
-            if ($this instanceof Pdf\Tcpdf) {
-                $css['font-family'] .= ', serif';
-            }
             $css['font-size'] = $font->getSize() . 'pt';
         }
 
