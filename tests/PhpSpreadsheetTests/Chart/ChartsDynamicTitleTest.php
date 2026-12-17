@@ -112,10 +112,8 @@ class ChartsDynamicTitleTest extends AbstractFunctional
         $sheet->addChart($chart);
         $sheet->setSelectedCells('D1');
 
-        /** @var callable */
-        $callableReader = [$this, 'readCharts'];
-        /** @var callable */
-        $callableWriter = [$this, 'writeCharts'];
+        $callableReader = $this->readCharts(...);
+        $callableWriter = $this->writeCharts(...);
         $reloadedSpreadsheet = $this->writeAndReload($spreadsheet, 'Xlsx', $callableReader, $callableWriter);
         $spreadsheet->disconnectWorksheets();
 

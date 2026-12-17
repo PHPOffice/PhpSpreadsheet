@@ -45,10 +45,8 @@ class Issue2506Test extends AbstractFunctional
         self::assertCount(1, $originalPlotSeries2);
         self::assertSame('5', $originalPlotSeries2[0]->getPlotStyle());
 
-        /** @var callable */
-        $callableReader = [$this, 'readCharts'];
-        /** @var callable */
-        $callableWriter = [$this, 'writeCharts'];
+        $callableReader = $this->readCharts(...);
+        $callableWriter = $this->writeCharts(...);
         $reloadedSpreadsheet = $this->writeAndReload($spreadsheet, 'Xlsx', $callableReader, $callableWriter);
         $spreadsheet->disconnectWorksheets();
 

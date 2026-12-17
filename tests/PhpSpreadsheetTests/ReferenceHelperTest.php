@@ -32,7 +32,7 @@ class ReferenceHelperTest extends TestCase
             'BZA', 'BZB', 'BZZ',
         ];
         shuffle($columnBase);
-        usort($columnBase, [ReferenceHelper::class, 'columnSort']);
+        usort($columnBase, ReferenceHelper::columnSort(...));
         foreach ($columnBase as $key => $value) {
             self::assertEquals($columnExpectedResult[$key], $value);
         }
@@ -54,7 +54,7 @@ class ReferenceHelperTest extends TestCase
         ];
         shuffle($columnBase);
         $columnExpectedResult = array_reverse($columnExpectedResult);
-        usort($columnBase, [ReferenceHelper::class, 'columnReverseSort']);
+        usort($columnBase, ReferenceHelper::columnReverseSort(...));
         foreach ($columnBase as $key => $value) {
             self::assertEquals($columnExpectedResult[$key], $value);
         }
@@ -75,7 +75,7 @@ class ReferenceHelperTest extends TestCase
             'ABA121', 'ABB289', 'BBA544',
         ];
         shuffle($cellBase);
-        usort($cellBase, [ReferenceHelper::class, 'cellSort']);
+        usort($cellBase, ReferenceHelper::cellSort(...));
         foreach ($cellBase as $key => $value) {
             self::assertEquals($columnExpectedResult[$key], $value);
         }
@@ -96,7 +96,7 @@ class ReferenceHelperTest extends TestCase
             'AZB1', 'B1', 'A1',
         ];
         shuffle($cellBase);
-        usort($cellBase, [ReferenceHelper::class, 'cellReverseSort']);
+        usort($cellBase, ReferenceHelper::cellReverseSort(...));
         foreach ($cellBase as $key => $value) {
             self::assertEquals($columnExpectedResult[$key], $value);
         }

@@ -34,10 +34,8 @@ class Charts32ScatterTest extends AbstractFunctional
         $spreadsheet = $reader->load($file);
         $sheet = $spreadsheet->getActiveSheet();
         self::assertSame(1, $sheet->getChartCount());
-        /** @var callable */
-        $callableReader = [$this, 'readCharts'];
-        /** @var callable */
-        $callableWriter = [$this, 'writeCharts'];
+        $callableReader = $this->readCharts(...);
+        $callableWriter = $this->writeCharts(...);
         $reloadedSpreadsheet = $this->writeAndReload($spreadsheet, 'Xlsx', $callableReader, $callableWriter);
         $spreadsheet->disconnectWorksheets();
 
@@ -111,10 +109,8 @@ class Charts32ScatterTest extends AbstractFunctional
         $spreadsheet = $reader->load($file);
         $sheet = $spreadsheet->getActiveSheet();
         self::assertSame(1, $sheet->getChartCount());
-        /** @var callable */
-        $callableReader = [$this, 'readCharts'];
-        /** @var callable */
-        $callableWriter = [$this, 'writeCharts'];
+        $callableReader = $this->readCharts(...);
+        $callableWriter = $this->writeCharts(...);
         $reloadedSpreadsheet = $this->writeAndReload($spreadsheet, 'Xlsx', $callableReader, $callableWriter);
         $spreadsheet->disconnectWorksheets();
 
@@ -223,10 +219,8 @@ class Charts32ScatterTest extends AbstractFunctional
         $spreadsheet = $reader->load($file);
         $sheet = $spreadsheet->getActiveSheet();
         self::assertSame(1, $sheet->getChartCount());
-        /** @var callable */
-        $callableReader = [$this, 'readCharts'];
-        /** @var callable */
-        $callableWriter = [$this, 'writeCharts'];
+        $callableReader = $this->readCharts(...);
+        $callableWriter = $this->writeCharts(...);
         $reloadedSpreadsheet = $this->writeAndReload($spreadsheet, 'Xlsx', $callableReader, $callableWriter);
         $spreadsheet->disconnectWorksheets();
 
@@ -300,10 +294,8 @@ class Charts32ScatterTest extends AbstractFunctional
         $spreadsheet = $reader->load($file);
         $sheet = $spreadsheet->getActiveSheet();
         self::assertSame(1, $sheet->getChartCount());
-        /** @var callable */
-        $callableReader = [$this, 'readCharts'];
-        /** @var callable */
-        $callableWriter = [$this, 'writeCharts'];
+        $callableReader = $this->readCharts(...);
+        $callableWriter = $this->writeCharts(...);
         $reloadedSpreadsheet = $this->writeAndReload($spreadsheet, 'Xlsx', $callableReader, $callableWriter);
         $spreadsheet->disconnectWorksheets();
 
@@ -380,10 +372,8 @@ class Charts32ScatterTest extends AbstractFunctional
         $spreadsheet = $reader->load($file);
         $sheet = $spreadsheet->getActiveSheet();
         self::assertSame(1, $sheet->getChartCount());
-        /** @var callable */
-        $callableReader = [$this, 'readCharts'];
-        /** @var callable */
-        $callableWriter = [$this, 'writeCharts'];
+        $callableReader = $this->readCharts(...);
+        $callableWriter = $this->writeCharts(...);
         $reloadedSpreadsheet = $this->writeAndReload($spreadsheet, 'Xlsx', $callableReader, $callableWriter);
         $spreadsheet->disconnectWorksheets();
 
@@ -462,10 +452,8 @@ class Charts32ScatterTest extends AbstractFunctional
         $oldspreadsheet->disconnectWorksheets();
         $sheet = $spreadsheet->getActiveSheet();
         self::assertSame(1, $sheet->getChartCount());
-        /** @var callable */
-        $callableReader = [$this, 'readCharts'];
-        /** @var callable */
-        $callableWriter = [$this, 'writeCharts'];
+        $callableReader = $this->readCharts(...);
+        $callableWriter = $this->writeCharts(...);
         $reloadedSpreadsheet = $this->writeAndReload($spreadsheet, 'Xlsx', $callableReader, $callableWriter);
         $spreadsheet->disconnectWorksheets();
 
@@ -513,10 +501,8 @@ class Charts32ScatterTest extends AbstractFunctional
         $spreadsheet = $reader->load($file);
         $sheet = $spreadsheet->getActiveSheet();
         self::assertSame(1, $sheet->getChartCount());
-        /** @var callable */
-        $callableReader = [$this, 'readCharts'];
-        /** @var callable */
-        $callableWriter = [$this, 'writeCharts'];
+        $callableReader = $this->readCharts(...);
+        $callableWriter = $this->writeCharts(...);
         $reloadedSpreadsheet = $this->writeAndReload($spreadsheet, 'Xlsx', $callableReader, $callableWriter);
         $spreadsheet->disconnectWorksheets();
 
