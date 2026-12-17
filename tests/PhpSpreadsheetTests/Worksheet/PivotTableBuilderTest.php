@@ -83,7 +83,7 @@ class PivotTableBuilderTest extends TestCase
         $outputFile = $this->save($spreadsheet);
 
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($outputFile) === true);
+        self::assertSame(true, $zip->open($outputFile));
         $definition = (string) $zip->getFromName('xl/pivotTables/pivotTable1.xml');
         $zip->close();
 
@@ -114,7 +114,7 @@ class PivotTableBuilderTest extends TestCase
         $outputFile = $this->save($spreadsheet);
 
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($outputFile) === true);
+        self::assertSame(true, $zip->open($outputFile));
         $definition = (string) $zip->getFromName('xl/pivotTables/pivotTable1.xml');
         $zip->close();
 
@@ -142,7 +142,7 @@ class PivotTableBuilderTest extends TestCase
         $outputFile = $this->save($spreadsheet);
 
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($outputFile) === true);
+        self::assertSame(true, $zip->open($outputFile));
         $cacheDefinition = (string) $zip->getFromName('xl/pivotCache/pivotCacheDefinition1.xml');
         $zip->close();
 
@@ -165,7 +165,7 @@ class PivotTableBuilderTest extends TestCase
         $outputFile = $this->save($spreadsheet);
 
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($outputFile) === true);
+        self::assertSame(true, $zip->open($outputFile));
         $cacheDefinition = (string) $zip->getFromName('xl/pivotCache/pivotCacheDefinition1.xml');
         $zip->close();
 
@@ -194,7 +194,7 @@ class PivotTableBuilderTest extends TestCase
         $outputFile = $this->save($spreadsheet);
 
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($outputFile) === true);
+        self::assertSame(true, $zip->open($outputFile));
         $cacheDefinition = (string) $zip->getFromName('xl/pivotCache/pivotCacheDefinition1.xml');
         $zip->close();
 
@@ -216,7 +216,7 @@ class PivotTableBuilderTest extends TestCase
         $outputFile = $this->save($spreadsheet);
 
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($outputFile) === true);
+        self::assertSame(true, $zip->open($outputFile));
         $cacheDefinition = (string) $zip->getFromName('xl/pivotCache/pivotCacheDefinition1.xml');
         $zip->close();
 
@@ -236,7 +236,7 @@ class PivotTableBuilderTest extends TestCase
         $outputFile = $this->save($spreadsheet);
 
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($outputFile) === true);
+        self::assertSame(true, $zip->open($outputFile));
         $cacheDefinition = (string) $zip->getFromName('xl/pivotCache/pivotCacheDefinition1.xml');
         $zip->close();
 
@@ -345,7 +345,7 @@ class PivotTableBuilderTest extends TestCase
         $outputFile = $this->save($spreadsheet);
 
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($outputFile) === true);
+        self::assertSame(true, $zip->open($outputFile));
         $workbook = (string) $zip->getFromName('xl/workbook.xml');
         $workbookRels = (string) $zip->getFromName('xl/_rels/workbook.xml.rels');
         $contentTypes = (string) $zip->getFromName('[Content_Types].xml');
@@ -371,7 +371,7 @@ class PivotTableBuilderTest extends TestCase
         $outputFile = $this->save($spreadsheet);
 
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($outputFile) === true);
+        self::assertSame(true, $zip->open($outputFile));
         $definition = (string) $zip->getFromName('xl/pivotTables/pivotTable1.xml');
         $zip->close();
 
@@ -401,7 +401,7 @@ class PivotTableBuilderTest extends TestCase
         $outputFile = $this->save($spreadsheet);
 
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($outputFile) === true);
+        self::assertSame(true, $zip->open($outputFile));
         $definition = (string) $zip->getFromName('xl/pivotTables/pivotTable1.xml');
         $zip->close();
 
@@ -428,7 +428,7 @@ class PivotTableBuilderTest extends TestCase
         $outputFile = $this->save($spreadsheet);
 
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($outputFile) === true);
+        self::assertSame(true, $zip->open($outputFile));
         $definition = (string) $zip->getFromName('xl/pivotTables/pivotTable1.xml');
         $zip->close();
 
@@ -458,7 +458,7 @@ class PivotTableBuilderTest extends TestCase
         $outputFile = $this->save($spreadsheet);
 
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($outputFile) === true);
+        self::assertSame(true, $zip->open($outputFile));
         $definition = (string) $zip->getFromName('xl/pivotTables/pivotTable1.xml');
         $cache = (string) $zip->getFromName('xl/pivotCache/pivotCacheDefinition1.xml');
         $zip->close();
@@ -519,7 +519,7 @@ class PivotTableBuilderTest extends TestCase
         $outputFile = $this->save($spreadsheet);
 
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($outputFile) === true);
+        self::assertSame(true, $zip->open($outputFile));
         $definition = (string) $zip->getFromName('xl/pivotTables/pivotTable1.xml');
         $cache = (string) $zip->getFromName('xl/pivotCache/pivotCacheDefinition1.xml');
         $zip->close();
@@ -554,7 +554,7 @@ class PivotTableBuilderTest extends TestCase
         $outputFile = $this->save($spreadsheet);
 
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($outputFile) === true);
+        self::assertSame(true, $zip->open($outputFile));
         $definition = (string) $zip->getFromName('xl/pivotTables/pivotTable1.xml');
         $zip->close();
 
@@ -583,7 +583,7 @@ class PivotTableBuilderTest extends TestCase
         $outputFile = $this->save($spreadsheet);
 
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($outputFile) === true);
+        self::assertSame(true, $zip->open($outputFile));
         $definition = (string) $zip->getFromName('xl/pivotTables/pivotTable1.xml');
         $zip->close();
 
@@ -617,7 +617,7 @@ class PivotTableBuilderTest extends TestCase
         $outputFile = $this->save($spreadsheet);
 
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($outputFile) === true);
+        self::assertSame(true, $zip->open($outputFile));
         $definition = (string) $zip->getFromName('xl/pivotTables/pivotTable1.xml');
         $zip->close();
 
@@ -652,7 +652,7 @@ class PivotTableBuilderTest extends TestCase
         $outputFile = $this->save($spreadsheet);
 
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($outputFile) === true);
+        self::assertSame(true, $zip->open($outputFile));
         $definition = (string) $zip->getFromName('xl/pivotTables/pivotTable1.xml');
         $zip->close();
 
@@ -702,7 +702,7 @@ class PivotTableBuilderTest extends TestCase
         $outputFile = $this->save($spreadsheet);
 
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($outputFile) === true);
+        self::assertSame(true, $zip->open($outputFile));
         $definition = (string) $zip->getFromName('xl/pivotTables/pivotTable1.xml');
         $zip->close();
 
@@ -731,7 +731,7 @@ class PivotTableBuilderTest extends TestCase
         $outputFile = $this->save($spreadsheet);
 
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($outputFile) === true);
+        self::assertSame(true, $zip->open($outputFile));
         $definition = (string) $zip->getFromName('xl/pivotTables/pivotTable1.xml');
         $zip->close();
 
@@ -757,7 +757,7 @@ class PivotTableBuilderTest extends TestCase
         $outputFile = $this->save($spreadsheet);
 
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($outputFile) === true);
+        self::assertSame(true, $zip->open($outputFile));
         $definition = (string) $zip->getFromName('xl/pivotTables/pivotTable1.xml');
         $zip->close();
 
@@ -791,7 +791,7 @@ class PivotTableBuilderTest extends TestCase
         $outputFile = $this->save($spreadsheet);
 
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($outputFile) === true);
+        self::assertSame(true, $zip->open($outputFile));
         $definition = (string) $zip->getFromName('xl/pivotTables/pivotTable1.xml');
         $cache = (string) $zip->getFromName('xl/pivotCache/pivotCacheDefinition1.xml');
         $zip->close();
@@ -944,7 +944,7 @@ class PivotTableBuilderTest extends TestCase
 
         $outputFile = $this->save($spreadsheet);
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($outputFile) === true);
+        self::assertSame(true, $zip->open($outputFile));
         $definition = (string) $zip->getFromName('xl/pivotTables/pivotTable1.xml');
         $zip->close();
 
@@ -1018,7 +1018,7 @@ class PivotTableBuilderTest extends TestCase
         $outputFile = $this->save($spreadsheet);
 
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($outputFile) === true);
+        self::assertSame(true, $zip->open($outputFile));
         $definition = (string) $zip->getFromName('xl/pivotTables/pivotTable1.xml');
         $zip->close();
 
@@ -1055,7 +1055,7 @@ class PivotTableBuilderTest extends TestCase
     private function zipEntryNames(string $file): array
     {
         $zip = new ZipArchive();
-        self::assertTrue($zip->open($file) === true);
+        self::assertSame(true, $zip->open($file));
         $names = [];
         for ($i = 0; $i < $zip->numFiles; ++$i) {
             $names[] = (string) $zip->getNameIndex($i);
