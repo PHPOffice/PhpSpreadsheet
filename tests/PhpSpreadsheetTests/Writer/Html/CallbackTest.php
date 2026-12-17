@@ -33,7 +33,7 @@ class CallbackTest extends Functional\AbstractFunctional
 
         $writer = new Html($spreadsheet);
         $html1 = $writer->generateHTMLall();
-        $writer->setEditHtmlCallback([$this, 'yellowBody']);
+        $writer->setEditHtmlCallback($this->yellowBody(...));
         $html2 = $writer->generateHTMLall();
         $writer->setEditHtmlCallback(null);
         $html3 = $writer->generateHTMLall();
@@ -43,7 +43,7 @@ class CallbackTest extends Functional\AbstractFunctional
         self::assertFalse(strpos($html3, 'background-color: yellow'));
         self::assertEquals($html3, $html1);
 
-        $writer->setEditHtmlCallback([$this, 'yellowBody']);
+        $writer->setEditHtmlCallback($this->yellowBody(...));
         $oufil = File::temporaryFilename();
         $writer->save($oufil);
         $html4 = file_get_contents($oufil);

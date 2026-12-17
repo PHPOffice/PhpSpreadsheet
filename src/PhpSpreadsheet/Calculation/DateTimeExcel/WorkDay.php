@@ -53,7 +53,7 @@ class WorkDay
         try {
             $startDate = Helpers::getDateValue($startDate);
             $endDays = Helpers::validateNumericNull($endDays);
-            $holidayArray = array_map([Helpers::class, 'getDateValue'], Functions::flattenArray($dateArgs));
+            $holidayArray = array_map(Helpers::getDateValue(...), Functions::flattenArray($dateArgs));
         } catch (Exception $e) {
             return $e->getMessage();
         }

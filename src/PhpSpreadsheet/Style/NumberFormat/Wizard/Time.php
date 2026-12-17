@@ -81,7 +81,7 @@ class Time extends DateTimeWizard
             is_array($separators) ? $separators : [$separators],
             count($formatBlocks) - 1
         );
-        $this->formatBlocks = array_map([$this, 'mapFormatBlocks'], $formatBlocks);
+        $this->formatBlocks = array_map($this->mapFormatBlocks(...), $formatBlocks);
     }
 
     private function mapFormatBlocks(string $value): string
@@ -100,6 +100,6 @@ class Time extends DateTimeWizard
 
     public function format(): string
     {
-        return implode('', array_map([$this, 'intersperse'], $this->formatBlocks, $this->separators));
+        return implode('', array_map($this->intersperse(...), $this->formatBlocks, $this->separators));
     }
 }

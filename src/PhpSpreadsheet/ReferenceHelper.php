@@ -135,8 +135,8 @@ class ReferenceHelper
     {
         $aBreaks = $worksheet->getBreaks();
         ($numberOfColumns > 0 || $numberOfRows > 0)
-            ? uksort($aBreaks, [self::class, 'cellReverseSort'])
-            : uksort($aBreaks, [self::class, 'cellSort']);
+            ? uksort($aBreaks, self::cellReverseSort(...))
+            : uksort($aBreaks, self::cellSort(...));
 
         foreach ($aBreaks as $cellAddress => $value) {
             /** @var CellReferenceHelper */
@@ -192,8 +192,8 @@ class ReferenceHelper
     {
         $aHyperlinkCollection = $worksheet->getHyperlinkCollection();
         ($numberOfColumns > 0 || $numberOfRows > 0)
-            ? uksort($aHyperlinkCollection, [self::class, 'cellReverseSort'])
-            : uksort($aHyperlinkCollection, [self::class, 'cellSort']);
+            ? uksort($aHyperlinkCollection, self::cellReverseSort(...))
+            : uksort($aHyperlinkCollection, self::cellSort(...));
 
         foreach ($aHyperlinkCollection as $cellAddress => $value) {
             $newReference = $this->updateCellReference($cellAddress);
@@ -221,8 +221,8 @@ class ReferenceHelper
     {
         $aStyles = $worksheet->getConditionalStylesCollection();
         ($numberOfColumns > 0 || $numberOfRows > 0)
-            ? uksort($aStyles, [self::class, 'cellReverseSort'])
-            : uksort($aStyles, [self::class, 'cellSort']);
+            ? uksort($aStyles, self::cellReverseSort(...))
+            : uksort($aStyles, self::cellSort(...));
 
         foreach ($aStyles as $cellAddress => $cfRules) {
             $worksheet->removeConditionalStyles($cellAddress);
@@ -262,8 +262,8 @@ class ReferenceHelper
     {
         $aDataValidationCollection = $worksheet->getDataValidationCollection();
         ($numberOfColumns > 0 || $numberOfRows > 0)
-            ? uksort($aDataValidationCollection, [self::class, 'cellReverseSort'])
-            : uksort($aDataValidationCollection, [self::class, 'cellSort']);
+            ? uksort($aDataValidationCollection, self::cellReverseSort(...))
+            : uksort($aDataValidationCollection, self::cellSort(...));
         $remove = $numberOfColumns < 0 || $numberOfRows < 0;
 
         foreach ($aDataValidationCollection as $cellAddress => $dataValidation) {

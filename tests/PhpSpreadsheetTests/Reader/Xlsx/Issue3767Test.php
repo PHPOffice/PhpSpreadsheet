@@ -69,10 +69,8 @@ class Issue3767Test extends AbstractFunctional
         $xsheet = $spreadsheet->getActiveSheet();
         $xcharts = $xsheet->getChartCollection();
         self::assertCount(1, $xcharts);
-        /** @var callable */
-        $callableReader = [$this, 'readCharts'];
-        /** @var callable */
-        $callableWriter = [$this, 'writeCharts'];
+        $callableReader = $this->readCharts(...);
+        $callableWriter = $this->writeCharts(...);
         $reloadedSpreadsheet = $this->writeAndReload($spreadsheet, 'Xlsx', $callableReader, $callableWriter);
         $spreadsheet->disconnectWorksheets();
         $sheet = $reloadedSpreadsheet->getActiveSheet();
