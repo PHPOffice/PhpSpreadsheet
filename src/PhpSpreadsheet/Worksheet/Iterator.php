@@ -12,7 +12,7 @@ class Iterator implements \Iterator
     /**
      * Spreadsheet to iterate.
      */
-    private Spreadsheet $subject;
+    private readonly Spreadsheet $subject;
 
     /**
      * Current iterator position.

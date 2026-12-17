@@ -138,7 +138,7 @@ class Html extends BaseWriter
     /**
      * Default font.
      */
-    private Font $defaultFont;
+    private readonly Font $defaultFont;
 
     /**
      * Flag whether spans have been calculated.

@@ -7,19 +7,19 @@ class Theme
     /**
      * Theme Name.
      */
-    private string $themeName;
+    private readonly string $themeName;
 
     /**
      * Colour Scheme Name.
      */
-    private string $colourSchemeName;
+    private readonly string $colourSchemeName;
 
     /**
      * Colour Map.
      *
      * @var string[]
      */
-    private array $colourMap;
+    private readonly array $colourMap;
 
     /**
      * Create a new Theme.

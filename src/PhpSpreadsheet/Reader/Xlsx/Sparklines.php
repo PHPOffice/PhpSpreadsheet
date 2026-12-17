@@ -14,9 +14,9 @@ use SimpleXMLElement;
  */
 class Sparklines extends BaseParserClass
 {
-    private Worksheet $worksheet;
+    private readonly Worksheet $worksheet;
 
-    private SimpleXMLElement $worksheetXml;
+    private readonly SimpleXMLElement $worksheetXml;
 
     public function __construct(Worksheet $workSheet, SimpleXMLElement $worksheetXml)
     {

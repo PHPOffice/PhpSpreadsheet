@@ -14,7 +14,7 @@ class Csv extends BaseWriter
     /**
      * PhpSpreadsheet object.
      */
-    private Spreadsheet $spreadsheet;
+    private readonly Spreadsheet $spreadsheet;
 
     /**
      * Delimiter.

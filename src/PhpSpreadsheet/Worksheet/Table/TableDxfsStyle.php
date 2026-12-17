@@ -40,7 +40,7 @@ class TableDxfsStyle
     /**
      * Name of the style.
      */
-    private string $name;
+    private readonly string $name;
 
     /**
      * Create a new Table Style.

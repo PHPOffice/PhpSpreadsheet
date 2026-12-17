@@ -20,7 +20,7 @@ class PivotDataField
      * Zero-based index of the source (cache) field this aggregates, written as
      * the dataField@fld attribute.
      */
-    private int $fieldIndex;
+    private readonly int $fieldIndex;
 
     /**
      * Name of the source field, for convenience when inspecting the model.

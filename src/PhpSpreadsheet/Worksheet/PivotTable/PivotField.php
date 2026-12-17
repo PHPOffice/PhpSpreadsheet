@@ -43,7 +43,7 @@ class PivotField
     /**
      * Zero-based index of the field within the pivot table / cache definition.
      */
-    private int $index;
+    private readonly int $index;
 
     /**
      * Axis the field is placed on, one of the AXIS_* constants.

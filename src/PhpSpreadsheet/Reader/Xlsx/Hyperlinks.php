@@ -10,7 +10,7 @@ use SimpleXMLElement;
 
 class Hyperlinks
 {
-    private Worksheet $worksheet;
+    private readonly Worksheet $worksheet;
 
     /** @var string[] */
     private array $hyperlinks = [];

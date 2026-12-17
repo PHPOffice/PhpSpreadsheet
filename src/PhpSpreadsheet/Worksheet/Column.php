@@ -11,7 +11,7 @@ class Column
     /**
      * Column index.
      */
-    private string $columnIndex;
+    private readonly string $columnIndex;
 
     /**
      * Create a new column.

@@ -8,7 +8,7 @@ class Pane
 
     private string $activeCell;
 
-    private string $position;
+    private readonly string $position;
 
     public function __construct(string $position, string $sqref = '', string $activeCell = '')
     {

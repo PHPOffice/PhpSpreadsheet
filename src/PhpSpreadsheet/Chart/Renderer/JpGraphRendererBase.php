@@ -40,7 +40,7 @@ abstract class JpGraphRendererBase implements IRenderer
 
     private static array $markSet;
 
-    private Chart $chart;
+    private readonly Chart $chart;
 
     private $graph;
 
