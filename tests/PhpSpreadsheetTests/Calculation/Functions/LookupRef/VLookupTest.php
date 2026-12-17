@@ -31,7 +31,7 @@ class VLookupTest extends AllSetupTeardown
         $sheet->getCell('Z98')->setValue($value);
         if (is_array($index)) {
             $sheet->fromArray($index, null, 'Z100', true);
-            $indexarg = 'Z100:Z' . (string) (99 + count($index));
+            $indexarg = 'Z100:Z' . (99 + count($index));
         } else {
             $sheet->getCell('Z100')->setValue($index);
             $indexarg = 'Z100';
