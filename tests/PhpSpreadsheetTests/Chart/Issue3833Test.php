@@ -28,10 +28,8 @@ class Issue3833Test extends AbstractFunctional
         $reader->setIncludeCharts(true);
         $spreadsheet = $reader->load('tests/data/Reader/XLSX/issue.3833.units.xlsx');
 
-        /** @var callable */
-        $callableReader = [$this, 'readCharts'];
-        /** @var callable */
-        $callableWriter = [$this, 'writeCharts'];
+        $callableReader = $this->readCharts(...);
+        $callableWriter = $this->writeCharts(...);
         $reloadedSpreadsheet = $this->writeAndReload($spreadsheet, 'Xlsx', $callableReader, $callableWriter);
         $spreadsheet->disconnectWorksheets();
 
@@ -62,10 +60,8 @@ class Issue3833Test extends AbstractFunctional
         $yAxis1 = $chart1->getChartAxisY();
         $yAxis1->setAxisOption('dispUnitsBuiltIn', 1000);
 
-        /** @var callable */
-        $callableReader = [$this, 'readCharts'];
-        /** @var callable */
-        $callableWriter = [$this, 'writeCharts'];
+        $callableReader = $this->readCharts(...);
+        $callableWriter = $this->writeCharts(...);
         $reloadedSpreadsheet = $this->writeAndReload($spreadsheet, 'Xlsx', $callableReader, $callableWriter);
         $spreadsheet->disconnectWorksheets();
 
@@ -96,10 +92,8 @@ class Issue3833Test extends AbstractFunctional
         $yAxis1 = $chart1->getChartAxisY();
         $yAxis1->setDispUnitsTitle(null);
 
-        /** @var callable */
-        $callableReader = [$this, 'readCharts'];
-        /** @var callable */
-        $callableWriter = [$this, 'writeCharts'];
+        $callableReader = $this->readCharts(...);
+        $callableWriter = $this->writeCharts(...);
         $reloadedSpreadsheet = $this->writeAndReload($spreadsheet, 'Xlsx', $callableReader, $callableWriter);
         $spreadsheet->disconnectWorksheets();
 
@@ -120,10 +114,8 @@ class Issue3833Test extends AbstractFunctional
         $reader->setIncludeCharts(true);
         $spreadsheet = $reader->load('tests/data/Reader/XLSX/issue.3833.logarithm.xlsx');
 
-        /** @var callable */
-        $callableReader = [$this, 'readCharts'];
-        /** @var callable */
-        $callableWriter = [$this, 'writeCharts'];
+        $callableReader = $this->readCharts(...);
+        $callableWriter = $this->writeCharts(...);
         $reloadedSpreadsheet = $this->writeAndReload($spreadsheet, 'Xlsx', $callableReader, $callableWriter);
         $spreadsheet->disconnectWorksheets();
 

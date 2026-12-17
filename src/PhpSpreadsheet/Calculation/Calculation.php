@@ -1015,7 +1015,7 @@ class Calculation extends CalculationLocale
                 $pad = $rpad = ', ';
                 foreach ($value as $row) {
                     if (is_array($row)) {
-                        $returnMatrix[] = implode($pad, array_map([$this, 'showValue'], $row)); // @phpstan-ignore argument.type (array_map can theoretically return array<mixed> not array<string>)
+                        $returnMatrix[] = implode($pad, array_map($this->showValue(...), $row)); // @phpstan-ignore argument.type (array_map can theoretically return array<mixed> not array<string>)
                         $rpad = '; ';
                     } else {
                         $returnMatrix[] = $this->showValue($row);

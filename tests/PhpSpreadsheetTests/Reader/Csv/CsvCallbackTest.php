@@ -22,7 +22,7 @@ class CsvCallbackTest extends TestCase
 
     public function testCallbackDoNothing(): void
     {
-        Csv::setConstructorCallback([$this, 'callbackDoNothing']);
+        Csv::setConstructorCallback($this->callbackDoNothing(...));
         $filename = 'tests/data/Reader/CSV/encoding.iso88591.csv';
         $reader = new Csv();
         $reader->setInputEncoding(Csv::GUESS_ENCODING);
@@ -42,7 +42,7 @@ class CsvCallbackTest extends TestCase
 
     public function testFallbackEncodingDefltIso2(): void
     {
-        Csv::setConstructorCallback([$this, 'callbackSetFallbackEncoding']);
+        Csv::setConstructorCallback($this->callbackSetFallbackEncoding(...));
         $filename = 'tests/data/Reader/CSV/premiere.win1252.csv';
         $reader = new Csv();
         $spreadsheet = $reader->load($filename);
@@ -54,7 +54,7 @@ class CsvCallbackTest extends TestCase
 
     public function testIOFactory(): void
     {
-        Csv::setConstructorCallback([$this, 'callbackSetFallbackEncoding']);
+        Csv::setConstructorCallback($this->callbackSetFallbackEncoding(...));
         $filename = 'tests/data/Reader/CSV/premiere.win1252.csv';
         $spreadsheet = IOFactory::load($filename);
         $sheet = $spreadsheet->getActiveSheet();
@@ -65,7 +65,7 @@ class CsvCallbackTest extends TestCase
 
     public function testNonFallbackEncoding(): void
     {
-        Csv::setConstructorCallback([$this, 'callbackSetFallbackEncoding']);
+        Csv::setConstructorCallback($this->callbackSetFallbackEncoding(...));
         $filename = 'tests/data/Reader/CSV/premiere.utf16be.csv';
         $reader = new Csv();
         $spreadsheet = $reader->load($filename);
@@ -88,7 +88,7 @@ class CsvCallbackTest extends TestCase
 
     public function testBetterEscape(): void
     {
-        Csv::setConstructorCallback([$this, 'callbackSetFallbackEncoding']);
+        Csv::setConstructorCallback($this->callbackSetFallbackEncoding(...));
         $filename = 'tests/data/Reader/CSV/escape.csv';
         $spreadsheet = IOFactory::load($filename);
         $sheet = $spreadsheet->getActiveSheet();

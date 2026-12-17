@@ -70,7 +70,7 @@ class CellMatcher
         $rangeSets = [];
         foreach ($conditionalRange as $rangeSet) {
             $absoluteRangeSet = array_map(
-                [Coordinate::class, 'absoluteCoordinate'],
+                Coordinate::absoluteCoordinate(...),
                 $rangeSet
             );
             $rangeSets[] = implode(':', $absoluteRangeSet);
