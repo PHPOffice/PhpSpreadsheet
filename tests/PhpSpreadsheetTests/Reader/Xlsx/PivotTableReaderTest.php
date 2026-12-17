@@ -164,7 +164,7 @@ class PivotTableReaderTest extends TestCase
         $spreadsheet->disconnectWorksheets();
 
         $zip = new ZipArchive();
-        self::assertSame(true, $zip->open($outputFile));
+        self::assertTrue($zip->open($outputFile));
 
         $workbook = (string) $zip->getFromName('xl/workbook.xml');
         $workbookRels = (string) $zip->getFromName('xl/_rels/workbook.xml.rels');
@@ -235,7 +235,7 @@ class PivotTableReaderTest extends TestCase
     private function zipEntryNames(string $file): array
     {
         $zip = new ZipArchive();
-        self::assertSame(true, $zip->open($file));
+        self::assertTrue($zip->open($file));
         $names = [];
         for ($i = 0; $i < $zip->numFiles; ++$i) {
             $names[] = (string) $zip->getNameIndex($i);
