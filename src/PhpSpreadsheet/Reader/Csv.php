@@ -435,7 +435,7 @@ class Csv extends BaseReader
             $columnLetter = 'A';
             foreach ($rowData as $rowDatum) {
                 if ($preserveBooleanString) {
-                    $rowDatum = $rowDatum ?? '';
+                    $rowDatum ??= '';
                 } else {
                     $this->convertBoolean($rowDatum);
                 }
@@ -480,7 +480,7 @@ class Csv extends BaseReader
                 $rowDatum = false;
             }
         } else {
-            $rowDatum = $rowDatum ?? '';
+            $rowDatum ??= '';
         }
     }
 
@@ -720,7 +720,7 @@ class Csv extends BaseReader
         ?string $escape = null,
         int $version = PHP_VERSION_ID
     ): array|false {
-        $escape = $escape ?? self::getDefaultEscapeCharacter();
+        $escape ??= self::getDefaultEscapeCharacter();
         if ($version >= 80400 && $escape !== '') {
             return @fgetcsv($stream, $length, $separator, $enclosure, $escape);
         }

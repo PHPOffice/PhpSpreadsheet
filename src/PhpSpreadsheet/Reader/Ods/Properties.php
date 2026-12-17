@@ -30,7 +30,7 @@ class Properties
             if (isset($namespacesMeta['dc'])) {
                 $officePropertyMeta = $officePropertyData->children($namespacesMeta['meta'] ?? '');
             }
-            $officePropertyMeta = $officePropertyMeta ?? [];
+            $officePropertyMeta ??= [];
             foreach ($officePropertyMeta as $propertyName => $propertyValue) {
                 $this->setMetaProperties($namespacesMeta, $propertyValue, $propertyName, $docProps);
             }

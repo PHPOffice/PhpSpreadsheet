@@ -59,8 +59,8 @@ class Conditional
             return $condition;
         }
 
-        $returnIfTrue = $returnIfTrue ?? 0;
-        $returnIfFalse = $returnIfFalse ?? 0;
+        $returnIfTrue ??= 0;
+        $returnIfFalse ??= 0;
 
         return ((bool) $condition) ? $returnIfTrue : $returnIfFalse;
     }
@@ -171,8 +171,8 @@ class Conditional
             return self::evaluateArrayArgumentsSubset([self::class, __FUNCTION__], 1, $testValue, $errorpart);
         }
 
-        $errorpart = $errorpart ?? '';
-        $testValue = $testValue ?? 0; // this is how Excel handles empty cell
+        $errorpart ??= '';
+        $testValue ??= 0; // this is how Excel handles empty cell
 
         return self::statementIf(ErrorValue::isError($testValue), $errorpart, $testValue);
     }
@@ -198,8 +198,8 @@ class Conditional
             return self::evaluateArrayArgumentsSubset([self::class, __FUNCTION__], 1, $testValue, $napart);
         }
 
-        $napart = $napart ?? '';
-        $testValue = $testValue ?? 0; // this is how Excel handles empty cell
+        $napart ??= '';
+        $testValue ??= 0; // this is how Excel handles empty cell
 
         return self::statementIf(ErrorValue::isNa($testValue), $napart, $testValue);
     }
