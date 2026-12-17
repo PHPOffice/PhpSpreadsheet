@@ -140,7 +140,7 @@ class DataSeries
         }
         $this->plotCategory = $plotCategory;
 
-        $this->smoothLine = (bool) $smoothLine;
+        $this->smoothLine = $smoothLine;
         $this->plotStyle = $plotStyle;
 
         if ($plotDirection === null) {

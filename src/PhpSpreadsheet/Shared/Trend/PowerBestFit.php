@@ -92,7 +92,7 @@ class PowerBestFit extends BestFit
         parent::__construct($yValues, $xValues);
 
         if (!$this->error) {
-            $this->powerRegression($yValues, $xValues, (bool) $const);
+            $this->powerRegression($yValues, $xValues, $const);
         }
     }
 }

@@ -74,7 +74,7 @@ class LogarithmicBestFit extends BestFit
         parent::__construct($yValues, $xValues);
 
         if (!$this->error) {
-            $this->logarithmicRegression($yValues, $xValues, (bool) $const);
+            $this->logarithmicRegression($yValues, $xValues, $const);
         }
     }
 }
