@@ -283,6 +283,15 @@ class Xls extends XlsBase
     protected bool $activeSheetSet = false;
 
     /**
+     * Budget, per load, of cells which are linked by expanding hyperlinks
+     * whose range covers more than one cell. A range which does not fit
+     * in what is left of it is linked on its first cell only.
+     */
+    protected int $maxHyperlinkRangeCells = 2500;
+
+    private int $usedHyperlinkRangeCells = 0;
+
+    /**
      * Reads names of the worksheets from a file, without parsing the whole file to a PhpSpreadsheet object.
      *
      * @return string[]
@@ -317,6 +326,8 @@ class Xls extends XlsBase
      */
     protected function loadSpreadsheetFromFile(string $filename): Spreadsheet
     {
+        $this->usedHyperlinkRangeCells = 0;
+
         return (new Xls\LoadSpreadsheet())->loadSpreadsheetFromFile2($filename, $this);
     }
 
@@ -3858,7 +3869,17 @@ class Xls extends XlsBase
                 $url .= $text;
             }
 
-            // apply the hyperlink to all the relevant cells
+            // apply the hyperlink to all the relevant cells,
+            // or only to the first cell if the range is too large
+            [$width, $height] = Coordinate::rangeDimension($cellRange);
+            $cellCount = $width * $height;
+            if ($cellCount > 1) {
+                if ($this->usedHyperlinkRangeCells + $cellCount > $this->maxHyperlinkRangeCells) {
+                    $cellRange = Coordinate::splitRange($cellRange)[0][0];
+                } else {
+                    $this->usedHyperlinkRangeCells += $cellCount;
+                }
+            }
             foreach (Coordinate::extractAllCellReferencesInRange($cellRange) as $coordinate) {
                 $this->phpSheet->getCell($coordinate)->getHyperLink()->setUrl($url);
             }

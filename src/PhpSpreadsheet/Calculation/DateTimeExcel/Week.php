@@ -144,6 +144,13 @@ class Week
      *                                        1 or omitted    Numbers 1 (Sunday) through 7 (Saturday).
      *                                        2                Numbers 1 (Monday) through 7 (Sunday).
      *                                        3                Numbers 0 (Monday) through 6 (Sunday).
+     *                                        11               Numbers 1 (Monday) through 7 (Sunday).
+     *                                        12               Numbers 1 (Tuesday) through 7 (Monday).
+     *                                        13               Numbers 1 (Wednesday) through 7 (Tuesday).
+     *                                        14               Numbers 1 (Thursday) through 7 (Wednesday).
+     *                                        15               Numbers 1 (Friday) through 7 (Thursday).
+     *                                        16               Numbers 1 (Saturday) through 7 (Friday).
+     *                                        17               Numbers 1 (Sunday) through 7 (Saturday).
      *                         Or can be an array of styles
      *
      * @return array<mixed>|int|string Day of the week value
@@ -181,6 +188,11 @@ class Week
                 $DoW = self::dow0Becomes7($DoW) - 1;
 
                 break;
+            default:
+                // 11 to 17: 1 is Monday to Sunday respectively
+                $DoW = ($DoW - ($style - 10) % 7 + 7) % 7 + 1;
+
+                break;
         }
 
         return $DoW;
@@ -195,7 +207,7 @@ class Week
             throw new Exception(ExcelError::VALUE());
         }
         $style = (int) $style;
-        if (($style < 1) || ($style > 3)) {
+        if (($style < 1 || $style > 3) && ($style < 11 || $style > 17)) {
             throw new Exception(ExcelError::NAN());
         }
 

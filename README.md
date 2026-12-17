@@ -32,6 +32,12 @@ Read more about it, including install instructions, in the [official documentati
 
 Please ask your support questions on [StackOverflow](https://stackoverflow.com/questions/tagged/phpspreadsheet), or have a quick chat on [Gitter](https://gitter.im/PHPOffice/PhpSpreadsheet).
 
+## Runtime Considerations
+
+You should be *very* wary of processing untrusted spreadsheets, especially in a browser.
+
+Php's default memory limit (128M) will often be sufficient. However, large spreadsheets may exceed that limit. A search response for "suggested memory_limit for php" suggests that "128MB suffices for simple microservices, vanilla PHP scripts, and minimalist frameworks"; while "512MB is required for resource-heavy ecosystems". You should plan accordingly.
+
 ## Patreon
 
 I am now running a [Patreon](https://www.patreon.com/MarkBaker) to support the work that I do on PhpSpreadsheet.

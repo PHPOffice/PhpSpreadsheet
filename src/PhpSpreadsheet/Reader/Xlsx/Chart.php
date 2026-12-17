@@ -731,6 +731,7 @@ class Chart
                         $seriesDetail = Xlsx::testSimpleXml($seriesDetail);
                         switch ($seriesKey) {
                             case 'idx':
+                                /** @var int */
                                 $seriesIndex = self::getAttributeInteger($seriesDetail, 'val');
 
                                 break;
@@ -1064,6 +1065,7 @@ class Chart
 
                     break;
                 case 'pt':
+                    /** @var int */
                     $pointVal = self::getAttributeInteger($seriesValue, 'idx');
                     if ($dataType == 's') {
                         $seriesVal[$pointVal] = (string) $seriesValue->v;
@@ -1104,6 +1106,7 @@ class Chart
 
                         break;
                     case 'pt':
+                        /** @var int */
                         $pointVal = self::getAttributeInteger($seriesValue, 'idx');
                         if ($dataType == 's') {
                             $seriesVal[$pointVal][] = (string) $seriesValue->v;

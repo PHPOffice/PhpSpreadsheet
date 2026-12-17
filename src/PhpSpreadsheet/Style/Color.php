@@ -169,8 +169,9 @@ class Color extends Supervisor
     {
         /** @var Style $parent */
         $parent = $this->parent;
+        $temp = $this->parentPropertyName ?? '';
 
-        return $parent->getStyleArray([$this->parentPropertyName => $array]);
+        return $parent->getStyleArray([$temp => $array]);
     }
 
     /**
