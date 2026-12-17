@@ -403,7 +403,7 @@ class Html extends BaseWriter
      */
     public function setGenerateSheetNavigationBlock(bool $generateSheetNavigationBlock): static
     {
-        $this->generateSheetNavigationBlock = (bool) $generateSheetNavigationBlock;
+        $this->generateSheetNavigationBlock = $generateSheetNavigationBlock;
 
         return $this;
     }
