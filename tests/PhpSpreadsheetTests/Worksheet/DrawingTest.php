@@ -61,8 +61,8 @@ class DrawingTest extends TestCase
         $drawing = new Drawing();
         $drawing->setName('Green Square');
         $drawing->setPath('tests/data/Writer/XLSX/green_square.gif');
-        self::assertEquals($drawing->getWidth(), 150);
-        self::assertEquals($drawing->getHeight(), 150);
+        self::assertEquals(150, $drawing->getWidth());
+        self::assertEquals(150, $drawing->getHeight());
         $drawing->setCoordinates('A1');
         $drawing->setOffsetX(30);
         $drawing->setOffsetY(10);
@@ -88,8 +88,8 @@ class DrawingTest extends TestCase
         $drawing1 = new HeaderFooterDrawing();
         $drawing1->setName('Blue Square');
         $drawing1->setPath('tests/data/Writer/XLSX/blue_square.png');
-        self::assertEquals($drawing1->getWidth(), 100);
-        self::assertEquals($drawing1->getHeight(), 100);
+        self::assertEquals(100, $drawing1->getWidth());
+        self::assertEquals(100, $drawing1->getHeight());
         $drawing2 = new HeaderFooterDrawing();
         $drawing2->setName('Blue Square');
         $drawing2->setPath('tests/data/Writer/XLSX/blue_square.png');

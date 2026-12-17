@@ -21,8 +21,8 @@ class TransparentDrawingsTest extends TestCase
         $drawing = new Drawing();
         $drawing->setName('Blue Square');
         $drawing->setPath('tests/data/Writer/XLSX/blue_square.png');
-        self::assertEquals($drawing->getWidth(), 100);
-        self::assertEquals($drawing->getHeight(), 100);
+        self::assertEquals(100, $drawing->getWidth());
+        self::assertEquals(100, $drawing->getHeight());
         $drawing->setCoordinates('A1');
         $drawing->setCoordinates2('E8');
         $drawing->setOpacity(25000);
@@ -43,8 +43,8 @@ class TransparentDrawingsTest extends TestCase
         $contents = file_get_contents('tests/data/Writer/XLSX/blue_square.png');
         $drawing = MemoryDrawing::fromString("$contents");
         $drawing->setName('Blue Square');
-        self::assertEquals($drawing->getWidth(), 100);
-        self::assertEquals($drawing->getHeight(), 100);
+        self::assertEquals(100, $drawing->getWidth());
+        self::assertEquals(100, $drawing->getHeight());
         $drawing->setCoordinates('A1');
         $drawing->setCoordinates2('E8');
         $drawing->setOpacity(25000);
