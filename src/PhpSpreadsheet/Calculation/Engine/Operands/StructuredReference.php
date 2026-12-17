@@ -237,8 +237,8 @@ final class StructuredReference implements Operand, Stringable
     private function getColumnReference(): string
     {
         $reference = str_replace("\u{a0}", ' ', $this->reference);
-        $startRow = ($this->totalsRow === null) ? $this->lastDataRow : $this->totalsRow;
-        $endRow = ($this->headersRow === null) ? $this->firstDataRow : $this->headersRow;
+        $startRow = $this->totalsRow ?? $this->lastDataRow;
+        $endRow = $this->headersRow ?? $this->firstDataRow;
 
         [$startRow, $endRow] = $this->getRowsForColumnReference($reference, $startRow, $endRow);
         $reference = $this->getColumnsForColumnReference($reference, $startRow, $endRow);
