@@ -2,8 +2,10 @@
 
 namespace PhpOffice\PhpSpreadsheet\Writer\Ods\Cell;
 
+use Composer\Pcre\Preg;
 use PhpOffice\PhpSpreadsheet\Cell\Cell;
 use PhpOffice\PhpSpreadsheet\Shared\XMLWriter;
+use PhpOffice\PhpSpreadsheet\Writer\Ods\Content;
 
 /**
  * @author     Alexander Pervakov <frost-nzcr4@jagmort.com>
@@ -23,10 +25,10 @@ class Comment
         $objWriter->writeAttribute('svg:height', $comment->getHeight());
         $objWriter->writeAttribute('svg:x', $comment->getMarginLeft());
         $objWriter->writeAttribute('svg:y', $comment->getMarginTop());
-        $objWriter->writeElement('dc:creator', $comment->getAuthor());
+        $objWriter->writeElement('dc:creator', Preg::replace(Content::INVALID_XML_CHARACTERS, '', $comment->getAuthor()));
 
         $objWriter->startElement('text:p');
-        $text = $comment->getText()->getPlainText();
+        $text = Preg::replace(Content::INVALID_XML_CHARACTERS, '', $comment->getText()->getPlainText());
         $textElements = explode("\n", $text);
         $newLineOwed = false;
         foreach ($textElements as $textSegment) {

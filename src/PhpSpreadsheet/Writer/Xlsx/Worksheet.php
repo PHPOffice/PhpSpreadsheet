@@ -19,6 +19,7 @@ use PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\ConditionalFormattingRu
 use PhpOffice\PhpSpreadsheet\Style\ConditionalFormatting\ConditionalIconSet;
 use PhpOffice\PhpSpreadsheet\Style\Font;
 use PhpOffice\PhpSpreadsheet\Worksheet\BaseDrawing;
+use PhpOffice\PhpSpreadsheet\Worksheet\ColumnDimension;
 use PhpOffice\PhpSpreadsheet\Worksheet\RowDimension;
 use PhpOffice\PhpSpreadsheet\Worksheet\SheetView;
 use PhpOffice\PhpSpreadsheet\Worksheet\Sparkline\SparklineGroup;
@@ -481,60 +482,67 @@ class Worksheet extends WriterPart
      */
     private function writeCols(XMLWriter $objWriter, PhpspreadsheetWorksheet $worksheet): void
     {
-        // cols
-        if (count($worksheet->getColumnDimensions()) > 0) {
-            $objWriter->startElement('cols');
-
-            $worksheet->calculateColumnWidths();
-
-            // Loop through column dimensions
-            foreach ($worksheet->getColumnDimensions() as $colDimension) {
-                // col
-                $objWriter->startElement('col');
-                $objWriter->writeAttribute('min', (string) Coordinate::columnIndexFromString($colDimension->getColumnIndex()));
-                $objWriter->writeAttribute('max', (string) Coordinate::columnIndexFromString($colDimension->getColumnIndex()));
-
-                if ($colDimension->getWidth() < 0) {
-                    // No width set, apply default of 10
-                    $objWriter->writeAttribute('width', '9.10');
-                } else {
-                    // Width set
-                    $objWriter->writeAttribute('width', StringHelper::formatNumber($colDimension->getWidthForOutput($this->restrictMaxColumnWidth)));
-                }
-
-                // Column visibility
-                if ($colDimension->getVisible() === false) {
-                    $objWriter->writeAttribute('hidden', 'true');
-                }
-
-                // Auto size?
-                if ($colDimension->getAutoSize()) {
-                    $objWriter->writeAttribute('bestFit', 'true');
-                }
-
-                // Custom width?
-                if ($colDimension->getWidth() != $worksheet->getDefaultColumnDimension()->getWidth()) {
-                    $objWriter->writeAttribute('customWidth', 'true');
-                }
-
-                // Collapsed
-                if ($colDimension->getCollapsed() === true) {
-                    $objWriter->writeAttribute('collapsed', 'true');
-                }
-
-                // Outline level
-                if ($colDimension->getOutlineLevel() > 0) {
-                    $objWriter->writeAttribute('outlineLevel', (string) $colDimension->getOutlineLevel());
-                }
-
-                // Style
-                $objWriter->writeAttribute('style', (string) $colDimension->getXfIndex());
-
-                $objWriter->endElement();
-            }
-
-            $objWriter->endElement();
+        $dimensions = $worksheet->getColumnDimensions();
+        if ($dimensions === []) {
+            return;
         }
+
+        $worksheet->calculateColumnWidths();
+        $defaultWidth = $worksheet->getDefaultColumnDimension()->getWidth();
+        $objWriter->startElement('cols');
+        $first = $last = 0;
+        $attributes = [];
+        foreach ($dimensions as $dimension) {
+            $column = $dimension->getColumnNumeric();
+            $nextAttributes = $this->columnAttributes($dimension, $defaultWidth);
+            if ($column !== $last + 1 || $attributes !== $nextAttributes) {
+                if ($first !== 0) {
+                    self::writeColumnRange($objWriter, $first, $last, $attributes);
+                }
+                $first = $column;
+                $attributes = $nextAttributes;
+            }
+            $last = $column;
+        }
+        self::writeColumnRange($objWriter, $first, $last, $attributes);
+        $objWriter->endElement();
+    }
+
+    /** @return array<string, string> */
+    private function columnAttributes(ColumnDimension $dimension, float $defaultWidth): array
+    {
+        $width = $dimension->getWidth();
+        $attributes = ['width' => $width < 0 ? '9.10' : StringHelper::formatNumber($dimension->getWidthForOutput($this->restrictMaxColumnWidth))];
+        if (!$dimension->getVisible()) {
+            $attributes['hidden'] = 'true';
+        }
+        if ($dimension->getAutoSize()) {
+            $attributes['bestFit'] = 'true';
+        }
+        if ($width != $defaultWidth) {
+            $attributes['customWidth'] = 'true';
+        }
+        if ($dimension->getCollapsed()) {
+            $attributes['collapsed'] = 'true';
+        }
+        if ($dimension->getOutlineLevel() > 0) {
+            $attributes['outlineLevel'] = (string) $dimension->getOutlineLevel();
+        }
+        $attributes['style'] = (string) $dimension->getXfIndex();
+
+        return $attributes;
+    }
+
+    /** @param array<string, string> $attributes */
+    private static function writeColumnRange(XMLWriter $objWriter, int $first, int $last, array $attributes): void
+    {
+        $objWriter->startElement('col');
+        $objWriter->writeAttribute('min', (string) $first);
+        $objWriter->writeAttribute('max', (string) $last);
+        foreach ($attributes as $name => $value) {
+            $objWriter->writeAttribute($name, $value);
+        }
+        $objWriter->endElement();
     }
 
     /**
@@ -1274,8 +1282,8 @@ class Worksheet extends WriterPart
 
         /** @var string[][][] */
         $getUnparsedLoadedData = $worksheet->getParentOrThrow()->getUnparsedLoadedData();
-        if (isset($getUnparsedLoadedData['sheets'][$worksheet->getCodeName()]['pageSetupRelId'])) {
-            $objWriter->writeAttribute('r:id', $getUnparsedLoadedData['sheets'][$worksheet->getCodeName()]['pageSetupRelId']);
+        if (isset($getUnparsedLoadedData['sheets'][$worksheet->getCodeNameString()]['pageSetupRelId'])) {
+            $objWriter->writeAttribute('r:id', $getUnparsedLoadedData['sheets'][$worksheet->getCodeNameString()]['pageSetupRelId']);
         }
 
         $objWriter->endElement();
@@ -1805,7 +1813,7 @@ class Worksheet extends WriterPart
     {
         /** @var mixed[][][][] */
         $unparsedLoadedData = $worksheet->getParentOrThrow()->getUnparsedLoadedData();
-        $hasUnparsedDrawing = isset($unparsedLoadedData['sheets'][$worksheet->getCodeName()]['drawingOriginalIds']);
+        $hasUnparsedDrawing = isset($unparsedLoadedData['sheets'][$worksheet->getCodeNameString()]['drawingOriginalIds']);
         $chartCount = ($includeCharts) ? $worksheet->getChartCollection()->count() : 0;
         if ($chartCount == 0 && $worksheet->getDrawingCollection()->count() == 0 && !$hasUnparsedDrawing) {
             return;
@@ -1815,8 +1823,8 @@ class Worksheet extends WriterPart
         $objWriter->startElement('drawing');
 
         $rId = 'rId1';
-        if (isset($unparsedLoadedData['sheets'][$worksheet->getCodeName()]['drawingOriginalIds'])) {
-            $drawingOriginalIds = $unparsedLoadedData['sheets'][$worksheet->getCodeName()]['drawingOriginalIds'];
+        if (isset($unparsedLoadedData['sheets'][$worksheet->getCodeNameString()]['drawingOriginalIds'])) {
+            $drawingOriginalIds = $unparsedLoadedData['sheets'][$worksheet->getCodeNameString()]['drawingOriginalIds'];
             // take first. In future can be overriten
             // (! synchronize with \PhpOffice\PhpSpreadsheet\Writer\Xlsx\Rels::writeWorksheetRelationships)
             $rId = reset($drawingOriginalIds);
@@ -1835,7 +1843,7 @@ class Worksheet extends WriterPart
         // If sheet contains comments, add the relationships
         /** @var mixed[][][][] */
         $unparsedLoadedData = $worksheet->getParentOrThrow()->getUnparsedLoadedData();
-        if (count($worksheet->getComments()) > 0 || isset($unparsedLoadedData['sheets'][$worksheet->getCodeName()]['legacyDrawing'])) {
+        if (count($worksheet->getComments()) > 0 || isset($unparsedLoadedData['sheets'][$worksheet->getCodeNameString()]['legacyDrawing'])) {
             $objWriter->startElement('legacyDrawing');
             $objWriter->writeAttribute('r:id', 'rId_comments_vml1');
             $objWriter->endElement();
@@ -1859,7 +1867,7 @@ class Worksheet extends WriterPart
     {
         /** @var string[][][] */
         $unparsedSheet = $worksheet->getParentOrThrow()->getUnparsedLoadedData()['sheets'] ?? [];
-        $unparsedSheet = $unparsedSheet[$worksheet->getCodeName()] ?? [];
+        $unparsedSheet = $unparsedSheet[$worksheet->getCodeNameString()] ?? [];
         $unparsedSheet = $unparsedSheet['AlternateContents'] ?? [];
 
         foreach ($unparsedSheet as $alternateContent) {

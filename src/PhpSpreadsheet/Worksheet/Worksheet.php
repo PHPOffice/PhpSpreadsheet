@@ -669,7 +669,7 @@ class Worksheet
     {
         $newColumnDimensions = [];
         foreach ($this->getColumnDimensions() as $objColumnDimension) {
-            $newColumnDimensions[$objColumnDimension->getColumnIndex()] = $objColumnDimension;
+            $newColumnDimensions[$objColumnDimension->getColumnIndex() ?? ''] = $objColumnDimension;
         }
 
         $this->columnDimensions = $newColumnDimensions;
@@ -686,7 +686,9 @@ class Worksheet
     {
         $newRowDimensions = [];
         foreach ($this->getRowDimensions() as $objRowDimension) {
-            $newRowDimensions[$objRowDimension->getRowIndex()] = $objRowDimension;
+            /** @var int */
+            $temp = $objRowDimension->getRowIndex();
+            $newRowDimensions[$temp] = $objRowDimension;
         }
 
         $this->rowDimensions = $newRowDimensions;
@@ -729,7 +731,7 @@ class Worksheet
         $autoSizes = [];
         foreach ($this->getColumnDimensions() as $colDimension) {
             if ($colDimension->getAutoSize()) {
-                $autoSizes[$colDimension->getColumnIndex()] = -1;
+                $autoSizes[$colDimension->getColumnIndex() ?? ''] = -1;
             }
         }
 
@@ -752,7 +754,9 @@ class Worksheet
 
                 if ($cell !== null && isset($autoSizes[$this->cellCollection->getCurrentColumn()])) {
                     //Determine if cell is in merge range
-                    $isMerged = isset($isMergeCell[$this->cellCollection->getCurrentCoordinate()]);
+                    /** @var string */
+                    $temp = $this->cellCollection->getCurrentCoordinate();
+                    $isMerged = isset($isMergeCell[$temp]);
 
                     //By default merged cells should be ignored
                     $isMergedButProceed = false;
@@ -826,7 +830,8 @@ class Worksheet
         if ($activeSheet !== null && $activeSheet >= 0) {
             // Okay, I get it now - if $activeSheet is not null,
             // then $this->getParent() must also be non-null.
-            $this->getParent()->setActiveSheetIndex($activeSheet);
+            // But phpstan has apparently changed its mind.
+            $this->getParent()?->setActiveSheetIndex($activeSheet);
         }
         $this->setSelectedCells($selectedCells);
 
@@ -1460,9 +1465,9 @@ class Worksheet
 
         // Fetch dimensions
         if (!isset($this->columnDimensions[$column])) {
+            $columnIndex = Coordinate::columnIndexFromString($column);
             $this->columnDimensions[$column] = new ColumnDimension($column);
 
-            $columnIndex = Coordinate::columnIndexFromString($column);
             if ($this->cachedHighestColumn < $columnIndex) {
                 $this->cachedHighestColumn = $columnIndex;
             }
@@ -2734,6 +2739,7 @@ class Worksheet
         $highRow = $row + $numberOfRows - 1;
         $holdRowDimensions = [];
         foreach ($this->rowDimensions as $rowDimension) {
+            /** @var int */
             $num = $rowDimension->getRowIndex();
             if ($num < $row) {
                 $holdRowDimensions[$num] = $rowDimension;
@@ -2850,11 +2856,13 @@ class Worksheet
         foreach ($this->columnDimensions as $columnDimension) {
             $num = $columnDimension->getColumnNumeric();
             if ($num < $pColumnIndex) {
+                /** @var string */
                 $str = $columnDimension->getColumnIndex();
                 $holdColumnDimensions[$str] = $columnDimension;
             } elseif ($num > $highCol) {
                 $cloneDimension = clone $columnDimension;
                 $cloneDimension->setColumnNumeric($num - $numberOfColumns);
+                /** @var string */
                 $str = $cloneDimension->getColumnIndex();
                 $holdColumnDimensions[$str] = $cloneDimension;
             }
@@ -3603,8 +3611,13 @@ class Worksheet
         $this->calculateArrays($calculateFormulas);
 
         //    Identify the range that we need to extract from the worksheet
-        $maxCol = $this->getHighestColumn();
-        $maxRow = $this->getHighestRow();
+        if ($this->parent?->getUseHighestDataColumn()) {
+            $maxCol = $this->getHighestDataColumn();
+            $maxRow = $this->getHighestDataRow();
+        } else {
+            $maxCol = $this->getHighestColumn();
+            $maxRow = $this->getHighestRow();
+        }
 
         // Return
         return $this->rangeToArray("A1:{$maxCol}{$maxRow}", $nullValue, $calculateFormulas, $formatData, $returnCellRef, $ignoreHidden, $reduceArrays, $lessFloatPrecision, $oldCalculatedValue);
@@ -3693,7 +3706,8 @@ class Worksheet
      */
     public static function extractSheetTitle(?string $range, bool $returnRange = false, bool $unapostrophize = false): array|null|string
     {
-        if (empty($range)) {
+        // not empty(): "0" is a valid range string (e.g. the 0 in 0:0)
+        if ($range === null || $range === '') {
             return $returnRange ? [null, null] : null;
         }
 
@@ -4141,6 +4155,14 @@ class Worksheet
     public function getCodeName(): ?string
     {
         return $this->codeName;
+    }
+
+    /**
+     * Return the code name of the sheet, substituting null string for null.
+     */
+    public function getCodeNameString(): string
+    {
+        return $this->codeName ?? '';
     }
 
     /**

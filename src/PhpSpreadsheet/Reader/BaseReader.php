@@ -115,9 +115,9 @@ abstract class BaseReader implements IReader2
         return $this->readDataOnly;
     }
 
-    public function setReadDataOnly(bool $readCellValuesOnly): static
+    public function setReadDataOnly(bool $readDataOnly): static
     {
-        $this->readDataOnly = $readCellValuesOnly;
+        $this->readDataOnly = $readDataOnly;
 
         return $this;
     }

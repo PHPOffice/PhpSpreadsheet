@@ -163,7 +163,7 @@ class Rels extends WriterPart
             ++$i; //increment i if needed for another relation
         }
 
-        if ($spreadsheet->getActiveSheet()->getInCellDrawingCollection()->count() > 0) {
+        if ($spreadsheet->hasInCellDrawings()) {
             $i = ($i + 1 + 3);
             $this->writeRelationship($objWriter, $i, Namespaces::RELATIONSHIPS_RICH_VALUE, 'richData/rdrichvalue.xml');
             $this->writeRelationship($objWriter, ++$i, Namespaces::RELATIONSHIPS_RICH_VALUE_STRUCTURE, 'richData/rdrichvaluestructure.xml');
@@ -258,8 +258,8 @@ class Rels extends WriterPart
         $drawingOriginalIds = [];
         /** @var string[][][][] */
         $unparsedLoadedData = $worksheet->getParentOrThrow()->getUnparsedLoadedData();
-        if (isset($unparsedLoadedData['sheets'][$worksheet->getCodeName()]['drawingOriginalIds'])) {
-            $drawingOriginalIds = $unparsedLoadedData['sheets'][$worksheet->getCodeName()]['drawingOriginalIds'];
+        if (isset($unparsedLoadedData['sheets'][$worksheet->getCodeNameString()]['drawingOriginalIds'])) {
+            $drawingOriginalIds = $unparsedLoadedData['sheets'][$worksheet->getCodeNameString()]['drawingOriginalIds'];
         }
 
         if ($includeCharts) {
@@ -322,7 +322,7 @@ class Rels extends WriterPart
 
         // Write comments relationship?
         $i = 1;
-        if (count($worksheet->getComments()) > 0 || isset($unparsedLoadedData['sheets'][$worksheet->getCodeName()]['legacyDrawing'])) {
+        if (count($worksheet->getComments()) > 0 || isset($unparsedLoadedData['sheets'][$worksheet->getCodeNameString()]['legacyDrawing'])) {
             $this->writeRelationship(
                 $objWriter,
                 '_comments_vml' . $i,
@@ -367,7 +367,7 @@ class Rels extends WriterPart
         $this->writeUnparsedRelationship($worksheet, $objWriter, 'printerSettings', Namespaces::RELATIONSHIPS_PRINTER_SETTINGS);
 
         // Write preserved pivot table relationships
-        $pivotTables = $unparsedLoadedData['sheets'][$worksheet->getCodeName()]['pivotTables'] ?? [];
+        $pivotTables = $unparsedLoadedData['sheets'][$worksheet->getCodeNameString()]['pivotTables'] ?? [];
         $pivotIndex = 1;
         foreach ($pivotTables as $pivotTable) {
             /** @var string[] $pivotTable */
@@ -388,11 +388,11 @@ class Rels extends WriterPart
     {
         /** @var mixed[][][][] */
         $unparsedLoadedData = $worksheet->getParentOrThrow()->getUnparsedLoadedData();
-        if (!isset($unparsedLoadedData['sheets'][$worksheet->getCodeName()][$relationship])) {
+        if (!isset($unparsedLoadedData['sheets'][$worksheet->getCodeNameString()][$relationship])) {
             return;
         }
 
-        foreach ($unparsedLoadedData['sheets'][$worksheet->getCodeName()][$relationship] as $rId => $value) {
+        foreach ($unparsedLoadedData['sheets'][$worksheet->getCodeNameString()][$relationship] as $rId => $value) {
             if (!str_starts_with($rId, '_headerfooter_vml')) {
                 /** @var string[] $value */
                 $this->writeRelationship(
@@ -618,7 +618,7 @@ class Rels extends WriterPart
     {
         /** @var array<string, array<string, mixed>> $sheets */
         $sheets = $worksheet->getParentOrThrow()->getUnparsedLoadedData()['sheets'] ?? [];
-        $sheetData = $sheets[$worksheet->getCodeName()] ?? [];
+        $sheetData = $sheets[$worksheet->getCodeNameString()] ?? [];
         if (($sheetData['drawingPassThroughEnabled'] ?? false) !== true || !is_string($sheetData['drawingRelationships'] ?? null)) {
             return null;
         }
