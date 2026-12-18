@@ -116,7 +116,7 @@ class ChartMethodTest extends TestCase
         $chart = new Chart('chart1');
         $chart->setTopLeftPosition('B3', 2, 4);
         self::assertSame('B3', $chart->getTopLeftCell());
-        self::assertEquals(['X' => 2, 'Y' => 4], $chart->getTopLeftOffset());
+        self::assertSame(['X' => 2, 'Y' => 4], $chart->getTopLeftOffset());
         self::assertSame(2, $chart->getTopLeftXOffset());
         self::assertSame(4, $chart->getTopLeftYOffset());
         $chart->setTopLeftCell('B5');
@@ -130,7 +130,7 @@ class ChartMethodTest extends TestCase
 
         $chart->setbottomRightPosition('H9', 3, 5);
         self::assertSame('H9', $chart->getBottomRightCell());
-        self::assertEquals(['X' => 3, 'Y' => 5], $chart->getBottomRightOffset());
+        self::assertSame(['X' => 3, 'Y' => 5], $chart->getBottomRightOffset());
         self::assertSame(3, $chart->getBottomRightXOffset());
         self::assertSame(5, $chart->getBottomRightYOffset());
         $chart->setbottomRightCell('H11');

@@ -24,7 +24,7 @@ class XmlScannerTest extends TestCase
     {
         $reader = XmlScanner::getInstance(new Xml());
         $result = $reader->scanFile($filename);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerValidXML(): array
@@ -114,7 +114,7 @@ class XmlScannerTest extends TestCase
         $scanner->setAdditionalCallback('strrev');
         $xml = $scanner->scanFile($filename);
 
-        self::assertEquals(strrev($expectedResult), $xml);
+        self::assertSame(strrev($expectedResult), $xml);
     }
 
     public static function providerValidXMLForCallback(): array

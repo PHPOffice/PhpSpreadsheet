@@ -50,7 +50,7 @@ class RuleDateGroupTest extends SetupTeardown
             ->setRuleType(
                 Rule::AUTOFILTER_RULETYPE_DATEGROUP
             );
-        self::assertEquals([3, 5, 6, 7], $this->getVisible());
+        self::assertSame([3, 5, 6, 7], $this->getVisible());
     }
 
     public function testYearGroupWithInvalidIndex(): void
@@ -69,7 +69,7 @@ class RuleDateGroupTest extends SetupTeardown
             ->setRuleType(
                 Rule::AUTOFILTER_RULETYPE_DATEGROUP
             );
-        self::assertEquals([3, 5, 6, 7], $this->getVisible());
+        self::assertSame([3, 5, 6, 7], $this->getVisible());
     }
 
     public function testYearGroupNoValidIndexes(): void
@@ -127,6 +127,6 @@ class RuleDateGroupTest extends SetupTeardown
             ->setRuleType(
                 Rule::AUTOFILTER_RULETYPE_DATEGROUP
             );
-        self::assertEquals([3, 6], $this->getVisible());
+        self::assertSame([3, 6], $this->getVisible());
     }
 }

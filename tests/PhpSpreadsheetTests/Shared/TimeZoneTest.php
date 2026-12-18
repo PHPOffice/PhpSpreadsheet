@@ -86,14 +86,14 @@ class TimeZoneTest extends TestCase
             $tstmp = $dtobj->getTimestamp();
             $supportedTimeZone = 'UTC';
             $adj = TimeZone::getTimeZoneAdjustment($supportedTimeZone, $tstmp);
-            self::assertEquals(0, $adj);
+            self::assertSame(0, $adj);
             $supportedTimeZone = 'America/Toronto';
             $adj = TimeZone::getTimeZoneAdjustment($supportedTimeZone, $tstmp);
-            self::assertEquals(-18000, $adj);
+            self::assertSame(-18000, $adj);
             $supportedTimeZone = 'America/Chicago';
             TimeZone::setTimeZone($supportedTimeZone);
             $adj = TimeZone::getTimeZoneAdjustment(null, $tstmp);
-            self::assertEquals(-21600, $adj);
+            self::assertSame(-21600, $adj);
         }
     }
 }

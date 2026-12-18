@@ -115,7 +115,7 @@ class Bin2OctTest extends AllSetupTeardown
 
         $formula = "=BIN2OCT({$value})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerBin2OctArray(): array

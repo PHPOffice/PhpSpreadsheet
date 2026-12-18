@@ -21,7 +21,7 @@ class IsLogicalTest extends TestCase
     public function testIsLogical(bool $expectedResult, mixed $value): void
     {
         $result = Value::isLogical($value);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerIsLogical(): array

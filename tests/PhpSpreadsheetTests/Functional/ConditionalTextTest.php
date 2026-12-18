@@ -77,29 +77,29 @@ class ConditionalTextTest extends AbstractFunctional
         $newConditionalStyles = $reloadedSpreadsheet->getActiveSheet()->getConditionalStyles($xpCoordinate);
         $cnt = count($conditionalStyles);
         for ($i = 0; $i < $cnt; ++$i) {
-            self::assertEquals(
+            self::assertSame(
                 $conditionalStyles[$i]->getConditionType(),
                 $newConditionalStyles[$i]->getConditionType(),
                 "Failure on condition type $i"
             );
-            self::assertEquals(
+            self::assertSame(
                 $conditionalStyles[$i]->getOperatorType(),
                 $newConditionalStyles[$i]->getOperatorType(),
                 "Failure on operator type $i"
             );
-            self::assertEquals(
+            self::assertSame(
                 $conditionalStyles[$i]->getText(),
                 $newConditionalStyles[$i]->getText(),
                 "Failure on text $i"
             );
             $filCond = $conditionalStyles[$i]->getStyle()->getFill();
             $newCond = $newConditionalStyles[$i]->getStyle()->getFill();
-            self::assertEquals(
+            self::assertSame(
                 $filCond->getFillType(),
                 $newCond->getFillType(),
                 "Failure on fill type $i"
             );
-            self::assertEquals(
+            self::assertSame(
                 $filCond->getEndColor()->getARGB(),
                 $newCond->getEndColor()->getARGB(),
                 "Failure on end color $i"

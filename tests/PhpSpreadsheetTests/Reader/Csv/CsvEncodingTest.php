@@ -20,7 +20,7 @@ class CsvEncodingTest extends TestCase
         $reader->setInputEncoding($encoding);
         $spreadsheet = $reader->load($filename);
         $sheet = $spreadsheet->getActiveSheet();
-        self::assertEquals('Å', $sheet->getCell('A1')->getValue());
+        self::assertSame('Å', $sheet->getCell('A1')->getValue());
     }
 
     #[DataProvider('providerEncodings')]
@@ -58,8 +58,8 @@ class CsvEncodingTest extends TestCase
         $reader->setInputEncoding(Csv::guessEncoding($filename));
         $spreadsheet = $reader->load($filename);
         $sheet = $spreadsheet->getActiveSheet();
-        self::assertEquals('première', $sheet->getCell('A1')->getValue());
-        self::assertEquals('sixième', $sheet->getCell('C2')->getValue());
+        self::assertSame('première', $sheet->getCell('A1')->getValue());
+        self::assertSame('sixième', $sheet->getCell('C2')->getValue());
     }
 
     public function testSurrogate(): void
@@ -79,9 +79,9 @@ class CsvEncodingTest extends TestCase
         $reader->setLoadSheetsOnly([$names[0]]);
         $spreadsheet = $reader->load($filename);
         $sheet = $spreadsheet->getActiveSheet();
-        self::assertEquals('𐐀', $sheet->getCell('A3')->getValue());
-        self::assertEquals('�', $sheet->getCell('B3')->getValue());
-        self::assertEquals('�', $sheet->getCell('C3')->getValue());
+        self::assertSame('𐐀', $sheet->getCell('A3')->getValue());
+        self::assertSame('�', $sheet->getCell('B3')->getValue());
+        self::assertSame('�', $sheet->getCell('C3')->getValue());
     }
 
     #[DataProvider('providerGuessEncoding')]
@@ -91,8 +91,8 @@ class CsvEncodingTest extends TestCase
         $reader->setInputEncoding(Csv::GUESS_ENCODING);
         $spreadsheet = $reader->load($filename);
         $sheet = $spreadsheet->getActiveSheet();
-        self::assertEquals('première', $sheet->getCell('A1')->getValue());
-        self::assertEquals('sixième', $sheet->getCell('C2')->getValue());
+        self::assertSame('première', $sheet->getCell('A1')->getValue());
+        self::assertSame('sixième', $sheet->getCell('C2')->getValue());
     }
 
     public static function providerGuessEncoding(): array
@@ -119,8 +119,8 @@ class CsvEncodingTest extends TestCase
         $reader->setInputEncoding(Csv::guessEncoding($filename, 'ISO-8859-2'));
         $spreadsheet = $reader->load($filename);
         $sheet = $spreadsheet->getActiveSheet();
-        self::assertEquals('premičre', $sheet->getCell('A1')->getValue());
-        self::assertEquals('sixičme', $sheet->getCell('C2')->getValue());
+        self::assertSame('premičre', $sheet->getCell('A1')->getValue());
+        self::assertSame('sixičme', $sheet->getCell('C2')->getValue());
     }
 
     public function testFallbackEncodingDefltIso2(): void
@@ -132,8 +132,8 @@ class CsvEncodingTest extends TestCase
         $reader->setFallbackEncoding('ISO-8859-2');
         $spreadsheet = $reader->load($filename);
         $sheet = $spreadsheet->getActiveSheet();
-        self::assertEquals('premičre', $sheet->getCell('A1')->getValue());
-        self::assertEquals('sixičme', $sheet->getCell('C2')->getValue());
+        self::assertSame('premičre', $sheet->getCell('A1')->getValue());
+        self::assertSame('sixičme', $sheet->getCell('C2')->getValue());
     }
 
     public function testGuessPhar(): void

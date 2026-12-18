@@ -114,7 +114,7 @@ class Dec2OctTest extends AllSetupTeardown
 
         $formula = "=DEC2OCT({$value})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerDec2OctArray(): array

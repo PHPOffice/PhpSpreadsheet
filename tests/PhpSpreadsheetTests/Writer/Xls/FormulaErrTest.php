@@ -49,14 +49,14 @@ class FormulaErrTest extends AbstractFunctional
         $this->reloadedSpreadsheet = $robj = $this->writeAndReload($obj, 'Xls');
         $sheet0 = $robj->setActiveSheetIndex(0);
         $a1 = $sheet0->getCell('A1')->getCalculatedValue();
-        self::assertEquals(2, $a1);
+        self::assertSame(2, $a1);
         $b1 = $sheet0->getCell('B1')->getCalculatedValue();
-        self::assertEquals(4, $b1);
+        self::assertSame(4, $b1);
         $c1 = $sheet0->getCell('C1')->getCalculatedValue();
         $tru = true;
-        self::assertEquals($tru, $c1);
+        self::assertSame($tru, $c1);
         $d1 = $sheet0->getCell('D1')->getCalculatedValue();
-        self::assertEquals('X2', $d1);
+        self::assertSame('X2', $d1);
     }
 
     public function testFormulaErrorWithThrow(): void

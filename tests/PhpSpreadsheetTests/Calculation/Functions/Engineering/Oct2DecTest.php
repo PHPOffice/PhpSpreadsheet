@@ -148,7 +148,7 @@ class Oct2DecTest extends TestCase
 
         $formula = "=OCT2DEC({$value})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerOct2DecArray(): array

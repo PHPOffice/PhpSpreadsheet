@@ -84,11 +84,11 @@ class FontTest extends TestCase
         $cell = $sheet->getCell('A1');
         $cell->setValue('Cell A1');
         $font = $cell->getStyle()->getFont();
-        self::assertEquals('Calibri', $font->getName(), 'The default is Calibri');
+        self::assertSame('Calibri', $font->getName(), 'The default is Calibri');
         $font->setName('whatever');
-        self::assertEquals('whatever', $font->getName(), 'The default is Calibri');
+        self::assertSame('whatever', $font->getName(), 'The default is Calibri');
         $font->setName('');
-        self::assertEquals('Calibri', $font->getName(), 'Null string changed to default');
+        self::assertSame('Calibri', $font->getName(), 'Null string changed to default');
         $spreadsheet->disconnectWorksheets();
     }
 

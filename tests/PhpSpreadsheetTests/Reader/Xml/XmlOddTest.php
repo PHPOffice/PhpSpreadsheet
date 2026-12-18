@@ -63,7 +63,7 @@ class XmlOddTest extends TestCase
 
         $sheet = $spreadsheet->getActiveSheet();
         self::assertSame('Sample Data', $sheet->getTitle());
-        self::assertEquals('Test String 1', $sheet->getCell('A8')->getValue());
+        self::assertSame('Test String 1', $sheet->getCell('A8')->getValue());
 
         $props = $spreadsheet->getProperties();
         self::assertSame('Xml2003 Short Workbook', $props->getTitle());

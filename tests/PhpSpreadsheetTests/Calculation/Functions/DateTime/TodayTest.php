@@ -18,9 +18,9 @@ class TodayTest extends TestCase
         self::assertEquals($dtStart->format('Y'), DateParts::year($result));
         self::assertEquals($dtStart->format('m'), DateParts::month($result));
         self::assertEquals($dtStart->format('d'), DateParts::day($result));
-        self::assertEquals(0, TimeParts::hour($result));
-        self::assertEquals(0, TimeParts::minute($result));
-        self::assertEquals(0, TimeParts::second($result));
+        self::assertSame(0, TimeParts::hour($result));
+        self::assertSame(0, TimeParts::minute($result));
+        self::assertSame(0, TimeParts::second($result));
     }
 
     public function testDirectCallToToday(): void

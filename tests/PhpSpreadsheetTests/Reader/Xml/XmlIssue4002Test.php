@@ -114,10 +114,10 @@ class XmlIssue4002Test extends AbstractFunctional
     {
         $reader = new Xml();
         $spreadsheet = $reader->loadSpreadsheetFromString(self::XML_DATA);
-        self::assertEquals(1, $spreadsheet->getSheetCount());
+        self::assertSame(1, $spreadsheet->getSheetCount());
 
         $sheet = $spreadsheet->getActiveSheet();
-        self::assertEquals('Test', $sheet->getTitle());
+        self::assertSame('Test', $sheet->getTitle());
         self::assertSame(Border::BORDER_DOUBLE, $sheet->getStyle('B2')->getBorders()->getBottom()->getBorderStyle());
         self::assertSame(Border::BORDER_MEDIUMDASHDOT, $sheet->getStyle('B2')->getBorders()->getRight()->getBorderStyle());
         self::assertSame(Border::BORDER_DASHED, $sheet->getStyle('B2')->getBorders()->getTop()->getBorderStyle());

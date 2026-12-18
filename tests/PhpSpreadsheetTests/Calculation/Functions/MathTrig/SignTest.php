@@ -18,7 +18,7 @@ class SignTest extends AllSetupTeardown
         $sheet->setCellValue('A4', -3.8);
         $sheet->getCell('A1')->setValue("=SIGN($value)");
         $result = $sheet->getCell('A1')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerSIGN(): array

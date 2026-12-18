@@ -23,7 +23,7 @@ class StyleTest extends TestCase
         self::assertSame($spreadsheet, $cell1style->getParent());
         $styleArray = ['alignment' => ['textRotation' => 45]];
         $outArray = $cell1style->getStyleArray($styleArray);
-        self::assertEquals($styleArray, $outArray['quotePrefix']);
+        self::assertSame($styleArray, $outArray['quotePrefix']);
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -139,8 +139,8 @@ class StyleTest extends TestCase
             ->setFillType(Fill::FILL_SOLID)
             ->getStartColor()
             ->setRGB($rgb);
-        self::assertEquals($rgb, $sheet->getCell('A1')->getStyle()->getFill()->getStartColor()->getRGB());
-        self::assertEquals($rgb, $sheet->getCell('B1')->getStyle()->getFill()->getStartColor()->getRGB());
+        self::assertSame($rgb, $sheet->getCell('A1')->getStyle()->getFill()->getStartColor()->getRGB());
+        self::assertSame($rgb, $sheet->getCell('B1')->getStyle()->getFill()->getStartColor()->getRGB());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -162,8 +162,8 @@ class StyleTest extends TestCase
             ->getStartColor()
             ->setRGB($rgb);
         $sheet->fromArray(['OK', 'KO']);
-        self::assertEquals($rgb, $sheet->getCell('A1')->getStyle()->getFill()->getStartColor()->getRGB());
-        self::assertEquals($rgb, $sheet->getCell('B1')->getStyle()->getFill()->getStartColor()->getRGB());
+        self::assertSame($rgb, $sheet->getCell('A1')->getStyle()->getFill()->getStartColor()->getRGB());
+        self::assertSame($rgb, $sheet->getCell('B1')->getStyle()->getFill()->getStartColor()->getRGB());
         $spreadsheet->disconnectWorksheets();
     }
 

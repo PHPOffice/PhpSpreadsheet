@@ -70,7 +70,7 @@ class DateTest extends TestCase
         Date::setExcelCalendar(Date::CALENDAR_WINDOWS_1900);
 
         $result = Date::excelToTimestamp($excelDateTimeValue);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerDateTimeExcelToTimestamp1900(): array
@@ -143,7 +143,7 @@ class DateTest extends TestCase
         Date::setExcelCalendar(Date::CALENDAR_MAC_1904);
 
         $result = Date::excelToTimestamp($excelDateTimeValue);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     #[DataProvider('providerDateTimeExcelToTimestamp1904')]
@@ -154,7 +154,7 @@ class DateTest extends TestCase
         }
 
         $result = Date::excelToTimestamp($excelDateTimeValue, calendar: Date::CALENDAR_MAC_1904);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
         self::assertSame($this->excelCalendar, Date::getExcelCalendar());
     }
 
@@ -189,7 +189,7 @@ class DateTest extends TestCase
     public function testIsDateTimeFormatCode(mixed $expectedResult, string $format): void
     {
         $result = Date::isDateTimeFormatCode($format);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerIsDateTimeFormatCode(): array
@@ -206,7 +206,7 @@ class DateTest extends TestCase
         Date::setExcelCalendar(Date::CALENDAR_WINDOWS_1900);
 
         $result = Date::excelToTimestamp($excelDateTimeValue, $timezone);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerDateTimeExcelToTimestamp1900Timezone(): array
@@ -241,10 +241,10 @@ class DateTest extends TestCase
         self::assertSame($this->excelCalendar, Date::getExcelCalendar());
 
         $date = Date::PHPToExcel('2020-01-01');
-        self::assertEquals(43831.0, $date);
+        self::assertSame(43831.0, $date);
         $phpDate = new DateTime('2020-01-02T00:00Z');
         $date = Date::PHPToExcel($phpDate);
-        self::assertEquals(43832.0, $date);
+        self::assertSame(43832.0, $date);
 
         $spreadsheet = new Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();

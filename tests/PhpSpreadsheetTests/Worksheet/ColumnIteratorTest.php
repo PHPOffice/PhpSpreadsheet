@@ -34,12 +34,12 @@ class ColumnIteratorTest extends TestCase
         $sheet = self::getPopulatedSheet($spreadsheet);
         $iterator = new ColumnIterator($sheet);
         $columnIndexResult = 'A';
-        self::assertEquals($columnIndexResult, $iterator->key());
+        self::assertSame($columnIndexResult, $iterator->key());
 
         $counter = 0;
         foreach ($iterator as $key => $column) {
             ++$counter;
-            self::assertEquals($columnIndexResult, $key);
+            self::assertSame($columnIndexResult, $key);
             StringHelper::stringIncrement($columnIndexResult);
         }
         self::assertCount($counter, self::CELL_VALUES[0]);
@@ -52,12 +52,12 @@ class ColumnIteratorTest extends TestCase
         $sheet = self::getPopulatedSheet($spreadsheet);
         $iterator = new ColumnIterator($sheet, 'B', 'D');
         $columnIndexResult = 'B';
-        self::assertEquals($columnIndexResult, $iterator->key());
+        self::assertSame($columnIndexResult, $iterator->key());
 
         $counter = 0;
         foreach ($iterator as $key => $column) {
             ++$counter;
-            self::assertEquals($columnIndexResult, $key);
+            self::assertSame($columnIndexResult, $key);
             StringHelper::stringIncrement($columnIndexResult);
         }
         self::assertSame(3, $counter);
@@ -76,7 +76,7 @@ class ColumnIteratorTest extends TestCase
         $counter = 0;
         while ($iterator->valid() !== false) {
             ++$counter;
-            self::assertEquals($columnIndexResult, $iterator->key(), "counter $counter");
+            self::assertSame($columnIndexResult, $iterator->key(), "counter $counter");
             // https://stackoverflow.com/questions/37027277/decrement-character-with-php
             $columnIndexResult = chr(ord($columnIndexResult) - 1);
             $iterator->prev();

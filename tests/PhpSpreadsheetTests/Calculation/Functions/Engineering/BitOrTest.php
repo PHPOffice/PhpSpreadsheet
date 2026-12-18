@@ -83,7 +83,7 @@ class BitOrTest extends AllSetupTeardown
 
         $formula = "=BITOR({$number1}, {$number2})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerBitOrArray(): array

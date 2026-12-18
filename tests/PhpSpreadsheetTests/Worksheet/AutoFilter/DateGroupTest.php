@@ -51,7 +51,7 @@ class DateGroupTest extends SetupTeardown
             ->setRuleType(
                 Rule::AUTOFILTER_RULETYPE_DATEGROUP
             );
-        self::assertEquals([6], $this->getVisible());
+        self::assertSame([6], $this->getVisible());
     }
 
     public function testIssue4696(): void
@@ -73,7 +73,7 @@ class DateGroupTest extends SetupTeardown
             ->setRuleType(
                 Rule::AUTOFILTER_RULETYPE_DATEGROUP
             );
-        self::assertEquals([6], $this->getVisible());
+        self::assertSame([6], $this->getVisible());
     }
 
     public function testYearMonthDayHourMinuteSecond1Group(): void
@@ -98,7 +98,7 @@ class DateGroupTest extends SetupTeardown
                 Rule::AUTOFILTER_RULETYPE_DATEGROUP
             );
         $sheet->getCell('C5')->setValue(''); // make an empty cell in range
-        self::assertEquals([6], $this->getVisible());
+        self::assertSame([6], $this->getVisible());
     }
 
     public function testYearMonthDayHourMinuteSecond2Group(): void
@@ -122,7 +122,7 @@ class DateGroupTest extends SetupTeardown
             ->setRuleType(
                 Rule::AUTOFILTER_RULETYPE_DATEGROUP
             );
-        self::assertEquals([], $this->getVisible());
+        self::assertSame([], $this->getVisible());
     }
 
     public function testDayGroupEpoch(): void
@@ -143,7 +143,7 @@ class DateGroupTest extends SetupTeardown
             ->setRuleType(
                 Rule::AUTOFILTER_RULETYPE_DATEGROUP
             );
-        self::assertEquals([6], $this->getVisible());
+        self::assertSame([6], $this->getVisible());
     }
 
     public function testDayGroupNonArray(): void
@@ -162,7 +162,7 @@ class DateGroupTest extends SetupTeardown
             ->setRuleType(
                 Rule::AUTOFILTER_RULETYPE_DATEGROUP
             );
-        self::assertEquals([], $this->getVisible());
+        self::assertSame([], $this->getVisible());
     }
 
     public function testHourGroup(): void
@@ -181,7 +181,7 @@ class DateGroupTest extends SetupTeardown
             ->setRuleType(
                 Rule::AUTOFILTER_RULETYPE_DATEGROUP
             );
-        self::assertEquals([14, 38, 62], $this->getVisible());
+        self::assertSame([14, 38, 62], $this->getVisible());
     }
 
     public function testHourMinuteGroup(): void
@@ -201,7 +201,7 @@ class DateGroupTest extends SetupTeardown
             ->setRuleType(
                 Rule::AUTOFILTER_RULETYPE_DATEGROUP
             );
-        self::assertEquals([38], $this->getVisible());
+        self::assertSame([38], $this->getVisible());
     }
 
     public function testHourMinuteSecondGroup1(): void
@@ -222,7 +222,7 @@ class DateGroupTest extends SetupTeardown
             ->setRuleType(
                 Rule::AUTOFILTER_RULETYPE_DATEGROUP
             );
-        self::assertEquals([38], $this->getVisible());
+        self::assertSame([38], $this->getVisible());
     }
 
     public function testHourMinuteSecondGroup2(): void
@@ -243,6 +243,6 @@ class DateGroupTest extends SetupTeardown
             ->setRuleType(
                 Rule::AUTOFILTER_RULETYPE_DATEGROUP
             );
-        self::assertEquals([], $this->getVisible());
+        self::assertSame([], $this->getVisible());
     }
 }

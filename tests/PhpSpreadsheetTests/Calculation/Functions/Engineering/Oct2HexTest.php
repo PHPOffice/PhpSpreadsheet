@@ -115,7 +115,7 @@ class Oct2HexTest extends AllSetupTeardown
 
         $formula = "=OCT2HEX({$value})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerOct2HexArray(): array

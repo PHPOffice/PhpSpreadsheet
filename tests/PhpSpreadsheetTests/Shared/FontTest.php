@@ -17,7 +17,7 @@ class FontTest extends TestCase
         $expectedResult = Font::AUTOSIZE_METHOD_APPROX;
 
         $result = Font::getAutoSizeMethod();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public function testSetAutoSizeMethod(): void
@@ -45,7 +45,7 @@ class FontTest extends TestCase
     public function testFontSizeToPixels(float|int $expectedResult, float|int $size): void
     {
         $result = Font::fontSizeToPixels($size);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerFontSizeToPixels(): array
@@ -82,11 +82,11 @@ class FontTest extends TestCase
         $font = new StyleFont();
         $font->setName('Verdana')->setSize(10);
         $width = Font::getTextWidthPixelsApprox('n', $font, 0);
-        self::assertEquals(8, $width);
+        self::assertSame(8, $width);
         $width = Font::getTextWidthPixelsApprox('n', $font, 45);
-        self::assertEquals(7, $width);
+        self::assertSame(7, $width);
         $width = Font::getTextWidthPixelsApprox('n', $font, -165);
-        self::assertEquals(4, $width);
+        self::assertSame(4, $width);
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('providerCalculateApproximateColumnWidth')]

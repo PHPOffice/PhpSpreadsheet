@@ -23,9 +23,9 @@ class HtmlImageTest extends TestCase
 
         /** @var Drawing $drawing */
         $drawing = $firstSheet->getDrawingCollection()[0];
-        self::assertEquals($imagePath, $drawing->getPath());
-        self::assertEquals('A1', $drawing->getCoordinates());
-        self::assertEquals('test image voilà', $drawing->getName());
+        self::assertSame($imagePath, $drawing->getPath());
+        self::assertSame('A1', $drawing->getCoordinates());
+        self::assertSame('test image voilà', $drawing->getName());
         self::assertEquals('100', $drawing->getWidth());
         self::assertEquals('100', $drawing->getHeight());
     }
@@ -62,7 +62,7 @@ class HtmlImageTest extends TestCase
 
         /** @var Drawing $drawing */
         $drawing = $firstSheet->getDrawingCollection()[0];
-        self::assertEquals('', $drawing->getName());
+        self::assertSame('', $drawing->getName());
         self::assertEquals('75', $drawing->getWidth());
         self::assertEquals('75', $drawing->getHeight());
     }

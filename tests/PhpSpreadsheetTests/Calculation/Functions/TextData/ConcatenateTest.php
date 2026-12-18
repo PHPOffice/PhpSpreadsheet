@@ -35,7 +35,7 @@ class ConcatenateTest extends AllSetupTeardown
         }
         $this->setCell('B1', "=CONCATENATE($finalArg)");
         $result = $sheet->getCell('B1')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public function testResultTooLong(): void

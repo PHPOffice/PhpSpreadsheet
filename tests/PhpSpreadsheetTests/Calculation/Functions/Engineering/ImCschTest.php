@@ -90,7 +90,7 @@ class ImCschTest extends ComplexAssert
 
         $formula = "=IMCSCH({$complex})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerImCschArray(): array

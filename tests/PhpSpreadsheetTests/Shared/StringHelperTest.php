@@ -30,7 +30,7 @@ class StringHelperTest extends TestCase
 
         $expectedResult = (!empty($localeconv['decimal_point'])) ? $localeconv['decimal_point'] : ',';
         $result = StringHelper::getDecimalSeparator();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public function testSetDecimalSeparator(): void
@@ -39,7 +39,7 @@ class StringHelperTest extends TestCase
         StringHelper::setDecimalSeparator($expectedResult);
 
         $result = StringHelper::getDecimalSeparator();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public function testGetThousandsSeparator(): void
@@ -48,7 +48,7 @@ class StringHelperTest extends TestCase
 
         $expectedResult = (!empty($localeconv['thousands_sep'])) ? $localeconv['thousands_sep'] : ',';
         $result = StringHelper::getThousandsSeparator();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public function testSetThousandsSeparator(): void
@@ -57,7 +57,7 @@ class StringHelperTest extends TestCase
         StringHelper::setThousandsSeparator($expectedResult);
 
         $result = StringHelper::getThousandsSeparator();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public function testGetCurrencyCode(): void
@@ -65,7 +65,7 @@ class StringHelperTest extends TestCase
         $localeconv = localeconv();
         $expectedResult = (!empty($localeconv['currency_symbol']) ? $localeconv['currency_symbol'] : (!empty($localeconv['int_curr_symbol']) ? $localeconv['int_curr_symbol'] : '$'));
         $result = StringHelper::getCurrencyCode();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public function testSetCurrencyCode(): void
@@ -74,7 +74,7 @@ class StringHelperTest extends TestCase
         StringHelper::setCurrencyCode($expectedResult);
 
         $result = StringHelper::getCurrencyCode();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public function testControlCharacterPHP2OOXML(): void

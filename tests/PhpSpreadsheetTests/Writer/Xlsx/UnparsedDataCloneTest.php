@@ -95,9 +95,9 @@ class UnparsedDataCloneTest extends TestCase
         self::assertCount(1, $sheet1o->getDrawingCollection());
         self::assertCount(1, $sheet2c->getDrawingCollection());
         self::assertCount(1, $sheet2o->getDrawingCollection());
-        self::assertEquals('original', $sheet1o->getCell('A8')->getValue());
-        self::assertEquals('original', $sheet2o->getCell('A8')->getValue());
-        self::assertEquals('cloned', $sheet1c->getCell('A8')->getValue());
-        self::assertEquals('cloned', $sheet2c->getCell('A8')->getValue());
+        self::assertSame('original', $sheet1o->getCell('A8')->getValue());
+        self::assertSame('original', $sheet2o->getCell('A8')->getValue());
+        self::assertSame('cloned', $sheet1c->getCell('A8')->getValue());
+        self::assertSame('cloned', $sheet2c->getCell('A8')->getValue());
     }
 }

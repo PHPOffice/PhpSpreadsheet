@@ -40,7 +40,7 @@ class ColumnTest extends SetupTeardown
                 3
             );
         $result = $columnFilter->getColumnIndex();
-        self::assertEquals('H', $result);
+        self::assertSame('H', $result);
     }
 
     public function testGetBadColumnIndex(): void
@@ -74,7 +74,7 @@ class ColumnTest extends SetupTeardown
         $result = $columnFilter->setColumnIndex($expectedResult);
 
         $result = $result->getColumnIndex();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public function testSetParent(): void
@@ -100,12 +100,12 @@ class ColumnTest extends SetupTeardown
         $result = $columnFilter->setFilterType(Column::AUTOFILTER_FILTERTYPE_DYNAMICFILTER);
 
         $result = $result->getFilterType();
-        self::assertEquals(Column::AUTOFILTER_FILTERTYPE_DYNAMICFILTER, $result);
+        self::assertSame(Column::AUTOFILTER_FILTERTYPE_DYNAMICFILTER, $result);
 
         $result = $columnFilter->setJoin(Column::AUTOFILTER_COLUMN_JOIN_AND);
 
         $result = $result->getJoin();
-        self::assertEquals(Column::AUTOFILTER_COLUMN_JOIN_AND, $result);
+        self::assertSame(Column::AUTOFILTER_COLUMN_JOIN_AND, $result);
     }
 
     public function testSetInvalidFilterTypeThrowsException(): void

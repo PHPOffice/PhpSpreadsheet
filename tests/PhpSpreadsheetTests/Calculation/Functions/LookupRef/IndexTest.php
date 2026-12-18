@@ -22,7 +22,7 @@ class IndexTest extends TestCase
         } else {
             $result = Matrix::index($matrix, $rowNum, $colNum);
         }
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerINDEX(): array

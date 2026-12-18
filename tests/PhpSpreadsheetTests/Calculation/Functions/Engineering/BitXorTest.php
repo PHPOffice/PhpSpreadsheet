@@ -83,7 +83,7 @@ class BitXorTest extends AllSetupTeardown
 
         $formula = "=BITXOR({$number1}, {$number2})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerBitXorArray(): array

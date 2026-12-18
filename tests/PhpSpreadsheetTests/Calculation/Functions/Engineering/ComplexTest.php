@@ -64,7 +64,7 @@ class ComplexTest extends TestCase
 
         $formula = "=COMPLEX({$real}, {$imaginary})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerComplexArray(): array

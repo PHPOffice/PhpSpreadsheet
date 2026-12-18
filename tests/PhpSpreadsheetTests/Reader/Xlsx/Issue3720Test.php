@@ -31,11 +31,11 @@ class Issue3720Test extends \PHPUnit\Framework\TestCase
         $reader = new Xlsx();
         $workSheetInfo = $reader->listWorkSheetInfo(self::$testbook);
         $info1 = $workSheetInfo[1];
-        self::assertEquals('Welcome', $info1['worksheetName']);
-        self::assertEquals('H', $info1['lastColumnLetter']);
-        self::assertEquals(7, $info1['lastColumnIndex']);
-        self::assertEquals(49, $info1['totalRows']);
-        self::assertEquals(8, $info1['totalColumns']);
+        self::assertSame('Welcome', $info1['worksheetName']);
+        self::assertSame('H', $info1['lastColumnLetter']);
+        self::assertSame(7, $info1['lastColumnIndex']);
+        self::assertSame(49, $info1['totalRows']);
+        self::assertSame(8, $info1['totalColumns']);
     }
 
     public function testSheetNames(): void
@@ -56,7 +56,7 @@ class Issue3720Test extends \PHPUnit\Framework\TestCase
             'Sheet 9',
             'Sheet 10',
         ];
-        self::assertEquals($expected, $worksheetNames);
+        self::assertSame($expected, $worksheetNames);
     }
 
     public function testLoadXlsx(): void

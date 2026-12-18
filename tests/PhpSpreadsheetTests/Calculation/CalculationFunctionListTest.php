@@ -60,9 +60,9 @@ class CalculationFunctionListTest extends TestCase
         $sheet->setCellValue('A2', '=mode.gzorg(1)');
         $sheet->setCellValue('A3', '=gzorg(1,2)');
         $sheet->setCellValue('A4', '=3+IF(gzorg(),1,2)');
-        self::assertEquals('#NAME?', $sheet->getCell('A1')->getCalculatedValue());
-        self::assertEquals('#NAME?', $sheet->getCell('A2')->getCalculatedValue());
-        self::assertEquals('#NAME?', $sheet->getCell('A3')->getCalculatedValue());
-        self::assertEquals('#NAME?', $sheet->getCell('A4')->getCalculatedValue());
+        self::assertSame('#NAME?', $sheet->getCell('A1')->getCalculatedValue());
+        self::assertSame('#NAME?', $sheet->getCell('A2')->getCalculatedValue());
+        self::assertSame('#NAME?', $sheet->getCell('A3')->getCalculatedValue());
+        self::assertSame('#NAME?', $sheet->getCell('A4')->getCalculatedValue());
     }
 }

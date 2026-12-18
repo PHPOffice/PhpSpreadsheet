@@ -63,7 +63,7 @@ class WizardFactoryTest extends TestCase
 
         foreach ($conditionals as $index => $conditional) {
             $wizard = Wizard::fromConditional($conditional);
-            self::assertEquals($expectedWizards[$index], $wizard::class);
+            self::assertSame($expectedWizards[$index], $wizard::class);
         }
         $spreadsheet->disconnectWorksheets();
     }

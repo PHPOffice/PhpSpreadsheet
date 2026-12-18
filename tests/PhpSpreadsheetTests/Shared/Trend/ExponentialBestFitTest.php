@@ -31,7 +31,7 @@ class ExponentialBestFitTest extends TestCase
     ): void {
         $bestFit = new ExponentialBestFit($yValues, $xValues);
         $slope = $bestFit->getSlope(1);
-        self::assertEquals($expectedSlope[0], $slope);
+        self::assertSame($expectedSlope[0], $slope);
 
         self::assertFalse($bestFit->getError());
         self::assertEqualsWithDelta(0.2117, $bestFit->getSlopeSE(self::DP), self::EBF_PRECISION5);
@@ -59,14 +59,14 @@ class ExponentialBestFitTest extends TestCase
         self::assertEqualsWithDelta(3.965445, $values[0], self::EBF_PRECISION6);
 
         $slope = $bestFit->getSlope();
-        self::assertEquals($expectedSlope[1], $slope);
+        self::assertSame($expectedSlope[1], $slope);
         $intersect = $bestFit->getIntersect(1);
-        self::assertEquals($expectedIntersect[0], $intersect);
+        self::assertSame($expectedIntersect[0], $intersect);
         $intersect = $bestFit->getIntersect();
-        self::assertEquals($expectedIntersect[1], $intersect);
+        self::assertSame($expectedIntersect[1], $intersect);
 
         $equation = $bestFit->getEquation(2);
-        self::assertEquals($expectedEquation, $equation);
+        self::assertSame($expectedEquation, $equation);
 
         self::assertSame($expectedGoodnessOfFit[0], $bestFit->getGoodnessOfFit(6));
         self::assertSame($expectedGoodnessOfFit[1], $bestFit->getGoodnessOfFit());

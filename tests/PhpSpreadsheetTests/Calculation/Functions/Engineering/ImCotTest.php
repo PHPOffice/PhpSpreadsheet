@@ -90,7 +90,7 @@ class ImCotTest extends ComplexAssert
 
         $formula = "=IMCOT({$complex})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerImCotArray(): array

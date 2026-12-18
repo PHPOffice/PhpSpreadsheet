@@ -55,7 +55,7 @@ class XNpvTest extends AllSetupTeardown
                 $result = 0;
             }
         }
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerXNPV(): array

@@ -15,6 +15,6 @@ class AbsolutePathTest extends TestCase
         $reader = new Xlsx();
         $result = $reader->listWorksheetInfo($xlsxFile);
 
-        self::assertEquals(3, $result[0]['totalRows']);
+        self::assertSame(3, $result[0]['totalRows']);
     }
 }

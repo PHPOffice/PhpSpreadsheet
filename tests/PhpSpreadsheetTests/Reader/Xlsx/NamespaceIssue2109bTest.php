@@ -30,18 +30,18 @@ class NamespaceIssue2109bTest extends \PHPUnit\Framework\TestCase
         $reader = new Xlsx();
         $workSheetInfo = $reader->listWorkSheetInfo(self::$testbook);
         $info0 = $workSheetInfo[0];
-        self::assertEquals('Sheet1', $info0['worksheetName']);
-        self::assertEquals('AF', $info0['lastColumnLetter']);
-        self::assertEquals(31, $info0['lastColumnIndex']);
-        self::assertEquals(4, $info0['totalRows']);
-        self::assertEquals(32, $info0['totalColumns']);
+        self::assertSame('Sheet1', $info0['worksheetName']);
+        self::assertSame('AF', $info0['lastColumnLetter']);
+        self::assertSame(31, $info0['lastColumnIndex']);
+        self::assertSame(4, $info0['totalRows']);
+        self::assertSame(32, $info0['totalColumns']);
     }
 
     public function testSheetNames(): void
     {
         $reader = new Xlsx();
         $worksheetNames = $reader->listWorksheetNames(self::$testbook);
-        self::assertEquals(['Sheet1'], $worksheetNames);
+        self::assertSame(['Sheet1'], $worksheetNames);
     }
 
     public function testActive(): void

@@ -40,8 +40,8 @@ class CsvExcelCompatibilityTest extends Functional\AbstractFunctional
         $spreadsheet2 = $reader->load($filename);
         $contents = file_get_contents($filename);
         unlink($filename);
-        self::assertEquals(1, $spreadsheet2->getActiveSheet()->getCell('A1')->getValue());
-        self::assertEquals(6, $spreadsheet2->getActiveSheet()->getCell('C2')->getValue());
+        self::assertSame(1, $spreadsheet2->getActiveSheet()->getCell('A1')->getValue());
+        self::assertSame(6, $spreadsheet2->getActiveSheet()->getCell('C2')->getValue());
         self::assertStringContainsString(CsvReader::UTF8_BOM, $contents);
         self::assertStringContainsString("\r\n", $contents);
         self::assertStringContainsString('sep=;', $contents);

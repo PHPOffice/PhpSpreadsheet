@@ -28,7 +28,7 @@ class CsvCallbackTest extends TestCase
         $reader->setInputEncoding(Csv::GUESS_ENCODING);
         $spreadsheet = $reader->load($filename);
         $sheet = $spreadsheet->getActiveSheet();
-        self::assertEquals('Å', $sheet->getCell('A1')->getValue());
+        self::assertSame('Å', $sheet->getCell('A1')->getValue());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -47,8 +47,8 @@ class CsvCallbackTest extends TestCase
         $reader = new Csv();
         $spreadsheet = $reader->load($filename);
         $sheet = $spreadsheet->getActiveSheet();
-        self::assertEquals('premičre', $sheet->getCell('A1')->getValue());
-        self::assertEquals('sixičme', $sheet->getCell('C2')->getValue());
+        self::assertSame('premičre', $sheet->getCell('A1')->getValue());
+        self::assertSame('sixičme', $sheet->getCell('C2')->getValue());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -58,8 +58,8 @@ class CsvCallbackTest extends TestCase
         $filename = 'tests/data/Reader/CSV/premiere.win1252.csv';
         $spreadsheet = IOFactory::load($filename);
         $sheet = $spreadsheet->getActiveSheet();
-        self::assertEquals('premičre', $sheet->getCell('A1')->getValue());
-        self::assertEquals('sixičme', $sheet->getCell('C2')->getValue());
+        self::assertSame('premičre', $sheet->getCell('A1')->getValue());
+        self::assertSame('sixičme', $sheet->getCell('C2')->getValue());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -70,8 +70,8 @@ class CsvCallbackTest extends TestCase
         $reader = new Csv();
         $spreadsheet = $reader->load($filename);
         $sheet = $spreadsheet->getActiveSheet();
-        self::assertEquals('première', $sheet->getCell('A1')->getValue());
-        self::assertEquals('sixième', $sheet->getCell('C2')->getValue());
+        self::assertSame('première', $sheet->getCell('A1')->getValue());
+        self::assertSame('sixième', $sheet->getCell('C2')->getValue());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -82,7 +82,7 @@ class CsvCallbackTest extends TestCase
         $spreadsheet = IOFactory::load($filename);
         $sheet = $spreadsheet->getActiveSheet();
         // this is not how Excel views the file
-        self::assertEquals('a\"hello', $sheet->getCell('A1')->getValue());
+        self::assertSame('a\"hello', $sheet->getCell('A1')->getValue());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -93,7 +93,7 @@ class CsvCallbackTest extends TestCase
         $spreadsheet = IOFactory::load($filename);
         $sheet = $spreadsheet->getActiveSheet();
         // this is how Excel views the file
-        self::assertEquals('a\"hello;hello;hello;\"', $sheet->getCell('A1')->getValue());
+        self::assertSame('a\"hello;hello;hello;\"', $sheet->getCell('A1')->getValue());
         self::assertSame('escape', $sheet->getTitle(), 'callback set sheet title to use file name rather than default');
         $spreadsheet->disconnectWorksheets();
     }

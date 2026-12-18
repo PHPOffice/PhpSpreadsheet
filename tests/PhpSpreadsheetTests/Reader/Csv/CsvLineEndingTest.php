@@ -57,7 +57,7 @@ class CsvLineEndingTest extends TestCase
         $sheet = $spreadsheet->getActiveSheet();
         if ($ending === "\r") {
             // Can't handle Mac line endings without autoDetect
-            self::assertEquals(implode("\n", $data), $sheet->getCell('A1')->getValue());
+            self::assertSame(implode("\n", $data), $sheet->getCell('A1')->getValue());
             self::assertNull($sheet->getCell('A2')->getValue());
             self::assertNull($sheet->getCell('A3')->getValue());
         } else {

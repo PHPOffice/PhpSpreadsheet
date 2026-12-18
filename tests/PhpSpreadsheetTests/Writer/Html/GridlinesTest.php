@@ -95,7 +95,7 @@ class GridlinesTest extends Functional\AbstractFunctional
         self::assertSame('gridlines', $cls);
         $tbl = $divs->item(2)?->getElementsByTagName('table')->item(0);
         $cls = $tbl?->getAttribute('class');
-        self::assertEquals('gridlinesp', $cls);
+        self::assertSame('gridlinesp', $cls);
         $tbl = $divs->item(3)?->getElementsByTagName('table')->item(0);
         $cls = $tbl?->getAttribute('class');
         self::assertSame('', $cls);
@@ -168,11 +168,11 @@ class GridlinesTest extends Functional\AbstractFunctional
         $spans = $tds->item(0)?->getElementsByTagName('span');
         self::assertNotNull($spans);
         self::assertCount(2, $spans);
-        self::assertEquals('e=mc', $spans->item(0)?->textContent);
-        $style = $spans->item(0)?->getAttribute('style');
-        self::assertEquals(1, preg_match('/color:#0000FF/', "$style"));
+        self::assertSame('e=mc', $spans->item(0)?->textContent);
+        $style = $spans->item(0)->getAttribute('style');
+        self::assertSame(1, preg_match('/color:#0000FF/', "$style"));
         $style = $spans->item(1)?->getAttribute('style');
-        self::assertEquals(1, preg_match('/color:#008000/', "$style"));
+        self::assertSame(1, preg_match('/color:#008000/', "$style"));
         $sups = $spans->item(1)?->getElementsByTagName('sup');
         self::assertCount(1, $sups);
         self::assertSame('2', $sups?->item(0)?->textContent);
@@ -193,14 +193,14 @@ class GridlinesTest extends Functional\AbstractFunctional
         self::assertCount(1, $tds);
         $spans = $tds?->item(0)?->getElementsByTagName('span');
         self::assertCount(4, $spans);
-        self::assertEquals('H', $spans?->item(0)?->textContent);
-        $subs = $spans?->item(1)?->getElementsByTagName('sub');
+        self::assertSame('H', $spans?->item(0)?->textContent);
+        $subs = $spans->item(1)?->getElementsByTagName('sub');
         self::assertCount(1, $subs);
-        self::assertEquals('2', $subs?->item(0)?->textContent);
-        self::assertEquals('SO', $spans?->item(2)?->textContent);
-        $subs = $spans?->item(3)?->getElementsByTagName('sub');
+        self::assertSame('2', $subs?->item(0)?->textContent);
+        self::assertSame('SO', $spans->item(2)?->textContent);
+        $subs = $spans->item(3)?->getElementsByTagName('sub');
         self::assertCount(1, $subs);
-        self::assertEquals('4', $subs?->item(0)?->textContent);
+        self::assertSame('4', $subs?->item(0)?->textContent);
 
         $tds = $rows->item(3)?->getElementsByTagName('td');
         self::assertCount(1, $tds);
@@ -208,7 +208,7 @@ class GridlinesTest extends Functional\AbstractFunctional
         self::assertCount(0, $spans);
         $sups = $tds?->item(0)?->getElementsByTagName('sup');
         self::assertCount(1, $sups);
-        self::assertEquals('5', $sups?->item(0)?->textContent);
+        self::assertSame('5', $sups?->item(0)?->textContent);
 
         $tds = $rows->item(4)?->getElementsByTagName('td');
         self::assertCount(1, $tds);
@@ -216,7 +216,7 @@ class GridlinesTest extends Functional\AbstractFunctional
         self::assertCount(0, $spans);
         $subs = $tds?->item(0)?->getElementsByTagName('sub');
         self::assertCount(1, $subs);
-        self::assertEquals('6', $subs?->item(0)?->textContent);
+        self::assertSame('6', $subs?->item(0)?->textContent);
 
         $rls = $this->writeAndReload($spreadsheet, 'Html');
         $spreadsheet->disconnectWorksheets();

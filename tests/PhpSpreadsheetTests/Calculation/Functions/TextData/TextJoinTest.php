@@ -27,7 +27,7 @@ class TextJoinTest extends AllSetupTeardown
         $b1Formula .= ')';
         $this->setCell('B1', $b1Formula);
         $result = $sheet->getCell('B1')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerTEXTJOIN(): array

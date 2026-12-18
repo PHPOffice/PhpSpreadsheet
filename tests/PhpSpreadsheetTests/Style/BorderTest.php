@@ -238,7 +238,7 @@ class BorderTest extends TestCase
         self::assertSame(Border::BORDER_MEDIUM, $sheet->getStyle('A3')->getBorders()->getTop()->getBorderStyle());
         $border = new Border();
         $border->setBorderStyle(Border::BORDER_THIN)->setColor(new Color('FFFF0000'));
-        self::assertEquals('FFFF0000', $border->getColor()->getARGB());
+        self::assertSame('FFFF0000', $border->getColor()->getARGB());
         self::assertSame(Border::BORDER_THIN, $border->getBorderStyle());
         $spreadsheet->disconnectWorksheets();
     }

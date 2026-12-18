@@ -55,7 +55,7 @@ class WorkbookTest extends TestCase
 
         $palette = $propertyPalette->getValue($this->workbook);
 
-        self::assertEquals($expectedResult, $palette);
+        self::assertSame($expectedResult, $palette);
     }
 
     public function testAddColor(): void

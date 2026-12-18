@@ -75,16 +75,16 @@ class RetainSelectedCellsTest extends AbstractFunctional
         $spreadsheet->setActiveSheetIndex(1);
 
         $reloaded = $this->writeAndReload($spreadsheet, $format);
-        self::assertEquals('A3', $spreadsheet->getSheet(0)->getSelectedCells());
-        self::assertEquals('B1', $spreadsheet->getSheet(1)->getSelectedCells());
-        self::assertEquals('C2', $spreadsheet->getSheet(2)->getSelectedCells());
-        self::assertEquals(1, $spreadsheet->getActiveSheetIndex());
+        self::assertSame('A3', $spreadsheet->getSheet(0)->getSelectedCells());
+        self::assertSame('B1', $spreadsheet->getSheet(1)->getSelectedCells());
+        self::assertSame('C2', $spreadsheet->getSheet(2)->getSelectedCells());
+        self::assertSame(1, $spreadsheet->getActiveSheetIndex());
         // SelectedCells and ActiveSheet don't make sense for Html, Csv.
         if ($format === 'Xlsx' || $format === 'Xls' || $format === 'Ods') {
-            self::assertEquals('A3', $reloaded->getSheet(0)->getSelectedCells());
-            self::assertEquals('B1', $reloaded->getSheet(1)->getSelectedCells());
-            self::assertEquals('C2', $reloaded->getSheet(2)->getSelectedCells());
-            self::assertEquals(1, $reloaded->getActiveSheetIndex());
+            self::assertSame('A3', $reloaded->getSheet(0)->getSelectedCells());
+            self::assertSame('B1', $reloaded->getSheet(1)->getSelectedCells());
+            self::assertSame('C2', $reloaded->getSheet(2)->getSelectedCells());
+            self::assertSame(1, $reloaded->getActiveSheetIndex());
         }
     }
 

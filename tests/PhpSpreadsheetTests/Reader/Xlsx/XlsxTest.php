@@ -62,7 +62,7 @@ class XlsxTest extends TestCase
         $worksheet = $spreadsheet->getActiveSheet();
         for ($row = 1; $row <= 8; $row += 2) {
             for ($column = 'A'; $column !== 'G'; StringHelper::stringIncrement($column), StringHelper::stringIncrement($column)) {
-                self::assertEquals(
+                self::assertSame(
                     $expectedColours[$row][$column],
                     $worksheet->getStyle($column . $row)->getFill()->getStartColor()->getRGB()
                 );
@@ -90,7 +90,7 @@ class XlsxTest extends TestCase
 
         $reloadedWorksheet = $reloadedSpreadsheet->getActiveSheet();
 
-        self::assertEquals('TipoDato', $reloadedWorksheet->getCell('A1')->getValue());
+        self::assertSame('TipoDato', $reloadedWorksheet->getCell('A1')->getValue());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -112,7 +112,7 @@ class XlsxTest extends TestCase
         unlink($tempFilename);
 
         $reloadedWorksheet = $reloadedSpreadsheet->getActiveSheet();
-        self::assertEquals('TipoDato', $reloadedWorksheet->getCell('A1')->getValue());
+        self::assertSame('TipoDato', $reloadedWorksheet->getCell('A1')->getValue());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -149,7 +149,7 @@ class XlsxTest extends TestCase
         self::assertEqualsWithDelta(1.3, $pageMargins->getHeader() * 2.54, self::XLSX_PRECISION);
 
         self::assertSame(PageSetup::PAPERSIZE_A4, $worksheet->getPageSetup()->getPaperSize());
-        self::assertEquals(['A10', 'A20', 'A30', 'A40', 'A50'], array_keys($worksheet->getBreaks()));
+        self::assertSame(['A10', 'A20', 'A30', 'A40', 'A50'], array_keys($worksheet->getBreaks()));
     }
 
     public function testLoadXlsxConditionalFormatting(): void
@@ -165,9 +165,9 @@ class XlsxTest extends TestCase
         self::assertNotEmpty($conditionalStyle);
         $conditionalRule = $conditionalStyle[0];
         self::assertNotEmpty($conditionalRule->getConditions());
-        self::assertEquals(Conditional::CONDITION_CELLIS, $conditionalRule->getConditionType());
-        self::assertEquals(Conditional::OPERATOR_BETWEEN, $conditionalRule->getOperatorType());
-        self::assertEquals(['200', '400'], $conditionalRule->getConditions());
+        self::assertSame(Conditional::CONDITION_CELLIS, $conditionalRule->getConditionType());
+        self::assertSame(Conditional::OPERATOR_BETWEEN, $conditionalRule->getOperatorType());
+        self::assertSame(['200', '400'], $conditionalRule->getConditions());
         /** @var mixed[][] */
         $temp = $conditionalRule->getStyle()->exportArray();
         self::assertSame('#,##0.00_-"€"', $temp['numberFormat']['formatCode']);
@@ -263,7 +263,7 @@ height:13.5pt;z-index:5;mso-wrap-style:tight'],
         $reader = new Xlsx();
         $excel = $reader->load($filename, IReader::READ_DATA_ONLY);
 
-        self::assertEquals(['First', 'Second'], $excel->getSheetNames());
+        self::assertSame(['First', 'Second'], $excel->getSheetNames());
 
         $table = $excel->getTableByName('Tableau1');
         $firstSheet = $excel->getSheetByName('First');
@@ -273,8 +273,8 @@ height:13.5pt;z-index:5;mso-wrap-style:tight'],
         }
 
         self::assertSame('A1:B5', $table->getRange());
-        self::assertEquals([['1', '2', '3']], $firstSheet->toArray());
-        self::assertEquals([
+        self::assertSame([['1', '2', '3']], $firstSheet->toArray());
+        self::assertSame([
             ['Colonne1', 'Colonne2'],
             ['a', 'b'],
             ['c', 'd'],

@@ -24,7 +24,7 @@ class CodePageTest extends TestCase
         if (is_array($expectedResult)) {
             self::assertContains($result, $expectedResult);
         } else {
-            self::assertEquals($expectedResult, $result);
+            self::assertSame($expectedResult, $result);
         }
     }
 
@@ -46,7 +46,7 @@ class CodePageTest extends TestCase
             $covered[$test[1]] = 1;
         }
         foreach ($covered as $key => $val) {
-            self::assertEquals(1, $val, "Codepage $key not tested");
+            self::assertSame(1, $val, "Codepage $key not tested");
         }
     }
 

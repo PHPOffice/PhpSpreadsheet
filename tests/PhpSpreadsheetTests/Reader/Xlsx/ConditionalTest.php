@@ -36,8 +36,8 @@ class ConditionalTest extends AbstractFunctional
 
         /** @var Conditional $notContainsTextStyle */
         $notContainsTextStyle = $styles[0];
-        self::assertEquals('A', $notContainsTextStyle->getText());
-        self::assertEquals(Conditional::CONDITION_NOTCONTAINSTEXT, $notContainsTextStyle->getConditionType());
-        self::assertEquals(Conditional::OPERATOR_NOTCONTAINS, $notContainsTextStyle->getOperatorType());
+        self::assertSame('A', $notContainsTextStyle->getText());
+        self::assertSame(Conditional::CONDITION_NOTCONTAINSTEXT, $notContainsTextStyle->getConditionType());
+        self::assertSame(Conditional::OPERATOR_NOTCONTAINS, $notContainsTextStyle->getOperatorType());
     }
 }

@@ -38,18 +38,18 @@ class NamespaceStdTest extends \PHPUnit\Framework\TestCase
         $reader = new Xlsx();
         $workSheetInfo = $reader->listWorkSheetInfo(self::$testbook);
         $info0 = $workSheetInfo[0];
-        self::assertEquals('SylkTest', $info0['worksheetName']);
-        self::assertEquals('J', $info0['lastColumnLetter']);
-        self::assertEquals(9, $info0['lastColumnIndex']);
-        self::assertEquals(18, $info0['totalRows']);
-        self::assertEquals(10, $info0['totalColumns']);
+        self::assertSame('SylkTest', $info0['worksheetName']);
+        self::assertSame('J', $info0['lastColumnLetter']);
+        self::assertSame(9, $info0['lastColumnIndex']);
+        self::assertSame(18, $info0['totalRows']);
+        self::assertSame(10, $info0['totalColumns']);
     }
 
     public function testSheetNames(): void
     {
         $reader = new Xlsx();
         $worksheetNames = $reader->listWorksheetNames(self::$testbook);
-        self::assertEquals(['SylkTest', 'Second'], $worksheetNames);
+        self::assertSame(['SylkTest', 'Second'], $worksheetNames);
     }
 
     public function testActive(): void
@@ -76,49 +76,49 @@ class NamespaceStdTest extends \PHPUnit\Framework\TestCase
             self::markTestIncomplete('Not yet ready');
         }
 
-        self::assertEquals('FFFF0000', $sheet->getCell('A1')->getStyle()->getFont()->getColor()->getARGB());
-        self::assertEquals(Fill::FILL_PATTERN_GRAY125, $sheet->getCell('A2')->getStyle()->getFill()->getFillType());
-        self::assertEquals(Font::UNDERLINE_SINGLE, $sheet->getCell('A4')->getStyle()->getFont()->getUnderline());
-        self::assertEquals('Test with (;) in string', $sheet->getCell('A4')->getValue());
+        self::assertSame('FFFF0000', $sheet->getCell('A1')->getStyle()->getFont()->getColor()->getARGB());
+        self::assertSame(Fill::FILL_PATTERN_GRAY125, $sheet->getCell('A2')->getStyle()->getFill()->getFillType());
+        self::assertSame(Font::UNDERLINE_SINGLE, $sheet->getCell('A4')->getStyle()->getFont()->getUnderline());
+        self::assertSame('Test with (;) in string', $sheet->getCell('A4')->getValue());
 
-        self::assertEquals(22269, $sheet->getCell('A10')->getValue());
-        self::assertEquals('dd/mm/yyyy', $sheet->getCell('A10')->getStyle()->getNumberFormat()->getFormatCode());
+        self::assertSame(22269, $sheet->getCell('A10')->getValue());
+        self::assertSame('dd/mm/yyyy', $sheet->getCell('A10')->getStyle()->getNumberFormat()->getFormatCode());
         self::assertSame('19/12/1960', $sheet->getCell('A10')->getFormattedValue());
-        self::assertEquals(1.5, $sheet->getCell('A11')->getValue());
-        self::assertEquals('# ?/?', $sheet->getCell('A11')->getStyle()->getNumberFormat()->getFormatCode());
+        self::assertSame(1.5, $sheet->getCell('A11')->getValue());
+        self::assertSame('# ?/?', $sheet->getCell('A11')->getStyle()->getNumberFormat()->getFormatCode());
         self::assertSame('1 1/2', $sheet->getCell('A11')->getFormattedValue());
 
-        self::assertEquals('=B1+C1', $sheet->getCell('H1')->getValue());
-        self::assertEquals('=E2&F2', $sheet->getCell('J2')->getValue());
-        self::assertEquals('=SUM(C1:C4)', $sheet->getCell('I5')->getValue());
-        self::assertEquals('=MEDIAN(B6:B8)', $sheet->getCell('B9')->getValue());
+        self::assertSame('=B1+C1', $sheet->getCell('H1')->getValue());
+        self::assertSame('=E2&F2', $sheet->getCell('J2')->getValue());
+        self::assertSame('=SUM(C1:C4)', $sheet->getCell('I5')->getValue());
+        self::assertSame('=MEDIAN(B6:B8)', $sheet->getCell('B9')->getValue());
 
         self::assertEquals(11, $sheet->getCell('E1')->getStyle()->getFont()->getSize());
         self::assertTrue($sheet->getCell('E1')->getStyle()->getFont()->getBold());
         self::assertTrue($sheet->getCell('E1')->getStyle()->getFont()->getItalic());
-        self::assertEquals(Font::UNDERLINE_SINGLE, $sheet->getCell('E1')->getStyle()->getFont()->getUnderline());
+        self::assertSame(Font::UNDERLINE_SINGLE, $sheet->getCell('E1')->getStyle()->getFont()->getUnderline());
         self::assertFalse($sheet->getCell('E2')->getStyle()->getFont()->getBold());
         self::assertFalse($sheet->getCell('E2')->getStyle()->getFont()->getItalic());
-        self::assertEquals(Font::UNDERLINE_NONE, $sheet->getCell('E2')->getStyle()->getFont()->getUnderline());
+        self::assertSame(Font::UNDERLINE_NONE, $sheet->getCell('E2')->getStyle()->getFont()->getUnderline());
         self::assertTrue($sheet->getCell('E3')->getStyle()->getFont()->getBold());
         self::assertFalse($sheet->getCell('E3')->getStyle()->getFont()->getItalic());
-        self::assertEquals(Font::UNDERLINE_NONE, $sheet->getCell('E3')->getStyle()->getFont()->getUnderline());
+        self::assertSame(Font::UNDERLINE_NONE, $sheet->getCell('E3')->getStyle()->getFont()->getUnderline());
         self::assertFalse($sheet->getCell('E4')->getStyle()->getFont()->getBold());
         self::assertTrue($sheet->getCell('E4')->getStyle()->getFont()->getItalic());
-        self::assertEquals(Font::UNDERLINE_NONE, $sheet->getCell('E4')->getStyle()->getFont()->getUnderline());
+        self::assertSame(Font::UNDERLINE_NONE, $sheet->getCell('E4')->getStyle()->getFont()->getUnderline());
 
         self::assertTrue($sheet->getCell('F1')->getStyle()->getFont()->getBold());
         self::assertFalse($sheet->getCell('F1')->getStyle()->getFont()->getItalic());
-        self::assertEquals(Font::UNDERLINE_SINGLE, $sheet->getCell('F1')->getStyle()->getFont()->getUnderline());
+        self::assertSame(Font::UNDERLINE_SINGLE, $sheet->getCell('F1')->getStyle()->getFont()->getUnderline());
         self::assertFalse($sheet->getCell('F2')->getStyle()->getFont()->getBold());
         self::assertFalse($sheet->getCell('F2')->getStyle()->getFont()->getItalic());
-        self::assertEquals(Font::UNDERLINE_NONE, $sheet->getCell('F2')->getStyle()->getFont()->getUnderline());
+        self::assertSame(Font::UNDERLINE_NONE, $sheet->getCell('F2')->getStyle()->getFont()->getUnderline());
         self::assertTrue($sheet->getCell('F3')->getStyle()->getFont()->getBold());
         self::assertTrue($sheet->getCell('F3')->getStyle()->getFont()->getItalic());
-        self::assertEquals(Font::UNDERLINE_NONE, $sheet->getCell('F3')->getStyle()->getFont()->getUnderline());
+        self::assertSame(Font::UNDERLINE_NONE, $sheet->getCell('F3')->getStyle()->getFont()->getUnderline());
         self::assertFalse($sheet->getCell('F4')->getStyle()->getFont()->getBold());
         self::assertFalse($sheet->getCell('F4')->getStyle()->getFont()->getItalic());
-        self::assertEquals(Font::UNDERLINE_NONE, $sheet->getCell('F4')->getStyle()->getFont()->getUnderline());
+        self::assertSame(Font::UNDERLINE_NONE, $sheet->getCell('F4')->getStyle()->getFont()->getUnderline());
 
         self::assertSame(Border::BORDER_THIN, $sheet->getCell('C10')->getStyle()->getBorders()->getTop()->getBorderStyle());
         self::assertSame(Border::BORDER_NONE, $sheet->getCell('C10')->getStyle()->getBorders()->getRight()->getBorderStyle());
@@ -166,9 +166,9 @@ class NamespaceStdTest extends \PHPUnit\Framework\TestCase
         if (str_contains(__FILE__, 'NonStd')) {
             self::markTestIncomplete('Not yet ready');
         }
-        self::assertEquals('center', $sheet->getCell('A2')->getStyle()->getAlignment()->getHorizontal());
+        self::assertSame('center', $sheet->getCell('A2')->getStyle()->getAlignment()->getHorizontal());
         self::assertSame('inherit', $sheet->getCell('A2')->getStyle()->getProtection()->getLocked());
-        self::assertEquals('top', $sheet->getCell('A3')->getStyle()->getAlignment()->getVertical());
+        self::assertSame('top', $sheet->getCell('A3')->getStyle()->getAlignment()->getVertical());
         self::assertSame('unprotected', $sheet->getCell('A3')->getStyle()->getProtection()->getLocked());
     }
 }
