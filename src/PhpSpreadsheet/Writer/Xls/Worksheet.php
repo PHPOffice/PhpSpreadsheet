@@ -1354,10 +1354,12 @@ class Worksheet extends BIFFwriter
 
         [$colFirst, $rwFirst] = Coordinate::coordinateFromString($first);
         $colFirst = Coordinate::columnIndexFromString($colFirst) - 1; // base 0 column index
+        /** @var numeric-string $rwFirst */
         --$rwFirst; // base 0 row index
 
         [$colLast, $rwLast] = Coordinate::coordinateFromString($last);
         $colLast = Coordinate::columnIndexFromString($colLast) - 1; // base 0 column index
+        /** @var numeric-string $rwLast */
         --$rwLast; // base 0 row index
 
         // make sure we are not out of bounds

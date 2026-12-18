@@ -59,4 +59,9 @@ return [
     'us date and time keeps the date' => [46387.416666666667, '12/31/2026 10:00'],
     'named date and pm time keeps the date' => [46085.770833333333, 'March 4, 2026 6:30 PM'],
     'pm time without a date stays a time' => [0.9375, '10:30 PM'],
+    'percentage' => [0.5, '50%'],
+    'negative percentage with spaces' => [-0.125, ' -12.5 % '],
+    'percentage with thousands separator' => [12.34, '1 234%'],
+    'percent sign alone invalid' => ['#VALUE!', '%'],
+    'two percent signs invalid' => ['#VALUE!', '50%%'],
 ];

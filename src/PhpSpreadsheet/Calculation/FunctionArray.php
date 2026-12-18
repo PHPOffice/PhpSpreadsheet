@@ -2482,12 +2482,12 @@ class FunctionArray extends CalculationBase
         ],
         'TTEST' => [
             'category' => Category::CATEGORY_STATISTICAL,
-            'functionCall' => [Functions::class, 'DUMMY'],
+            'functionCall' => [Statistical\Distributions\StudentT::class, 'test'],
             'argumentCount' => '4',
         ],
         'T.TEST' => [
             'category' => Category::CATEGORY_STATISTICAL,
-            'functionCall' => [Functions::class, 'DUMMY'],
+            'functionCall' => [Statistical\Distributions\StudentT::class, 'test'],
             'argumentCount' => '4',
         ],
         'TYPE' => [
