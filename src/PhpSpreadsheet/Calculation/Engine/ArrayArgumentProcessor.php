@@ -108,9 +108,11 @@ class ArrayArgumentProcessor
      */
     private static function evaluateMatrixPair(callable $method, array $matrixIndexes, mixed ...$arguments): array
     {
+        /** @var int|string */
         $matrix2 = array_pop($matrixIndexes);
         /** @var mixed[][] $matrixValues2 */
         $matrixValues2 = $arguments[$matrix2];
+        /** @var int|string */
         $matrix1 = array_pop($matrixIndexes);
         /** @var mixed[][] $matrixValues1 */
         $matrixValues1 = $arguments[$matrix1];

@@ -456,7 +456,7 @@ class Style extends Supervisor
                         $columnDimension = $this->getActiveSheet()->getColumnDimensionByColumn($col);
                         $oldXfIndex = $columnDimension->getXfIndex();
                         /** @var int[] $newXfIndexes */
-                        $columnDimension->setXfIndex($newXfIndexes[$oldXfIndex]);
+                        $columnDimension->setXfIndex($newXfIndexes[$oldXfIndex]); //* @phpstan-ignore offsetAccess.invalidOffset (index will never be null)
                     }
 
                     // Disable caching of styles
@@ -546,7 +546,7 @@ class Style extends Supervisor
             case 'COLUMN':
                 for ($col = $rangeStart[0]; $col <= $rangeEnd[0]; ++$col) {
                     /** @var int $col */
-                    $oldXfIndexes[$this->getActiveSheet()->getColumnDimensionByColumn($col)->getXfIndex()] = true;
+                    $oldXfIndexes[$this->getActiveSheet()->getColumnDimensionByColumn($col)->getXfIndex()] = true; //* @phpstan-ignore offsetAccess.invalidOffset (index will never be null)
                 }
                 foreach ($this->getActiveSheet()->getColumnIterator($columnStart, $columnEnd) as $columnIterator) {
                     $cellIterator = $columnIterator->getCellIterator();
