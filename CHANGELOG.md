@@ -43,6 +43,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - `PROPER()` starts a new word after any character that is not a letter, as Excel does, so `HELLO.THERE` becomes `Hello.There` and `don't` becomes `Don'T`. [PR #5197](https://github.com/PHPOffice/PhpSpreadsheet/pull/5197)
 - `NUMBERVALUE()` of a text without a decimal separator, such as `"1,234"` or `"50%"`, returns the number instead of #VALUE!. [PR #5212](https://github.com/PHPOffice/PhpSpreadsheet/pull/5212)
 - `m` and `mm` in a date format are minutes next to hours or seconds whatever separates them, as in Excel, so `hhmm`, `hh-mm-ss` or `h"h" mm"m"` no longer show the month. [PR #5217](https://github.com/PHPOffice/PhpSpreadsheet/pull/5217)
+- Xlsx Writer keeps plot groups of the same type separate so that a chart with multiple bar groups no longer has duplicate settings in a single bar chart element. [Issue #3994](https://github.com/PHPOffice/PhpSpreadsheet/issues/3994)
 
 ## 2026-12-13 - 5.13.0
 
