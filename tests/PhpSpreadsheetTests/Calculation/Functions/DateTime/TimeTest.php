@@ -113,13 +113,13 @@ class TimeTest extends TestCase
         SharedDate::setExcelCalendar(SharedDate::CALENDAR_MAC_1904);
 
         $result = Time::fromHMS(0, 0, 0);
-        self::assertEquals(0, $result);
+        self::assertSame(0.0, $result);
     }
 
     public function testTIME1900(): void
     {
         $result = Time::fromHMS(0, 0, 0);
-        self::assertEquals(0, $result);
+        self::assertSame(0.0, $result);
     }
 
     /** @param mixed[] $expectedResult */

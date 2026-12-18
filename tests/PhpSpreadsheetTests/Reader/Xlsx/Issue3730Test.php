@@ -57,7 +57,7 @@ class Issue3730Test extends \PHPUnit\Framework\TestCase
         $sheet = $spreadsheet->getSheetByNameOrThrow('promedia postlogs wk 2-12');
         self::assertSame('ProMedia Group - DR', $sheet->getCell('G7')->getValue());
         self::assertSame('Arial', $sheet->getStyle('G7')->getFont()->getName());
-        self::assertEquals(8, $sheet->getStyle('G7')->getFont()->getSize());
+        self::assertSame(8.0, $sheet->getStyle('G7')->getFont()->getSize());
         $spreadsheet->disconnectWorksheets();
     }
 }

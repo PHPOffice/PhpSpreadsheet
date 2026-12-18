@@ -67,7 +67,7 @@ class XmlOddTest extends TestCase
 
         $props = $spreadsheet->getProperties();
         self::assertSame('Xml2003 Short Workbook', $props->getTitle());
-        self::assertEquals('2', $props->getCustomPropertyValue('myאInt'));
+        self::assertSame(2, $props->getCustomPropertyValue('myאInt'));
         $spreadsheet->disconnectWorksheets();
     }
 }

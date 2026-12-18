@@ -74,7 +74,7 @@ class TrendLineTest extends AbstractFunctional
         $lineColor = $trendLine->getLineColor();
         self::assertSame('accent4', $lineColor->getValue());
         self::assertSame('stealth', $trendLine->getLineStyleProperty(['arrow', 'head', 'type']));
-        self::assertEquals(0.5, $trendLine->getLineStyleProperty('width'));
+        self::assertSame('0.5', $trendLine->getLineStyleProperty('width'));
         self::assertSame('', $trendLine->getName());
         self::assertSame(0.0, $trendLine->getBackward());
         self::assertSame(0.0, $trendLine->getForward());
@@ -87,7 +87,7 @@ class TrendLineTest extends AbstractFunctional
         $lineColor = $trendLine->getLineColor();
         self::assertSame('accent3', $lineColor->getValue());
         self::assertNull($trendLine->getLineStyleProperty(['arrow', 'head', 'type']));
-        self::assertEquals(1.25, $trendLine->getLineStyleProperty('width'));
+        self::assertSame('1.25', $trendLine->getLineStyleProperty('width'));
         self::assertSame('metric3 polynomial', $trendLine->getName());
         self::assertSame(20.0, $trendLine->getBackward());
         self::assertSame(28.0, $trendLine->getForward());
@@ -100,7 +100,7 @@ class TrendLineTest extends AbstractFunctional
         $lineColor = $trendLine->getLineColor();
         self::assertSame('accent2', $lineColor->getValue());
         self::assertNull($trendLine->getLineStyleProperty(['arrow', 'head', 'type']));
-        self::assertEquals(1.5, $trendLine->getLineStyleProperty('width'));
+        self::assertSame('1.5', $trendLine->getLineStyleProperty('width'));
         self::assertSame('', $trendLine->getName());
         self::assertSame(0.0, $trendLine->getBackward());
         self::assertSame(0.0, $trendLine->getForward());
