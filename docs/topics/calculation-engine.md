@@ -1536,14 +1536,6 @@ $retVal = call_user_func_array(
 // $retVal = 1557
 ```
 
-##### Notes
-
-**WARNING:-** This function does not currently work with the Xls Writer
-when a PHP Boolean is used for the third (optional) parameter (as shown
-in the example above), and the writer will generate and error. It will
-work if a numeric 0 or 1 is used for the method parameter; or if the
-Excel `TRUE()` and `FALSE()` functions are used instead.
-
 #### EDATE
 
 The EDATE function returns an Excel timestamp or a PHP timestamp or `DateTime`
@@ -1614,7 +1606,8 @@ $retVal = call_user_func_array(
 
 **WARNING:-** This function is currently not supported by the Xls Writer
 because it is not a standard function within Excel 5, but an add-in from
-the Analysis ToolPak.
+the Analysis ToolPak. The formula result will be stored in the Xls spreadsheet,
+but the formula itself will not be stored.
 
 #### EOMONTH
 
@@ -1685,7 +1678,8 @@ $retVal = call_user_func_array(
 
 **WARNING:-** This function is currently not supported by the Xls Writer
 because it is not a standard function within Excel 5, but an add-in from
-the Analysis ToolPak.
+the Analysis ToolPak. The formula result will be stored in the Xls spreadsheet,
+but the formula itself will not be stored.
 
 #### HOUR
 
