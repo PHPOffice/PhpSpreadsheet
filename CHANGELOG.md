@@ -13,7 +13,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Added
 
-- Nothing yet.
+- `T.TEST()` and `TTEST()`, which returned nothing, now perform paired, equal-variance and unequal-variance (Welch) Student's t-tests. [PR #5210](https://github.com/PHPOffice/PhpSpreadsheet/pull/5210)
 
 ### Removed
 
