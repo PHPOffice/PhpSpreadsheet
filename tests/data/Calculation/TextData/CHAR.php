@@ -95,6 +95,22 @@ return [
         '#VALUE!',
         0x110000,
     ],
+    'first high surrogate' => [
+        ['#VALUE!', '#N/A'],
+        0xD800,
+    ],
+    'last low surrogate' => [
+        ['#VALUE!', '#N/A'],
+        0xDFFF,
+    ],
+    'before the surrogates' => [
+        ['#VALUE!', "\u{D7FF}"],
+        0xD7FF,
+    ],
+    'after the surrogates' => [
+        ['#VALUE!', "\u{E000}"],
+        0xE000,
+    ],
     'nbsp for win/uni, dagger for Mac' => [
         ["\u{A0}", "\u{A0}", '†'],
         160,

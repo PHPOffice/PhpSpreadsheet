@@ -47,7 +47,7 @@ class Drawing
     public static function pixelsToCellDimension(int $pixelValue, \PhpOffice\PhpSpreadsheet\Style\Font $defaultFont): int|float
     {
         // Font name and size
-        $name = $defaultFont->getName();
+        $name = $defaultFont->getName() ?? '';
         $size = $defaultFont->getSize();
         $sizex = ($size !== null && $size == (int) $size) ? ((int) $size) : "$size";
 
@@ -74,7 +74,7 @@ class Drawing
     public static function cellDimensionToPixels(float $cellWidth, \PhpOffice\PhpSpreadsheet\Style\Font $defaultFont): int
     {
         // Font name and size
-        $name = $defaultFont->getName();
+        $name = $defaultFont->getName() ?? '';
         $size = $defaultFont->getSize();
         $sizex = ($size !== null && $size == (int) $size) ? ((int) $size) : "$size";
 
