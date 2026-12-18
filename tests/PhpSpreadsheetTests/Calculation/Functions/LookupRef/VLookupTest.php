@@ -39,7 +39,7 @@ class VLookupTest extends AllSetupTeardown
 
         $sheet->getCell('Z99')->setValue("=VLOOKUP(Z98,$dimension,$indexarg$lastarg)");
         $result = $sheet->getCell('Z99')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerVLOOKUP(): array

@@ -76,17 +76,17 @@ class HtmlTest extends TestCase
         $spreadsheet = HtmlHelper::loadHtmlStringIntoSpreadsheet($html);
         $firstSheet = $spreadsheet->getSheet(0);
         $style = $firstSheet->getCell('A1')->getStyle();
-        self::assertEquals('FFFFFF', $style->getFont()->getColor()->getRGB());
-        self::assertEquals('0000FF', $style->getFill()->getStartColor()->getRGB());
-        self::assertEquals('0000FF', $style->getFill()->getEndColor()->getRGB());
+        self::assertSame('FFFFFF', $style->getFont()->getColor()->getRGB());
+        self::assertSame('0000FF', $style->getFill()->getStartColor()->getRGB());
+        self::assertSame('0000FF', $style->getFill()->getEndColor()->getRGB());
         $style = $firstSheet->getCell('B1')->getStyle();
-        self::assertEquals('000000', $style->getFont()->getColor()->getRGB());
-        self::assertEquals('000000', $style->getFill()->getEndColor()->getRGB());
-        self::assertEquals('FFFFFF', $style->getFill()->getstartColor()->getRGB());
+        self::assertSame('000000', $style->getFont()->getColor()->getRGB());
+        self::assertSame('000000', $style->getFill()->getEndColor()->getRGB());
+        self::assertSame('FFFFFF', $style->getFill()->getstartColor()->getRGB());
         $style = $firstSheet->getCell('C1')->getStyle();
-        self::assertEquals('f0f8ff', $style->getFont()->getColor()->getRGB());
-        self::assertEquals('eedfcc', $style->getFill()->getEndColor()->getRGB());
-        self::assertEquals('eedfcc', $style->getFill()->getstartColor()->getRGB());
+        self::assertSame('f0f8ff', $style->getFont()->getColor()->getRGB());
+        self::assertSame('eedfcc', $style->getFill()->getEndColor()->getRGB());
+        self::assertSame('eedfcc', $style->getFill()->getstartColor()->getRGB());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -109,7 +109,7 @@ class HtmlTest extends TestCase
         self::assertEquals(16, $style->getFont()->getSize());
 
         $style = $firstSheet->getCell('B1')->getStyle();
-        self::assertEquals('Times New Roman', $style->getFont()->getName());
+        self::assertSame('Times New Roman', $style->getFont()->getName());
 
         $style = $firstSheet->getCell('C1')->getStyle();
         self::assertTrue($style->getFont()->getBold());
@@ -118,7 +118,7 @@ class HtmlTest extends TestCase
         self::assertTrue($style->getFont()->getItalic());
 
         $style = $firstSheet->getCell('E1')->getStyle();
-        self::assertEquals(Font::UNDERLINE_SINGLE, $style->getFont()->getUnderline());
+        self::assertSame(Font::UNDERLINE_SINGLE, $style->getFont()->getUnderline());
 
         $style = $firstSheet->getCell('F1')->getStyle();
         self::assertTrue($style->getFont()->getStrikethrough());
@@ -191,19 +191,19 @@ class HtmlTest extends TestCase
         $firstSheet = $spreadsheet->getSheet(0);
 
         $style = $firstSheet->getCell('A1')->getStyle();
-        self::assertEquals(Alignment::HORIZONTAL_CENTER, $style->getAlignment()->getHorizontal());
+        self::assertSame(Alignment::HORIZONTAL_CENTER, $style->getAlignment()->getHorizontal());
 
         $style = $firstSheet->getCell('B1')->getStyle();
-        self::assertEquals(Alignment::VERTICAL_CENTER, $style->getAlignment()->getVertical());
+        self::assertSame(Alignment::VERTICAL_CENTER, $style->getAlignment()->getVertical());
 
         $style = $firstSheet->getCell('C1')->getStyle();
-        self::assertEquals(Alignment::HORIZONTAL_CENTER, $style->getAlignment()->getHorizontal());
+        self::assertSame(Alignment::HORIZONTAL_CENTER, $style->getAlignment()->getHorizontal());
 
         $style = $firstSheet->getCell('D1')->getStyle();
-        self::assertEquals(Alignment::VERTICAL_CENTER, $style->getAlignment()->getVertical());
+        self::assertSame(Alignment::VERTICAL_CENTER, $style->getAlignment()->getVertical());
 
         $style = $firstSheet->getCell('E1')->getStyle();
-        self::assertEquals(1, $style->getAlignment()->getIndent());
+        self::assertSame(1, $style->getAlignment()->getIndent());
 
         $style = $firstSheet->getCell('F1')->getStyle();
         self::assertTrue($style->getAlignment()->getWrapText());

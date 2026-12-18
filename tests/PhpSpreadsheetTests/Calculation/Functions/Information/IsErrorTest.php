@@ -21,7 +21,7 @@ class IsErrorTest extends TestCase
     public function testIsError(bool $expectedResult, mixed $value): void
     {
         $result = ErrorValue::isError($value);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerIsError(): array

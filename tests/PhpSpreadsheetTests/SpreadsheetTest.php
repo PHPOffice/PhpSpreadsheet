@@ -211,13 +211,13 @@ class SpreadsheetTest extends TestCase
         $sheet->getCell('B1')->getStyle()->getFont()->setSuperscript(true);
         $sheet->getCell('C1')->getStyle()->getFont()->setSubscript(true);
         self::assertCount(4, $spreadsheet1->getCellXfCollection());
-        self::assertEquals(1, $sheet->getCell('A1')->getXfIndex());
+        self::assertSame(1, $sheet->getCell('A1')->getXfIndex());
         $spreadsheet->getActiveSheet()->getCell('A1')->getStyle()->getFont()->setBold(true);
         self::assertCount(2, $spreadsheet->getCellXfCollection());
         $sheet3 = $spreadsheet->addExternalSheet($sheet);
         self::assertCount(6, $spreadsheet->getCellXfCollection());
         self::assertSame('someSheet19', $sheet3->getTitle());
-        self::assertEquals(1, $sheet3->getCell('A1')->getValue());
+        self::assertSame(1, $sheet3->getCell('A1')->getValue());
         self::assertTrue($sheet3->getCell('A1')->getStyle()->getFont()->getBold());
         // Prove Xf index changed although style is same.
         self::assertSame(3, $sheet3->getCell('A1')->getXfIndex());
@@ -242,7 +242,7 @@ class SpreadsheetTest extends TestCase
         $sheet1->getCell('A1')->getStyle()->getFont()->setItalic(true);
         $sheet1->getColumnDimension('B')->setWidth(10)->setXfIndex($sheet1->getCell('A1')->getXfIndex());
         $index = $sheet1->getColumnDimension('B')->getXfIndex();
-        self::assertEquals(1, $index);
+        self::assertSame(1, $index);
         self::assertCount(2, $spreadsheet1->getCellXfCollection());
 
         $spreadsheet2 = new Spreadsheet();
@@ -259,8 +259,8 @@ class SpreadsheetTest extends TestCase
         self::assertTrue($sheet3->getCell('B1')->getStyle()->getFont()->getItalic());
         self::assertFalse($sheet3->getCell('B1')->getStyle()->getFont()->getBold());
         // Prove Xf index changed although style is same.
-        self::assertEquals($countXfs + $index, $sheet3->getCell('B1')->getXfIndex());
-        self::assertEquals($countXfs + $index, $sheet3->getColumnDimension('B')->getXfIndex());
+        self::assertSame($countXfs + $index, $sheet3->getCell('B1')->getXfIndex());
+        self::assertSame($countXfs + $index, $sheet3->getColumnDimension('B')->getXfIndex());
     }
 
     public function testAddExternalRowDimensionStyles(): void
@@ -271,7 +271,7 @@ class SpreadsheetTest extends TestCase
         $sheet1->getCell('A1')->getStyle()->getFont()->setItalic(true);
         $sheet1->getRowDimension(2)->setXfIndex($sheet1->getCell('A1')->getXfIndex());
         $index = $sheet1->getRowDimension(2)->getXfIndex();
-        self::assertEquals(1, $index);
+        self::assertSame(1, $index);
         self::assertCount(2, $spreadsheet1->getCellXfCollection());
 
         $spreadsheet2 = new Spreadsheet();
@@ -288,7 +288,7 @@ class SpreadsheetTest extends TestCase
         self::assertTrue($sheet3->getCell('A2')->getStyle()->getFont()->getItalic());
         self::assertFalse($sheet3->getCell('A2')->getStyle()->getFont()->getBold());
         // Prove Xf index changed although style is same.
-        self::assertEquals($countXfs + $index, $sheet3->getCell('A2')->getXfIndex());
-        self::assertEquals($countXfs + $index, $sheet3->getRowDimension(2)->getXfIndex());
+        self::assertSame($countXfs + $index, $sheet3->getCell('A2')->getXfIndex());
+        self::assertSame($countXfs + $index, $sheet3->getRowDimension(2)->getXfIndex());
     }
 }

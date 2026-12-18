@@ -28,16 +28,16 @@ class AlignmentTest extends TestCase
         $cell1 = $sheet->getCell('A1');
         $cell1->setValue('Cell1');
         $cell1->getStyle()->getAlignment()->setTextRotation(45);
-        self::assertEquals(45, $cell1->getStyle()->getAlignment()->getTextRotation());
+        self::assertSame(45, $cell1->getStyle()->getAlignment()->getTextRotation());
         $cell2 = $sheet->getCell('A2');
         $cell2->setValue('Cell2');
         $cell2->getStyle()->getAlignment()->setTextRotation(-45);
-        self::assertEquals(-45, $cell2->getStyle()->getAlignment()->getTextRotation());
+        self::assertSame(-45, $cell2->getStyle()->getAlignment()->getTextRotation());
         // special value for stacked
         $cell3 = $sheet->getCell('A3');
         $cell3->setValue('Cell3');
         $cell3->getStyle()->getAlignment()->setTextRotation(255);
-        self::assertEquals(-165, $cell3->getStyle()->getAlignment()->getTextRotation());
+        self::assertSame(-165, $cell3->getStyle()->getAlignment()->getTextRotation());
     }
 
     public function testRotationTooHigh(): void
@@ -69,18 +69,18 @@ class AlignmentTest extends TestCase
         $cell1 = $sheet->getCell('A1');
         $cell1->setValue('X');
         $cell1->getStyle()->getAlignment()->setHorizontal(Alignment::HORIZONTAL_LEFT)->setIndent(1);
-        self::assertEquals(Alignment::HORIZONTAL_LEFT, $cell1->getStyle()->getAlignment()->getHorizontal());
+        self::assertSame(Alignment::HORIZONTAL_LEFT, $cell1->getStyle()->getAlignment()->getHorizontal());
         self::assertSame(1, $cell1->getStyle()->getAlignment()->getIndent());
         $cell2 = $sheet->getCell('A2');
         $cell2->setValue('Y');
         $cell2->getStyle()->getAlignment()->setHorizontal(Alignment::HORIZONTAL_RIGHT)->setIndent(2);
-        self::assertEquals(Alignment::HORIZONTAL_RIGHT, $cell2->getStyle()->getAlignment()->getHorizontal());
+        self::assertSame(Alignment::HORIZONTAL_RIGHT, $cell2->getStyle()->getAlignment()->getHorizontal());
         self::assertSame(2, $cell2->getStyle()->getAlignment()->getIndent());
         $cell3 = $sheet->getCell('A3');
         $cell3->setValue('Z');
         // indent not supported for next style - changed to 0
         $cell3->getStyle()->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER_CONTINUOUS)->setIndent(3);
-        self::assertEquals(Alignment::HORIZONTAL_CENTER_CONTINUOUS, $cell3->getStyle()->getAlignment()->getHorizontal());
+        self::assertSame(Alignment::HORIZONTAL_CENTER_CONTINUOUS, $cell3->getStyle()->getAlignment()->getHorizontal());
         self::assertSame(0, $cell3->getStyle()->getAlignment()->getIndent());
     }
 

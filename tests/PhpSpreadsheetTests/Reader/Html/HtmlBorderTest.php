@@ -31,57 +31,57 @@ class HtmlBorderTest extends TestCase
 
         /** @var Border $border */
         foreach ([$borders->getTop(), $borders->getBottom(), $borders->getLeft(), $borders->getRight()] as $border) {
-            self::assertEquals('333333', $border->getColor()->getRGB());
-            self::assertEquals(Border::BORDER_THIN, $border->getBorderStyle());
+            self::assertSame('333333', $border->getColor()->getRGB());
+            self::assertSame(Border::BORDER_THIN, $border->getBorderStyle());
         }
 
         $style = $firstSheet->getCell('B1')->getStyle();
         $border = $style->getBorders()->getBottom();
-        self::assertEquals('333333', $border->getColor()->getRGB());
-        self::assertEquals(Border::BORDER_DASHED, $border->getBorderStyle());
-        self::assertEquals(Border::BORDER_NONE, $style->getBorders()->getTop()->getBorderStyle());
+        self::assertSame('333333', $border->getColor()->getRGB());
+        self::assertSame(Border::BORDER_DASHED, $border->getBorderStyle());
+        self::assertSame(Border::BORDER_NONE, $style->getBorders()->getTop()->getBorderStyle());
 
         $style = $firstSheet->getCell('C1')->getStyle();
         $border = $style->getBorders()->getTop();
-        self::assertEquals('333333', $border->getColor()->getRGB());
-        self::assertEquals(Border::BORDER_THIN, $border->getBorderStyle());
-        self::assertEquals(Border::BORDER_NONE, $style->getBorders()->getBottom()->getBorderStyle());
+        self::assertSame('333333', $border->getColor()->getRGB());
+        self::assertSame(Border::BORDER_THIN, $border->getBorderStyle());
+        self::assertSame(Border::BORDER_NONE, $style->getBorders()->getBottom()->getBorderStyle());
 
         $style = $firstSheet->getCell('D1')->getStyle();
         $border = $style->getBorders()->getLeft();
-        self::assertEquals('00ff00', $border->getColor()->getRGB());
-        self::assertEquals(Border::BORDER_THIN, $border->getBorderStyle());
-        self::assertEquals(Border::BORDER_NONE, $style->getBorders()->getBottom()->getBorderStyle());
+        self::assertSame('00ff00', $border->getColor()->getRGB());
+        self::assertSame(Border::BORDER_THIN, $border->getBorderStyle());
+        self::assertSame(Border::BORDER_NONE, $style->getBorders()->getBottom()->getBorderStyle());
 
         $style = $firstSheet->getCell('E1')->getStyle();
         $border = $style->getBorders()->getRight();
-        self::assertEquals('333333', $border->getColor()->getRGB());
-        self::assertEquals(Border::BORDER_THIN, $border->getBorderStyle());
-        self::assertEquals(Border::BORDER_NONE, $style->getBorders()->getBottom()->getBorderStyle());
+        self::assertSame('333333', $border->getColor()->getRGB());
+        self::assertSame(Border::BORDER_THIN, $border->getBorderStyle());
+        self::assertSame(Border::BORDER_NONE, $style->getBorders()->getBottom()->getBorderStyle());
 
         $style = $firstSheet->getCell('F1')->getStyle();
         $borders = $style->getBorders();
         foreach ([$borders->getTop(), $borders->getBottom(), $borders->getLeft(), $borders->getRight()] as $border) {
-            self::assertEquals(Border::BORDER_NONE, $border->getBorderStyle());
+            self::assertSame(Border::BORDER_NONE, $border->getBorderStyle());
         }
 
         $style = $firstSheet->getCell('G1')->getStyle();
         $borders = $style->getBorders();
         $border = $borders->getRight();
-        self::assertEquals(Border::BORDER_DASHED, $border->getBorderStyle());
+        self::assertSame(Border::BORDER_DASHED, $border->getBorderStyle());
 
         $style = $firstSheet->getCell('H1')->getStyle();
         $borders = $style->getBorders();
         $border = $borders->getRight();
-        self::assertEquals(Border::BORDER_DOTTED, $border->getBorderStyle());
-        self::assertEquals('333333', $border->getColor()->getRGB());
+        self::assertSame(Border::BORDER_DOTTED, $border->getBorderStyle());
+        self::assertSame('333333', $border->getColor()->getRGB());
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('providerBorderStyle')]
     public function testBorderStyle(string $style, string $expectedResult): void
     {
         $borders = Html::getBorderMappings();
-        self::assertEquals($expectedResult, $borders[$style]);
+        self::assertSame($expectedResult, $borders[$style]);
     }
 
     public function testBorderStyleCoverage(): void
@@ -97,7 +97,7 @@ class HtmlBorderTest extends TestCase
             $covered[$test[0]] = 1;
         }
         foreach ($covered as $key => $val) {
-            self::assertEquals(1, $val, "Borderstyle $key not tested");
+            self::assertSame(1, $val, "Borderstyle $key not tested");
         }
     }
 

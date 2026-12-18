@@ -47,8 +47,8 @@ class Issue3665Test extends \PHPUnit\Framework\TestCase
         if ($table === null) {
             self::fail('Unexpected failure obtaining table');
         } else {
-            self::assertEquals('Table5', $table->getName());
-            self::assertEquals('A3:M4', $table->getRange());
+            self::assertSame('Table5', $table->getName());
+            self::assertSame('A3:M4', $table->getRange());
             self::assertTrue($table->getAllowFilter());
             self::assertSame('A3:M4', $table->getAutoFilter()->getRange());
         }

@@ -22,10 +22,10 @@ class NullEqualsZeroTest extends TestCase
         ]);
         $sheet->setCellValue('A6', 'Total');
         $sheet->setCellValue('E6', '=SUM(E1:E5)');
-        self::assertEquals(550.00, $sheet->getCell('E2')->getCalculatedValue());
+        self::assertSame(550.00, $sheet->getCell('E2')->getCalculatedValue());
         self::assertSame('INCL.', $sheet->getCell('E3')->getCalculatedValue());
-        self::assertEquals(450.00, $sheet->getCell('E4')->getCalculatedValue());
-        self::assertEquals(1000.00, $sheet->getCell('E6')->getCalculatedValue());
+        self::assertSame(450.00, $sheet->getCell('E4')->getCalculatedValue());
+        self::assertSame(1000.00, $sheet->getCell('E6')->getCalculatedValue());
 
         $sheet->setCellValue('Z1', '=Z2=0');
         self::assertTrue($sheet->getCell('Z1')->getCalculatedValue());

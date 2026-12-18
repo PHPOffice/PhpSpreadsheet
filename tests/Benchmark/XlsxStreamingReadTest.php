@@ -97,7 +97,7 @@ class XlsxStreamingReadTest extends TestCase
                 $coord = $cell->getCoordinate();
                 $simpleValue = $sheetSimple->getCell($coord)->getValue();
                 $streamValue = $sheetStreaming->getCell($coord)->getValue();
-                self::assertEquals(
+                self::assertSame(
                     $simpleValue,
                     $streamValue,
                     "Cell {$coord} value mismatch: SimpleXML=" . var_export($simpleValue, true)
@@ -199,7 +199,7 @@ class XlsxStreamingReadTest extends TestCase
                 $coord = $cell->getCoordinate();
                 $simpleVal = $spreadsheetSimple->getActiveSheet()->getCell($coord)->getValue();
                 $streamVal = $spreadsheetStreaming->getActiveSheet()->getCell($coord)->getValue();
-                self::assertEquals(
+                self::assertSame(
                     $simpleVal,
                     $streamVal,
                     "Cell {$coord} value mismatch in existing file"
@@ -385,7 +385,7 @@ class XlsxStreamingReadTest extends TestCase
         $stream = $readerStream->load($file);
 
         foreach (['A1', 'A2', 'A3'] as $coord) {
-            self::assertEquals(
+            self::assertSame(
                 $simple->getActiveSheet()->getCell($coord)->getValue(),
                 $stream->getActiveSheet()->getCell($coord)->getValue(),
                 "Date cell {$coord} value mismatch"
@@ -486,7 +486,7 @@ class XlsxStreamingReadTest extends TestCase
 
         for ($row = 1; $row <= 5; ++$row) {
             $coord = "C{$row}";
-            self::assertEquals(
+            self::assertSame(
                 $simple->getActiveSheet()->getCell($coord)->getValue(),
                 $stream->getActiveSheet()->getCell($coord)->getValue(),
                 "Shared formula cell {$coord} mismatch"
@@ -605,12 +605,12 @@ class XlsxStreamingReadTest extends TestCase
         $stream = $readerStream->load($this->tempFile);
 
         // String formula should match
-        self::assertEquals(
+        self::assertSame(
             $simple->getActiveSheet()->getCell('D3')->getValue(),
             $stream->getActiveSheet()->getCell('D3')->getValue(),
             'String formula value mismatch'
         );
-        self::assertEquals(
+        self::assertSame(
             $simple->getActiveSheet()->getCell('D3')->getOldCalculatedValue(),
             $stream->getActiveSheet()->getCell('D3')->getOldCalculatedValue(),
             'String formula calculated value mismatch'
@@ -720,7 +720,7 @@ class XlsxStreamingReadTest extends TestCase
                 $simpleCell = $sheetSimple->getCell($coord);
                 $streamCell = $sheetStream->getCell($coord);
 
-                self::assertEquals(
+                self::assertSame(
                     $simpleCell->getValue(),
                     $streamCell->getValue(),
                     "Value mismatch at {$coord}"

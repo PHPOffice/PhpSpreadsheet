@@ -90,7 +90,7 @@ class ImSecTest extends ComplexAssert
 
         $formula = "=IMSEC({$complex})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerImSecArray(): array

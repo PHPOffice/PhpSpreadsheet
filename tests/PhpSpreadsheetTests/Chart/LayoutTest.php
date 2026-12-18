@@ -28,7 +28,7 @@ class LayoutTest extends TestCase
         $testInstance->setLayoutTarget($LayoutTargetValue);
 
         $result = $testInstance->getLayoutTarget();
-        self::assertEquals($LayoutTargetValue, $result);
+        self::assertSame($LayoutTargetValue, $result);
     }
 
     public function testConstructorVsMethods(): void

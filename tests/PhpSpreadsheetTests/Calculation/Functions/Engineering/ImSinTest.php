@@ -90,7 +90,7 @@ class ImSinTest extends ComplexAssert
 
         $formula = "=IMSIN({$complex})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerImSinArray(): array

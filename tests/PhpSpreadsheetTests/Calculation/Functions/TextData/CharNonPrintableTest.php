@@ -21,11 +21,11 @@ class CharNonPrintableTest extends AbstractFunctional
         $sheet->getCell('D1')->setValue('=D2');
         $reloadedSpreadsheet = $this->writeAndReload($spreadsheet, $type);
         $result = $reloadedSpreadsheet->getActiveSheet()->getCell('B1')->getCalculatedValue();
-        self::assertEquals("\x02", $result);
+        self::assertSame("\x02", $result);
         $result = $reloadedSpreadsheet->getActiveSheet()->getCell('C1')->getCalculatedValue();
-        self::assertEquals("\x7f", $result);
+        self::assertSame("\x7f", $result);
         $result = $reloadedSpreadsheet->getActiveSheet()->getCell('D1')->getCalculatedValue();
-        self::assertEquals($hello, $result);
+        self::assertSame($hello, $result);
         $spreadsheet->disconnectWorksheets();
         $reloadedSpreadsheet->disconnectWorksheets();
     }

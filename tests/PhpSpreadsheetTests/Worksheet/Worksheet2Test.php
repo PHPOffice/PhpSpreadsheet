@@ -99,7 +99,7 @@ class Worksheet2Test extends TestCase
         self::assertNull($freeze);
         $pane = $worksheet->getActivePane();
         $selected = $worksheet->getSelectedCells();
-        self::assertEquals('', $pane);
+        self::assertSame('', $pane);
         self::assertSame('D3', $selected);
         $spreadsheet->disconnectWorksheets();
     }

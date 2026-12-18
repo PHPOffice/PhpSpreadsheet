@@ -110,8 +110,8 @@ class Issue2029Test extends TestCase
         self::assertSame('Contribuyente:', $sheet->getCell('A4')->getValue());
         self::assertSame('Apellido y Nombre', $sheet->getCell('B9')->getValue());
         self::assertEquals('101208', $sheet->getCell('C10')->getValue());
-        self::assertEquals('Yes', $sheet->getCell('D10')->getValue());
+        self::assertSame('Yes', $sheet->getCell('D10')->getValue());
         self::assertEquals('23456789012', $sheet->getCell('A11')->getValue());
-        self::assertEquals('No', $sheet->getCell('D11')->getValue());
+        self::assertSame('No', $sheet->getCell('D11')->getValue());
     }
 }

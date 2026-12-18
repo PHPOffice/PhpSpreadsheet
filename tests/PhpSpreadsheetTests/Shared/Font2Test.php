@@ -37,7 +37,7 @@ class Font2Test extends TestCase
             }
         }
         foreach ($covered as $key => $val) {
-            self::assertEquals(1, $val, "FontName $key not tested");
+            self::assertSame(1, $val, "FontName $key not tested");
         }
         self::assertTrue($defaultCovered, 'Default key not tested');
     }
@@ -65,8 +65,8 @@ class Font2Test extends TestCase
                 $font->setSize($points);
                 $px = $array2['px'];
                 $width = $array2['width'];
-                self::assertEquals($px, Font::getDefaultColumnWidthByFont($font, true), "$fontName $points px");
-                self::assertEquals($width, Font::getDefaultColumnWidthByFont($font, false), "$fontName $points ooxml-units");
+                self::assertSame($px, Font::getDefaultColumnWidthByFont($font, true), "$fontName $points px");
+                self::assertSame($width, Font::getDefaultColumnWidthByFont($font, false), "$fontName $points ooxml-units");
             }
         }
         $pxCalibri11 = $widths['Calibri'][11]['px'];
@@ -75,18 +75,18 @@ class Font2Test extends TestCase
         $points = 11;
         $font->setName($fontName);
         $font->setSize($points);
-        self::assertEquals($pxCalibri11, Font::getDefaultColumnWidthByFont($font, true), "$fontName $points px");
-        self::assertEquals($widthCalibri11, Font::getDefaultColumnWidthByFont($font, false), "$fontName $points ooxml-units");
+        self::assertSame($pxCalibri11, Font::getDefaultColumnWidthByFont($font, true), "$fontName $points px");
+        self::assertSame($widthCalibri11, Font::getDefaultColumnWidthByFont($font, false), "$fontName $points ooxml-units");
         $points = 22;
         $font->setSize($points);
-        self::assertEquals(2 * $pxCalibri11, Font::getDefaultColumnWidthByFont($font, true), "$fontName $points px");
-        self::assertEquals(2 * $widthCalibri11, Font::getDefaultColumnWidthByFont($font, false), "$fontName $points ooxml-units");
+        self::assertSame(2 * $pxCalibri11, Font::getDefaultColumnWidthByFont($font, true), "$fontName $points px");
+        self::assertSame(2 * $widthCalibri11, Font::getDefaultColumnWidthByFont($font, false), "$fontName $points ooxml-units");
         $fontName = 'Arial';
         $points = 33;
         $font->setName($fontName);
         $font->setSize($points);
-        self::assertEquals(3 * $pxCalibri11, Font::getDefaultColumnWidthByFont($font, true), "$fontName $points px");
-        self::assertEquals(3 * $widthCalibri11, Font::getDefaultColumnWidthByFont($font, false), "$fontName $points ooxml-units");
+        self::assertSame(3 * $pxCalibri11, Font::getDefaultColumnWidthByFont($font, true), "$fontName $points px");
+        self::assertSame(3 * $widthCalibri11, Font::getDefaultColumnWidthByFont($font, false), "$fontName $points ooxml-units");
     }
 
     public function testRowHeights(): void
@@ -100,7 +100,7 @@ class Font2Test extends TestCase
             foreach ($array as $points => $array2) {
                 $font->setSize($points);
                 $height = $array2['height'];
-                self::assertEquals($height, Font::getDefaultRowHeightByFont($font), "$fontName $points points");
+                self::assertSame($height, Font::getDefaultRowHeightByFont($font), "$fontName $points points");
             }
         }
         $heightArial10 = $heights['Arial'][10]['height'];
@@ -108,24 +108,24 @@ class Font2Test extends TestCase
         $points = 20;
         $font->setName($fontName);
         $font->setSize($points);
-        self::assertEquals(2 * $heightArial10, Font::getDefaultRowHeightByFont($font), "$fontName $points points");
+        self::assertSame(2 * $heightArial10, Font::getDefaultRowHeightByFont($font), "$fontName $points points");
         $heightVerdana10 = $heights['Verdana'][10]['height'];
         $fontName = 'Verdana';
         $points = 30;
         $font->setName($fontName);
         $font->setSize($points);
-        self::assertEquals(3 * $heightVerdana10, Font::getDefaultRowHeightByFont($font), "$fontName $points points");
+        self::assertSame(3 * $heightVerdana10, Font::getDefaultRowHeightByFont($font), "$fontName $points points");
         $heightCalibri11 = $heights['Calibri'][11]['height'];
         $fontName = 'Calibri';
         $points = 22;
         $font->setName($fontName);
         $font->setSize($points);
-        self::assertEquals(2 * $heightCalibri11, Font::getDefaultRowHeightByFont($font), "$fontName $points points");
+        self::assertSame(2 * $heightCalibri11, Font::getDefaultRowHeightByFont($font), "$fontName $points points");
         $fontName = 'unknown';
         $points = 33;
         $font->setName($fontName);
         $font->setSize($points);
-        self::assertEquals(3 * $heightCalibri11, Font::getDefaultRowHeightByFont($font), "$fontName $points points");
+        self::assertSame(3 * $heightCalibri11, Font::getDefaultRowHeightByFont($font), "$fontName $points points");
     }
 
     public function testGetTrueTypeFontFileFromFont(): void

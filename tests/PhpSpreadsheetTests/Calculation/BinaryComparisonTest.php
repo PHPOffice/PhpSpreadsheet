@@ -34,11 +34,11 @@ class BinaryComparisonTest extends TestCase
     ): void {
         Functions::setCompatibilityMode(Functions::COMPATIBILITY_EXCEL);
         $resultExcel = BinaryComparison::compare($operand1, $operand2, $operator);
-        self::assertEquals($expectedResultExcel, $resultExcel, 'should be Excel compatible');
+        self::assertSame($expectedResultExcel, $resultExcel, 'should be Excel compatible');
 
         Functions::setCompatibilityMode(Functions::COMPATIBILITY_OPENOFFICE);
         $resultOpenOffice = BinaryComparison::compare($operand1, $operand2, $operator);
-        self::assertEquals($expectedResultOpenOffice, $resultOpenOffice, 'should be OpenOffice compatible');
+        self::assertSame($expectedResultOpenOffice, $resultOpenOffice, 'should be OpenOffice compatible');
     }
 
     public static function providerBinaryComparison(): array

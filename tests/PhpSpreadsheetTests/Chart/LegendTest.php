@@ -109,7 +109,7 @@ class LegendTest extends AbstractFunctional
         self::assertFalse($result);
         //    Ensure that value is unchanged
         $result = $testInstance->getPosition();
-        self::assertEquals(Legend::POSITION_RIGHT, $result);
+        self::assertSame(Legend::POSITION_RIGHT, $result);
     }
 
     public function testGetPosition(): void
@@ -120,7 +120,7 @@ class LegendTest extends AbstractFunctional
         $testInstance->setPosition($PositionValue);
 
         $result = $testInstance->getPosition();
-        self::assertEquals($PositionValue, $result);
+        self::assertSame($PositionValue, $result);
     }
 
     public function testSetPositionXL(): void
@@ -150,7 +150,7 @@ class LegendTest extends AbstractFunctional
         self::assertFalse($result);
         //    Ensure that value is unchanged
         $result = $testInstance->getPositionXL();
-        self::assertEquals(Legend::XL_LEGEND_POSITION_RIGHT, $result);
+        self::assertSame(Legend::XL_LEGEND_POSITION_RIGHT, $result);
     }
 
     public function testGetPositionXL(): void
@@ -161,7 +161,7 @@ class LegendTest extends AbstractFunctional
         $testInstance->setPositionXL($PositionValue);
 
         $result = $testInstance->getPositionXL();
-        self::assertEquals($PositionValue, $result);
+        self::assertSame($PositionValue, $result);
     }
 
     public function testSetOverlay(): void
@@ -187,6 +187,6 @@ class LegendTest extends AbstractFunctional
         $testInstance->setOverlay($OverlayValue);
 
         $result = $testInstance->getOverlay();
-        self::assertEquals($OverlayValue, $result);
+        self::assertSame($OverlayValue, $result);
     }
 }

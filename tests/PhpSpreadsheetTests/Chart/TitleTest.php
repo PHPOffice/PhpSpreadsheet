@@ -155,6 +155,6 @@ class TitleTest extends AbstractFunctional
         $testInstance->setOverlay($overlayValue);
 
         $result = $testInstance->getOverlay();
-        self::assertEquals($overlayValue, $result);
+        self::assertSame($overlayValue, $result);
     }
 }

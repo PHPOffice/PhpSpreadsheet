@@ -31,7 +31,7 @@ class LeftTest extends AllSetupTeardown
             $sheet->getCell('B1')->setValue('=LEFT(A1, A2)');
         }
         $result = $sheet->getCell('B1')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerLEFT(): array
@@ -52,7 +52,7 @@ class LeftTest extends AllSetupTeardown
         $this->setCell('A2', $characters);
         $sheet->getCell('B1')->setValue('=LEFT(A1, A2)');
         $result = $sheet->getCell('B1')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerLocaleLEFT(): array
@@ -78,8 +78,8 @@ class LeftTest extends AllSetupTeardown
         $this->setCell('A2', 'Hello');
         $this->setCell('B1', '=LEFT(A1, 1)');
         $this->setCell('B2', '=LEFT(A2, A1)');
-        self::assertEquals($resultB1, $sheet->getCell('B1')->getCalculatedValue());
-        self::assertEquals($resultB2, $sheet->getCell('B2')->getCalculatedValue());
+        self::assertSame($resultB1, $sheet->getCell('B1')->getCalculatedValue());
+        self::assertSame($resultB2, $sheet->getCell('B2')->getCalculatedValue());
     }
 
     public static function providerCalculationTypeLEFTTrue(): array
@@ -112,8 +112,8 @@ class LeftTest extends AllSetupTeardown
         $this->setCell('A2', 'Hello');
         $this->setCell('B1', '=LEFT(A1, 1)');
         $this->setCell('B2', '=LEFT(A2, A1)');
-        self::assertEquals($resultB1, $sheet->getCell('B1')->getCalculatedValue());
-        self::assertEquals($resultB2, $sheet->getCell('B2')->getCalculatedValue());
+        self::assertSame($resultB1, $sheet->getCell('B1')->getCalculatedValue());
+        self::assertSame($resultB2, $sheet->getCell('B2')->getCalculatedValue());
     }
 
     public static function providerCalculationTypeLEFTFalse(): array
@@ -145,8 +145,8 @@ class LeftTest extends AllSetupTeardown
         $this->setCell('A2', 'Hello');
         $this->setCell('B1', '=LEFT(A1, 1)');
         $this->setCell('B2', '=LEFT(A2, A1)');
-        self::assertEquals($resultB1, $sheet->getCell('B1')->getCalculatedValue());
-        self::assertEquals($resultB2, $sheet->getCell('B2')->getCalculatedValue());
+        self::assertSame($resultB1, $sheet->getCell('B1')->getCalculatedValue());
+        self::assertSame($resultB2, $sheet->getCell('B2')->getCalculatedValue());
     }
 
     public static function providerCalculationTypeLEFTNull(): array

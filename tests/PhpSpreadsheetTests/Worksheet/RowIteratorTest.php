@@ -41,7 +41,7 @@ class RowIteratorTest extends TestCase
         $counter = 0;
         foreach ($iterator as $key => $row) {
             ++$counter;
-            self::assertEquals($rowIndexResult++, $key);
+            self::assertSame($rowIndexResult++, $key);
         }
         self::assertCount($counter, self::CELL_VALUES);
         $spreadsheet->disconnectWorksheets();
@@ -58,7 +58,7 @@ class RowIteratorTest extends TestCase
         $counter = 0;
         foreach ($iterator as $key => $row) {
             ++$counter;
-            self::assertEquals($rowIndexResult++, $key);
+            self::assertSame($rowIndexResult++, $key);
         }
         self::assertSame(3, $counter);
         $spreadsheet->disconnectWorksheets();

@@ -180,7 +180,7 @@ class WorksheetTest extends TestCase
         $worksheet->getCell('A2')->setValue('A2');
         $worksheet->getCell('C1')->setValue('C1');
         $worksheet->removeRow(1);
-        self::assertEquals(
+        self::assertSame(
             'A2',
             $worksheet->getCell('A1')->getValue()
         );

@@ -83,20 +83,20 @@ class ConditionalFormattingDataBarXlsxTest extends TestCase
         $conditionalRule = $conditionalStyle[0];
         $conditions = $conditionalRule->getConditions();
         self::assertNotEmpty($conditions);
-        self::assertEquals(Conditional::CONDITION_DATABAR, $conditionalRule->getConditionType());
+        self::assertSame(Conditional::CONDITION_DATABAR, $conditionalRule->getConditionType());
         self::assertNotEmpty($conditionalRule->getDataBar());
 
         $dataBar = $conditionalRule->getDataBar();
         self::assertNotNull($dataBar->getMinimumConditionalFormatValueObject());
         self::assertNotNull($dataBar->getMaximumConditionalFormatValueObject());
-        self::assertEquals('min', $dataBar->getMinimumConditionalFormatValueObject()->getType());
-        self::assertEquals('max', $dataBar->getMaximumConditionalFormatValueObject()->getType());
-        self::assertEquals(Color::COLOR_GREEN, $dataBar->getColor());
+        self::assertSame('min', $dataBar->getMinimumConditionalFormatValueObject()->getType());
+        self::assertSame('max', $dataBar->getMaximumConditionalFormatValueObject()->getType());
+        self::assertSame(Color::COLOR_GREEN, $dataBar->getColor());
     }
 
     private function pattern1Assertion(Worksheet $worksheet): void
     {
-        self::assertEquals(
+        self::assertSame(
             "Type: Automatic, Automatic\nDirection: Automatic\nFills: Gradient\nAxis Position: Automatic",
             $worksheet->getCell('A2')->getValue()
         );
@@ -108,19 +108,19 @@ class ConditionalFormattingDataBarXlsxTest extends TestCase
         $dataBar = $conditionalRule->getDataBar();
 
         self::assertNotEmpty($dataBar);
-        self::assertEquals(Conditional::CONDITION_DATABAR, $conditionalRule->getConditionType());
+        self::assertSame(Conditional::CONDITION_DATABAR, $conditionalRule->getConditionType());
         self::assertNotNull($dataBar->getMinimumConditionalFormatValueObject());
         self::assertNotNull($dataBar->getMaximumConditionalFormatValueObject());
-        self::assertEquals('min', $dataBar->getMinimumConditionalFormatValueObject()->getType());
-        self::assertEquals('max', $dataBar->getMaximumConditionalFormatValueObject()->getType());
+        self::assertSame('min', $dataBar->getMinimumConditionalFormatValueObject()->getType());
+        self::assertSame('max', $dataBar->getMaximumConditionalFormatValueObject()->getType());
 
-        self::assertEquals('FF638EC6', $dataBar->getColor());
+        self::assertSame('FF638EC6', $dataBar->getColor());
         self::assertNotEmpty($dataBar->getConditionalFormattingRuleExt());
         //ext
         $rule1ext = $dataBar->getConditionalFormattingRuleExt();
-        self::assertEquals('{72C64AE0-5CD9-164F-83D1-AB720F263E79}', $rule1ext->getId());
-        self::assertEquals('dataBar', $rule1ext->getCfRule());
-        self::assertEquals('A3:A23', $rule1ext->getSqref());
+        self::assertSame('{72C64AE0-5CD9-164F-83D1-AB720F263E79}', $rule1ext->getId());
+        self::assertSame('dataBar', $rule1ext->getCfRule());
+        self::assertSame('A3:A23', $rule1ext->getSqref());
         $extDataBar = $rule1ext->getDataBarExt();
         self::assertNotEmpty($extDataBar);
         $pattern1 = [
@@ -137,20 +137,20 @@ class ConditionalFormattingDataBarXlsxTest extends TestCase
         ];
         foreach ($pattern1 as $key => $value) {
             $funcName = 'get' . ucwords($key);
-            self::assertEquals($value, $extDataBar->$funcName(), __METHOD__ . '::' . $funcName . ' function patten');
+            self::assertSame($value, $extDataBar->$funcName(), __METHOD__ . '::' . $funcName . ' function patten');
         }
 
         self::assertNotEmpty($extDataBar->getMinimumConditionalFormatValueObject());
         self::assertNotEmpty($extDataBar->getMaximumConditionalFormatValueObject());
-        self::assertEquals('autoMin', $extDataBar->getMinimumConditionalFormatValueObject()->getType());
-        self::assertEquals('autoMax', $extDataBar->getMaximumConditionalFormatValueObject()->getType());
+        self::assertSame('autoMin', $extDataBar->getMinimumConditionalFormatValueObject()->getType());
+        self::assertSame('autoMax', $extDataBar->getMaximumConditionalFormatValueObject()->getType());
 
-        self::assertEquals('FF000000', $extDataBar->getAxisColor()['rgb']);
+        self::assertSame('FF000000', $extDataBar->getAxisColor()['rgb']);
     }
 
     private function pattern2Assertion(Worksheet $worksheet): void
     {
-        self::assertEquals(
+        self::assertSame(
             "Type: Number, Number\nValue: -5, 5\nDirection: Automatic\nFills: Solid\nAxis Position: Automatic",
             $worksheet->getCell('B2')->getValue()
         );
@@ -162,20 +162,20 @@ class ConditionalFormattingDataBarXlsxTest extends TestCase
         $dataBar = $conditionalRule->getDataBar();
 
         self::assertNotEmpty($dataBar);
-        self::assertEquals(Conditional::CONDITION_DATABAR, $conditionalRule->getConditionType());
+        self::assertSame(Conditional::CONDITION_DATABAR, $conditionalRule->getConditionType());
         self::assertNotNull($dataBar->getMinimumConditionalFormatValueObject());
         self::assertNotNull($dataBar->getMaximumConditionalFormatValueObject());
-        self::assertEquals('num', $dataBar->getMinimumConditionalFormatValueObject()->getType());
-        self::assertEquals('num', $dataBar->getMaximumConditionalFormatValueObject()->getType());
-        self::assertEquals('-5', $dataBar->getMinimumConditionalFormatValueObject()->getValue());
-        self::assertEquals('5', $dataBar->getMaximumConditionalFormatValueObject()->getValue());
-        self::assertEquals('FF63C384', $dataBar->getColor());
+        self::assertSame('num', $dataBar->getMinimumConditionalFormatValueObject()->getType());
+        self::assertSame('num', $dataBar->getMaximumConditionalFormatValueObject()->getType());
+        self::assertSame('-5', $dataBar->getMinimumConditionalFormatValueObject()->getValue());
+        self::assertSame('5', $dataBar->getMaximumConditionalFormatValueObject()->getValue());
+        self::assertSame('FF63C384', $dataBar->getColor());
         self::assertNotEmpty($dataBar->getConditionalFormattingRuleExt());
         //ext
         $rule1ext = $dataBar->getConditionalFormattingRuleExt();
-        self::assertEquals('{98904F60-57F0-DF47-B480-691B20D325E3}', $rule1ext->getId());
-        self::assertEquals('dataBar', $rule1ext->getCfRule());
-        self::assertEquals('B3:B23', $rule1ext->getSqref());
+        self::assertSame('{98904F60-57F0-DF47-B480-691B20D325E3}', $rule1ext->getId());
+        self::assertSame('dataBar', $rule1ext->getCfRule());
+        self::assertSame('B3:B23', $rule1ext->getSqref());
         $extDataBar = $rule1ext->getDataBarExt();
         self::assertNotEmpty($extDataBar);
         $pattern1 = [
@@ -192,22 +192,22 @@ class ConditionalFormattingDataBarXlsxTest extends TestCase
         ];
         foreach ($pattern1 as $key => $value) {
             $funcName = 'get' . ucwords($key);
-            self::assertEquals($value, $extDataBar->$funcName(), $funcName . ' function patten');
+            self::assertSame($value, $extDataBar->$funcName(), $funcName . ' function patten');
         }
 
         self::assertNotEmpty($extDataBar->getMinimumConditionalFormatValueObject());
         self::assertNotEmpty($extDataBar->getMaximumConditionalFormatValueObject());
-        self::assertEquals('num', $extDataBar->getMinimumConditionalFormatValueObject()->getType());
-        self::assertEquals('num', $extDataBar->getMaximumConditionalFormatValueObject()->getType());
-        self::assertEquals('-5', $extDataBar->getMinimumConditionalFormatValueObject()->getCellFormula());
-        self::assertEquals('5', $extDataBar->getMaximumConditionalFormatValueObject()->getCellFormula());
+        self::assertSame('num', $extDataBar->getMinimumConditionalFormatValueObject()->getType());
+        self::assertSame('num', $extDataBar->getMaximumConditionalFormatValueObject()->getType());
+        self::assertSame('-5', $extDataBar->getMinimumConditionalFormatValueObject()->getCellFormula());
+        self::assertSame('5', $extDataBar->getMaximumConditionalFormatValueObject()->getCellFormula());
 
-        self::assertEquals('FF000000', $extDataBar->getAxisColor()['rgb']);
+        self::assertSame('FF000000', $extDataBar->getAxisColor()['rgb']);
     }
 
     private function pattern3Assertion(Worksheet $worksheet): void
     {
-        self::assertEquals(
+        self::assertSame(
             "Type: Automatic, Automatic\nDirection: rightToLeft\nFills: Solid\nAxis Position: None",
             $worksheet->getCell('C2')->getValue()
         );
@@ -219,21 +219,21 @@ class ConditionalFormattingDataBarXlsxTest extends TestCase
         $dataBar = $conditionalRule->getDataBar();
 
         self::assertNotEmpty($dataBar);
-        self::assertEquals(Conditional::CONDITION_DATABAR, $conditionalRule->getConditionType());
+        self::assertSame(Conditional::CONDITION_DATABAR, $conditionalRule->getConditionType());
         self::assertNotNull($dataBar->getMinimumConditionalFormatValueObject());
         self::assertNotNull($dataBar->getMaximumConditionalFormatValueObject());
-        self::assertEquals('min', $dataBar->getMinimumConditionalFormatValueObject()->getType());
-        self::assertEquals('max', $dataBar->getMaximumConditionalFormatValueObject()->getType());
+        self::assertSame('min', $dataBar->getMinimumConditionalFormatValueObject()->getType());
+        self::assertSame('max', $dataBar->getMaximumConditionalFormatValueObject()->getType());
         self::assertEmpty($dataBar->getMinimumConditionalFormatValueObject()->getValue());
         self::assertEmpty($dataBar->getMaximumConditionalFormatValueObject()->getValue());
-        self::assertEquals('FFFF555A', $dataBar->getColor());
+        self::assertSame('FFFF555A', $dataBar->getColor());
         self::assertNotEmpty($dataBar->getConditionalFormattingRuleExt());
 
         //ext
         $rule1ext = $dataBar->getConditionalFormattingRuleExt();
-        self::assertEquals('{453C04BA-7ABD-8548-8A17-D9CFD2BDABE9}', $rule1ext->getId());
-        self::assertEquals('dataBar', $rule1ext->getCfRule());
-        self::assertEquals('C3:C23', $rule1ext->getSqref());
+        self::assertSame('{453C04BA-7ABD-8548-8A17-D9CFD2BDABE9}', $rule1ext->getId());
+        self::assertSame('dataBar', $rule1ext->getCfRule());
+        self::assertSame('C3:C23', $rule1ext->getSqref());
         $extDataBar = $rule1ext->getDataBarExt();
         self::assertNotEmpty($extDataBar);
         $pattern1 = [
@@ -250,13 +250,13 @@ class ConditionalFormattingDataBarXlsxTest extends TestCase
         ];
         foreach ($pattern1 as $key => $value) {
             $funcName = 'get' . ucwords($key);
-            self::assertEquals($value, $extDataBar->$funcName(), $funcName . ' function patten');
+            self::assertSame($value, $extDataBar->$funcName(), $funcName . ' function patten');
         }
 
         self::assertNotEmpty($extDataBar->getMinimumConditionalFormatValueObject());
         self::assertNotEmpty($extDataBar->getMaximumConditionalFormatValueObject());
-        self::assertEquals('autoMin', $extDataBar->getMinimumConditionalFormatValueObject()->getType());
-        self::assertEquals('autoMax', $extDataBar->getMaximumConditionalFormatValueObject()->getType());
+        self::assertSame('autoMin', $extDataBar->getMinimumConditionalFormatValueObject()->getType());
+        self::assertSame('autoMax', $extDataBar->getMaximumConditionalFormatValueObject()->getType());
         self::assertEmpty($extDataBar->getMinimumConditionalFormatValueObject()->getCellFormula());
         self::assertEmpty($extDataBar->getMaximumConditionalFormatValueObject()->getCellFormula());
 
@@ -265,7 +265,7 @@ class ConditionalFormattingDataBarXlsxTest extends TestCase
 
     private function pattern4Assertion(Worksheet $worksheet): void
     {
-        self::assertEquals(
+        self::assertSame(
             "type: formula, formula\nValue: =2+3, =10+10\nDirection: leftToRight\nShowDataBarOnly\nFills: Solid\nBorder: Solid\nAxis Position: Midpoint",
             $worksheet->getCell('D2')->getValue()
         );
@@ -277,23 +277,23 @@ class ConditionalFormattingDataBarXlsxTest extends TestCase
         $dataBar = $conditionalRule->getDataBar();
 
         self::assertNotEmpty($dataBar);
-        self::assertEquals(Conditional::CONDITION_DATABAR, $conditionalRule->getConditionType());
+        self::assertSame(Conditional::CONDITION_DATABAR, $conditionalRule->getConditionType());
 
         self::assertTrue($dataBar->getShowValue());
         self::assertNotNull($dataBar->getMinimumConditionalFormatValueObject());
         self::assertNotNull($dataBar->getMaximumConditionalFormatValueObject());
-        self::assertEquals('formula', $dataBar->getMinimumConditionalFormatValueObject()->getType());
-        self::assertEquals('formula', $dataBar->getMaximumConditionalFormatValueObject()->getType());
-        self::assertEquals('3+2', $dataBar->getMinimumConditionalFormatValueObject()->getValue());
-        self::assertEquals('10+10', $dataBar->getMaximumConditionalFormatValueObject()->getValue());
-        self::assertEquals('FFFF555A', $dataBar->getColor());
+        self::assertSame('formula', $dataBar->getMinimumConditionalFormatValueObject()->getType());
+        self::assertSame('formula', $dataBar->getMaximumConditionalFormatValueObject()->getType());
+        self::assertSame('3+2', $dataBar->getMinimumConditionalFormatValueObject()->getValue());
+        self::assertSame('10+10', $dataBar->getMaximumConditionalFormatValueObject()->getValue());
+        self::assertSame('FFFF555A', $dataBar->getColor());
         self::assertNotEmpty($dataBar->getConditionalFormattingRuleExt());
 
         //ext
         $rule1ext = $dataBar->getConditionalFormattingRuleExt();
-        self::assertEquals('{6C1E066A-E240-3D4A-98F8-8CC218B0DFD2}', $rule1ext->getId());
-        self::assertEquals('dataBar', $rule1ext->getCfRule());
-        self::assertEquals('D3:D23', $rule1ext->getSqref());
+        self::assertSame('{6C1E066A-E240-3D4A-98F8-8CC218B0DFD2}', $rule1ext->getId());
+        self::assertSame('dataBar', $rule1ext->getCfRule());
+        self::assertSame('D3:D23', $rule1ext->getSqref());
         $extDataBar = $rule1ext->getDataBarExt();
         self::assertNotEmpty($extDataBar);
         $pattern1 = [
@@ -310,16 +310,16 @@ class ConditionalFormattingDataBarXlsxTest extends TestCase
         ];
         foreach ($pattern1 as $key => $value) {
             $funcName = 'get' . ucwords($key);
-            self::assertEquals($value, $extDataBar->$funcName(), $funcName . ' function patten');
+            self::assertSame($value, $extDataBar->$funcName(), $funcName . ' function patten');
         }
 
         self::assertNotEmpty($extDataBar->getMaximumConditionalFormatValueObject());
         self::assertNotEmpty($extDataBar->getMinimumConditionalFormatValueObject());
-        self::assertEquals('formula', $extDataBar->getMinimumConditionalFormatValueObject()->getType());
-        self::assertEquals('formula', $extDataBar->getMaximumConditionalFormatValueObject()->getType());
-        self::assertEquals('3+2', $extDataBar->getMinimumConditionalFormatValueObject()->getCellFormula());
-        self::assertEquals('10+10', $extDataBar->getMaximumConditionalFormatValueObject()->getCellFormula());
+        self::assertSame('formula', $extDataBar->getMinimumConditionalFormatValueObject()->getType());
+        self::assertSame('formula', $extDataBar->getMaximumConditionalFormatValueObject()->getType());
+        self::assertSame('3+2', $extDataBar->getMinimumConditionalFormatValueObject()->getCellFormula());
+        self::assertSame('10+10', $extDataBar->getMaximumConditionalFormatValueObject()->getCellFormula());
 
-        self::assertEquals('FF000000', $extDataBar->getAxisColor()['rgb']);
+        self::assertSame('FF000000', $extDataBar->getAxisColor()['rgb']);
     }
 }

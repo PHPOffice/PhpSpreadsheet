@@ -84,7 +84,7 @@ class ImaginaryTest extends AllSetupTeardown
 
         $formula = "=IMAGINARY({$complex})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerImaginaryArray(): array

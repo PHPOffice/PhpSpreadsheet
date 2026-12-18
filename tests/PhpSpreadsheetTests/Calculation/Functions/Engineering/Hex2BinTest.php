@@ -114,7 +114,7 @@ class Hex2BinTest extends AllSetupTeardown
 
         $formula = "=HEX2BIN({$value})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerHex2BinArray(): array

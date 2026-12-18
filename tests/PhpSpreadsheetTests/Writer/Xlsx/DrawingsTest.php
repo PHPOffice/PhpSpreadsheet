@@ -93,9 +93,9 @@ class DrawingsTest extends AbstractFunctional
         $comment = $sheet->getComment('A1');
 
         self::assertTrue($comment->hasBackgroundImage());
-        self::assertEquals($comment->getBackgroundImage()->getWidth(), 178);
-        self::assertEquals($comment->getBackgroundImage()->getHeight(), 140);
-        self::assertEquals($comment->getBackgroundImage()->getType(), IMAGETYPE_JPEG);
+        self::assertSame($comment->getBackgroundImage()->getWidth(), 178);
+        self::assertSame($comment->getBackgroundImage()->getHeight(), 140);
+        self::assertSame($comment->getBackgroundImage()->getType(), IMAGETYPE_JPEG);
 
         $writer = IOFactory::createWriter($spreadsheet, 'Xlsx');
         $writer->save($tempFileName);
@@ -121,30 +121,30 @@ class DrawingsTest extends AbstractFunctional
         $drawing = new Drawing();
         $drawing->setName('Green Square');
         $drawing->setPath('tests/data/Writer/XLSX/green_square.gif');
-        self::assertEquals($drawing->getWidth(), 150);
-        self::assertEquals($drawing->getHeight(), 150);
+        self::assertSame($drawing->getWidth(), 150);
+        self::assertSame($drawing->getHeight(), 150);
         $comment = $sheet->getComment('A1');
         $comment->setBackgroundImage($drawing);
         $comment->setSizeAsBackgroundImage();
-        self::assertEquals($comment->getWidth(), '112.5pt');
-        self::assertEquals($comment->getHeight(), '112.5pt');
+        self::assertSame($comment->getWidth(), '112.5pt');
+        self::assertSame($comment->getHeight(), '112.5pt');
         self::assertTrue($comment->hasBackgroundImage());
-        self::assertEquals($comment->getBackgroundImage()->getType(), IMAGETYPE_GIF);
+        self::assertSame($comment->getBackgroundImage()->getType(), IMAGETYPE_GIF);
 
         // Add bmp image to comment background
         $sheet->setCellValue('A2', '.bmp 16 colors');
         $drawing = new Drawing();
         $drawing->setName('Yellow Square');
         $drawing->setPath('tests/data/Writer/XLSX/yellow_square_16.bmp');
-        self::assertEquals($drawing->getWidth(), 70);
-        self::assertEquals($drawing->getHeight(), 70);
+        self::assertSame($drawing->getWidth(), 70);
+        self::assertSame($drawing->getHeight(), 70);
         $comment = $sheet->getComment('A2');
         $comment->setBackgroundImage($drawing);
         $comment->setSizeAsBackgroundImage();
-        self::assertEquals($comment->getWidth(), '52.5pt');
-        self::assertEquals($comment->getHeight(), '52.5pt');
+        self::assertSame($comment->getWidth(), '52.5pt');
+        self::assertSame($comment->getHeight(), '52.5pt');
         self::assertTrue($comment->hasBackgroundImage());
-        self::assertEquals($comment->getBackgroundImage()->getType(), IMAGETYPE_BMP);
+        self::assertSame($comment->getBackgroundImage()->getType(), IMAGETYPE_BMP);
 
         // Write file
         $writer = IOFactory::createWriter($spreadsheet, 'Xlsx');
@@ -157,21 +157,21 @@ class DrawingsTest extends AbstractFunctional
 
         // Check first image in comment background
         $comment = $sheet->getComment('A1');
-        self::assertEquals($comment->getWidth(), '112.5pt');
-        self::assertEquals($comment->getHeight(), '112.5pt');
+        self::assertSame($comment->getWidth(), '112.5pt');
+        self::assertSame($comment->getHeight(), '112.5pt');
         self::assertTrue($comment->hasBackgroundImage());
-        self::assertEquals($comment->getBackgroundImage()->getWidth(), 150);
-        self::assertEquals($comment->getBackgroundImage()->getHeight(), 150);
-        self::assertEquals($comment->getBackgroundImage()->getType(), IMAGETYPE_PNG);
+        self::assertSame($comment->getBackgroundImage()->getWidth(), 150);
+        self::assertSame($comment->getBackgroundImage()->getHeight(), 150);
+        self::assertSame($comment->getBackgroundImage()->getType(), IMAGETYPE_PNG);
 
         // Check second image in comment background
         $comment = $sheet->getComment('A2');
-        self::assertEquals($comment->getWidth(), '52.5pt');
-        self::assertEquals($comment->getHeight(), '52.5pt');
+        self::assertSame($comment->getWidth(), '52.5pt');
+        self::assertSame($comment->getHeight(), '52.5pt');
         self::assertTrue($comment->hasBackgroundImage());
-        self::assertEquals($comment->getBackgroundImage()->getWidth(), 70);
-        self::assertEquals($comment->getBackgroundImage()->getHeight(), 70);
-        self::assertEquals($comment->getBackgroundImage()->getType(), IMAGETYPE_PNG);
+        self::assertSame($comment->getBackgroundImage()->getWidth(), 70);
+        self::assertSame($comment->getBackgroundImage()->getHeight(), 70);
+        self::assertSame($comment->getBackgroundImage()->getType(), IMAGETYPE_PNG);
 
         unlink($tempFileName);
         $spreadsheet->disconnectWorksheets();
@@ -192,103 +192,103 @@ class DrawingsTest extends AbstractFunctional
         $drawing = new Drawing();
         $drawing->setName('Blue Square');
         $drawing->setPath('tests/data/Writer/XLSX/blue_square.png');
-        self::assertEquals($drawing->getWidth(), 100);
-        self::assertEquals($drawing->getHeight(), 100);
+        self::assertSame($drawing->getWidth(), 100);
+        self::assertSame($drawing->getHeight(), 100);
         $comment = $sheet->getComment('A1');
         $comment->setBackgroundImage($drawing);
         $comment->setSizeAsBackgroundImage();
-        self::assertEquals($comment->getWidth(), '75pt');
-        self::assertEquals($comment->getHeight(), '75pt');
+        self::assertSame($comment->getWidth(), '75pt');
+        self::assertSame($comment->getHeight(), '75pt');
 
         $comment = $sheet->getComment('A1');
         self::assertTrue($comment->hasBackgroundImage());
-        self::assertEquals($comment->getBackgroundImage()->getType(), IMAGETYPE_PNG);
+        self::assertSame($comment->getBackgroundImage()->getType(), IMAGETYPE_PNG);
 
         // Add gif image to comment background
         $sheet->setCellValue('A2', '.gif');
         $drawing = new Drawing();
         $drawing->setName('Green Square');
         $drawing->setPath('tests/data/Writer/XLSX/green_square.gif');
-        self::assertEquals($drawing->getWidth(), 150);
-        self::assertEquals($drawing->getHeight(), 150);
+        self::assertSame($drawing->getWidth(), 150);
+        self::assertSame($drawing->getHeight(), 150);
         $comment = $sheet->getComment('A2');
         $comment->setBackgroundImage($drawing);
         $comment->setSizeAsBackgroundImage();
-        self::assertEquals($comment->getWidth(), '112.5pt');
-        self::assertEquals($comment->getHeight(), '112.5pt');
+        self::assertSame($comment->getWidth(), '112.5pt');
+        self::assertSame($comment->getHeight(), '112.5pt');
 
         $comment = $sheet->getComment('A2');
         self::assertTrue($comment->hasBackgroundImage());
-        self::assertEquals($comment->getBackgroundImage()->getType(), IMAGETYPE_GIF);
+        self::assertSame($comment->getBackgroundImage()->getType(), IMAGETYPE_GIF);
 
         // Add jpeg image to comment background
         $sheet->setCellValue('A3', '.jpeg');
         $drawing = new Drawing();
         $drawing->setName('Red Square');
         $drawing->setPath('tests/data/Writer/XLSX/red_square.jpeg');
-        self::assertEquals($drawing->getWidth(), 50);
-        self::assertEquals($drawing->getHeight(), 50);
+        self::assertSame($drawing->getWidth(), 50);
+        self::assertSame($drawing->getHeight(), 50);
         $comment = $sheet->getComment('A3');
         $comment->setBackgroundImage($drawing);
         $comment->setSizeAsBackgroundImage();
-        self::assertEquals($comment->getWidth(), '37.5pt');
-        self::assertEquals($comment->getHeight(), '37.5pt');
+        self::assertSame($comment->getWidth(), '37.5pt');
+        self::assertSame($comment->getHeight(), '37.5pt');
 
         $comment = $sheet->getComment('A3');
         self::assertTrue($comment->hasBackgroundImage());
-        self::assertEquals($comment->getBackgroundImage()->getType(), IMAGETYPE_JPEG);
+        self::assertSame($comment->getBackgroundImage()->getType(), IMAGETYPE_JPEG);
 
         // Add bmp image to comment background
         $sheet->setCellValue('A4', '.bmp 16 colors');
         $drawing = new Drawing();
         $drawing->setName('Yellow Square');
         $drawing->setPath('tests/data/Writer/XLSX/yellow_square_16.bmp');
-        self::assertEquals($drawing->getWidth(), 70);
-        self::assertEquals($drawing->getHeight(), 70);
+        self::assertSame($drawing->getWidth(), 70);
+        self::assertSame($drawing->getHeight(), 70);
         $comment = $sheet->getComment('A4');
         $comment->setBackgroundImage($drawing);
         $comment->setSizeAsBackgroundImage();
-        self::assertEquals($comment->getWidth(), '52.5pt');
-        self::assertEquals($comment->getHeight(), '52.5pt');
+        self::assertSame($comment->getWidth(), '52.5pt');
+        self::assertSame($comment->getHeight(), '52.5pt');
 
         $comment = $sheet->getComment('A4');
         self::assertTrue($comment->hasBackgroundImage());
-        self::assertEquals($comment->getBackgroundImage()->getType(), IMAGETYPE_BMP);
+        self::assertSame($comment->getBackgroundImage()->getType(), IMAGETYPE_BMP);
 
         // Add bmp image to comment background
         $sheet->setCellValue('A5', '.bmp 256 colors');
         $drawing = new Drawing();
         $drawing->setName('Brown Square');
         $drawing->setPath('tests/data/Writer/XLSX/brown_square_256.bmp');
-        self::assertEquals($drawing->getWidth(), 70);
-        self::assertEquals($drawing->getHeight(), 70);
+        self::assertSame($drawing->getWidth(), 70);
+        self::assertSame($drawing->getHeight(), 70);
         $comment = $sheet->getComment('A5');
         $comment->setBackgroundImage($drawing);
         $comment->setSizeAsBackgroundImage();
-        self::assertEquals($comment->getWidth(), '52.5pt');
-        self::assertEquals($comment->getHeight(), '52.5pt');
+        self::assertSame($comment->getWidth(), '52.5pt');
+        self::assertSame($comment->getHeight(), '52.5pt');
 
         $comment = $sheet->getComment('A5');
         self::assertTrue($comment->hasBackgroundImage());
-        self::assertEquals($comment->getBackgroundImage()->getType(), IMAGETYPE_BMP);
+        self::assertSame($comment->getBackgroundImage()->getType(), IMAGETYPE_BMP);
 
         // Add bmp image to comment background
         $sheet->setCellValue('A6', '.bmp 24 bit');
         $drawing = new Drawing();
         $drawing->setName('Orange Square');
         $drawing->setPath('tests/data/Writer/XLSX/orange_square_24_bit.bmp');
-        self::assertEquals($drawing->getWidth(), 70);
-        self::assertEquals($drawing->getHeight(), 70);
+        self::assertSame($drawing->getWidth(), 70);
+        self::assertSame($drawing->getHeight(), 70);
         self::assertSame(IMAGETYPE_PNG, $drawing->getImageTypeForSave());
         $comment = $sheet->getComment('A6');
         $comment->setBackgroundImage($drawing);
         $comment->setSizeAsBackgroundImage();
-        self::assertEquals($comment->getWidth(), '52.5pt');
-        self::assertEquals($comment->getHeight(), '52.5pt');
+        self::assertSame($comment->getWidth(), '52.5pt');
+        self::assertSame($comment->getHeight(), '52.5pt');
 
         $comment = $sheet->getComment('A6');
         self::assertTrue($comment->hasBackgroundImage());
-        self::assertEquals($comment->getBackgroundImage()->getType(), IMAGETYPE_BMP);
+        self::assertSame($comment->getBackgroundImage()->getType(), IMAGETYPE_BMP);
 
         // Add unsupported tiff image to comment background
         $sheet->setCellValue('A7', '.tiff');
@@ -299,41 +299,41 @@ class DrawingsTest extends AbstractFunctional
         self::assertFalse($drawing->getIsUrl());
         $comment = $sheet->getComment('A7');
         self::assertFalse($comment->hasBackgroundImage());
-        self::assertEquals($comment->getBackgroundImage()->getType(), IMAGETYPE_UNKNOWN);
+        self::assertSame($comment->getBackgroundImage()->getType(), IMAGETYPE_UNKNOWN);
 
         try {
             $comment->setBackgroundImage($drawing);
             self::fail('Should throw exception when attempting to add tiff');
         } catch (PhpSpreadsheetException $e) {
-            self::assertEquals($e->getMessage(), 'Unsupported image type in comment background. Supported types: PNG, JPEG, BMP, GIF, WMF, EMF.');
+            self::assertSame($e->getMessage(), 'Unsupported image type in comment background. Supported types: PNG, JPEG, BMP, GIF, WMF, EMF.');
         }
 
         try {
             $drawing->getImageTypeForSave();
             self::fail('Should throw exception when attempting to get image type for tiff');
         } catch (PhpSpreadsheetException $e) {
-            self::assertEquals($e->getMessage(), 'Unsupported image type in comment background. Supported types: PNG, JPEG, BMP, GIF, WMF, EMF.');
+            self::assertSame($e->getMessage(), 'Unsupported image type in comment background. Supported types: PNG, JPEG, BMP, GIF, WMF, EMF.');
         }
 
         try {
             $drawing->getMediaFilename();
             self::fail('Should throw exception when attempting to get media file name for tiff');
         } catch (PhpSpreadsheetException $e) {
-            self::assertEquals($e->getMessage(), 'Unsupported image type in comment background. Supported types: PNG, JPEG, BMP, GIF, WMF, EMF.');
+            self::assertSame($e->getMessage(), 'Unsupported image type in comment background. Supported types: PNG, JPEG, BMP, GIF, WMF, EMF.');
         }
 
         try {
             $drawing->getImageFileExtensionForSave();
             self::fail('Should throw exception when attempting to get image file extension for tiff');
         } catch (PhpSpreadsheetException $e) {
-            self::assertEquals($e->getMessage(), 'Unsupported image type in comment background. Supported types: PNG, JPEG, BMP, GIF, WMF, EMF.');
+            self::assertSame($e->getMessage(), 'Unsupported image type in comment background. Supported types: PNG, JPEG, BMP, GIF, WMF, EMF.');
         }
 
         try {
             $drawing->getImageMimeType();
             self::fail('Should throw exception when attempting to get image mime type for tiff');
         } catch (PhpSpreadsheetException $e) {
-            self::assertEquals($e->getMessage(), 'Unsupported image type in comment background. Supported types: PNG, JPEG, BMP, GIF, WMF, EMF.');
+            self::assertSame($e->getMessage(), 'Unsupported image type in comment background. Supported types: PNG, JPEG, BMP, GIF, WMF, EMF.');
         }
 
         // Write file
@@ -347,64 +347,64 @@ class DrawingsTest extends AbstractFunctional
 
         // Check first image in comment background
         $comment = $sheet->getComment('A1');
-        self::assertEquals($comment->getWidth(), '75pt');
-        self::assertEquals($comment->getHeight(), '75pt');
+        self::assertSame($comment->getWidth(), '75pt');
+        self::assertSame($comment->getHeight(), '75pt');
         self::assertTrue($comment->hasBackgroundImage());
-        self::assertEquals($comment->getBackgroundImage()->getWidth(), 100);
-        self::assertEquals($comment->getBackgroundImage()->getHeight(), 100);
-        self::assertEquals($comment->getBackgroundImage()->getType(), IMAGETYPE_PNG);
+        self::assertSame($comment->getBackgroundImage()->getWidth(), 100);
+        self::assertSame($comment->getBackgroundImage()->getHeight(), 100);
+        self::assertSame($comment->getBackgroundImage()->getType(), IMAGETYPE_PNG);
 
         // Check second image in comment background
         $comment = $sheet->getComment('A2');
-        self::assertEquals($comment->getWidth(), '112.5pt');
-        self::assertEquals($comment->getHeight(), '112.5pt');
+        self::assertSame($comment->getWidth(), '112.5pt');
+        self::assertSame($comment->getHeight(), '112.5pt');
         self::assertTrue($comment->hasBackgroundImage());
-        self::assertEquals($comment->getBackgroundImage()->getWidth(), 150);
-        self::assertEquals($comment->getBackgroundImage()->getHeight(), 150);
-        self::assertEquals($comment->getBackgroundImage()->getType(), IMAGETYPE_PNG);
+        self::assertSame($comment->getBackgroundImage()->getWidth(), 150);
+        self::assertSame($comment->getBackgroundImage()->getHeight(), 150);
+        self::assertSame($comment->getBackgroundImage()->getType(), IMAGETYPE_PNG);
 
         // Check third image in comment background
         $comment = $sheet->getComment('A3');
-        self::assertEquals($comment->getWidth(), '37.5pt');
-        self::assertEquals($comment->getHeight(), '37.5pt');
+        self::assertSame($comment->getWidth(), '37.5pt');
+        self::assertSame($comment->getHeight(), '37.5pt');
         self::assertTrue($comment->hasBackgroundImage());
-        self::assertEquals($comment->getBackgroundImage()->getWidth(), 50);
-        self::assertEquals($comment->getBackgroundImage()->getHeight(), 50);
-        self::assertEquals($comment->getBackgroundImage()->getType(), IMAGETYPE_JPEG);
+        self::assertSame($comment->getBackgroundImage()->getWidth(), 50);
+        self::assertSame($comment->getBackgroundImage()->getHeight(), 50);
+        self::assertSame($comment->getBackgroundImage()->getType(), IMAGETYPE_JPEG);
 
         // Check fourth image in comment background
         $comment = $sheet->getComment('A4');
-        self::assertEquals($comment->getWidth(), '52.5pt');
-        self::assertEquals($comment->getHeight(), '52.5pt');
+        self::assertSame($comment->getWidth(), '52.5pt');
+        self::assertSame($comment->getHeight(), '52.5pt');
         self::assertTrue($comment->hasBackgroundImage());
-        self::assertEquals($comment->getBackgroundImage()->getWidth(), 70);
-        self::assertEquals($comment->getBackgroundImage()->getHeight(), 70);
-        self::assertEquals($comment->getBackgroundImage()->getType(), IMAGETYPE_PNG);
+        self::assertSame($comment->getBackgroundImage()->getWidth(), 70);
+        self::assertSame($comment->getBackgroundImage()->getHeight(), 70);
+        self::assertSame($comment->getBackgroundImage()->getType(), IMAGETYPE_PNG);
 
         // Check fifth image in comment background
         $comment = $sheet->getComment('A5');
-        self::assertEquals($comment->getWidth(), '52.5pt');
-        self::assertEquals($comment->getHeight(), '52.5pt');
+        self::assertSame($comment->getWidth(), '52.5pt');
+        self::assertSame($comment->getHeight(), '52.5pt');
         self::assertTrue($comment->hasBackgroundImage());
-        self::assertEquals($comment->getBackgroundImage()->getWidth(), 70);
-        self::assertEquals($comment->getBackgroundImage()->getHeight(), 70);
-        self::assertEquals($comment->getBackgroundImage()->getType(), IMAGETYPE_PNG);
+        self::assertSame($comment->getBackgroundImage()->getWidth(), 70);
+        self::assertSame($comment->getBackgroundImage()->getHeight(), 70);
+        self::assertSame($comment->getBackgroundImage()->getType(), IMAGETYPE_PNG);
 
         // Check sixth image in comment background
         $comment = $sheet->getComment('A6');
-        self::assertEquals($comment->getWidth(), '52.5pt');
-        self::assertEquals($comment->getHeight(), '52.5pt');
+        self::assertSame($comment->getWidth(), '52.5pt');
+        self::assertSame($comment->getHeight(), '52.5pt');
         self::assertTrue($comment->hasBackgroundImage());
-        self::assertEquals($comment->getBackgroundImage()->getWidth(), 70);
-        self::assertEquals($comment->getBackgroundImage()->getHeight(), 70);
-        self::assertEquals($comment->getBackgroundImage()->getType(), IMAGETYPE_PNG);
+        self::assertSame($comment->getBackgroundImage()->getWidth(), 70);
+        self::assertSame($comment->getBackgroundImage()->getHeight(), 70);
+        self::assertSame($comment->getBackgroundImage()->getType(), IMAGETYPE_PNG);
 
         // Check seventh image in comment background
         $comment = $sheet->getComment('A7');
         self::assertFalse($comment->hasBackgroundImage());
-        self::assertEquals($comment->getBackgroundImage()->getWidth(), 0);
-        self::assertEquals($comment->getBackgroundImage()->getHeight(), 0);
-        self::assertEquals($comment->getBackgroundImage()->getType(), IMAGETYPE_UNKNOWN);
+        self::assertSame($comment->getBackgroundImage()->getWidth(), 0);
+        self::assertSame($comment->getBackgroundImage()->getHeight(), 0);
+        self::assertSame($comment->getBackgroundImage()->getType(), IMAGETYPE_UNKNOWN);
 
         unlink($tempFileName);
 
@@ -424,8 +424,8 @@ class DrawingsTest extends AbstractFunctional
         $drawing = new Drawing();
         $drawing->setName('Green Square');
         $drawing->setPath('tests/data/Writer/XLSX/green_square.gif');
-        self::assertEquals($drawing->getWidth(), 150);
-        self::assertEquals($drawing->getHeight(), 150);
+        self::assertSame($drawing->getWidth(), 150);
+        self::assertSame($drawing->getHeight(), 150);
         $drawing->setCoordinates('A1');
         $drawing->setOffsetX(30);
         $drawing->setOffsetY(10);
@@ -473,8 +473,8 @@ class DrawingsTest extends AbstractFunctional
         $drawing = new Drawing();
         $drawing->setName('Green Square');
         $drawing->setPath('tests/data/Writer/XLSX/green_square.gif');
-        self::assertEquals($drawing->getWidth(), 150);
-        self::assertEquals($drawing->getHeight(), 150);
+        self::assertSame($drawing->getWidth(), 150);
+        self::assertSame($drawing->getHeight(), 150);
         $drawing->setCoordinates('A1');
         $drawing->setOffsetX(30);
         $drawing->setOffsetY(10);
@@ -558,7 +558,7 @@ class DrawingsTest extends AbstractFunctional
             $spreadsheet->disconnectWorksheets();
 
             foreach ($reloadedSpreadsheet->getActiveSheet()->getDrawingCollection() as $index => $pDrawing) {
-                self::assertEquals($listOfModes[$index], $pDrawing->getEditAs(), 'functional test drawing twoCellAnchor');
+                self::assertSame($listOfModes[$index], $pDrawing->getEditAs(), 'functional test drawing twoCellAnchor');
             }
             $reloadedSpreadsheet->disconnectWorksheets();
         }

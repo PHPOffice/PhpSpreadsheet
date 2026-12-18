@@ -104,7 +104,7 @@ class ImCscTest extends ComplexAssert
             }
         }
 
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerImCscArray(): array

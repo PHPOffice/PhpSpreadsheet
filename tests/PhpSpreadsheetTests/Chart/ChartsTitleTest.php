@@ -23,7 +23,7 @@ class ChartsTitleTest extends TestCase
         $worksheet = $spreadsheet->getActiveSheet();
 
         $charts = $worksheet->getChartCollection();
-        self::assertEquals(5, $worksheet->getChartCount());
+        self::assertSame(5, $worksheet->getChartCount());
         self::assertCount(5, $charts);
 
         // No title or axis labels

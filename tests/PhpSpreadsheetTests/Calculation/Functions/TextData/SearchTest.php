@@ -30,7 +30,7 @@ class SearchTest extends AllSetupTeardown
             $sheet->getCell('B1')->setValue('=SEARCH(A1, A2, A3)');
         }
         $result = $sheet->getCell('B1')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerSEARCH(): array

@@ -16,7 +16,7 @@ class RomanTest extends AllSetupTeardown
         $sheet->setCellValue('A3', 49);
         $sheet->getCell('A1')->setValue("=ROMAN($formula)");
         $result = $sheet->getCell('A1')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerROMAN(): array

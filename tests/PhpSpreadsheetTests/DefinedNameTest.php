@@ -163,9 +163,9 @@ class DefinedNameTest extends TestCase
         $namedRange->setWorksheet($sheet1);
         $this->spreadsheet->addNamedRange($namedRange);
         $sheet1->getCell('B2')->setValue('=XYZ');
-        self::assertEquals(1, $sheet1->getCell('B2')->getCalculatedValue());
+        self::assertSame(1, $sheet1->getCell('B2')->getCalculatedValue());
         $sheet2->getCell('B2')->setValue('=XYZ');
-        self::assertEquals(1, $sheet2->getCell('B2')->getCalculatedValue());
+        self::assertSame(1, $sheet2->getCell('B2')->getCalculatedValue());
     }
 
     public function testLocalOnly(): void
@@ -179,9 +179,9 @@ class DefinedNameTest extends TestCase
         $namedRange->setWorksheet($sheet1)->setLocalOnly(true);
         $this->spreadsheet->addNamedRange($namedRange);
         $sheet1->getCell('C2')->setValue('=ABC');
-        self::assertEquals(1, $sheet1->getCell('C2')->getCalculatedValue());
+        self::assertSame(1, $sheet1->getCell('C2')->getCalculatedValue());
         $sheet2->getCell('C2')->setValue('=ABC');
-        self::assertEquals('#NAME?', $sheet2->getCell('C2')->getCalculatedValue());
+        self::assertSame('#NAME?', $sheet2->getCell('C2')->getCalculatedValue());
     }
 
     public function testScope(): void
@@ -195,9 +195,9 @@ class DefinedNameTest extends TestCase
         $namedRange->setScope($sheet1);
         $this->spreadsheet->addNamedRange($namedRange);
         $sheet1->getCell('C2')->setValue('=ABC');
-        self::assertEquals(2, $sheet1->getCell('C2')->getCalculatedValue());
+        self::assertSame(2, $sheet1->getCell('C2')->getCalculatedValue());
         $sheet2->getCell('C2')->setValue('=ABC');
-        self::assertEquals('#NAME?', $sheet2->getCell('C2')->getCalculatedValue());
+        self::assertSame('#NAME?', $sheet2->getCell('C2')->getCalculatedValue());
     }
 
     public function testClone(): void
@@ -214,6 +214,6 @@ class DefinedNameTest extends TestCase
         self::assertNotNull($ss1);
         self::assertNotNull($ss2);
         self::assertNotSame($ss1, $ss2);
-        self::assertEquals($ss1->getTitle(), $ss2->getTitle());
+        self::assertSame($ss1->getTitle(), $ss2->getTitle());
     }
 }

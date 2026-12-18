@@ -106,7 +106,7 @@ class EDateTest extends TestCase
         Functions::setReturnDateType(Functions::RETURNDATE_UNIX_TIMESTAMP);
 
         $result = Month::adjust('2012-1-26', -1);
-        self::assertEquals(1324857600, $result);
+        self::assertSame(1324857600, $result);
         self::assertEqualsWithDelta(1324857600, $result, 1E-8);
     }
 

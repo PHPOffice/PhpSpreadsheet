@@ -116,35 +116,35 @@ class SubTotalTest extends AllSetupTeardown
         $maxCol = $sheet->getHighestColumn();
         $maxRow = $sheet->getHighestRow();
         $sheet->getCell('H1')->setValue("=SUBTOTAL(9, A1:$maxCol$maxRow)");
-        self::assertEquals(362, $sheet->getCell('H1')->getCalculatedValue());
+        self::assertSame(362, $sheet->getCell('H1')->getCalculatedValue());
     }
 
     public function testRefError(): void
     {
         $sheet = $this->getSheet();
         $sheet->getCell('A1')->setValue('=SUBTOTAL(9, #REF!)');
-        self::assertEquals('#REF!', $sheet->getCell('A1')->getCalculatedValue());
+        self::assertSame('#REF!', $sheet->getCell('A1')->getCalculatedValue());
     }
 
     public function testSecondaryRefError(): void
     {
         $sheet = $this->getSheet();
         $sheet->getCell('A1')->setValue('=SUBTOTAL(9, B1:B9,#REF!,C1:C9)');
-        self::assertEquals('#REF!', $sheet->getCell('A1')->getCalculatedValue());
+        self::assertSame('#REF!', $sheet->getCell('A1')->getCalculatedValue());
     }
 
     public function testNonStringSingleCellRefError(): void
     {
         $sheet = $this->getSheet();
         $sheet->getCell('A1')->setValue('=SUBTOTAL(9, 1, C1, Sheet99!A11)');
-        self::assertEquals('#REF!', $sheet->getCell('A1')->getCalculatedValue());
+        self::assertSame('#REF!', $sheet->getCell('A1')->getCalculatedValue());
     }
 
     public function testNonStringCellRangeRefError(): void
     {
         $sheet = $this->getSheet();
         $sheet->getCell('A1')->setValue('=SUBTOTAL(9, Sheet99!A1)');
-        self::assertEquals('#REF!', $sheet->getCell('A1')->getCalculatedValue());
+        self::assertSame('#REF!', $sheet->getCell('A1')->getCalculatedValue());
     }
 
     public function testTypesOfHidden(): void

@@ -33,7 +33,7 @@ class ColumnTest extends SetupTeardown
         $table = $this->initTable();
         $column = $table->getColumn('H');
         $result = $column->getColumnIndex();
-        self::assertEquals('H', $result);
+        self::assertSame('H', $result);
     }
 
     public function testGetBadColumnIndex(): void
@@ -54,7 +54,7 @@ class ColumnTest extends SetupTeardown
         $result = $column->setColumnIndex($expectedResult);
 
         $result = $result->getColumnIndex();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public function testVariousSets(): void
@@ -67,15 +67,15 @@ class ColumnTest extends SetupTeardown
 
         $label = 'Total';
         $result = $column->setTotalsRowLabel($label);
-        self::assertEquals($label, $result->getTotalsRowLabel());
+        self::assertSame($label, $result->getTotalsRowLabel());
 
         $function = 'sum';
         $result = $column->setTotalsRowFunction($function);
-        self::assertEquals($function, $result->getTotalsRowFunction());
+        self::assertSame($function, $result->getTotalsRowFunction());
 
         $formula = '=SUM(Sales_Data[[#This Row],[Q1]:[Q4]])';
         $column->setColumnFormula($formula);
-        self::assertEquals($formula, $column->getColumnFormula());
+        self::assertSame($formula, $column->getColumnFormula());
     }
 
     public function testTable(): void

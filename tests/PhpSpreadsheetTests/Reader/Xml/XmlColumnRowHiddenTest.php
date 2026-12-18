@@ -46,7 +46,7 @@ class XmlColumnRowHiddenTest extends TestCase
         self::assertSame(1, $spreadsheet->getSheetCount());
 
         $sheet = $spreadsheet->getActiveSheet();
-        self::assertEquals('1', $sheet->getTitle());
+        self::assertSame('1', $sheet->getTitle());
         self::assertFalse($sheet->getColumnDimension('A')->getVisible());
         self::assertTrue($sheet->getColumnDimension('B')->getVisible());
         self::assertTrue($sheet->getColumnDimension('C')->getVisible());

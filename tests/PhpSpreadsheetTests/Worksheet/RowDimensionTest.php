@@ -15,7 +15,7 @@ class RowDimensionTest extends TestCase
         $expected = 0;
         $rowDimension = new RowDimension();
         $result = $rowDimension->getRowIndex();
-        self::assertEquals($expected, $result);
+        self::assertSame($expected, $result);
     }
 
     public function testGetAndSetColumnIndex(): void

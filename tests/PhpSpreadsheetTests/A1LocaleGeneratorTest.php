@@ -13,7 +13,7 @@ class A1LocaleGeneratorTest extends TestCase
     public function testLocaleGenerator(): void
     {
         $directory = realpath(__DIR__ . '/../../src/PhpSpreadsheet/Calculation/locale/') ?: '';
-        self::assertNotEquals('', $directory);
+        self::assertNotSame('', $directory);
         $phpSpreadsheetFunctions = Calculation::getFunctions();
 
         $localeGenerator = new LocaleGenerator(

@@ -46,33 +46,33 @@ class HtmlTagsTest extends TestCase
         $sheet = $robj->getActiveSheet();
 
         self::assertSame('www.google.com', $sheet->getCell('A2')->getHyperlink()->getUrl());
-        self::assertEquals('hyperlink', $sheet->getCell('A2')->getValue());
+        self::assertSame('hyperlink', $sheet->getCell('A2')->getValue());
         self::assertEquals(-1, $sheet->getRowDimension(11)->getRowHeight());
         self::assertEquals(20, $sheet->getRowDimension(12)->getRowHeight());
-        self::assertEquals(5, $sheet->getCell('B2')->getValue());
+        self::assertSame(5, $sheet->getCell('B2')->getValue());
         self::assertSame(Border::BORDER_THIN, $sheet->getCell('B3')->getStyle()->getBorders()->getBottom()->getBorderStyle());
-        self::assertEquals(6, $sheet->getCell('C4')->getValue());
+        self::assertSame(6, $sheet->getCell('C4')->getValue());
         self::assertSame(Border::BORDER_THIN, $sheet->getCell('A9')->getStyle()->getBorders()->getBottom()->getBorderStyle());
 
-        self::assertEquals(2, $sheet->getCell('B11')->getValue());
+        self::assertSame(2, $sheet->getCell('B11')->getValue());
         self::assertTrue($sheet->getCell('B11')->getStyle()->getFont()->getItalic());
 
         // list within table
-        self::assertEquals("A\nB\nC", $sheet->getCell('A14')->getValue());
+        self::assertSame("A\nB\nC", $sheet->getCell('A14')->getValue());
         self::assertTrue($sheet->getCell('A14')->getStyle()->getAlignment()->getWrapText());
         // list outside of table
-        self::assertEquals('D', $sheet->getCell('A17')->getValue());
-        self::assertEquals('E', $sheet->getCell('A18')->getValue());
-        self::assertEquals('F', $sheet->getCell('A19')->getValue());
+        self::assertSame('D', $sheet->getCell('A17')->getValue());
+        self::assertSame('E', $sheet->getCell('A18')->getValue());
+        self::assertSame('F', $sheet->getCell('A19')->getValue());
 
         // embedded table
-        self::assertEquals('M', $sheet->getCell('A21')->getValue());
-        self::assertEquals('N', $sheet->getCell('B20')->getValue());
-        self::assertEquals('O', $sheet->getCell('C20')->getValue());
-        self::assertEquals('P', $sheet->getCell('B21')->getValue());
-        self::assertEquals('Q', $sheet->getCell('C21')->getValue());
-        self::assertEquals('R', $sheet->getCell('C23')->getValue());
-        self::assertEquals('S', $sheet->getCell('A24')->getValue());
+        self::assertSame('M', $sheet->getCell('A21')->getValue());
+        self::assertSame('N', $sheet->getCell('B20')->getValue());
+        self::assertSame('O', $sheet->getCell('C20')->getValue());
+        self::assertSame('P', $sheet->getCell('B21')->getValue());
+        self::assertSame('Q', $sheet->getCell('C21')->getValue());
+        self::assertSame('R', $sheet->getCell('C23')->getValue());
+        self::assertSame('S', $sheet->getCell('A24')->getValue());
     }
 
     public static function testTagsRowColSpans(): void
@@ -106,8 +106,8 @@ class HtmlTagsTest extends TestCase
         $robj = $reader->loadFromString($html1);
         $sheet = $robj->getActiveSheet();
 
-        self::assertEquals(['C2:C3' => 'C2:C3', 'A4:B5' => 'A4:B5'], $sheet->getMergeCells());
-        self::assertEquals('Away in March', $sheet->getCell('A4')->getValue());
+        self::assertSame(['C2:C3' => 'C2:C3', 'A4:B5' => 'A4:B5'], $sheet->getMergeCells());
+        self::assertSame('Away in March', $sheet->getCell('A4')->getValue());
         self::assertSame('00FFFF', $sheet->getCell('A4')->getStyle()->getFill()->getEndColor()->getRGB());
     }
 
@@ -158,16 +158,16 @@ class HtmlTagsTest extends TestCase
         self::assertEquals('11', $sheet->getCell('D5')->getValue());
         self::assertEquals('12', $sheet->getCell('C6')->getValue());
         self::assertEquals('13', $sheet->getCell('D6')->getValue());
-        self::assertEquals('N', $sheet->getCell('B6')->getValue());
-        self::assertEquals('M', $sheet->getCell('A7')->getValue());
-        self::assertEquals('Y', $sheet->getCell('E7')->getValue());
-        self::assertEquals('P', $sheet->getCell('B8')->getValue());
-        self::assertEquals('Q', $sheet->getCell('C8')->getValue());
-        self::assertEquals('X', $sheet->getCell('D8')->getValue());
-        self::assertEquals('R', $sheet->getCell('C10')->getValue());
-        self::assertEquals('S', $sheet->getCell('A11')->getValue());
-        self::assertEquals('T', $sheet->getCell('B11')->getValue());
-        self::assertEquals('U', $sheet->getCell('C11')->getValue());
+        self::assertSame('N', $sheet->getCell('B6')->getValue());
+        self::assertSame('M', $sheet->getCell('A7')->getValue());
+        self::assertSame('Y', $sheet->getCell('E7')->getValue());
+        self::assertSame('P', $sheet->getCell('B8')->getValue());
+        self::assertSame('Q', $sheet->getCell('C8')->getValue());
+        self::assertSame('X', $sheet->getCell('D8')->getValue());
+        self::assertSame('R', $sheet->getCell('C10')->getValue());
+        self::assertSame('S', $sheet->getCell('A11')->getValue());
+        self::assertSame('T', $sheet->getCell('B11')->getValue());
+        self::assertSame('U', $sheet->getCell('C11')->getValue());
     }
 
     public static function testTagsOutsideTable(): void
@@ -198,17 +198,17 @@ class HtmlTagsTest extends TestCase
         $sheet = $robj->getActiveSheet();
 
         self::assertTrue($sheet->getCell('A1')->getStyle()->getFont()->getBold());
-        self::assertEquals('Here comes a list', $sheet->getCell('A1')->getValue());
-        self::assertEquals('Item 1', $sheet->getCell('A3')->getValue());
-        self::assertEquals('Item 2', $sheet->getCell('A4')->getValue());
-        self::assertEquals('Item 3', $sheet->getCell('A5')->getValue());
-        self::assertEquals('Item 4', $sheet->getCell('A6')->getValue());
-        self::assertEquals('And here\'s another', $sheet->getCell('A7')->getValue());
-        self::assertEquals('Item A', $sheet->getCell('A9')->getValue());
-        self::assertEquals('Item B', $sheet->getCell('A10')->getValue());
-        self::assertEquals('Content before list', $sheet->getCell('A11')->getValue());
-        self::assertEquals('Item I', $sheet->getCell('A12')->getValue());
-        self::assertEquals('Item II', $sheet->getCell('A13')->getValue());
+        self::assertSame('Here comes a list', $sheet->getCell('A1')->getValue());
+        self::assertSame('Item 1', $sheet->getCell('A3')->getValue());
+        self::assertSame('Item 2', $sheet->getCell('A4')->getValue());
+        self::assertSame('Item 3', $sheet->getCell('A5')->getValue());
+        self::assertSame('Item 4', $sheet->getCell('A6')->getValue());
+        self::assertSame('And here\'s another', $sheet->getCell('A7')->getValue());
+        self::assertSame('Item A', $sheet->getCell('A9')->getValue());
+        self::assertSame('Item B', $sheet->getCell('A10')->getValue());
+        self::assertSame('Content before list', $sheet->getCell('A11')->getValue());
+        self::assertSame('Item I', $sheet->getCell('A12')->getValue());
+        self::assertSame('Item II', $sheet->getCell('A13')->getValue());
         // TODO Rich Text not yet supported
     }
 

@@ -33,7 +33,7 @@ class FileTest extends TestCase
         $expectedResult = false;
 
         $result = File::getUseUploadTempDirectory();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public function testSetUseUploadTempDirectory(): void
@@ -49,7 +49,7 @@ class FileTest extends TestCase
             File::setUseUploadTempDirectory($useUploadTempDirectoryValue);
 
             $result = File::getUseUploadTempDirectory();
-            self::assertEquals($useUploadTempDirectoryValue, $result);
+            self::assertSame($useUploadTempDirectoryValue, $result);
             $result = File::sysGetTempDir();
             if (!$useUploadTempDirectoryValue || in_array($temp, $badArray, true)) {
                 self::assertSame(realpath(sys_get_temp_dir()), $result);

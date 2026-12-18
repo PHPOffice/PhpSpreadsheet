@@ -41,7 +41,7 @@ class CallbackTest extends Functional\AbstractFunctional
         self::assertFalse(strpos($html1, 'background-color: yellow'));
         self::assertNotFalse(strpos($html2, 'background-color: yellow'));
         self::assertFalse(strpos($html3, 'background-color: yellow'));
-        self::assertEquals($html3, $html1);
+        self::assertSame($html3, $html1);
 
         $writer->setEditHtmlCallback([$this, 'yellowBody']);
         $oufil = File::temporaryFilename();

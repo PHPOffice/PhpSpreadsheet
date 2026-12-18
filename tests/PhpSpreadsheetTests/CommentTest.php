@@ -22,7 +22,7 @@ class CommentTest extends TestCase
         self::assertSame('59.25pt', $comment->getMarginLeft());
         self::assertSame('1.5pt', $comment->getMarginTop());
         self::assertSame('55.5pt', $comment->getHeight());
-        self::assertEquals('FFFFFFE1', $comment->getFillColor()->getARGB());
+        self::assertSame('FFFFFFE1', $comment->getFillColor()->getARGB());
         self::assertSame(Alignment::HORIZONTAL_GENERAL, $comment->getAlignment());
         self::assertFalse($comment->getVisible());
     }
@@ -66,7 +66,7 @@ class CommentTest extends TestCase
     {
         $comment = new Comment();
         $comment->setFillColor(new Color('RED'));
-        self::assertEquals(Color::COLOR_RED, $comment->getFillColor()->getARGB());
+        self::assertSame(Color::COLOR_RED, $comment->getFillColor()->getARGB());
     }
 
     public function testSetAlignment(): void

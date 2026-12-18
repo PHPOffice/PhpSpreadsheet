@@ -26,25 +26,25 @@ class Xlsx2Test extends TestCase
         $conditionalRule = $conditionalStyle[0];
         $conditions = $conditionalRule->getConditions();
         self::assertNotEmpty($conditions);
-        self::assertEquals(Conditional::CONDITION_NOTCONTAINSBLANKS, $conditionalRule->getConditionType());
-        self::assertEquals('LEN(TRIM(A2))>0', $conditions[0]);
+        self::assertSame(Conditional::CONDITION_NOTCONTAINSBLANKS, $conditionalRule->getConditionType());
+        self::assertSame('LEN(TRIM(A2))>0', $conditions[0]);
 
         $conditionalStyle = $worksheet->getConditionalStyles('B2:B8');
         self::assertNotEmpty($conditionalStyle);
         $conditionalRule = $conditionalStyle[0];
         $conditions = $conditionalRule->getConditions();
         self::assertNotEmpty($conditions);
-        self::assertEquals(Conditional::CONDITION_CONTAINSBLANKS, $conditionalRule->getConditionType());
-        self::assertEquals('LEN(TRIM(B2))=0', $conditions[0]);
+        self::assertSame(Conditional::CONDITION_CONTAINSBLANKS, $conditionalRule->getConditionType());
+        self::assertSame('LEN(TRIM(B2))=0', $conditions[0]);
 
         $conditionalStyle = $worksheet->getConditionalStyles('C2:C8');
         self::assertNotEmpty($conditionalStyle);
         $conditionalRule = $conditionalStyle[0];
         $conditions = $conditionalRule->getConditions();
         self::assertNotEmpty($conditions);
-        self::assertEquals(Conditional::CONDITION_CELLIS, $conditionalRule->getConditionType());
-        self::assertEquals(Conditional::OPERATOR_GREATERTHAN, $conditionalRule->getOperatorType());
-        self::assertEquals('5', $conditions[0]);
+        self::assertSame(Conditional::CONDITION_CELLIS, $conditionalRule->getConditionType());
+        self::assertSame(Conditional::OPERATOR_GREATERTHAN, $conditionalRule->getOperatorType());
+        self::assertSame('5', $conditions[0]);
     }
 
     public function testReloadXlsxConditionalFormatting2(): void
@@ -65,25 +65,25 @@ class Xlsx2Test extends TestCase
         $conditionalRule = $conditionalStyle[0];
         $conditions = $conditionalRule->getConditions();
         self::assertNotEmpty($conditions);
-        self::assertEquals(Conditional::CONDITION_NOTCONTAINSBLANKS, $conditionalRule->getConditionType());
-        self::assertEquals('LEN(TRIM(A2))>0', $conditions[0]);
+        self::assertSame(Conditional::CONDITION_NOTCONTAINSBLANKS, $conditionalRule->getConditionType());
+        self::assertSame('LEN(TRIM(A2))>0', $conditions[0]);
 
         $conditionalStyle = $worksheet->getConditionalStyles('B2:B8');
         self::assertNotEmpty($conditionalStyle);
         $conditionalRule = $conditionalStyle[0];
         $conditions = $conditionalRule->getConditions();
         self::assertNotEmpty($conditions);
-        self::assertEquals(Conditional::CONDITION_CONTAINSBLANKS, $conditionalRule->getConditionType());
-        self::assertEquals('LEN(TRIM(B2))=0', $conditions[0]);
+        self::assertSame(Conditional::CONDITION_CONTAINSBLANKS, $conditionalRule->getConditionType());
+        self::assertSame('LEN(TRIM(B2))=0', $conditions[0]);
 
         $conditionalStyle = $worksheet->getConditionalStyles('C2:C8');
         self::assertNotEmpty($conditionalStyle);
         $conditionalRule = $conditionalStyle[0];
         $conditions = $conditionalRule->getConditions();
         self::assertNotEmpty($conditions);
-        self::assertEquals(Conditional::CONDITION_CELLIS, $conditionalRule->getConditionType());
-        self::assertEquals(Conditional::OPERATOR_GREATERTHAN, $conditionalRule->getOperatorType());
-        self::assertEquals('5', $conditions[0]);
+        self::assertSame(Conditional::CONDITION_CELLIS, $conditionalRule->getConditionType());
+        self::assertSame(Conditional::OPERATOR_GREATERTHAN, $conditionalRule->getOperatorType());
+        self::assertSame('5', $conditions[0]);
     }
 
     public function testNewXlsxConditionalFormatting2(): void
@@ -113,7 +113,7 @@ class Xlsx2Test extends TestCase
         $conditionalRule = $conditionalStyle[0];
         $conditions = $conditionalRule->getConditions();
         self::assertNotEmpty($conditions);
-        self::assertEquals(Conditional::CONDITION_CONTAINSBLANKS, $conditionalRule->getConditionType());
-        self::assertEquals('LEN(TRIM(A1))=0', $conditions[0]);
+        self::assertSame(Conditional::CONDITION_CONTAINSBLANKS, $conditionalRule->getConditionType());
+        self::assertSame('LEN(TRIM(A1))=0', $conditions[0]);
     }
 }

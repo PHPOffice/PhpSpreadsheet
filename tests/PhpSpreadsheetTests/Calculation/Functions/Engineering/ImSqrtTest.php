@@ -91,7 +91,7 @@ class ImSqrtTest extends ComplexAssert
 
         $formula = "=IMSQRT({$complex})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerImSqrtArray(): array
