@@ -263,9 +263,9 @@ class CsvEnclosureTest extends Functional\AbstractFunctional
         $newspreadsheet = $reader->load($filename);
         unlink($filename);
         $sheet = $newspreadsheet->getActiveSheet();
-        self::assertEquals('1', $sheet->getCell('A1')->getValue());
+        self::assertSame(1, $sheet->getCell('A1')->getValue());
         self::assertSame('2,3', $sheet->getCell('B1')->getValue());
-        self::assertEquals('4', $sheet->getCell('C1')->getValue());
+        self::assertSame(4, $sheet->getCell('C1')->getValue());
         $spreadsheet->disconnectWorksheets();
         $newspreadsheet->disconnectWorksheets();
     }
@@ -289,10 +289,10 @@ class CsvEnclosureTest extends Functional\AbstractFunctional
         $newspreadsheet = $reader->load($filename);
         unlink($filename);
         $sheet = $newspreadsheet->getActiveSheet();
-        self::assertEquals('1', $sheet->getCell('A1')->getValue());
-        self::assertEquals('2', $sheet->getCell('B1')->getValue());
-        self::assertEquals('3', $sheet->getCell('C1')->getValue());
-        self::assertEquals('4', $sheet->getCell('D1')->getValue());
+        self::assertSame(1, $sheet->getCell('A1')->getValue());
+        self::assertSame(2, $sheet->getCell('B1')->getValue());
+        self::assertSame(3, $sheet->getCell('C1')->getValue());
+        self::assertSame(4, $sheet->getCell('D1')->getValue());
         $spreadsheet->disconnectWorksheets();
         $newspreadsheet->disconnectWorksheets();
     }

@@ -106,7 +106,7 @@ class HtmlTest extends TestCase
         $firstSheet = $spreadsheet->getSheet(0);
 
         $style = $firstSheet->getCell('A1')->getStyle();
-        self::assertEquals(16, $style->getFont()->getSize());
+        self::assertSame(16.0, $style->getFont()->getSize());
 
         $style = $firstSheet->getCell('B1')->getStyle();
         self::assertSame('Times New Roman', $style->getFont()->getName());
@@ -138,13 +138,13 @@ class HtmlTest extends TestCase
         $firstSheet = $spreadsheet->getSheet(0);
 
         $dimension = $firstSheet->getColumnDimension('A');
-        self::assertEquals(50, $dimension->getWidth());
+        self::assertSame(50.0, $dimension->getWidth());
 
         $dimension = $firstSheet->getColumnDimension('B');
-        self::assertEquals(100, $dimension->getWidth('px'));
+        self::assertSame(100.0, $dimension->getWidth('px'));
 
         $dimension = $firstSheet->getColumnDimension('C');
-        self::assertEquals(50, $dimension->getWidth('px'));
+        self::assertSame(50.0, $dimension->getWidth('px'));
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -165,13 +165,13 @@ class HtmlTest extends TestCase
         $firstSheet = $spreadsheet->getSheet(0);
 
         $dimension = $firstSheet->getRowDimension(1);
-        self::assertEquals(50, $dimension->getRowHeight());
+        self::assertSame(50.0, $dimension->getRowHeight());
 
         $dimension = $firstSheet->getRowDimension(2);
-        self::assertEquals(100, $dimension->getRowHeight('px'));
+        self::assertSame(100.0, $dimension->getRowHeight('px'));
 
         $dimension = $firstSheet->getRowDimension(3);
-        self::assertEquals(50, $dimension->getRowHeight('px'));
+        self::assertSame(50.0, $dimension->getRowHeight('px'));
         $spreadsheet->disconnectWorksheets();
     }
 

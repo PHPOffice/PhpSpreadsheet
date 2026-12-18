@@ -256,7 +256,7 @@ class OdsTest extends TestCase
 
         $style = $firstSheet->getCell('A1')->getStyle();
         self::assertSame('FFff0000', $style->getFont()->getColor()->getARGB());
-        self::assertEquals(11, $style->getFont()->getSize());
+        self::assertSame(11.0, $style->getFont()->getSize());
         self::assertSame(Font::UNDERLINE_NONE, $style->getFont()->getUnderline());
 
         $style = $firstSheet->getCell('A3')->getStyle();
