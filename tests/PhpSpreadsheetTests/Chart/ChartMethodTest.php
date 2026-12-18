@@ -117,29 +117,29 @@ class ChartMethodTest extends TestCase
         $chart->setTopLeftPosition('B3', 2, 4);
         self::assertSame('B3', $chart->getTopLeftCell());
         self::assertEquals(['X' => 2, 'Y' => 4], $chart->getTopLeftOffset());
-        self::assertEquals(2, $chart->getTopLeftXOffset());
-        self::assertEquals(4, $chart->getTopLeftYOffset());
+        self::assertSame(2, $chart->getTopLeftXOffset());
+        self::assertSame(4, $chart->getTopLeftYOffset());
         $chart->setTopLeftCell('B5');
         self::assertSame('B5', $chart->getTopLeftCell());
-        self::assertEquals(2, $chart->getTopLeftXOffset());
-        self::assertEquals(4, $chart->getTopLeftYOffset());
+        self::assertSame(2, $chart->getTopLeftXOffset());
+        self::assertSame(4, $chart->getTopLeftYOffset());
         $chart->setTopLeftOffset(6, 8);
         self::assertSame('B5', $chart->getTopLeftCell());
-        self::assertEquals(6, $chart->getTopLeftXOffset());
-        self::assertEquals(8, $chart->getTopLeftYOffset());
+        self::assertSame(6, $chart->getTopLeftXOffset());
+        self::assertSame(8, $chart->getTopLeftYOffset());
 
         $chart->setbottomRightPosition('H9', 3, 5);
         self::assertSame('H9', $chart->getBottomRightCell());
         self::assertEquals(['X' => 3, 'Y' => 5], $chart->getBottomRightOffset());
-        self::assertEquals(3, $chart->getBottomRightXOffset());
-        self::assertEquals(5, $chart->getBottomRightYOffset());
+        self::assertSame(3, $chart->getBottomRightXOffset());
+        self::assertSame(5, $chart->getBottomRightYOffset());
         $chart->setbottomRightCell('H11');
         self::assertSame('H11', $chart->getBottomRightCell());
-        self::assertEquals(3, $chart->getBottomRightXOffset());
-        self::assertEquals(5, $chart->getBottomRightYOffset());
+        self::assertSame(3, $chart->getBottomRightXOffset());
+        self::assertSame(5, $chart->getBottomRightYOffset());
         $chart->setbottomRightOffset(7, 9);
         self::assertSame('H11', $chart->getBottomRightCell());
-        self::assertEquals(7, $chart->getBottomRightXOffset());
-        self::assertEquals(9, $chart->getBottomRightYOffset());
+        self::assertSame(7, $chart->getBottomRightXOffset());
+        self::assertSame(9, $chart->getBottomRightYOffset());
     }
 }

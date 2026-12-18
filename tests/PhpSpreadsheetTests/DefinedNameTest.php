@@ -146,10 +146,10 @@ class DefinedNameTest extends TestCase
 
         $namedRange = $this->spreadsheet->getDefinedName('XYZ');
         self::assertInstanceOf(NamedRange::class, $namedRange);
-        self::assertEquals('A1', $namedRange->getRange());
-        self::assertEquals('A1', $namedRange->getValue());
+        self::assertSame('A1', $namedRange->getRange());
+        self::assertSame('A1', $namedRange->getValue());
         $namedRange->setRange('A2');
-        self::assertEquals('A2', $namedRange->getValue());
+        self::assertSame('A2', $namedRange->getValue());
     }
 
     public function testChangeWorksheet(): void
