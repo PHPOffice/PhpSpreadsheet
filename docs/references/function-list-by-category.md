@@ -502,12 +502,12 @@ T.DIST.2T                | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Dis
 T.DIST.RT                | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Distributions\StudentT::tDotDistDotRT
 T.INV                    | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Distributions\StudentT::tDotInv
 T.INV.2T                 | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Distributions\StudentT::inverse
-T.TEST                   | **Not yet Implemented**
+T.TEST                   | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Distributions\StudentT::test
 TDIST                    | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Distributions\StudentT::distribution
 TINV                     | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Distributions\StudentT::inverse
 TREND                    | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Trends::TREND
 TRIMMEAN                 | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Averages\Mean::trim
-TTEST                    | **Not yet Implemented**
+TTEST                    | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Distributions\StudentT::test
 VAR                      | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Variances::VAR
 VAR.P                    | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Variances::VARP
 VAR.S                    | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Variances::VAR

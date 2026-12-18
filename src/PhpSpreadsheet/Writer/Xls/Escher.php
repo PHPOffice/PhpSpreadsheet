@@ -438,7 +438,7 @@ class Escher
                     // end offsetY
                     $endOffsetY = $this->object->getEndOffsetY();
 
-                    $clientAnchorData = pack('vvvvvvvvv', $this->object->getSpFlag(), $c1, $startOffsetX, $r1, $startOffsetY, $c2, $endOffsetX, $r2, $endOffsetY);
+                    $clientAnchorData = pack('vvvvvvvvv', $this->object->getSpFlag(), $c1, (int) $startOffsetX, $r1, (int) $startOffsetY, $c2, (int) $endOffsetX, $r2, (int) $endOffsetY);
 
                     $length = strlen($clientAnchorData);
 

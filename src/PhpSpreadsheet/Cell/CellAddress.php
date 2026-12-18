@@ -27,7 +27,7 @@ class CellAddress implements Stringable
 
     public function __destruct()
     {
-        unset($this->worksheet);
+        unset($this->worksheet); //* @phpstan-ignore unset.possiblyHookedProperty (we do not use hooks)
     }
 
     /**

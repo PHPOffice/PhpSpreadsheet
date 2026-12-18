@@ -77,6 +77,7 @@ class WorkDay
      */
     private static function incrementing(float $startDate, int $endDays, array $holidayArray): float|int|DateTime
     {
+        $originalStartDate = $startDate;
         //    Adjust the start date if it falls over a weekend
         $startDoW = self::getWeekDay($startDate, 3);
         if ($startDoW >= 5) {
@@ -99,7 +100,7 @@ class WorkDay
 
         //    Test any extra holiday parameters
         if (!empty($holidayArray)) {
-            $endDate = self::incrementingArray($startDate, $endDate, $holidayArray);
+            $endDate = self::incrementingArray($originalStartDate, $endDate, $holidayArray);
         }
 
         return Helpers::returnIn3FormatsFloat($endDate);
@@ -117,7 +118,7 @@ class WorkDay
         }
         sort($holidayDates, SORT_NUMERIC);
         foreach ($holidayDates as $holidayDate) {
-            if (($holidayDate >= $startDate) && ($holidayDate <= $endDate)) {
+            if (($holidayDate > $startDate) && ($holidayDate <= $endDate)) {
                 if (!in_array($holidayDate, $holidayCountedArray)) {
                     ++$endDate;
                     $holidayCountedArray[] = $holidayDate;
@@ -140,6 +141,7 @@ class WorkDay
      */
     private static function decrementing(float $startDate, int $endDays, array $holidayArray): float|int|DateTime
     {
+        $originalStartDate = $startDate;
         //    Adjust the start date if it falls over a weekend
         $startDoW = self::getWeekDay($startDate, 3);
         if ($startDoW >= 5) {
@@ -162,7 +164,7 @@ class WorkDay
 
         //    Test any extra holiday parameters
         if (!empty($holidayArray)) {
-            $endDate = self::decrementingArray($startDate, $endDate, $holidayArray);
+            $endDate = self::decrementingArray($originalStartDate, $endDate, $holidayArray);
         }
 
         return Helpers::returnIn3FormatsFloat($endDate);
@@ -180,7 +182,7 @@ class WorkDay
         }
         rsort($holidayDates, SORT_NUMERIC);
         foreach ($holidayDates as $holidayDate) {
-            if (($holidayDate <= $startDate) && ($holidayDate >= $endDate)) {
+            if (($holidayDate < $startDate) && ($holidayDate >= $endDate)) {
                 if (!in_array($holidayDate, $holidayCountedArray)) {
                     --$endDate;
                     $holidayCountedArray[] = $holidayDate;
