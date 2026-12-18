@@ -81,6 +81,6 @@ class HyperlinkTest extends TestCase
         $hy3 = new Hyperlink($url3, $tooltip3);
         self::assertNotSame($hy1, $hy2);
         self::assertSame($hy1->getHashCode(), $hy2->getHashCode());
-        self::assertNotEquals($hy1->getHashCode(), $hy3->getHashCode());
+        self::assertNotSame($hy1->getHashCode(), $hy3->getHashCode());
     }
 }

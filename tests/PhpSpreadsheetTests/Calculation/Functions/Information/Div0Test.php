@@ -12,6 +12,6 @@ class Div0Test extends TestCase
     public function testDIV0(): void
     {
         $result = ExcelError::DIV0();
-        self::assertEquals('#DIV/0!', $result);
+        self::assertSame('#DIV/0!', $result);
     }
 }

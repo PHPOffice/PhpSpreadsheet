@@ -74,7 +74,7 @@ class XmlColSpanTest extends TestCase
             EOT;
         $reader = new Xml();
         $spreadsheet = $reader->loadSpreadsheetFromString($xmldata);
-        self::assertEquals(1, $spreadsheet->getSheetCount());
+        self::assertSame(1, $spreadsheet->getSheetCount());
 
         $sheet = $spreadsheet->getActiveSheet();
         self::assertSame('Tabelle1', $sheet->getTitle());

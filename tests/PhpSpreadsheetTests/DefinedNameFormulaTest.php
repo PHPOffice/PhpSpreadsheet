@@ -190,10 +190,10 @@ class DefinedNameFormulaTest extends TestCase
         $spreadSheet = new Spreadsheet();
         $workSheet1 = $spreadSheet->getActiveSheet();
         $namedFormula = new NamedFormula('namedformula', $workSheet1, '=1');
-        self::assertEquals('=1', $namedFormula->getFormula());
+        self::assertSame('=1', $namedFormula->getFormula());
         $namedFormula->setFormula('=2');
-        self::assertEquals('=2', $namedFormula->getFormula());
+        self::assertSame('=2', $namedFormula->getFormula());
         $namedFormula->setFormula('');
-        self::assertEquals('=2', $namedFormula->getFormula());
+        self::assertSame('=2', $namedFormula->getFormula());
     }
 }

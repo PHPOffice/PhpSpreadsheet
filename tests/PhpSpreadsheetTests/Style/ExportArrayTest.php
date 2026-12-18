@@ -50,11 +50,11 @@ class ExportArrayTest extends TestCase
         self::AssertEquals($cell1style->getProtection()->getLocked(), $cell2style->getProtection()->getLocked());
         self::AssertEquals($cell1style->getProtection()->getHidden(), $cell2style->getProtection()->getHidden());
 
-        self::AssertEquals($cell1style->getHashCode(), $cell2style->getHashCode());
-        self::AssertEquals($cell1style->getAlignment()->getHashCode(), $cell2style->getAlignment()->getHashCode());
-        self::AssertEquals($cell1style->getFont()->getHashCode(), $cell2style->getFont()->getHashCode());
-        self::AssertEquals($cell1style->getFill()->getHashCode(), $cell2style->getFill()->getHashCode());
-        self::AssertEquals($cell1style->getProtection()->getHashCode(), $cell2style->getProtection()->getHashCode());
+        self::assertSame($cell1style->getHashCode(), $cell2style->getHashCode());
+        self::assertSame($cell1style->getAlignment()->getHashCode(), $cell2style->getAlignment()->getHashCode());
+        self::assertSame($cell1style->getFont()->getHashCode(), $cell2style->getFont()->getHashCode());
+        self::assertSame($cell1style->getFill()->getHashCode(), $cell2style->getFill()->getHashCode());
+        self::assertSame($cell1style->getProtection()->getHashCode(), $cell2style->getProtection()->getHashCode());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -87,14 +87,14 @@ class ExportArrayTest extends TestCase
         self::AssertEquals($cell1style->getFont()->getBold(), $cell2style->getFont()->getBold());
         self::AssertEquals($cell1style->getFont()->getUnderline(), $cell2style->getFont()->getUnderline());
         self::AssertEquals($cell1style->getFill()->getFillType(), $cell2style->getFill()->getFillType());
-        self::AssertEquals($cell1style->getFill()->getRotation(), $cell2style->getFill()->getRotation());
+        self::assertSame($cell1style->getFill()->getRotation(), $cell2style->getFill()->getRotation());
         self::AssertEquals($cell1style->getFill()->getStartColor()->getARGB(), $cell2style->getFill()->getStartColor()->getARGB());
         self::AssertEquals($cell1style->getFill()->getEndColor()->getARGB(), $cell2style->getFill()->getEndColor()->getARGB());
         self::AssertEquals($cell1style->getProtection()->getLocked(), $cell2style->getProtection()->getLocked());
         self::AssertEquals($cell1style->getProtection()->getHidden(), $cell2style->getProtection()->getHidden());
 
-        self::AssertEquals($cell1style->getFill()->getStartColor()->getHashCode(), $cell2style->getFill()->getStartColor()->getHashCode());
-        self::AssertEquals($cell1style->getFill()->getEndColor()->getHashCode(), $cell2style->getFill()->getEndColor()->getHashCode());
+        self::assertSame($cell1style->getFill()->getStartColor()->getHashCode(), $cell2style->getFill()->getStartColor()->getHashCode());
+        self::assertSame($cell1style->getFill()->getEndColor()->getHashCode(), $cell2style->getFill()->getEndColor()->getHashCode());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -111,15 +111,15 @@ class ExportArrayTest extends TestCase
         $cell1->setValue(2345.679);
         /** @var mixed[][] */
         $styleArray = $cell1style->exportArray();
-        self::assertEquals('$ 2,345.679', $cell1->getFormattedValue());
+        self::assertSame('$ 2,345.679', $cell1->getFormattedValue());
 
         $cell2 = $sheet->getCell('B1');
         $cell2->setValue(12345.679);
         $cell2style = $cell2->getStyle();
         $cell2style->applyFromArray($styleArray);
-        self::assertEquals('$ 12,345.679', $cell2->getFormattedValue());
+        self::assertSame('$ 12,345.679', $cell2->getFormattedValue());
 
-        self::AssertEquals($cell1style->getNumberFormat()->getHashCode(), $cell2style->getNumberFormat()->getHashCode());
+        self::assertSame($cell1style->getNumberFormat()->getHashCode(), $cell2style->getNumberFormat()->getHashCode());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -137,18 +137,18 @@ class ExportArrayTest extends TestCase
         $cell1->setValue(2345.679);
         /** @var mixed[][] */
         $styleArray = $cell1style->exportArray();
-        self::assertEquals('$ 2,345.679', $cell1->getFormattedValue());
+        self::assertSame('$ 2,345.679', $cell1->getFormattedValue());
 
         $cell2 = $sheet->getCell('B1');
         $cell2->setValue(12345.679);
         $cell2style = $cell2->getStyle();
         $cell2style->applyFromArray($styleArray);
-        self::assertEquals('$ 12,345.679', $cell2->getFormattedValue());
+        self::assertSame('$ 12,345.679', $cell2->getFormattedValue());
 
-        self::AssertEquals($cell1style->getNumberFormat()->getHashCode(), $cell2style->getNumberFormat()->getHashCode());
-        self::AssertEquals($cell1style->getBorders()->getHashCode(), $cell2style->getBorders()->getHashCode());
-        self::AssertEquals($cell1style->getBorders()->getTop()->getHashCode(), $cell2style->getBorders()->getTop()->getHashCode());
-        self::AssertEquals($cell1style->getBorders()->getTop()->getBorderStyle(), $cell2style->getBorders()->getTop()->getBorderStyle());
+        self::assertSame($cell1style->getNumberFormat()->getHashCode(), $cell2style->getNumberFormat()->getHashCode());
+        self::assertSame($cell1style->getBorders()->getHashCode(), $cell2style->getBorders()->getHashCode());
+        self::assertSame($cell1style->getBorders()->getTop()->getHashCode(), $cell2style->getBorders()->getTop()->getHashCode());
+        self::assertSame($cell1style->getBorders()->getTop()->getBorderStyle(), $cell2style->getBorders()->getTop()->getBorderStyle());
         $spreadsheet->disconnectWorksheets();
     }
 

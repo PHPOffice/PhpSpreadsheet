@@ -82,7 +82,7 @@ class StringHelperTest extends TestCase
         $expectedResult = 'foo_x000B_bar';
         $result = StringHelper::controlCharacterPHP2OOXML('foo' . chr(11) . 'bar');
 
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public function testControlCharacterOOXML2PHP(): void
@@ -90,7 +90,7 @@ class StringHelperTest extends TestCase
         $expectedResult = 'foo' . chr(11) . 'bar';
         $result = StringHelper::controlCharacterOOXML2PHP('foo_x000B_bar');
 
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public function testSYLKtoUTF8(): void
@@ -98,7 +98,7 @@ class StringHelperTest extends TestCase
         $expectedResult = 'foo' . chr(11) . 'bar';
         $result = StringHelper::SYLKtoUTF8("foo\x1B ;bar");
 
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public function testIssue3900(): void

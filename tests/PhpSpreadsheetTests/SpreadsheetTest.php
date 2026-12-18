@@ -87,22 +87,22 @@ class SpreadsheetTest extends TestCase
     {
         $spreadsheet = $this->getSpreadsheet();
         $spreadsheet->setActiveSheetIndex(2);
-        self::assertEquals(2, $spreadsheet->getActiveSheetIndex());
+        self::assertSame(2, $spreadsheet->getActiveSheetIndex());
         $sheet = new Worksheet();
         $sheet->setTitle('someSheet4');
         $spreadsheet->addSheet($sheet);
-        self::assertEquals(2, $spreadsheet->getActiveSheetIndex());
+        self::assertSame(2, $spreadsheet->getActiveSheetIndex());
     }
 
     public function testAddSheetAdjustActive(): void
     {
         $spreadsheet = $this->getSpreadsheet();
         $spreadsheet->setActiveSheetIndex(2);
-        self::assertEquals(2, $spreadsheet->getActiveSheetIndex());
+        self::assertSame(2, $spreadsheet->getActiveSheetIndex());
         $sheet = new Worksheet();
         $sheet->setTitle('someSheet0');
         $spreadsheet->addSheet($sheet, 0);
-        self::assertEquals(3, $spreadsheet->getActiveSheetIndex());
+        self::assertSame(3, $spreadsheet->getActiveSheetIndex());
     }
 
     public function testRemoveSheetIndexTooHigh(): void
@@ -117,18 +117,18 @@ class SpreadsheetTest extends TestCase
     {
         $spreadsheet = $this->getSpreadsheet();
         $spreadsheet->setActiveSheetIndex(1);
-        self::assertEquals(1, $spreadsheet->getActiveSheetIndex());
+        self::assertSame(1, $spreadsheet->getActiveSheetIndex());
         $spreadsheet->removeSheetByIndex(2);
-        self::assertEquals(1, $spreadsheet->getActiveSheetIndex());
+        self::assertSame(1, $spreadsheet->getActiveSheetIndex());
     }
 
     public function testRemoveSheetAdjustActive(): void
     {
         $spreadsheet = $this->getSpreadsheet();
         $spreadsheet->setActiveSheetIndex(2);
-        self::assertEquals(2, $spreadsheet->getActiveSheetIndex());
+        self::assertSame(2, $spreadsheet->getActiveSheetIndex());
         $spreadsheet->removeSheetByIndex(1);
-        self::assertEquals(1, $spreadsheet->getActiveSheetIndex());
+        self::assertSame(1, $spreadsheet->getActiveSheetIndex());
     }
 
     public function testGetSheetIndexTooHigh(): void
@@ -153,26 +153,26 @@ class SpreadsheetTest extends TestCase
     {
         $spreadsheet = $this->getSpreadsheet();
         $spreadsheet->setIndexByName('someSheet1', 1);
-        self::assertEquals('someSheet2', $spreadsheet->getSheet(0)->getTitle());
-        self::assertEquals('someSheet1', $spreadsheet->getSheet(1)->getTitle());
-        self::assertEquals('someSheet 3', $spreadsheet->getSheet(2)->getTitle());
+        self::assertSame('someSheet2', $spreadsheet->getSheet(0)->getTitle());
+        self::assertSame('someSheet1', $spreadsheet->getSheet(1)->getTitle());
+        self::assertSame('someSheet 3', $spreadsheet->getSheet(2)->getTitle());
     }
 
     public function testRemoveAllSheets(): void
     {
         $spreadsheet = $this->getSpreadsheet();
         $spreadsheet->setActiveSheetIndex(2);
-        self::assertEquals(2, $spreadsheet->getActiveSheetIndex());
+        self::assertSame(2, $spreadsheet->getActiveSheetIndex());
         $spreadsheet->removeSheetByIndex(0);
-        self::assertEquals(1, $spreadsheet->getActiveSheetIndex());
+        self::assertSame(1, $spreadsheet->getActiveSheetIndex());
         $spreadsheet->removeSheetByIndex(0);
-        self::assertEquals(0, $spreadsheet->getActiveSheetIndex());
+        self::assertSame(0, $spreadsheet->getActiveSheetIndex());
         $spreadsheet->removeSheetByIndex(0);
-        self::assertEquals(-1, $spreadsheet->getActiveSheetIndex());
+        self::assertSame(-1, $spreadsheet->getActiveSheetIndex());
         $sheet = new Worksheet();
         $sheet->setTitle('someSheet4');
         $spreadsheet->addSheet($sheet);
-        self::assertEquals(0, $spreadsheet->getActiveSheetIndex());
+        self::assertSame(0, $spreadsheet->getActiveSheetIndex());
     }
 
     public function testBug1735(): void
@@ -182,7 +182,7 @@ class SpreadsheetTest extends TestCase
         $spreadsheet1->setActiveSheetIndex(1);
         $spreadsheet1->removeSheetByIndex(0);
         $sheet = $spreadsheet1->getActiveSheet();
-        self::assertEquals('addedsheet', $sheet->getTitle());
+        self::assertSame('addedsheet', $sheet->getTitle());
     }
 
     public function testSetActiveSheetIndexTooHigh(): void
@@ -216,11 +216,11 @@ class SpreadsheetTest extends TestCase
         self::assertCount(2, $spreadsheet->getCellXfCollection());
         $sheet3 = $spreadsheet->addExternalSheet($sheet);
         self::assertCount(6, $spreadsheet->getCellXfCollection());
-        self::assertEquals('someSheet19', $sheet3->getTitle());
+        self::assertSame('someSheet19', $sheet3->getTitle());
         self::assertEquals(1, $sheet3->getCell('A1')->getValue());
         self::assertTrue($sheet3->getCell('A1')->getStyle()->getFont()->getBold());
         // Prove Xf index changed although style is same.
-        self::assertEquals(3, $sheet3->getCell('A1')->getXfIndex());
+        self::assertSame(3, $sheet3->getCell('A1')->getXfIndex());
     }
 
     public function testAddExternalDuplicateName(): void

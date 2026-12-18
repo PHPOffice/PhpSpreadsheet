@@ -23,7 +23,7 @@ class DocumentGeneratorTest extends TestCase
     #[DataProvider('providerGenerateFunctionListByName')]
     public function testGenerateFunctionListByName(array $phpSpreadsheetFunctions, string $expected): void
     {
-        self::assertEquals($expected, DocumentGenerator::generateFunctionListByName($phpSpreadsheetFunctions));
+        self::assertSame($expected, DocumentGenerator::generateFunctionListByName($phpSpreadsheetFunctions));
         self::$succeededByName = true;
     }
 
@@ -31,7 +31,7 @@ class DocumentGeneratorTest extends TestCase
     #[DataProvider('providerGenerateFunctionListByCategory')]
     public function testGenerateFunctionListByCategory(array $phpSpreadsheetFunctions, string $expected): void
     {
-        self::assertEquals($expected, DocumentGenerator::generateFunctionListByCategory($phpSpreadsheetFunctions));
+        self::assertSame($expected, DocumentGenerator::generateFunctionListByCategory($phpSpreadsheetFunctions));
         self::$succeededByCategory = true;
     }
 

@@ -22,7 +22,7 @@ class NumberFormatBuiltinTest extends TestCase
         $cell2->setValue(1234);
         $cell2->getStyle()->getNumberFormat()->setFormatCode('#,##0'); // builtin 3
         self::assertEquals(3, $cell2->getStyle()->getNumberFormat()->getBuiltinFormatCode());
-        self::assertEquals('1,234', $cell2->getFormattedValue());
+        self::assertSame('1,234', $cell2->getFormattedValue());
         $cell3 = $sheet->getCell('A3');
         $cell3->setValue(1234);
         $cell3->getStyle()->getNumberFormat()->setFormatCode(''); // General

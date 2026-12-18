@@ -16,7 +16,7 @@ class RowTest extends TestCase
         $sheet = $spreadsheet->getActiveSheet();
         $row = new Row($sheet);
         $rowIndex = $row->getRowIndex();
-        self::assertEquals(1, $rowIndex);
+        self::assertSame(1, $rowIndex);
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -26,7 +26,7 @@ class RowTest extends TestCase
         $sheet = $spreadsheet->getActiveSheet();
         $row = new Row($sheet, 5);
         $rowIndex = $row->getRowIndex();
-        self::assertEquals(5, $rowIndex);
+        self::assertSame(5, $rowIndex);
         $spreadsheet->disconnectWorksheets();
     }
 

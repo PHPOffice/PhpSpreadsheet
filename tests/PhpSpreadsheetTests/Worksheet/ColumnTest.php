@@ -16,7 +16,7 @@ class ColumnTest extends TestCase
         $sheet = $spreadsheet->getActiveSheet();
         $column = new Column($sheet);
         $columnIndex = $column->getColumnIndex();
-        self::assertEquals('A', $columnIndex);
+        self::assertSame('A', $columnIndex);
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -26,7 +26,7 @@ class ColumnTest extends TestCase
         $sheet = $spreadsheet->getActiveSheet();
         $column = new Column($sheet, 'E');
         $columnIndex = $column->getColumnIndex();
-        self::assertEquals('E', $columnIndex);
+        self::assertSame('E', $columnIndex);
         $spreadsheet->disconnectWorksheets();
     }
 

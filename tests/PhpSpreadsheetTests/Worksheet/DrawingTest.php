@@ -95,7 +95,7 @@ class DrawingTest extends TestCase
         $drawing2->setPath('tests/data/Writer/XLSX/blue_square.png');
         self::assertSame($drawing1->getHashCode(), $drawing2->getHashCode());
         $drawing2->setOffsetX(100);
-        self::assertNotEquals($drawing1->getHashCode(), $drawing2->getHashCode());
+        self::assertNotSame($drawing1->getHashCode(), $drawing2->getHashCode());
     }
 
     public function testSetWidthAndHeight(): void

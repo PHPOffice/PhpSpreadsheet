@@ -71,7 +71,7 @@ class ColumnIteratorTest extends TestCase
         $iterator = new ColumnIterator($sheet, 'B', 'D');
         $columnIndexResult = 'D';
         $iterator->seek('D');
-        self::assertEquals($columnIndexResult, $iterator->key());
+        self::assertSame($columnIndexResult, $iterator->key());
 
         $counter = 0;
         while ($iterator->valid() !== false) {
