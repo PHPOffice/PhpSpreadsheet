@@ -21,7 +21,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Changed
 
-- Nothing yet.
+- Styling whole rows or columns no longer restyles each existing cell in them one by one. Each cell's style is mapped once alongside the row or column style, about 5 times faster on a sheet of 128,000 cells. [PR #5214](https://github.com/PHPOffice/PhpSpreadsheet/pull/5214)
 
 ### Moved
 
