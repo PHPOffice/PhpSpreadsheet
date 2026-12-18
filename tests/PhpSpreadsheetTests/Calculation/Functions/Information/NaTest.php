@@ -12,6 +12,6 @@ class NaTest extends TestCase
     public function testNA(): void
     {
         $result = ExcelError::NA();
-        self::assertEquals('#N/A', $result);
+        self::assertSame('#N/A', $result);
     }
 }
