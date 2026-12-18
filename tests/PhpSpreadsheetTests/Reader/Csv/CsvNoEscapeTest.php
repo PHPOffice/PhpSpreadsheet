@@ -188,8 +188,8 @@ class CsvNoEscapeTest extends TestCase
         $spreadsheet = $reader->load('tests/data/Reader/CSV/sep.csv');
         self::assertEquals(';', $reader->getDelimiter());
         $sheet = $spreadsheet->getActiveSheet();
-        self::assertEquals(3, $reader->getSheetIndex());
-        self::assertEquals(3, $spreadsheet->getActiveSheetIndex());
+        self::assertSame(3, $reader->getSheetIndex());
+        self::assertSame(3, $spreadsheet->getActiveSheetIndex());
         self::assertEquals('A', $sheet->getCell('A1')->getValue());
         self::assertEquals(1, $sheet->getCell('B1')->getValue());
         self::assertEquals(2, $sheet->getCell('A2')->getValue());
@@ -199,12 +199,12 @@ class CsvNoEscapeTest extends TestCase
     public function testDefaultSettings(): void
     {
         $reader = new Csv();
-        self::assertEquals('UTF-8', $reader->getInputEncoding());
-        self::assertEquals('"', $reader->getEnclosure());
+        self::assertSame('UTF-8', $reader->getInputEncoding());
+        self::assertSame('"', $reader->getEnclosure());
         $reader->setEnclosure('\'');
-        self::assertEquals('\'', $reader->getEnclosure());
+        self::assertSame('\'', $reader->getEnclosure());
         $reader->setEnclosure('');
-        self::assertEquals('"', $reader->getEnclosure());
+        self::assertSame('"', $reader->getEnclosure());
         // following tests from BaseReader
         self::assertTrue($reader->getReadEmptyCells());
         self::assertFalse($reader->getIncludeCharts());

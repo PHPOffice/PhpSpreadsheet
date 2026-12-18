@@ -125,8 +125,8 @@ class XlsxTest extends TestCase
         $worksheet = $spreadsheet->getActiveSheet();
 
         $autofilter = $worksheet->getAutoFilter();
-        self::assertEquals('A1:D57', $autofilter->getRange());
-        self::assertEquals(
+        self::assertSame('A1:D57', $autofilter->getRange());
+        self::assertSame(
             AutoFilter\Column::AUTOFILTER_FILTERTYPE_FILTER,
             $autofilter->getColumn('A')->getFilterType()
         );
@@ -148,7 +148,7 @@ class XlsxTest extends TestCase
         self::assertEqualsWithDelta(3.3, $pageMargins->getRight() * 2.54, self::XLSX_PRECISION);
         self::assertEqualsWithDelta(1.3, $pageMargins->getHeader() * 2.54, self::XLSX_PRECISION);
 
-        self::assertEquals(PageSetup::PAPERSIZE_A4, $worksheet->getPageSetup()->getPaperSize());
+        self::assertSame(PageSetup::PAPERSIZE_A4, $worksheet->getPageSetup()->getPaperSize());
         self::assertEquals(['A10', 'A20', 'A30', 'A40', 'A50'], array_keys($worksheet->getBreaks()));
     }
 
@@ -272,7 +272,7 @@ height:13.5pt;z-index:5;mso-wrap-style:tight'],
             self::fail('Table or Sheet not found.');
         }
 
-        self::assertEquals('A1:B5', $table->getRange());
+        self::assertSame('A1:B5', $table->getRange());
         self::assertEquals([['1', '2', '3']], $firstSheet->toArray());
         self::assertEquals([
             ['Colonne1', 'Colonne2'],

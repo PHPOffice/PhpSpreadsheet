@@ -50,13 +50,13 @@ class XmlLoadTest extends TestCase
             . '/samples/templates/excel2003.xml';
         $reader = new Xml();
         $this->spreadsheet = $spreadsheet = $reader->load($filename);
-        self::assertEquals(2, $spreadsheet->getSheetCount());
+        self::assertSame(2, $spreadsheet->getSheetCount());
 
         $sheet = $spreadsheet->getSheet(1);
         self::assertEquals('Report Data', $sheet->getTitle());
         self::assertEquals('BCD', $sheet->getCell('A4')->getValue());
         $props = $spreadsheet->getProperties();
-        self::assertEquals('Mark Baker', $props->getCreator());
+        self::assertSame('Mark Baker', $props->getCreator());
         $creationDate = $props->getCreated();
         $result = Date::formattedDateTimeFromTimestamp("$creationDate", 'Y-m-d\TH:i:s\Z', new DateTimeZone('UTC'));
         self::assertEquals('2010-09-02T20:48:39Z', $result);
@@ -107,12 +107,12 @@ class XmlLoadTest extends TestCase
         $filter = new XmlFilter();
         $reader->setReadFilter($filter);
         $this->spreadsheet = $spreadsheet = $reader->load($filename);
-        self::assertEquals(2, $spreadsheet->getSheetCount());
+        self::assertSame(2, $spreadsheet->getSheetCount());
         $sheet = $spreadsheet->getSheet(1);
-        self::assertEquals('Report Data', $sheet->getTitle());
+        self::assertSame('Report Data', $sheet->getTitle());
         self::assertEquals('', $sheet->getCell('A4')->getValue());
         $props = $spreadsheet->getProperties();
-        self::assertEquals('Mark Baker', $props->getCreator());
+        self::assertSame('Mark Baker', $props->getCreator());
     }
 
     public function testLoadSelectedSheets(): void
@@ -123,9 +123,9 @@ class XmlLoadTest extends TestCase
         $reader = new Xml();
         $reader->setLoadSheetsOnly(['Unknown Sheet', 'Report Data']);
         $this->spreadsheet = $spreadsheet = $reader->load($filename);
-        self::assertEquals(1, $spreadsheet->getSheetCount());
+        self::assertSame(1, $spreadsheet->getSheetCount());
         $sheet = $spreadsheet->getSheet(0);
-        self::assertEquals('Report Data', $sheet->getTitle());
+        self::assertSame('Report Data', $sheet->getTitle());
         self::assertEquals('Third Heading', $sheet->getCell('C2')->getValue());
     }
 
@@ -150,8 +150,8 @@ class XmlLoadTest extends TestCase
             . '/samples/templates/excel2003.short.bad.xml';
         $reader = new Xml();
         $this->spreadsheet = $spreadsheet = $reader->load($filename);
-        self::assertEquals(1, $spreadsheet->getSheetCount());
+        self::assertSame(1, $spreadsheet->getSheetCount());
         $sheet = $spreadsheet->getSheet(0);
-        self::assertEquals('Sample Data', $sheet->getTitle());
+        self::assertSame('Sample Data', $sheet->getTitle());
     }
 }

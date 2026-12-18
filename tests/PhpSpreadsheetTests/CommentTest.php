@@ -17,13 +17,13 @@ class CommentTest extends TestCase
     public function testCreateComment(): void
     {
         $comment = new Comment();
-        self::assertEquals('Author', $comment->getAuthor());
-        self::assertEquals('96pt', $comment->getWidth());
-        self::assertEquals('59.25pt', $comment->getMarginLeft());
-        self::assertEquals('1.5pt', $comment->getMarginTop());
-        self::assertEquals('55.5pt', $comment->getHeight());
+        self::assertSame('Author', $comment->getAuthor());
+        self::assertSame('96pt', $comment->getWidth());
+        self::assertSame('59.25pt', $comment->getMarginLeft());
+        self::assertSame('1.5pt', $comment->getMarginTop());
+        self::assertSame('55.5pt', $comment->getHeight());
         self::assertEquals('FFFFFFE1', $comment->getFillColor()->getARGB());
-        self::assertEquals(Alignment::HORIZONTAL_GENERAL, $comment->getAlignment());
+        self::assertSame(Alignment::HORIZONTAL_GENERAL, $comment->getAlignment());
         self::assertFalse($comment->getVisible());
     }
 
@@ -31,35 +31,35 @@ class CommentTest extends TestCase
     {
         $comment = new Comment();
         $comment->setAuthor('Mark Baker');
-        self::assertEquals('Mark Baker', $comment->getAuthor());
+        self::assertSame('Mark Baker', $comment->getAuthor());
     }
 
     public function testSetMarginLeft(): void
     {
         $comment = new Comment();
         $comment->setMarginLeft('20pt');
-        self::assertEquals('20pt', $comment->getMarginLeft());
+        self::assertSame('20pt', $comment->getMarginLeft());
     }
 
     public function testSetMarginTop(): void
     {
         $comment = new Comment();
         $comment->setMarginTop('2.5pt');
-        self::assertEquals('2.5pt', $comment->getMarginTop());
+        self::assertSame('2.5pt', $comment->getMarginTop());
     }
 
     public function testSetWidth(): void
     {
         $comment = new Comment();
         $comment->setWidth('120pt');
-        self::assertEquals('120pt', $comment->getWidth());
+        self::assertSame('120pt', $comment->getWidth());
     }
 
     public function testSetHeight(): void
     {
         $comment = new Comment();
         $comment->setHeight('60px');
-        self::assertEquals('60px', $comment->getHeight());
+        self::assertSame('60px', $comment->getHeight());
     }
 
     public function testSetFillColor(): void
@@ -73,7 +73,7 @@ class CommentTest extends TestCase
     {
         $comment = new Comment();
         $comment->setAlignment(Alignment::HORIZONTAL_CENTER);
-        self::assertEquals(Alignment::HORIZONTAL_CENTER, $comment->getAlignment());
+        self::assertSame(Alignment::HORIZONTAL_CENTER, $comment->getAlignment());
     }
 
     public function testSetText(): void

@@ -155,7 +155,7 @@ class CoordinateTest extends TestCase
     public function testAbsoluteCoordinateFromString(string $expectedResult, string $rangeSet): void
     {
         $result = Coordinate::absoluteCoordinate($rangeSet);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerAbsoluteCoordinates(): array
@@ -294,7 +294,7 @@ class CoordinateTest extends TestCase
     public static function testCoordinateIsInsideRange(bool $expectedResult, string $range, string $coordinate): void
     {
         $result = Coordinate::coordinateIsInsideRange($range, $coordinate);
-        self::assertEquals($result, $expectedResult);
+        self::assertSame($result, $expectedResult);
     }
 
     public static function providerCoordinateIsInsideRange(): array
