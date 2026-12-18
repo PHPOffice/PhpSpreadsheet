@@ -415,7 +415,7 @@ class PivotTableBuilder
             PivotField::SUBTOTAL_VAR => 'Var',
             PivotField::SUBTOTAL_VAR_P => 'Varp',
         ];
-        $label = $labels[$subtotal] ?? 'Sum';
+        $label = $labels[$subtotal ?? ''] ?? 'Sum';
 
         return "{$label} of {$fieldName}";
     }

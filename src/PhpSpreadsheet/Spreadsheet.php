@@ -1505,7 +1505,9 @@ class Spreadsheet implements JsonSerializable
 
             // from column dimensions
             foreach ($sheet->getColumnDimensions() as $columnDimension) {
-                ++$countReferencesCellXf[$columnDimension->getXfIndex()];
+                /** @var int */
+                $temp = $columnDimension->getXfIndex();
+                ++$countReferencesCellXf[$temp];
             }
         }
 
@@ -1551,7 +1553,9 @@ class Spreadsheet implements JsonSerializable
 
             // for all column dimensions
             foreach ($sheet->getColumnDimensions() as $columnDimension) {
-                $columnDimension->setXfIndex($map[$columnDimension->getXfIndex()]);
+                /** @var int */
+                $temp = $columnDimension->getXfIndex();
+                $columnDimension->setXfIndex($map[$temp]);
             }
 
             // also do garbage collection for all the sheets
@@ -1844,13 +1848,13 @@ class Spreadsheet implements JsonSerializable
 
     public function deleteLegacyDrawing(Worksheet $worksheet): void
     {
-        unset($this->unparsedLoadedData['sheets'][$worksheet->getCodeName()]['legacyDrawing']);
+        unset($this->unparsedLoadedData['sheets'][$worksheet->getCodeNameString()]['legacyDrawing']);
     }
 
     public function getLegacyDrawing(Worksheet $worksheet): ?string
     {
         /** @var ?string */
-        $temp = $this->unparsedLoadedData['sheets'][$worksheet->getCodeName()]['legacyDrawing'] ?? null;
+        $temp = $this->unparsedLoadedData['sheets'][$worksheet->getCodeNameString()]['legacyDrawing'] ?? null;
 
         return $temp;
     }

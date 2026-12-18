@@ -68,7 +68,9 @@ class Lookup
             if (is_array($value)) {
                 $k = array_keys($value);
                 $key1 = $key2 = array_shift($k);
+                /** @var int $key2 */
                 ++$key2;
+                /** @var int $key1 */
                 $dataValue1 = $value[$key1];
             } else {
                 $key1 = 0;
@@ -81,6 +83,7 @@ class Lookup
                 $dataValue2 = array_shift($dataValue2);
             }
             /** @var int $key2 */
+            /** @var int|string $key1 */
             $value = [$key1 => $dataValue1, $key2 => $dataValue2];
         }
         unset($value);
@@ -116,6 +119,7 @@ class Lookup
     private static function columnCount(array $dataArray): int
     {
         $rowKeys = array_keys($dataArray);
+        /** @var int|string */
         $row = array_shift($rowKeys);
 
         return count($dataArray[$row]);

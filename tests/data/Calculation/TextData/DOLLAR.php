@@ -49,6 +49,8 @@ return [
     ],
     'omitted amount' => ['exception'],
     'omitted decimals' => ['$123.46', 123.456],
+    'too many decimals' => ['#VALUE!', 123, 128],
+    'maximum decimals' => ['$123.' . str_repeat('0', 127), 123, 127],
     'null decimals' => ['$123', 123.456, null],
     'boolean decimals' => ['$123.5', 123.456, true],
     'boolean value' => ['$1.00', true],
