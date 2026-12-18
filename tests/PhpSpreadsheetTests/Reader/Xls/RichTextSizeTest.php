@@ -19,7 +19,7 @@ class RichTextSizeTest extends AbstractFunctional
         $text = $sheet->getCell('L15')->getValue();
         self::assertInstanceOf(RichText::class, $text);
         $elements = $text->getRichTextElements();
-        self::assertEquals(10, $elements[2]->getFont()?->getSize());
+        self::assertSame(10.0, $elements[2]->getFont()?->getSize());
         $spreadsheet->disconnectWorksheets();
     }
 }

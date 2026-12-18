@@ -75,7 +75,7 @@ class XmlLoadTest extends TestCase
         self::assertSame('Test String 1', $sheet->getCell('A1')->getValue());
         self::assertSame('Test with (") in string', $sheet->getCell('A4')->getValue());
 
-        self::assertEquals(22269, $sheet->getCell('A10')->getValue());
+        self::assertSame(22269.0, $sheet->getCell('A10')->getValue());
         self::assertSame('dd/mm/yyyy', $sheet->getCell('A10')->getStyle()->getNumberFormat()->getFormatCode());
         self::assertSame('19/12/1960', $sheet->getCell('A10')->getFormattedValue());
         self::assertSame(1.5, $sheet->getCell('A11')->getValue());

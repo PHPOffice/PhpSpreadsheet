@@ -93,7 +93,7 @@ class NamespaceNonStdTest extends \PHPUnit\Framework\TestCase
         self::assertSame('=SUM(C1:C4)', $sheet->getCell('I5')->getValue());
         self::assertSame('=MEDIAN(B6:B8)', $sheet->getCell('B9')->getValue());
 
-        self::assertEquals(11, $sheet->getCell('E1')->getStyle()->getFont()->getSize());
+        self::assertSame(11.0, $sheet->getCell('E1')->getStyle()->getFont()->getSize());
         self::assertTrue($sheet->getCell('E1')->getStyle()->getFont()->getBold());
         self::assertTrue($sheet->getCell('E1')->getStyle()->getFont()->getItalic());
         self::assertSame(Font::UNDERLINE_SINGLE, $sheet->getCell('E1')->getStyle()->getFont()->getUnderline());

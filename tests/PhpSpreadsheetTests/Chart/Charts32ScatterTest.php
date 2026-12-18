@@ -62,7 +62,7 @@ class Charts32ScatterTest extends AbstractFunctional
         $font = $run->getFont();
         self::assertInstanceOf(Font::class, $font);
         self::assertSame('Calibri', $font->getLatin());
-        self::assertEquals(12, $font->getSize());
+        self::assertSame(12.0, $font->getSize());
         self::assertTrue($font->getBold());
         self::assertFalse($font->getItalic());
         self::assertFalse($font->getSuperscript());
@@ -140,7 +140,7 @@ class Charts32ScatterTest extends AbstractFunctional
         $font = $run->getFont();
         self::assertInstanceOf(Font::class, $font);
         self::assertSame('Calibri', $font->getLatin());
-        self::assertEquals(12, $font->getSize());
+        self::assertSame(12.0, $font->getSize());
         self::assertTrue($font->getBold());
         self::assertFalse($font->getItalic());
         self::assertFalse($font->getSuperscript());
@@ -157,7 +157,7 @@ class Charts32ScatterTest extends AbstractFunctional
         $font = $run->getFont();
         self::assertInstanceOf(Font::class, $font);
         self::assertSame('Courier New', $font->getLatin());
-        self::assertEquals(10, $font->getSize());
+        self::assertSame(10.0, $font->getSize());
         self::assertFalse($font->getBold());
         self::assertFalse($font->getItalic());
         self::assertFalse($font->getSuperscript());
@@ -174,7 +174,7 @@ class Charts32ScatterTest extends AbstractFunctional
         $font = $run->getFont();
         self::assertInstanceOf(Font::class, $font);
         self::assertSame('Calibri', $font->getLatin());
-        self::assertEquals(12, $font->getSize());
+        self::assertSame(12.0, $font->getSize());
         self::assertTrue($font->getBold());
         self::assertFalse($font->getItalic());
         self::assertFalse($font->getSuperscript());
@@ -251,7 +251,7 @@ class Charts32ScatterTest extends AbstractFunctional
         $font = $run->getFont();
         self::assertInstanceOf(Font::class, $font);
         self::assertSame('Calibri', $font->getLatin());
-        self::assertEquals(12, $font->getSize());
+        self::assertSame(12.0, $font->getSize());
         self::assertTrue($font->getBold());
         self::assertFalse($font->getItalic());
         self::assertFalse($font->getSuperscript());
@@ -330,7 +330,7 @@ class Charts32ScatterTest extends AbstractFunctional
             self::assertSame('Times New Roman', $font->getLatin());
             self::assertSame('Malgun Gothic', $font->getEastAsian());
             self::assertSame('Courier New', $font->getComplexScript());
-            self::assertEquals(12, $font->getSize());
+            self::assertSame(12.0, $font->getSize());
             self::assertTrue($font->getBold());
             self::assertFalse($font->getItalic());
             self::assertFalse($font->getSuperscript());
@@ -395,7 +395,7 @@ class Charts32ScatterTest extends AbstractFunctional
         self::assertNotNull($chart);
 
         $xAxis = $chart->getChartAxisX();
-        self::assertEquals(45, $xAxis->getAxisOptionsProperty('textRotation'));
+        self::assertSame('45', $xAxis->getAxisOptionsProperty('textRotation'));
 
         $plotArea = $chart->getPlotArea();
         self::assertNotNull($plotArea);
@@ -483,7 +483,7 @@ class Charts32ScatterTest extends AbstractFunctional
         $stops = $plotArea->getGradientFillStops();
         self::assertCount(3, $stops);
         self::assertSame(0.43808, $stops[0][0]);
-        self::assertEquals(0, $stops[1][0]);
+        self::assertSame(0.0, $stops[1][0]);
         self::assertSame(0.91, $stops[2][0]);
         $color = $stops[0][1];
         self::assertSame('srgbClr', $color->getType());

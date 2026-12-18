@@ -47,8 +47,8 @@ class HtmlTagsTest extends TestCase
 
         self::assertSame('www.google.com', $sheet->getCell('A2')->getHyperlink()->getUrl());
         self::assertSame('hyperlink', $sheet->getCell('A2')->getValue());
-        self::assertEquals(-1, $sheet->getRowDimension(11)->getRowHeight());
-        self::assertEquals(20, $sheet->getRowDimension(12)->getRowHeight());
+        self::assertSame(-1.0, $sheet->getRowDimension(11)->getRowHeight());
+        self::assertSame(20.0, $sheet->getRowDimension(12)->getRowHeight());
         self::assertSame(5, $sheet->getCell('B2')->getValue());
         self::assertSame(Border::BORDER_THIN, $sheet->getCell('B3')->getStyle()->getBorders()->getBottom()->getBorderStyle());
         self::assertSame(6, $sheet->getCell('C4')->getValue());
@@ -145,19 +145,19 @@ class HtmlTagsTest extends TestCase
         $robj = $reader->loadFromString($html1);
         $sheet = $robj->getActiveSheet();
 
-        self::assertEquals('1', $sheet->getCell('A1')->getValue());
-        self::assertEquals('2', $sheet->getCell('B1')->getValue());
-        self::assertEquals('3', $sheet->getCell('C1')->getValue());
-        self::assertEquals('4', $sheet->getCell('A2')->getValue());
-        self::assertEquals('5', $sheet->getCell('B2')->getValue());
-        self::assertEquals('6', $sheet->getCell('C2')->getValue());
-        self::assertEquals('7', $sheet->getCell('A3')->getValue());
-        self::assertEquals('8', $sheet->getCell('B3')->getValue());
-        self::assertEquals('9', $sheet->getCell('C3')->getValue());
-        self::assertEquals('10', $sheet->getCell('C5')->getValue());
-        self::assertEquals('11', $sheet->getCell('D5')->getValue());
-        self::assertEquals('12', $sheet->getCell('C6')->getValue());
-        self::assertEquals('13', $sheet->getCell('D6')->getValue());
+        self::assertSame(1, $sheet->getCell('A1')->getValue());
+        self::assertSame(2, $sheet->getCell('B1')->getValue());
+        self::assertSame(3, $sheet->getCell('C1')->getValue());
+        self::assertSame(4, $sheet->getCell('A2')->getValue());
+        self::assertSame(5, $sheet->getCell('B2')->getValue());
+        self::assertSame(6, $sheet->getCell('C2')->getValue());
+        self::assertSame(7, $sheet->getCell('A3')->getValue());
+        self::assertSame(8, $sheet->getCell('B3')->getValue());
+        self::assertSame(9, $sheet->getCell('C3')->getValue());
+        self::assertSame(10, $sheet->getCell('C5')->getValue());
+        self::assertSame(11, $sheet->getCell('D5')->getValue());
+        self::assertSame(12, $sheet->getCell('C6')->getValue());
+        self::assertSame(13, $sheet->getCell('D6')->getValue());
         self::assertSame('N', $sheet->getCell('B6')->getValue());
         self::assertSame('M', $sheet->getCell('A7')->getValue());
         self::assertSame('Y', $sheet->getCell('E7')->getValue());

@@ -169,8 +169,8 @@ class DateValueTest extends TestCase
     {
         SharedDate::setExcelCalendar(SharedDate::CALENDAR_MAC_1904);
 
-        self::assertEquals(5428, DateValue::fromString('1918-11-11'));
-        self::assertEquals(0, DateValue::fromString('1904-01-01'));
+        self::assertSame(5428.0, DateValue::fromString('1918-11-11'));
+        self::assertSame(0.0, DateValue::fromString('1904-01-01'));
         self::assertSame('#VALUE!', DateValue::fromString('1903-12-31'));
         self::assertSame('#VALUE!', DateValue::fromString('1900-02-29'));
     }

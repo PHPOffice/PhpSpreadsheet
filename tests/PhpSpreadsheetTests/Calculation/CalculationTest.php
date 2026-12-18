@@ -186,7 +186,7 @@ class CalculationTest extends TestCase
         $cell3 = $workSheet->getCell('D1');
         $cell3->setValue('=SUM(INDIRECT("A"&ROW()),INDIRECT("B"&ROW()),INDIRECT("C"&ROW()))');
 
-        self::assertEquals('9', $cell3->getCalculatedValue());
+        self::assertSame(9, $cell3->getCalculatedValue());
         $spreadsheet->disconnectWorksheets();
     }
 
