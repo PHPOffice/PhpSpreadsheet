@@ -123,7 +123,7 @@ class DateTest extends TestCase
         //    ... of the correct type
         self::assertInstanceOf(DateTimeInterface::class, $result);
         //    ... with the correct value
-        self::assertEquals('31-Jan-2012', $result->format('d-M-Y'));
+        self::assertSame('31-Jan-2012', $result->format('d-M-Y'));
     }
 
     public function testDATEWith1904Calendar(): void
@@ -131,7 +131,7 @@ class DateTest extends TestCase
         SharedDate::setExcelCalendar(SharedDate::CALENDAR_MAC_1904);
 
         $result = Date::fromYMD(1918, 11, 11);
-        self::assertEquals(5428, $result);
+        self::assertSame(5428.0, $result);
 
         $result = Date::fromYMD(1901, 1, 31);
         self::assertEquals($result, ExcelError::NAN());

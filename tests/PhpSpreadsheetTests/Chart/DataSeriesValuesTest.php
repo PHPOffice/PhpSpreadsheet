@@ -33,7 +33,7 @@ class DataSeriesValuesTest extends TestCase
         try {
             $testInstance->setDataType('BOOLEAN');
         } catch (Exception $e) {
-            self::assertEquals('Invalid datatype for chart data series values', $e->getMessage());
+            self::assertSame('Invalid datatype for chart data series values', $e->getMessage());
 
             return;
         }
