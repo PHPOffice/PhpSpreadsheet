@@ -33,6 +33,8 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Fixed
 
+- Minor changes for hex and decimal conversions. [PR #5237](https://github.com/PHPOffice/PhpSpreadsheet/pull/5237)
+- `T.INV()` returns `#NUM!` for a probability of 0 or 1 instead of throwing a `DivisionByZeroError`, and `T.INV.2T()` and `TINV()` return `#NUM!` for a probability of 0 instead of 100. [PR #5208](https://github.com/PHPOffice/PhpSpreadsheet/pull/5208)
 - `EDATE()` and `EOMONTH()` truncate a negative fraction of months towards 0, as Excel does, so `EDATE(DATE(2024,1,15),-1.9)` moves back one month instead of two. [PR #5204](https://github.com/PHPOffice/PhpSpreadsheet/pull/5204)
 - `WEEKDAY()` accepts return types 11 to 17, which number the days from 1 starting on Monday to Sunday respectively, instead of returning `#NUM!`. [PR #5203](https://github.com/PHPOffice/PhpSpreadsheet/pull/5203)
 - `UNICHAR()` of a surrogate code point (55296 to 57343) returns `#N/A`, as in Excel, instead of an empty string. [PR #5202](https://github.com/PHPOffice/PhpSpreadsheet/pull/5202)

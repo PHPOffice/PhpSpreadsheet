@@ -39,4 +39,12 @@ return [
         '#NUM!',
         0.5, 0,
     ],
+    'probability 0' => [
+        '#NUM!',
+        0, 3,
+    ],
+    'probability 1' => [
+        '#NUM!',
+        1, 3,
+    ],
 ];
