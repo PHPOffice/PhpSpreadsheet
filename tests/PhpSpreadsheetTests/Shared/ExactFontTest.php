@@ -101,9 +101,9 @@ class ExactFontTest extends TestCase
             self::assertGreaterThanOrEqual(max($excelWidth, $xmlWidth), $exactWidth);
             // Give ourselves a little wiggle room on upper bound.
             self::assertLessThanOrEqual(1.05 * max($winWidth, $ubuntuWidth), $exactWidth);
-            self::assertNotEquals($exactWidth, $approxWidth);
+            self::assertNotSame($exactWidth, $approxWidth);
         } else {
-            self::assertEquals($exactWidth, $approxWidth, 'Use approx when exact font file not found');
+            self::assertSame($exactWidth, $approxWidth, 'Use approx when exact font file not found');
         }
     }
 

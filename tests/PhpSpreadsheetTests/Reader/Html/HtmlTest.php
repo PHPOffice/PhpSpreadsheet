@@ -36,7 +36,7 @@ class HtmlTest extends TestCase
     public function testInvalidFilename(): void
     {
         $reader = new Html();
-        self::assertEquals(0, $reader->getSheetIndex());
+        self::assertSame(0, $reader->getSheetIndex());
         self::assertFalse($reader->canRead(''));
     }
 

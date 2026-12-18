@@ -150,14 +150,14 @@ class CellsTest extends TestCase
         $collection = $sheet->getCellCollection();
 
         // check for empty sheet
-        self::assertEquals('A', $collection->getHighestColumn());
-        self::assertEquals('A', $collection->getHighestColumn(1));
+        self::assertSame('A', $collection->getHighestColumn());
+        self::assertSame('A', $collection->getHighestColumn(1));
 
         // set a value and check again
         $sheet->getCell('C4')->setValue(1);
-        self::assertEquals('C', $collection->getHighestColumn());
-        self::assertEquals('A', $collection->getHighestColumn(1));
-        self::assertEquals('C', $collection->getHighestColumn(4));
+        self::assertSame('C', $collection->getHighestColumn());
+        self::assertSame('A', $collection->getHighestColumn(1));
+        self::assertSame('C', $collection->getHighestColumn(4));
         $workbook->disconnectWorksheets();
     }
 
@@ -170,7 +170,7 @@ class CellsTest extends TestCase
         $collection = $sheet->getCellCollection();
 
         // check for empty sheet
-        self::assertEquals('A', $collection->getHighestColumn());
+        self::assertSame('A', $collection->getHighestColumn());
         $collection->getHighestColumn(0);
         $workbook->disconnectWorksheets();
     }

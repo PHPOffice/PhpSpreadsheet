@@ -71,7 +71,7 @@ class NamespaceIssue2109bTest extends \PHPUnit\Framework\TestCase
         $reader = new Xlsx();
         $spreadsheet = $reader->load(self::$testbook);
         $sheet = $spreadsheet->getSheet(0);
-        self::assertEquals('Sheet1', $sheet->getTitle());
+        self::assertSame('Sheet1', $sheet->getTitle());
         $expectedArray = [
             'A1' => 'Channel Name = Cartoon Network RSE',
             'B2' => 'Event ID',
