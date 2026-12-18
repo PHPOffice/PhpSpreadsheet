@@ -47,6 +47,9 @@ class Format
         try {
             $value = Helpers::extractFloat($value);
             $decimals = Helpers::extractInt($decimals, -100, 0, true);
+            if ($decimals > 127) { // not documented but confirmed in Excel
+                throw new CalcExp(ExcelError::VALUE());
+            }
         } catch (CalcExp $e) {
             return $e->getMessage();
         }
@@ -346,7 +349,7 @@ class Format
                 return ExcelError::VALUE();
             }
             $decimalOffset = array_pop($matches[0])[1] ?? null;
-            if ($decimalOffset === null || strpos($value, $groupSeparator, $decimalOffset) !== false) {
+            if ($decimalOffset !== null && strpos($value, $groupSeparator, $decimalOffset) !== false) {
                 return ExcelError::VALUE();
             }
 
