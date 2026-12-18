@@ -43,11 +43,12 @@ class Metafile
      */
     public static function detectFile(string $path): ?string
     {
-        $header = @file_get_contents($path, false, null, 0, self::HEADER_LENGTH);
+        $ctx = File::getContext($path);
+        $header = @file_get_contents($path, false, $ctx, 0, self::HEADER_LENGTH);
         if ($header === false || (!Detector::isWMF($header) && !Detector::isEMF($header))) {
             return null;
         }
-        $content = @file_get_contents($path);
+        $content = @file_get_contents($path, false, $ctx);
 
         return ($content === false) ? null : self::detect($content);
     }

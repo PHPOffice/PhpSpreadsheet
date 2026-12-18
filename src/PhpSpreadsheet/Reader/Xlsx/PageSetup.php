@@ -93,7 +93,7 @@ class PageSetup extends BaseParserClass
                     $relid .= 'ps';
                 }
                 /** @var mixed[][][] $unparsedLoadedData */
-                $unparsedLoadedData['sheets'][$worksheet->getCodeName()]['pageSetupRelId'] = $relid;
+                $unparsedLoadedData['sheets'][$worksheet->getCodeNameString()]['pageSetupRelId'] = $relid;
             }
         }
 
