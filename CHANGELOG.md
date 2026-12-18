@@ -41,6 +41,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - `WEEKDAY()` accepts return types 11 to 17, which number the days from 1 starting on Monday to Sunday respectively, instead of returning `#NUM!`. [PR #5203](https://github.com/PHPOffice/PhpSpreadsheet/pull/5203)
 - `UNICHAR()` of a surrogate code point (55296 to 57343) returns `#N/A`, as in Excel, instead of an empty string. [PR #5202](https://github.com/PHPOffice/PhpSpreadsheet/pull/5202)
 - `PROPER()` starts a new word after any character that is not a letter, as Excel does, so `HELLO.THERE` becomes `Hello.There` and `don't` becomes `Don'T`. [PR #5197](https://github.com/PHPOffice/PhpSpreadsheet/pull/5197)
+- `NUMBERVALUE()` of a text without a decimal separator, such as `"1,234"` or `"50%"`, returns the number instead of #VALUE!. [PR #5212](https://github.com/PHPOffice/PhpSpreadsheet/pull/5212)
 
 ## 2026-12-13 - 5.13.0
 
@@ -84,7 +85,6 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - Xls Writer keeps a tab color that was set in lowercase, such as `c0c0c0`, instead of losing it with a PHP warning. [Issue #5192](https://github.com/PHPOffice/PhpSpreadsheet/issues/5192)
 - The Xlsx writer groups adjacent columns with the same formatting so that saving whole-column styles does not inflate the file. [Issue #5153](https://github.com/PHPOffice/PhpSpreadsheet/issues/5153) [PR #5159](https://github.com/PHPOffice/PhpSpreadsheet/pull/5159)
 - `VALUE()` of a percentage such as `"50%"` returns 0.5, as in Excel, instead of `#VALUE!`. [PR #5199](https://github.com/PHPOffice/PhpSpreadsheet/pull/5199)
-- `NUMBERVALUE()` of a text without a decimal separator, such as `"1,234"` or `"50%"`, returns the number instead of #VALUE!. [PR #5212](https://github.com/PHPOffice/PhpSpreadsheet/pull/5212)
 
 ## 2026-11-21 - 5.12.0
 
