@@ -59,4 +59,9 @@ return [
     'issue 3574 one or more spaces treated as 0' => [0, '   ', ',', ' '],
     'issue 3574 non-blank numeric string okay' => [2, ' 2 ', ',', ' '],
     'issue 3574 non-blank non-numeric string invalid' => ['#VALUE!', ' x ', ',', ' '],
+    'group separator without decimal separator' => [1234567, '1,234,567'],
+    'group separator without decimal separator, custom separators' => [1234567, '1.234.567', ',', '.'],
+    'percentage without decimal separator' => [0.5, '50%'],
+    'double percentage without decimal separator' => [0.0009, '9%%'],
+    'group separator and percentage without decimal separator' => [12.34, '1,234%'],
 ];
