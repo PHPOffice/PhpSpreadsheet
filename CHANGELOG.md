@@ -13,7 +13,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Added
 
-- Nothing yet.
+- `Worksheet::getCellXfIndex()` and `Worksheet::setCellXfIndex()` read and set a cell's style index without creating the cell unless its style changes. [PR #5213](https://github.com/PHPOffice/PhpSpreadsheet/pull/5213)
 
 ### Removed
 
@@ -21,7 +21,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Changed
 
-- Nothing yet.
+- Styling a cell range no longer creates every cell in it to read its style, and only creates a cell whose style actually changes. In a benchmark of repeated range styling this halved memory and cut time by around 60%. [PR #5213](https://github.com/PHPOffice/PhpSpreadsheet/pull/5213)
 
 ### Moved
 
@@ -37,6 +37,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - `WEEKDAY()` accepts return types 11 to 17, which number the days from 1 starting on Monday to Sunday respectively, instead of returning `#NUM!`. [PR #5203](https://github.com/PHPOffice/PhpSpreadsheet/pull/5203)
 - `UNICHAR()` of a surrogate code point (55296 to 57343) returns `#N/A`, as in Excel, instead of an empty string. [PR #5202](https://github.com/PHPOffice/PhpSpreadsheet/pull/5202)
 - `PROPER()` starts a new word after any character that is not a letter, as Excel does, so `HELLO.THERE` becomes `Hello.There` and `don't` becomes `Don'T`. [PR #5197](https://github.com/PHPOffice/PhpSpreadsheet/pull/5197)
+- `Worksheet::isCellLocked()` reports a missing cell as unlocked when the default style is unlocked, and ignores a row style index of 0 as cell creation does. [PR #5213](https://github.com/PHPOffice/PhpSpreadsheet/pull/5213)
 
 ## 2026-12-13 - 5.13.0
 
