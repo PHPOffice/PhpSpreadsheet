@@ -17,16 +17,11 @@ Please do not report security vulnerabilities through public GitHub issues.
 
 | Version              | Supported |
 | -------------------- | --------- |
-| >= 5.10.0            | ✅ |
-| >= 4.0.0, < 5.10.0   | ❌ |
-| >= 3.10.8, < 4.0.0   | ✅ |
-| >= 3.0.0, < 3.10.8   | ❌ |
-| >= 2.4.8, < 3.0.0    | ✅ |
-| >= 2.2.0, < 2.4.8    | ❌ |
-| >= 2.1.19, < 2.2.0   | ✅ |
-| >= 2.0.0, < 2.1.19   | ❌ |
-| >= 1.30.6, < 2.0.0   | ✅ |
-| < 1.30.6             | ❌ |
+| >= 5.13.0            | ✅ |
+| < 5.13.0             | ❌ |
 
 ## Disclosure Policy
+
 We follow a coordinated vulnerability disclosure approach. We ask that you give us reasonable time to address the issue before making any public disclosures.
+
+There is currently an enormous delay in issuing CVEs. My most recent requests have taken 6 weeks to complete. And, even after that, there has been a 3-week delay between when I publish and when Github makes it public. So there may well be a lag between when the problem is resolved and when the advisory is published.
