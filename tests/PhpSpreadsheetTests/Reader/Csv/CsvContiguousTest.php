@@ -86,7 +86,7 @@ class CsvContiguousTest extends TestCase
         $reader->loadIntoExisting($this->inputFileName, $spreadsheet);
 
         $sheet = $spreadsheet->getActiveSheet();
-        self::assertEquals('Kabul', $sheet->getCell('A2')->getValue());
-        self::assertEquals('Kuwait', $sheet->getCell('B11')->getValue());
+        self::assertSame('Kabul', $sheet->getCell('A2')->getValue());
+        self::assertSame('Kuwait', $sheet->getCell('B11')->getValue());
     }
 }

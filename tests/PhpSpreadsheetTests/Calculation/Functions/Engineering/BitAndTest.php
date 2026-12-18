@@ -83,7 +83,7 @@ class BitAndTest extends AllSetupTeardown
 
         $formula = "=BITAND({$number1}, {$number2})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerBitAndArray(): array

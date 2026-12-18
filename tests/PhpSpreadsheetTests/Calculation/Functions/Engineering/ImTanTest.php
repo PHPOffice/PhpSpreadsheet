@@ -91,7 +91,7 @@ class ImTanTest extends ComplexAssert
 
         $formula = "=IMTAN({$complex})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerImTanArray(): array

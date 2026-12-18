@@ -30,9 +30,9 @@ class TableTest extends TestCase
         self::assertTrue($table->getShowTotalsRow(), 'ShowTotalsRow');
         self::assertTrue($table->getAllowFilter(), 'Allow Filter');
 
-        self::assertEquals('Total', $table->getColumn('B')->getTotalsRowLabel());
-        self::assertEquals('sum', $table->getColumn('G')->getTotalsRowFunction());
-        self::assertEquals('SUM(SalesData[[#This Row],[Q1]:[Q4]])', $table->getColumn('G')->getColumnFormula());
+        self::assertSame('Total', $table->getColumn('B')->getTotalsRowLabel());
+        self::assertSame('sum', $table->getColumn('G')->getTotalsRowFunction());
+        self::assertSame('SUM(SalesData[[#This Row],[Q1]:[Q4]])', $table->getColumn('G')->getColumnFormula());
 
         $tableStyle = $table->getStyle();
         self::assertSame(TableStyle::TABLE_STYLE_MEDIUM4, $tableStyle->getTheme());

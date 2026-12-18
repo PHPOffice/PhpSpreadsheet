@@ -32,7 +32,7 @@ class NamespacePurlTest extends \PHPUnit\Framework\TestCase
         self::assertTrue($actual);
 
         $sheets = $reader->listWorksheetNames($filename);
-        self::assertEquals(['ml_out'], $sheets);
+        self::assertSame(['ml_out'], $sheets);
 
         $actual = $reader->listWorksheetInfo($filename);
         $expected = [
@@ -46,7 +46,7 @@ class NamespacePurlTest extends \PHPUnit\Framework\TestCase
             ],
         ];
 
-        self::assertEquals($expected, $actual);
+        self::assertSame($expected, $actual);
     }
 
     public function testPurlLoad(): void
@@ -57,6 +57,6 @@ class NamespacePurlTest extends \PHPUnit\Framework\TestCase
         $sheet = $spreadsheet->getActiveSheet();
         self::assertSame('ml_out', $sheet->getTitle());
         self::assertSame('Item', $sheet->getCell('A1')->getValue());
-        self::assertEquals(97.91, $sheet->getCell('G3')->getValue());
+        self::assertSame(97.91, $sheet->getCell('G3')->getValue());
     }
 }

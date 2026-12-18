@@ -86,7 +86,7 @@ class FunctionsTest extends TestCase
     public function testDeprecatedIsFormula(): void
     {
         $result = Value::isFormula('="STRING"');
-        self::assertEquals(ExcelError::REF(), $result);
+        self::assertSame(ExcelError::REF(), $result);
     }
 
     public function testScalar(): void

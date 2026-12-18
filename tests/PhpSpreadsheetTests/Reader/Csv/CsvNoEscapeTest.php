@@ -147,7 +147,7 @@ class CsvNoEscapeTest extends TestCase
             that breaks the
             delimiters
             EOF;
-        self::assertEquals($expected, $sheet->getCell('B3')->getValue());
+        self::assertSame($expected, $sheet->getCell('B3')->getValue());
     }
 
     public function testLineBreakEscape(): void
@@ -162,7 +162,7 @@ class CsvNoEscapeTest extends TestCase
             quotes" that breaks
             the delimiters
             EOF;
-        self::assertEquals($expected, $sheet->getCell('B3')->getValue());
+        self::assertSame($expected, $sheet->getCell('B3')->getValue());
     }
 
     public function testUtf32LineBreakEscape(): void
@@ -178,7 +178,7 @@ class CsvNoEscapeTest extends TestCase
             quotes" that breaks
             the delimiters
             EOF;
-        self::assertEquals($expected, $sheet->getCell('B3')->getValue());
+        self::assertSame($expected, $sheet->getCell('B3')->getValue());
     }
 
     public function testSeparatorLine(): void
@@ -186,14 +186,14 @@ class CsvNoEscapeTest extends TestCase
         $reader = new Csv();
         $reader->setSheetIndex(3);
         $spreadsheet = $reader->load('tests/data/Reader/CSV/sep.csv');
-        self::assertEquals(';', $reader->getDelimiter());
+        self::assertSame(';', $reader->getDelimiter());
         $sheet = $spreadsheet->getActiveSheet();
         self::assertSame(3, $reader->getSheetIndex());
         self::assertSame(3, $spreadsheet->getActiveSheetIndex());
-        self::assertEquals('A', $sheet->getCell('A1')->getValue());
-        self::assertEquals(1, $sheet->getCell('B1')->getValue());
-        self::assertEquals(2, $sheet->getCell('A2')->getValue());
-        self::assertEquals(3, $sheet->getCell('B2')->getValue());
+        self::assertSame('A', $sheet->getCell('A1')->getValue());
+        self::assertSame(1, $sheet->getCell('B1')->getValue());
+        self::assertSame(2, $sheet->getCell('A2')->getValue());
+        self::assertSame(3, $sheet->getCell('B2')->getValue());
     }
 
     public function testDefaultSettings(): void
@@ -239,7 +239,7 @@ class CsvNoEscapeTest extends TestCase
         $reader->setEscapeCharacter($escape);
         $filename = 'tests/data/Reader/CSV/escape.csv';
         $reader->listWorksheetInfo($filename);
-        self::assertEquals($delimiter, $reader->getDelimiter());
+        self::assertSame($delimiter, $reader->getDelimiter());
     }
 
     public static function providerEscapes(): array

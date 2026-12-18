@@ -81,7 +81,7 @@ class GeStepTest extends AllSetupTeardown
 
         $formula = "=GESTEP({$a}, {$b})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerGeStepArray(): array

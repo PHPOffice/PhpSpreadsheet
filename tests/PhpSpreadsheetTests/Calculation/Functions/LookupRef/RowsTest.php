@@ -16,7 +16,7 @@ class RowsTest extends TestCase
     public function testROWS(mixed $expectedResult, null|array|string $arg): void
     {
         $result = LookupRef\RowColumnInformation::ROWS($arg);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerROWS(): array

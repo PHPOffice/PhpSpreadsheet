@@ -28,7 +28,7 @@ class CalculationLoggingTest extends TestCase
 
         $cell = $sheet->getCell('E5');
         $cell->setValue('=ROUND(SQRT(SUM(A1:C3)), 1)');
-        self::assertEquals(6.7, $cell->getCalculatedValue());
+        self::assertSame(6.7, $cell->getCalculatedValue());
 
         $log = $debugLog->getLog();
         $entries = count($log);
@@ -66,7 +66,7 @@ class CalculationLoggingTest extends TestCase
 
         $cell = $sheet->getCell('E5');
         $cell->setValue('=ROUND(E3, 1)');
-        self::assertEquals(6.7, $cell->getCalculatedValue());
+        self::assertSame(6.7, $cell->getCalculatedValue());
 
         $log = $debugLog->getLog();
 
@@ -109,7 +109,7 @@ class CalculationLoggingTest extends TestCase
 
         $cell = $sheet->getCell('E5');
         $cell->setValue('=(1+-2)*3/4');
-        self::assertEquals(-0.75, $cell->getCalculatedValue());
+        self::assertSame(-0.75, $cell->getCalculatedValue());
 
         $log = $debugLog->getLog();
         $entries = count($log);

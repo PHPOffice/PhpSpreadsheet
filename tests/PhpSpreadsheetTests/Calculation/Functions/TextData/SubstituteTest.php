@@ -36,7 +36,7 @@ class SubstituteTest extends AllSetupTeardown
             $sheet->getCell('B1')->setValue('=SUBSTITUTE(A1, A2, A3, A4)');
         }
         $result = $sheet->getCell('B1')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerSUBSTITUTE(): array

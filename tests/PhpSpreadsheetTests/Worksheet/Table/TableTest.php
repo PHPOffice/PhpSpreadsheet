@@ -24,7 +24,7 @@ class TableTest extends SetupTeardown
 
         //  magic __toString should return the active table range
         $result = (string) $table;
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     #[DataProvider('validTableNamesProvider')]
@@ -146,7 +146,7 @@ class TableTest extends SetupTeardown
 
         //  Result should be the active table range
         $result = $table->getRange();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     /**
@@ -157,7 +157,7 @@ class TableTest extends SetupTeardown
         $table = new Table(self::INITIAL_RANGE);
 
         $result = $table->setRange($fullRange);
-        self::assertEquals($actualRange, $result->getRange());
+        self::assertSame($actualRange, $result->getRange());
     }
 
     public function testSetRangeValidRange(): void
@@ -191,7 +191,7 @@ class TableTest extends SetupTeardown
 
         //  Result should be a clear range
         $result = $result->getRange();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     #[DataProvider('invalidTableRangeProvider')]
@@ -233,7 +233,7 @@ class TableTest extends SetupTeardown
         //    integer returned representing the column offset within the range
         foreach ($columnIndexes as $columnIndex => $columnOffset) {
             $result = $table->getColumnOffset($columnIndex);
-            self::assertEquals($columnOffset, $result);
+            self::assertSame($columnOffset, $result);
         }
     }
 
@@ -247,7 +247,7 @@ class TableTest extends SetupTeardown
 
         $sheet->removeColumn('K', 2);
         $result = $table->getRange();
-        self::assertEquals('H2:M256', $result);
+        self::assertSame('H2:M256', $result);
 
         // Check that the prop that was set for column L is no longer set
         self::assertTrue($table->getColumn('L')->getShowFilterButton());
@@ -262,7 +262,7 @@ class TableTest extends SetupTeardown
 
         $sheet->removeRow(42, 128);
         $result = $table->getRange();
-        self::assertEquals('H2:O128', $result);
+        self::assertSame('H2:O128', $result);
     }
 
     public function testInsertColumns(): void
@@ -275,7 +275,7 @@ class TableTest extends SetupTeardown
 
         $sheet->insertNewColumnBefore('N', 3);
         $result = $table->getRange();
-        self::assertEquals('H2:R256', $result);
+        self::assertSame('H2:R256', $result);
 
         // Check that column N no longer has a prop
         self::assertTrue($table->getColumn('N')->getShowFilterButton());
@@ -292,7 +292,7 @@ class TableTest extends SetupTeardown
 
         $sheet->insertNewRowBefore(3, 4);
         $result = $table->getRange();
-        self::assertEquals('H2:O260', $result);
+        self::assertSame('H2:O260', $result);
     }
 
     public function testGetInvalidColumnOffset(): void
@@ -411,7 +411,7 @@ class TableTest extends SetupTeardown
         //    get a \PhpOffice\PhpSpreadsheet\Worksheet\Worksheet\Table\Column object returned
         foreach ($columnIndexes as $columnIndex => $columnID) {
             $result = $table->getColumnByOffset($columnIndex);
-            self::assertEquals($result->getColumnIndex(), $columnID);
+            self::assertSame($result->getColumnIndex(), $columnID);
         }
     }
 
@@ -449,7 +449,7 @@ class TableTest extends SetupTeardown
 
         //  Range should be cleared
         $result = $result->getRange();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
 
         //  Column array should be cleared
         $result = $table->getColumns();
@@ -477,7 +477,7 @@ class TableTest extends SetupTeardown
 
         //  Range should be correctly set
         $result = $result->getRange();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
 
         //  Only columns that existed in the original range and that
         //    still fall within the new range should be retained
@@ -549,12 +549,12 @@ class TableTest extends SetupTeardown
                 3
             );
         $autoFilterRuleObject = new AutoFilter\Column\Rule($columnFilter);
-        self::assertEquals(AutoFilter\Column\Rule::AUTOFILTER_RULETYPE_FILTER, $autoFilterRuleObject->getRuleType());
+        self::assertSame(AutoFilter\Column\Rule::AUTOFILTER_RULETYPE_FILTER, $autoFilterRuleObject->getRuleType());
         $ruleParent = $autoFilterRuleObject->getParent();
         if ($ruleParent === null) {
             self::fail('Unexpected null parent');
         } else {
-            self::assertEquals('H', $ruleParent->getColumnIndex());
+            self::assertSame('H', $ruleParent->getColumnIndex());
             self::assertSame($columnFilter, $ruleParent);
         }
     }

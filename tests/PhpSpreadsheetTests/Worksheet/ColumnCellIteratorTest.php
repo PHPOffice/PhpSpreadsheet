@@ -49,7 +49,7 @@ class ColumnCellIteratorTest extends TestCase
         foreach ($iterator as $key => $ColumnCell) {
             self::assertFalse(self::isCellNull($ColumnCell));
             $values[] = $ColumnCell->getValue();
-            self::assertEquals($ColumnCellIndexResult++, $key);
+            self::assertSame($ColumnCellIndexResult++, $key);
         }
         $transposed = array_map(null, ...self::CELL_VALUES);
         self::assertSame($transposed[0], $values);
@@ -68,7 +68,7 @@ class ColumnCellIteratorTest extends TestCase
         foreach ($iterator as $key => $ColumnCell) {
             self::assertFalse(self::isCellNull($ColumnCell));
             $values[] = $ColumnCell->getValue();
-            self::assertEquals($ColumnCellIndexResult++, $key);
+            self::assertSame($ColumnCellIndexResult++, $key);
         }
         self::assertSame([120, 130, 140], $values);
         $spreadsheet->disconnectWorksheets();

@@ -16,10 +16,10 @@ class CoordinateTest extends TestCase
     public function testColumnIndexFromString(mixed $expectedResult, string $string): void
     {
         $columnIndex = Coordinate::columnIndexFromString($string);
-        self::assertEquals($expectedResult, $columnIndex);
+        self::assertSame($expectedResult, $columnIndex);
 
         $stringBack = Coordinate::stringFromColumnIndex($columnIndex);
-        self::assertEquals($stringBack, $string, 'should be able to get the original input with opposite method');
+        self::assertSame($stringBack, $string, 'should be able to get the original input with opposite method');
     }
 
     public static function providerColumnString(): array
@@ -70,10 +70,10 @@ class CoordinateTest extends TestCase
             $this->expectExceptionMessage('Invalid column index');
         }
         $string = Coordinate::stringFromColumnIndex($columnIndex);
-        self::assertEquals($expectedResult, $string);
+        self::assertSame($expectedResult, $string);
 
         $columnIndexBack = Coordinate::columnIndexFromString($string);
-        self::assertEquals($columnIndexBack, $columnIndex, 'should be able to get the original input with opposite method');
+        self::assertSame($columnIndexBack, $columnIndex, 'should be able to get the original input with opposite method');
     }
 
     public static function providerColumnIndex(): array
@@ -144,7 +144,7 @@ class CoordinateTest extends TestCase
             Coordinate::coordinateFromString($cellAddress);
         } catch (\Exception $e) {
             self::assertInstanceOf(Exception::class, $e);
-            self::assertEquals($e->getMessage(), 'Invalid cell coordinate ' . $cellAddress);
+            self::assertSame($e->getMessage(), 'Invalid cell coordinate ' . $cellAddress);
 
             return;
         }
@@ -182,7 +182,7 @@ class CoordinateTest extends TestCase
     public function testAbsoluteReferenceFromString(mixed $expectedResult, int|string $rangeSet): void
     {
         $result = Coordinate::absoluteReference((string) $rangeSet);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerAbsoluteReferences(): array
@@ -212,9 +212,9 @@ class CoordinateTest extends TestCase
         $result = Coordinate::splitRange($rangeSet);
         foreach ($result as $key => $split) {
             if (!is_array($expectedResult[$key])) {
-                self::assertEquals($expectedResult[$key], $split[0]);
+                self::assertSame($expectedResult[$key], $split[0]);
             } else {
-                self::assertEquals($expectedResult[$key], $split);
+                self::assertSame($expectedResult[$key], $split);
             }
         }
     }
@@ -229,7 +229,7 @@ class CoordinateTest extends TestCase
     public function testBuildRange(mixed $expectedResult, array $rangeSets): void
     {
         $result = Coordinate::buildRange($rangeSets);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerBuildRange(): array
@@ -258,7 +258,7 @@ class CoordinateTest extends TestCase
     public function testRangeBoundaries(mixed $expectedResult, string $rangeSet): void
     {
         $result = Coordinate::rangeBoundaries($rangeSet);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerRangeBoundaries(): array
@@ -270,7 +270,7 @@ class CoordinateTest extends TestCase
     public function testRangeDimension(mixed $expectedResult, string $rangeSet): void
     {
         $result = Coordinate::rangeDimension($rangeSet);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerRangeDimension(): array
@@ -282,7 +282,7 @@ class CoordinateTest extends TestCase
     public function testGetRangeBoundaries(mixed $expectedResult, string $rangeSet): void
     {
         $result = Coordinate::getRangeBoundaries($rangeSet);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerGetRangeBoundaries(): array
@@ -309,7 +309,7 @@ class CoordinateTest extends TestCase
             Coordinate::coordinateIsInsideRange($range, $coordinate);
         } catch (\Exception $e) {
             self::assertInstanceOf(Exception::class, $e);
-            self::assertEquals($e->getMessage(), $expectedResult);
+            self::assertSame($e->getMessage(), $expectedResult);
 
             return;
         }
@@ -326,7 +326,7 @@ class CoordinateTest extends TestCase
     public function testExtractAllCellReferencesInRange(array $expectedResult, string $rangeSet): void
     {
         $result = Coordinate::extractAllCellReferencesInRange($rangeSet);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerExtractAllCellReferencesInRange(): array
@@ -365,7 +365,7 @@ class CoordinateTest extends TestCase
     public function testCoordinateIsRange(mixed $expectedResult, string $rangeSet): void
     {
         $result = Coordinate::coordinateIsRange($rangeSet);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerCoordinateIsRange(): array

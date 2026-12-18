@@ -102,7 +102,7 @@ class XmlTopLeftTest extends TestCase
 
         $sheet = $spreadsheet->getActiveSheet();
         self::assertSame('sheet 1', $sheet->getTitle());
-        self::assertEquals('B2', $sheet->getTopLeftCell());
+        self::assertSame('B2', $sheet->getTopLeftCell());
 
         $spreadsheet->disconnectWorksheets();
     }

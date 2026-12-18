@@ -81,7 +81,7 @@ class DeltaTest extends AllSetupTeardown
 
         $formula = "=DELTA({$a}, {$b})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerDeltaArray(): array

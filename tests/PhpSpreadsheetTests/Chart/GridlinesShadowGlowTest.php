@@ -108,11 +108,11 @@ class GridlinesShadowGlowTest extends AbstractFunctional
             'value' => 'FFFF00',
             'alpha' => 30,
         ];
-        self::assertEquals($majorGlowSize, $majorGridlines->getGlowProperty('size'));
-        self::assertEquals($majorGlowSize, $majorGridlines->getGlowSize());
-        self::assertEquals($expectedGlowColor['value'], $majorGridlines->getGlowColor('value'));
+        self::assertSame($majorGlowSize, $majorGridlines->getGlowProperty('size'));
+        self::assertSame($majorGlowSize, $majorGridlines->getGlowSize());
+        self::assertSame($expectedGlowColor['value'], $majorGridlines->getGlowColor('value'));
         self::assertEquals($expectedGlowColor, $majorGridlines->getGlowProperty('color'));
-        self::assertEquals($softEdgeSize, $majorGridlines->getSoftEdgesSize());
+        self::assertSame($softEdgeSize, $majorGridlines->getSoftEdgesSize());
 
         $minorGridlines = new GridLines();
         $yAxis->setMinorGridlines($minorGridlines);
@@ -137,7 +137,7 @@ class GridlinesShadowGlowTest extends AbstractFunctional
         }
         $testShadow2 = $minorGridlines->getShadowArray();
         self::assertNull($testShadow2['presets']);
-        self::assertEquals(['sx' => null, 'sy' => null, 'kx' => null, 'ky' => null], $testShadow2['size']);
+        self::assertSame(['sx' => null, 'sy' => null, 'kx' => null, 'ky' => null], $testShadow2['size']);
         unset($testShadow2['presets'], $testShadow2['size']);
         self::assertEquals($expectedShadow, $testShadow2);
 
@@ -157,9 +157,9 @@ class GridlinesShadowGlowTest extends AbstractFunctional
         $yAxis2 = $chart->getChartAxisY();
         $majorGridlines2 = $yAxis2->getMajorGridlines();
         self::assertNotNull($majorGridlines2);
-        self::assertEquals($majorGlowSize, $majorGridlines2->getGlowProperty('size'));
+        self::assertSame($majorGlowSize, $majorGridlines2->getGlowProperty('size'));
         self::assertEquals($expectedGlowColor, $majorGridlines2->getGlowProperty('color'));
-        self::assertEquals($softEdgeSize, $majorGridlines2->getSoftEdgesSize());
+        self::assertSame($softEdgeSize, $majorGridlines2->getSoftEdgesSize());
         $minorGridlines2 = $yAxis2->getMinorGridlines();
         self::assertNotNull($minorGridlines2);
         foreach ($expectedShadow as $key => $value) {
@@ -188,9 +188,9 @@ class GridlinesShadowGlowTest extends AbstractFunctional
         $yAxis3 = $chart2->getChartAxisY();
         $majorGridlines3 = $yAxis3->getMajorGridlines();
         self::assertNotNull($majorGridlines3);
-        self::assertEquals($majorGlowSize, $majorGridlines3->getGlowProperty('size'));
+        self::assertSame($majorGlowSize, $majorGridlines3->getGlowProperty('size'));
         self::assertEquals($expectedGlowColor, $majorGridlines3->getGlowProperty('color'));
-        self::assertEquals($softEdgeSize, $majorGridlines3->getSoftEdgesSize());
+        self::assertSame($softEdgeSize, $majorGridlines3->getSoftEdgesSize());
         $minorGridlines3 = $yAxis3->getMinorGridlines();
         self::assertNotNull($minorGridlines3);
         foreach ($expectedShadow as $key => $value) {

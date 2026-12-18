@@ -25,7 +25,7 @@ class DollarTest extends AllSetupTeardown
             $sheet->getCell('B1')->setValue('=DOLLAR(A1, A2)');
         }
         $result = $sheet->getCell('B1')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerDOLLAR(): array

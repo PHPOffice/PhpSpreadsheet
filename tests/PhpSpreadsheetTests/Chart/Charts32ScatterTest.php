@@ -479,12 +479,12 @@ class Charts32ScatterTest extends AbstractFunctional
         $plotArea = $chart->getPlotArea();
         self::assertNotNull($plotArea);
         self::assertFalse($plotArea->getNoFill());
-        self::assertEquals(315.0, $plotArea->getGradientFillAngle());
+        self::assertSame(315.0, $plotArea->getGradientFillAngle());
         $stops = $plotArea->getGradientFillStops();
         self::assertCount(3, $stops);
-        self::assertEquals(0.43808, $stops[0][0]);
+        self::assertSame(0.43808, $stops[0][0]);
         self::assertEquals(0, $stops[1][0]);
-        self::assertEquals(0.91, $stops[2][0]);
+        self::assertSame(0.91, $stops[2][0]);
         $color = $stops[0][1];
         self::assertSame('srgbClr', $color->getType());
         self::assertSame('CDDBEC', $color->getValue());

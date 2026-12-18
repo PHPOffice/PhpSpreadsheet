@@ -34,11 +34,11 @@ class CalculationTest extends TestCase
     {
         Functions::setCompatibilityMode(Functions::COMPATIBILITY_EXCEL);
         $resultExcel = Calculation::getInstance()->calculateFormula($formula);
-        self::assertEquals($expectedResultExcel, $resultExcel, 'should be Excel compatible');
+        self::assertSame($expectedResultExcel, $resultExcel, 'should be Excel compatible');
 
         Functions::setCompatibilityMode(Functions::COMPATIBILITY_OPENOFFICE);
         $resultOpenOffice = Calculation::getInstance()->calculateFormula($formula);
-        self::assertEquals($expectedResultOpenOffice, $resultOpenOffice, 'should be OpenOffice compatible');
+        self::assertSame($expectedResultOpenOffice, $resultOpenOffice, 'should be OpenOffice compatible');
     }
 
     public static function providerBinaryComparisonOperation(): array
@@ -55,14 +55,14 @@ class CalculationTest extends TestCase
         self::assertCount(3, $tree);
         /** @var mixed[] */
         $function = $tree[2];
-        self::assertEquals('Function', $function['type']);
+        self::assertSame('Function', $function['type']);
 
         $tree = $calculation->parseFormula('=_xlfn.STDEV.S(A1:B2)');
         self::assertIsArray($tree);
         self::assertCount(5, $tree);
         /** @var mixed[] */
         $function = $tree[4];
-        self::assertEquals('Function', $function['type']);
+        self::assertSame('Function', $function['type']);
     }
 
     public function testFormulaWithOptionalArgumentsAndRequiredCellReferenceShouldPassNullForMissingArguments(): void
@@ -80,11 +80,11 @@ class CalculationTest extends TestCase
 
         $cell = $sheet->getCell('E5');
         $cell->setValue('=OFFSET(D3, -1, -2, 1, 1)');
-        self::assertEquals(5, $cell->getCalculatedValue(), 'with all arguments');
+        self::assertSame(5, $cell->getCalculatedValue(), 'with all arguments');
 
         $cell = $sheet->getCell('F6');
         $cell->setValue('=OFFSET(D3, -1, -2)');
-        self::assertEquals(5, $cell->getCalculatedValue(), 'missing arguments should be filled with null');
+        self::assertSame(5, $cell->getCalculatedValue(), 'missing arguments should be filled with null');
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -97,15 +97,15 @@ class CalculationTest extends TestCase
         $cell->setValue("=cmd|'/C calc'!A0");
         $cell->getStyle()->setQuotePrefix(true);
 
-        self::assertEquals("=cmd|'/C calc'!A0", $cell->getCalculatedValue());
+        self::assertSame("=cmd|'/C calc'!A0", $cell->getCalculatedValue());
 
         $cell2 = $workSheet->getCell('A2');
         $cell2->setValueExplicit('ABC', DataType::TYPE_FORMULA);
-        self::assertEquals('ABC', $cell2->getCalculatedValue());
+        self::assertSame('ABC', $cell2->getCalculatedValue());
 
         $cell3 = $workSheet->getCell('A3');
         $cell3->setValueExplicit('=', DataType::TYPE_FORMULA);
-        self::assertEquals('', $cell3->getCalculatedValue());
+        self::assertSame('', $cell3->getCalculatedValue());
 
         $cell4 = $workSheet->getCell('A4');
 
@@ -118,7 +118,7 @@ class CalculationTest extends TestCase
 
         $cell5 = $workSheet->getCell('A5');
         $cell5->setValueExplicit(null, DataType::TYPE_FORMULA);
-        self::assertEquals('', $cell5->getCalculatedValue());
+        self::assertSame('', $cell5->getCalculatedValue());
 
         $spreadsheet->disconnectWorksheets();
     }
@@ -131,7 +131,7 @@ class CalculationTest extends TestCase
 
         $cell->setValue("=cmd|'/C calc'!A0");
 
-        self::assertEquals("=cmd|'/C calc'!A0", $cell->getCalculatedValue());
+        self::assertSame("=cmd|'/C calc'!A0", $cell->getCalculatedValue());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -400,7 +400,7 @@ class CalculationTest extends TestCase
 
         $cell->setValue($formula);
         $calculated = $cell->getCalculatedValue();
-        self::assertEquals($expectedResult, $calculated);
+        self::assertSame($expectedResult, $calculated);
 
         // this mostly to ensure that at least some cells are cached
         foreach ($shouldBeSetInCacheCells as $setCell) {
@@ -417,7 +417,7 @@ class CalculationTest extends TestCase
 
         $calculation->disableBranchPruning();
         $calculated = $cell->getCalculatedValue();
-        self::assertEquals($expectedResult, $calculated);
+        self::assertSame($expectedResult, $calculated);
         $spreadsheet->disconnectWorksheets();
     }
 

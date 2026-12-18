@@ -90,7 +90,7 @@ class HLookupTest extends AllSetupTeardown
         $this->getSpreadsheet()->addNamedRange(new NamedRange('Lookup_Table', $worksheet, '=$G$4:$J$5'));
 
         $result = $worksheet->getCell($cellAddress)->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerHLookupNamedRange(): array

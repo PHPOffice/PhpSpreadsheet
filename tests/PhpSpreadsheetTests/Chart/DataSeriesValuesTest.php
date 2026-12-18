@@ -48,7 +48,7 @@ class DataSeriesValuesTest extends TestCase
         $testInstance->setDataType($dataTypeValue);
 
         $result = $testInstance->getDataType();
-        self::assertEquals($dataTypeValue, $result);
+        self::assertSame($dataTypeValue, $result);
     }
 
     public function testGetLineWidth(): void
@@ -58,10 +58,10 @@ class DataSeriesValuesTest extends TestCase
         self::assertNull($testInstance->getLineWidth(), 'should have default');
 
         $testInstance->setLineWidth(40000 / Properties::POINTS_WIDTH_MULTIPLIER);
-        self::assertEquals(40000 / Properties::POINTS_WIDTH_MULTIPLIER, $testInstance->getLineWidth());
+        self::assertSame(40000 / Properties::POINTS_WIDTH_MULTIPLIER, $testInstance->getLineWidth());
 
         $testInstance->setLineWidth(1);
-        self::assertEquals(12700 / Properties::POINTS_WIDTH_MULTIPLIER, $testInstance->getLineWidth(), 'should enforce minimum width');
+        self::assertSame(12700 / Properties::POINTS_WIDTH_MULTIPLIER, $testInstance->getLineWidth(), 'should enforce minimum width');
     }
 
     public function testFillColorCorrectInput(): void

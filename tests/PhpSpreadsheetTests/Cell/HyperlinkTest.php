@@ -16,7 +16,7 @@ class HyperlinkTest extends TestCase
         $testInstance = new Hyperlink($urlValue);
 
         $result = $testInstance->getUrl();
-        self::assertEquals($urlValue, $result);
+        self::assertSame($urlValue, $result);
     }
 
     public function testSetUrl(): void
@@ -28,7 +28,7 @@ class HyperlinkTest extends TestCase
         $testInstance->setUrl($newUrlValue);
 
         $result = $testInstance->getUrl();
-        self::assertEquals($newUrlValue, $result);
+        self::assertSame($newUrlValue, $result);
     }
 
     public function testGetTooltip(): void
@@ -38,7 +38,7 @@ class HyperlinkTest extends TestCase
         $testInstance = new Hyperlink('', $tooltipValue);
 
         $result = $testInstance->getTooltip();
-        self::assertEquals($tooltipValue, $result);
+        self::assertSame($tooltipValue, $result);
     }
 
     public function testSetTooltip(): void
@@ -50,7 +50,7 @@ class HyperlinkTest extends TestCase
         $testInstance->setTooltip($newTooltipValue);
 
         $result = $testInstance->getTooltip();
-        self::assertEquals($newTooltipValue, $result);
+        self::assertSame($newTooltipValue, $result);
     }
 
     public function testIsInternal(): void

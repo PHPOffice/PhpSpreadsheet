@@ -58,7 +58,7 @@ class CsvStreamingEncodingTest extends TestCase
         $reader->setInputEncoding($encoding);
         $spreadsheet = $reader->load($filename);
         $sheet = $spreadsheet->getActiveSheet();
-        self::assertEquals("\u{00C5}", $sheet->getCell('A1')->getValue(), 'Å character should be preserved after streaming encoding conversion');
+        self::assertSame("\u{00C5}", $sheet->getCell('A1')->getValue(), 'Å character should be preserved after streaming encoding conversion');
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -82,7 +82,7 @@ class CsvStreamingEncodingTest extends TestCase
         $reader->setInputEncoding('UTF-8');
         $spreadsheet = $reader->load('tests/data/Reader/CSV/encoding.utf8.csv');
         $sheet = $spreadsheet->getActiveSheet();
-        self::assertEquals("\u{00C5}", $sheet->getCell('A1')->getValue());
+        self::assertSame("\u{00C5}", $sheet->getCell('A1')->getValue());
         $val = $sheet->getCell('B1')->getValue();
         self::assertIsScalar($val);
         self::assertSame(1, (int) $val);
@@ -98,7 +98,7 @@ class CsvStreamingEncodingTest extends TestCase
         $reader->setInputEncoding('UTF-8');
         $spreadsheet = $reader->load('tests/data/Reader/CSV/encoding.utf8bom.csv');
         $sheet = $spreadsheet->getActiveSheet();
-        self::assertEquals("\u{00C5}", $sheet->getCell('A1')->getValue());
+        self::assertSame("\u{00C5}", $sheet->getCell('A1')->getValue());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -594,8 +594,8 @@ class CsvStreamingEncodingTest extends TestCase
         $reader->setInputEncoding(Csv::GUESS_ENCODING);
         $spreadsheet = $reader->load($filename);
         $sheet = $spreadsheet->getActiveSheet();
-        self::assertEquals('première', $sheet->getCell('A1')->getValue());
-        self::assertEquals('sixième', $sheet->getCell('C2')->getValue());
+        self::assertSame('première', $sheet->getCell('A1')->getValue());
+        self::assertSame('sixième', $sheet->getCell('C2')->getValue());
         $spreadsheet->disconnectWorksheets();
     }
 

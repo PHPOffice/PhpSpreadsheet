@@ -46,7 +46,7 @@ class XmlTest extends TestCase
         $hyperlink = $firstSheet->getCell('A2');
 
         self::assertSame(DataType::TYPE_STRING, $hyperlink->getDataType());
-        self::assertEquals('PhpSpreadsheet', $hyperlink->getValue());
+        self::assertSame('PhpSpreadsheet', $hyperlink->getValue());
         self::assertSame('https://phpspreadsheet.readthedocs.io', $hyperlink->getHyperlink()->getUrl());
         $spreadsheet->disconnectWorksheets();
     }

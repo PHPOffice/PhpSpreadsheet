@@ -61,7 +61,7 @@ class AutoFilterCustomNumericTest extends SetupTeardown
             )
             ->setRuleType(Rule::AUTOFILTER_RULETYPE_CUSTOMFILTER);
 
-        self::assertEquals($expectedVisible, $this->getVisible());
+        self::assertSame($expectedVisible, $this->getVisible());
     }
 
     public function testEqualsListSimple(): void
@@ -91,7 +91,7 @@ class AutoFilterCustomNumericTest extends SetupTeardown
             )
             ->setRuleType(Rule::AUTOFILTER_RULETYPE_FILTER);
 
-        self::assertEquals([3, 4, 6, 8, 9, 10], $this->getVisible());
+        self::assertSame([3, 4, 6, 8, 9, 10], $this->getVisible());
     }
 
     public function testEqualsList(): void
@@ -117,7 +117,7 @@ class AutoFilterCustomNumericTest extends SetupTeardown
             )
             ->setRuleType(Rule::AUTOFILTER_RULETYPE_CUSTOMFILTER);
 
-        self::assertEquals([3, 4, 9, 10], $this->getVisible());
+        self::assertSame([3, 4, 9, 10], $this->getVisible());
         self::assertTrue($sheet->rowDimensionExists(2));
         self::assertFalse($sheet->rowDimensionExists(3), 'row visible by default');
         self::assertTrue($sheet->rowDimensionExists(4), 'row is visible but height has been set');
@@ -153,7 +153,7 @@ class AutoFilterCustomNumericTest extends SetupTeardown
             )
             ->setRuleType(Rule::AUTOFILTER_RULETYPE_CUSTOMFILTER);
 
-        self::assertEquals([2, 5, 6, 7, 8, 11, 12], $this->getVisible());
+        self::assertSame([2, 5, 6, 7, 8, 11, 12], $this->getVisible());
     }
 
     public function testNotEqualsListWith3Members(): void

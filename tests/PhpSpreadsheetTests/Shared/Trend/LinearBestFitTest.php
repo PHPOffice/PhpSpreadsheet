@@ -40,7 +40,7 @@ class LinearBestFitTest extends TestCase
         self::assertEqualsWithDelta($expectedIntersect[1], $intersect, self::LBF_PRECISION);
 
         $equation = $bestFit->getEquation(2);
-        self::assertEquals($expectedEquation, $equation);
+        self::assertSame($expectedEquation, $equation);
 
         self::assertSame($expectedGoodnessOfFit[0], $bestFit->getGoodnessOfFit(6));
         self::assertSame($expectedGoodnessOfFit[1], $bestFit->getGoodnessOfFit());

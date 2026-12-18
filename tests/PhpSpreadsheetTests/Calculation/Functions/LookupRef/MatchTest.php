@@ -36,7 +36,7 @@ class MatchTest extends AllSetupTeardown
         $sheet->getCell('D1')->setValue($formula);
 
         $result = $sheet->getCell('D1')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     /** @param mixed[] $array */

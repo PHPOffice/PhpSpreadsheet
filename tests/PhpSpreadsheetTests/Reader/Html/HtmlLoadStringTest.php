@@ -78,9 +78,9 @@ class HtmlLoadStringTest extends TestCase
                     </tr>
                 </table>';
 
-        self::assertEquals(1, $spreadsheet->getSheetCount());
+        self::assertSame(1, $spreadsheet->getSheetCount());
         $spreadsheet = $reader->loadFromString($html, $spreadsheet);
-        self::assertEquals(2, $spreadsheet->getSheetCount());
+        self::assertSame(2, $spreadsheet->getSheetCount());
     }
 
     public function testCanLoadDuplicateTitle(): void
@@ -102,13 +102,13 @@ class HtmlLoadStringTest extends TestCase
         $reader->setSheetIndex(2);
         $reader->loadFromString($html, $spreadsheet);
         $sheet = $spreadsheet->getSheet(0);
-        self::assertEquals(1, $sheet->getCell('A1')->getValue());
-        self::assertEquals('Sheet', $sheet->getTitle());
+        self::assertSame(1, $sheet->getCell('A1')->getValue());
+        self::assertSame('Sheet', $sheet->getTitle());
         $sheet = $spreadsheet->getSheet(1);
-        self::assertEquals(1, $sheet->getCell('A1')->getValue());
-        self::assertEquals('Sheet 1', $sheet->getTitle());
+        self::assertSame(1, $sheet->getCell('A1')->getValue());
+        self::assertSame('Sheet 1', $sheet->getTitle());
         $sheet = $spreadsheet->getSheet(2);
-        self::assertEquals(1, $sheet->getCell('A1')->getValue());
-        self::assertEquals('Sheet 2', $sheet->getTitle());
+        self::assertSame(1, $sheet->getCell('A1')->getValue());
+        self::assertSame('Sheet 2', $sheet->getTitle());
     }
 }

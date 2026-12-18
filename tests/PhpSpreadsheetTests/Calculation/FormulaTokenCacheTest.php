@@ -77,9 +77,9 @@ class FormulaTokenCacheTest extends TestCase
         self::assertSame(3, $this->calculation->getFormulaTokenCacheSize());
 
         // Results should be different for different formulas
-        self::assertNotEquals($result1, $result2);
-        self::assertNotEquals($result1, $result3);
-        self::assertNotEquals($result2, $result3);
+        self::assertNotSame($result1, $result2);
+        self::assertNotSame($result1, $result3);
+        self::assertNotSame($result2, $result3);
 
         // Each formula still returns correct cached result
         self::assertSame($result1, $this->calculation->parseFormula($formula1));

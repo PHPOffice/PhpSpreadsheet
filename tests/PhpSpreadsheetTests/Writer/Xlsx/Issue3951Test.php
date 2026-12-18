@@ -79,19 +79,19 @@ class Issue3951Test extends AbstractFunctional
 
         $rsheet1 = $reloadedSpreadsheet->getSheetByNameOrThrow('sorttrue');
         $protection = $rsheet1->getProtection();
-        self::assertNotEquals('', $protection->getPassword());
+        self::assertNotSame('', $protection->getPassword());
         self::assertTrue($protection->getSort());
         self::assertEmpty($rsheet1->getProtectedCellRanges());
 
         $rsheet2 = $reloadedSpreadsheet->getSheetByNameOrThrow('sortfalse');
         $protection = $rsheet2->getProtection();
-        self::assertNotEquals('', $protection->getPassword());
+        self::assertNotSame('', $protection->getPassword());
         self::assertFalse($protection->getSort());
         self::assertEmpty($rsheet2->getProtectedCellRanges());
 
         $rsheet3 = $reloadedSpreadsheet->getSheetByNameOrThrow('sortfalsenocolpw');
         $protection = $rsheet3->getProtection();
-        self::assertNotEquals('', $protection->getPassword());
+        self::assertNotSame('', $protection->getPassword());
         self::assertFalse($protection->getSort());
         $maxRow = ($type === 'Xlsx') ? 1048576 : 65536;
         $testKey = "A1:A$maxRow";
@@ -102,14 +102,14 @@ class Issue3951Test extends AbstractFunctional
 
         $rsheet4 = $reloadedSpreadsheet->getSheetByNameOrThrow('sortfalsecolpw');
         $protection = $rsheet4->getProtection();
-        self::assertNotEquals('', $protection->getPassword());
+        self::assertNotSame('', $protection->getPassword());
         self::assertFalse($protection->getSort());
         $maxRow = ($type === 'Xlsx') ? 1048576 : 65536;
         $testKey = "A1:A$maxRow";
         $protectedCells = $rsheet4->getProtectedCellRanges();
         self::assertCount(1, $protectedCells);
         self::assertArrayHasKey($testKey, $protectedCells);
-        self::assertNotEquals('', $protectedCells[$testKey]->getPassword());
+        self::assertNotSame('', $protectedCells[$testKey]->getPassword());
         if ($type === 'Xlsx') {
             self::assertSame('sortrange', $protectedCells[$testKey]->getName());
         }

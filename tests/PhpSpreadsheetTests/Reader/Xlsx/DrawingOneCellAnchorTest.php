@@ -21,10 +21,10 @@ class DrawingOneCellAnchorTest extends TestCase
 
         /** @var BaseDrawing $drawing */
         $drawing = $collection[0];
-        self::assertEquals('A2', $drawing->getCoordinates());
-        self::assertEquals(10, $drawing->getOffsetX());
-        self::assertEquals(10, $drawing->getOffsetY());
-        self::assertEquals(150, $drawing->getHeight());
-        self::assertEquals(150, $drawing->getWidth());
+        self::assertSame('A2', $drawing->getCoordinates());
+        self::assertSame(10, $drawing->getOffsetX());
+        self::assertSame(10, $drawing->getOffsetY());
+        self::assertSame(150, $drawing->getHeight());
+        self::assertSame(150, $drawing->getWidth());
     }
 }

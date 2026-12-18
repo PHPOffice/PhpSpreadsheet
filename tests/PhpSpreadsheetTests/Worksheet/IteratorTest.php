@@ -21,7 +21,7 @@ class IteratorTest extends TestCase
         self::assertSame($columnIndexResult, $iterator->key());
 
         foreach ($iterator as $key => $column) {
-            self::assertEquals($columnIndexResult++, $key);
+            self::assertSame($columnIndexResult++, $key);
         }
         self::assertSame(3, $columnIndexResult);
     }

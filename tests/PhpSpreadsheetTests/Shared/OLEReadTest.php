@@ -15,7 +15,7 @@ class OLEReadTest extends TestCase
         $dataDir = 'tests/data/Shared/OLERead/';
         $ole = new OLERead();
         $ole->read('tests/data/Reader/XLS/sample.xls');
-        self::assertEquals(
+        self::assertSame(
             file_get_contents($dataDir . 'wrkbook'),
             $ole->getStream($ole->wrkbook)
         );

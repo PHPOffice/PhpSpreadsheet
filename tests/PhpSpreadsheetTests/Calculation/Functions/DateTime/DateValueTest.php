@@ -149,7 +149,7 @@ class DateValueTest extends TestCase
         Functions::setReturnDateType(Functions::RETURNDATE_UNIX_TIMESTAMP);
 
         $result = DateValue::fromString('2012-1-31');
-        self::assertEquals(1327968000, $result);
+        self::assertSame(1327968000, $result);
         self::assertEqualsWithDelta(1327968000, $result, 1E-8);
     }
 
@@ -171,8 +171,8 @@ class DateValueTest extends TestCase
 
         self::assertEquals(5428, DateValue::fromString('1918-11-11'));
         self::assertEquals(0, DateValue::fromString('1904-01-01'));
-        self::assertEquals('#VALUE!', DateValue::fromString('1903-12-31'));
-        self::assertEquals('#VALUE!', DateValue::fromString('1900-02-29'));
+        self::assertSame('#VALUE!', DateValue::fromString('1903-12-31'));
+        self::assertSame('#VALUE!', DateValue::fromString('1900-02-29'));
     }
 
     /** @param mixed[] $expectedResult */

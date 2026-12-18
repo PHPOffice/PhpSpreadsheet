@@ -88,7 +88,7 @@ class TimeValueTest extends TestCase
         Functions::setReturnDateType(Functions::RETURNDATE_UNIX_TIMESTAMP);
 
         $result = TimeValue::fromString('7:30:20');
-        self::assertEquals(23420, $result);
+        self::assertSame(23420, $result);
         self::assertEqualsWithDelta(23420, $result, 1.0e-8);
     }
 
