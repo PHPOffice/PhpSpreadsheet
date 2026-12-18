@@ -242,7 +242,7 @@ class XlsxTest extends TestCase
     public function testStripsWhiteSpaceFromStyleString(string $string): void
     {
         $string = Xlsx::stripWhiteSpaceFromStyleString($string);
-        self::assertEquals(0, preg_match('/\s/', $string));
+        self::assertSame(0, preg_match('/\s/', $string));
     }
 
     public static function providerStripsWhiteSpaceFromStyleString(): array
