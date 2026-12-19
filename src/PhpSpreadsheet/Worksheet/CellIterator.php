@@ -53,7 +53,7 @@ abstract class CellIterator implements NativeIterator
      */
     public function __destruct()
     {
-        unset($this->worksheet, $this->cellCollection);
+        unset($this->worksheet, $this->cellCollection); //* @phpstan-ignore unset.possiblyHookedProperty (we don't use hooks), unset.possiblyHookedProperty (ditto)
     }
 
     public function getIfNotExists(): bool
