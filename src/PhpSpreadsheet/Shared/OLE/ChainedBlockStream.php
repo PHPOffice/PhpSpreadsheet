@@ -159,7 +159,7 @@ class ChainedBlockStream
         if ($this->stream_eof()) {
             return false;
         }
-        $s = substr($this->data, (int) $this->pos, $count);
+        $s = substr($this->data, $this->pos, $count);
         $this->pos += $count;
 
         return $s;

@@ -707,7 +707,7 @@ class Style extends Supervisor
                 ->getStyle($this->getSelectedCells())
                 ->applyFromArray($styleArray);
         } else {
-            $this->quotePrefix = (bool) $quotePrefix;
+            $this->quotePrefix = $quotePrefix;
         }
 
         return $this;

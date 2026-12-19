@@ -630,7 +630,7 @@ class Gnumeric extends BaseReader
                 Coordinate::columnIndexFromString($column)
                 + $cols - 1
             )
-            . (string) ($row + $rows - 1);
+            . ($row + $rows - 1);
 
         return $arrayFormulaRange;
     }

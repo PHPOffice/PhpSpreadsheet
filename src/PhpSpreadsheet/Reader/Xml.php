@@ -645,13 +645,13 @@ class Xml extends BaseReader
                     $leftTopColumn = (string) $xmlX->WorksheetOptions->LeftColumnRightPane;
                     $leftTopCoordinateParm = null;
                     if (is_numeric($leftTopRow) && is_numeric($leftTopColumn)) {
-                        $leftTopCoordinateParm = $leftTopCoordinate = Coordinate::stringFromColumnIndex((int) $leftTopColumn + 1) . (string) ($leftTopRow + 1); //* @phpstan-ignore assign.overwritten (Phpstan is probably right but it's hard to see why)
+                        $leftTopCoordinateParm = $leftTopCoordinate = Coordinate::stringFromColumnIndex((int) $leftTopColumn + 1) . ($leftTopRow + 1); //* @phpstan-ignore assign.overwritten (Phpstan is probably right but it's hard to see why)
                     }
                     $spreadsheet->getActiveSheet()->freezePane(
                         Coordinate::stringFromColumnIndex(
                             $freezeColumn
                         )
-                            . (string) $freezeRow,
+                            . $freezeRow,
                         $leftTopCoordinateParm,
                         !isset($xmlX->WorksheetOptions->FrozenNoSplit)
                     );
@@ -691,7 +691,7 @@ class Xml extends BaseReader
                     $leftTopRow = (string) $xmlX->WorksheetOptions->TopRowVisible;
                     $leftTopColumn = (string) $xmlX->WorksheetOptions->LeftColumnVisible;
                     if (is_numeric($leftTopRow) && is_numeric($leftTopColumn)) {
-                        $leftTopCoordinate = Coordinate::stringFromColumnIndex((int) $leftTopColumn + 1) . (string) ($leftTopRow + 1);
+                        $leftTopCoordinate = Coordinate::stringFromColumnIndex((int) $leftTopColumn + 1) . ($leftTopRow + 1);
                         $spreadsheet->getActiveSheet()->setTopLeftCell($leftTopCoordinate);
                     }
                 }
@@ -719,7 +719,7 @@ class Xml extends BaseReader
                         $activeColumn = 0;
                     }
                     if (is_numeric($activeRow) && is_numeric($activeColumn)) {
-                        $selectedCell = Coordinate::stringFromColumnIndex((int) $activeColumn + 1) . (string) ($activeRow + 1);
+                        $selectedCell = Coordinate::stringFromColumnIndex((int) $activeColumn + 1) . ($activeRow + 1);
                         $spreadsheet->getActiveSheet()->setSelectedCells($selectedCell);
                     }
                 }
