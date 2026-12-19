@@ -26,9 +26,9 @@ use SimpleXMLElement;
 
 class Chart
 {
-    private string $cNamespace;
+    private readonly string $cNamespace;
 
-    private string $aNamespace;
+    private readonly string $aNamespace;
 
     public function __construct(string $cNamespace = Namespaces::CHART, string $aNamespace = Namespaces::DRAWINGML)
     {

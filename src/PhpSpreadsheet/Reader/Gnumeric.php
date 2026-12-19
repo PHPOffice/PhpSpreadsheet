@@ -49,7 +49,7 @@ class Gnumeric extends BaseReader
      */
     private Spreadsheet $spreadsheet;
 
-    private ReferenceHelper $referenceHelper;
+    private readonly ReferenceHelper $referenceHelper;
 
     /**
      * @deprecated 5.10.0 No longer used, replaced by const which is not user-accessible.

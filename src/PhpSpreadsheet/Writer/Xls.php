@@ -33,7 +33,7 @@ class Xls extends BaseWriter
     /**
      * PhpSpreadsheet object.
      */
-    private Spreadsheet $spreadsheet;
+    private readonly Spreadsheet $spreadsheet;
 
     /**
      * Total number of shared strings in workbook.
@@ -62,7 +62,7 @@ class Xls extends BaseWriter
     /**
      * Formula parser.
      */
-    private Parser $parser;
+    private readonly Parser $parser;
 
     /**
      * Identifier clusters for drawings. Used in MSODRAWINGGROUP record.

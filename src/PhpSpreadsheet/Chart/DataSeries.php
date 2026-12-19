@@ -71,7 +71,7 @@ class DataSeries
      *
      * @var int[]
      */
-    private array $plotOrder;
+    private readonly array $plotOrder;
 
     /**
      * Plot Label.

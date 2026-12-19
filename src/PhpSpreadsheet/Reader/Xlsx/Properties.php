@@ -8,9 +8,9 @@ use SimpleXMLElement;
 
 class Properties
 {
-    private XmlScanner $securityScanner;
+    private readonly XmlScanner $securityScanner;
 
-    private DocumentProperties $docProps;
+    private readonly DocumentProperties $docProps;
 
     public function __construct(XmlScanner $securityScanner, DocumentProperties $docProps)
     {
