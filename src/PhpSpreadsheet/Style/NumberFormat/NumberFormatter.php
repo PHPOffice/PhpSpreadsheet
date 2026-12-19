@@ -139,19 +139,22 @@ class NumberFormatter extends BaseFormatter
 
     /**
      * Remove the leading zeros that were added for a #, which only stands for significant digits.
+     * If there is no 0 before the decimal point, a whole part of 0 is not shown at all.
      *
      * @param string $format Format with 0 in place of # and ?
      * @param string $mask The same format before that replacement
      */
     private static function removeOptionalZeros(string $value, string $format, string $mask): string
     {
-        // Keep one digit before the decimal point, even if there is no 0 in the mask
         $decimalPoint = strpos($format, '.');
         $lastDigit = strrpos(($decimalPoint === false) ? $format : substr($format, 0, $decimalPoint), '0');
+        if ($lastDigit === false) {
+            return $value;
+        }
 
         $result = '';
         $position = 0;
-        for ($i = 0; $i < $lastDigit; ++$i) {
+        for ($i = 0; $i <= $lastDigit; ++$i) {
             $isOptional = $mask[$i] === '#' && $format[$i] === '0';
             if ($format[$i] === '0' && !$isOptional) {
                 break;
@@ -169,6 +172,22 @@ class NumberFormatter extends BaseFormatter
         }
 
         return $result . substr($value, $position);
+    }
+
+    /**
+     * Whether all the digits before the decimal point are #, so that a whole part of 0 is not shown.
+     *
+     * @param string $format Format with 0 in place of # and ?
+     * @param string $mask The same format before that replacement
+     */
+    private static function hasOnlyOptionalWholeDigits(string $format, string $mask): bool
+    {
+        if (preg_match(self::NUMBER_REGEX, $format, $matches, PREG_OFFSET_CAPTURE) !== 1) {
+            return false;
+        }
+        [$digits, $offset] = $matches[1];
+
+        return strspn($mask, '#', $offset, strlen($digits)) === strlen($digits);
     }
 
     /** @param string[] $matches */
@@ -189,6 +208,9 @@ class NumberFormatter extends BaseFormatter
                 StringHelper::getDecimalSeparator(),
                 StringHelper::getThousandsSeparator()
             );
+            if (self::hasOnlyOptionalWholeDigits($format, $mask)) {
+                $value = self::pregReplace('/^(-?)0(?!\d)/', '${1}', $value);
+            }
 
             return self::pregReplace(self::NUMBER_REGEX, $value, $format);
         }
