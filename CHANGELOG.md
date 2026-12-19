@@ -42,6 +42,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - `UNICHAR()` of a surrogate code point (55296 to 57343) returns `#N/A`, as in Excel, instead of an empty string. [PR #5202](https://github.com/PHPOffice/PhpSpreadsheet/pull/5202)
 - `PROPER()` starts a new word after any character that is not a letter, as Excel does, so `HELLO.THERE` becomes `Hello.There` and `don't` becomes `Don'T`. [PR #5197](https://github.com/PHPOffice/PhpSpreadsheet/pull/5197)
 - `NUMBERVALUE()` of a text without a decimal separator, such as `"1,234"` or `"50%"`, returns the number instead of #VALUE!. [PR #5212](https://github.com/PHPOffice/PhpSpreadsheet/pull/5212)
+- A `#` in a number format no longer adds leading zeros: `#0.00` shows 5 as `5.00` instead of `05.00`. Formats without a `0` before the decimal point, such as `#`, `#,###` and `#%`, show nothing for a whole part of 0. Negative numbers get all the zeros of a format such as `0000`. [PR #5222](https://github.com/PHPOffice/PhpSpreadsheet/pull/5222)
 - `m` and `mm` in a date format are minutes next to hours or seconds whatever separates them, as in Excel, so `hhmm`, `hh-mm-ss` or `h"h" mm"m"` no longer show the month. [PR #5217](https://github.com/PHPOffice/PhpSpreadsheet/pull/5217)
 
 ## 2026-12-13 - 5.13.0
