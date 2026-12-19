@@ -607,9 +607,7 @@ class Worksheet
         if ($chartCount === 0 || (is_string($index) && $index !== (string) (int) $index)) {
             return false;
         }
-        if ($index === null) {
-            $index = --$chartCount;
-        }
+        $index ??= --$chartCount;
         if (!isset($this->chartCollection[$index])) {
             return false;
         }
@@ -3942,9 +3940,7 @@ class Worksheet
      */
     public function getTabColor(): Color
     {
-        if ($this->tabColor === null) {
-            $this->tabColor = new Color();
-        }
+        $this->tabColor ??= new Color();
 
         return $this->tabColor;
     }

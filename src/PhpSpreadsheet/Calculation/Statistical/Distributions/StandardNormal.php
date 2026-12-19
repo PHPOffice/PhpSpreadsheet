@@ -139,10 +139,8 @@ class StandardNormal
             return ExcelError::VALUE();
         }
 
-        if ($sigma === null) {
-            /** @var float $sigma */
-            $sigma = StandardDeviations::STDEV($dataSet);
-        }
+        /** @var float $sigma */
+        $sigma ??= StandardDeviations::STDEV($dataSet);
         $n = count($dataSet);
 
         $sub1 = Averages::average($dataSet);

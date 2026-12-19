@@ -221,9 +221,7 @@ class Trends
     {
         $const = ($const === null) ? true : (bool) Functions::flattenSingleValue($const);
         $stats = ($stats === null) ? false : (bool) Functions::flattenSingleValue($stats);
-        if ($xValues === null) {
-            $xValues = $yValues;
-        }
+        $xValues ??= $yValues;
 
         try {
             self::checkTrendArrays($yValues, $xValues);
@@ -282,9 +280,7 @@ class Trends
     {
         $const = ($const === null) ? true : (bool) Functions::flattenSingleValue($const);
         $stats = ($stats === null) ? false : (bool) Functions::flattenSingleValue($stats);
-        if ($xValues === null) {
-            $xValues = $yValues;
-        }
+        $xValues ??= $yValues;
 
         try {
             self::checkTrendArrays($yValues, $xValues);

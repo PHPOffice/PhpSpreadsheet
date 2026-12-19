@@ -425,9 +425,7 @@ class Table implements Stringable
     {
         $this->isColumnInRange($column);
 
-        if (!isset($this->columns[$column])) {
-            $this->columns[$column] = new Table\Column($column, $this);
-        }
+        $this->columns[$column] ??= new Table\Column($column, $this);
 
         return $this->columns[$column];
     }

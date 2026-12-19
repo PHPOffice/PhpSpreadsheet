@@ -256,9 +256,7 @@ class Style extends Supervisor
                 /** @var mixed[][] $styleArray */
                 if (isset($styleArray['borders']['allBorders'])) {
                     foreach (['outline', 'inside'] as $component) {
-                        if (!isset($styleArray['borders'][$component])) {
-                            $styleArray['borders'][$component] = $styleArray['borders']['allBorders'];
-                        }
+                        $styleArray['borders'][$component] ??= $styleArray['borders']['allBorders'];
                     }
                     unset($styleArray['borders']['allBorders']); // not needed any more
                 }
@@ -266,9 +264,7 @@ class Style extends Supervisor
                 //        it applies to components that have not been set explicitly
                 if (isset($styleArray['borders']['outline'])) {
                     foreach (['top', 'right', 'bottom', 'left'] as $component) {
-                        if (!isset($styleArray['borders'][$component])) {
-                            $styleArray['borders'][$component] = $styleArray['borders']['outline'];
-                        }
+                        $styleArray['borders'][$component] ??= $styleArray['borders']['outline'];
                     }
                     unset($styleArray['borders']['outline']); // not needed any more
                 }
@@ -276,9 +272,7 @@ class Style extends Supervisor
                 //        it applies to components that have not been set explicitly
                 if (isset($styleArray['borders']['inside'])) {
                     foreach (['vertical', 'horizontal'] as $component) {
-                        if (!isset($styleArray['borders'][$component])) {
-                            $styleArray['borders'][$component] = $styleArray['borders']['inside'];
-                        }
+                        $styleArray['borders'][$component] ??= $styleArray['borders']['inside'];
                     }
                     unset($styleArray['borders']['inside']); // not needed any more
                 }
@@ -416,10 +410,8 @@ class Style extends Supervisor
 
                     // Look for the original HashCode
                     $styleHash = self::$cachedStyles['hashByObjId'][$objId] ?? null;
-                    if ($styleHash === null) {
-                        // This object_id is not cached, store the hashcode in case encounter again
-                        $styleHash = self::$cachedStyles['hashByObjId'][$objId] = $style->getHashCode();
-                    }
+                    // This object_id is not cached, store the hashcode in case encounter again
+                    $styleHash ??= self::$cachedStyles['hashByObjId'][$objId] = $style->getHashCode();
 
                     // Find existing style by hash.
                     /** @var string $styleHash */

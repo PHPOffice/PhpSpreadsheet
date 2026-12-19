@@ -1151,9 +1151,7 @@ class Html extends BaseWriter
         }
 
         // Cache
-        if ($this->cssStyles === null) {
-            $this->cssStyles = $css;
-        }
+        $this->cssStyles ??= $css;
 
         // Return
         return $css;

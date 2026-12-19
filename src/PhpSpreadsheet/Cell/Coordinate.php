@@ -400,7 +400,7 @@ abstract class Coordinate
         //        though it's additional memory overhead
         /** @var int[] */
         static $indexCache = [];
-        $columnAddress = $columnAddress ?? '';
+        $columnAddress ??= '';
 
         if (isset($indexCache[$columnAddress])) {
             return $indexCache[$columnAddress];

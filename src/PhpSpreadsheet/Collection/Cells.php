@@ -149,9 +149,7 @@ class Cells
     public function getCoordinates(): array
     {
         // Build or rebuild index keys cache
-        if ($this->indexKeysCache === null) {
-            $this->indexKeysCache = array_keys($this->index);
-        }
+        $this->indexKeysCache ??= array_keys($this->index);
 
         return $this->indexKeysCache;
     }
@@ -173,9 +171,7 @@ class Cells
         }
 
         // Build or rebuild index keys cache
-        if ($this->indexKeysCache === null) {
-            $this->indexKeysCache = array_keys($this->index);
-        }
+        $this->indexKeysCache ??= array_keys($this->index);
 
         return $this->indexKeysCache;
     }
@@ -195,9 +191,7 @@ class Cells
             $this->indexValuesCache = null;
         }
 
-        if ($this->indexValuesCache === null) {
-            $this->indexValuesCache = array_values($this->index);
-        }
+        $this->indexValuesCache ??= array_values($this->index);
 
         return $this->indexValuesCache;
     }

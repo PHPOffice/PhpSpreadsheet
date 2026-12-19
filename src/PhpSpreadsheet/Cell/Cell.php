@@ -984,9 +984,7 @@ class Cell implements Stringable
      */
     public static function getValueBinder(): IValueBinder
     {
-        if (self::$valueBinder === null) {
-            self::$valueBinder = new DefaultValueBinder();
-        }
+        self::$valueBinder ??= new DefaultValueBinder();
 
         return self::$valueBinder;
     }
