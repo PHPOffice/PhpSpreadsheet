@@ -103,6 +103,16 @@ return [
         43270.499999,
         'h:mm A/P',
     ],
+    '12-hour clock with minutes after hours without colon' => [
+        '0229 PM',
+        43270.603472222,
+        'hhmm" "AM/PM',
+    ],
+    'A/P with minutes between quoted literals' => [
+        '2h 29m P',
+        43270.603472222,
+        'h"h" mm"m" A/P',
+    ],
     [
         '8/20/2018',
         43332,
