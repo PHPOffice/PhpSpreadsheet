@@ -14,6 +14,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 ### Added
 
 - `T.TEST()` and `TTEST()`, which returned nothing, now perform paired, equal-variance and unequal-variance (Welch) Student's t-tests. [PR #5210](https://github.com/PHPOffice/PhpSpreadsheet/pull/5210)
+- `NETWORKDAYS.INTL()` and `WORKDAY.INTL()`, which returned `#Not Yet Implemented`, now count working days with the weekend given by a weekend number or a string such as `0000011`. [PR #5250](https://github.com/PHPOffice/PhpSpreadsheet/pull/5250)
 
 ### Removed
 

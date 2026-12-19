@@ -2,6 +2,7 @@
 
 namespace PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel;
 
+use Composer\Pcre\Preg;
 use DateTime;
 use PhpOffice\PhpSpreadsheet\Calculation\Exception;
 use PhpOffice\PhpSpreadsheet\Calculation\Functions;
@@ -23,6 +24,57 @@ class Helpers
         $year = (int) $year;
 
         return (($year % 4) === 0) && (($year % 100) !== 0) || (($year % 400) === 0);
+    }
+
+    /**
+     * The weekend days that NETWORKDAYS.INTL and WORKDAY.INTL skip, from their weekend argument.
+     *
+     * The argument is either a weekend number (1 or omitted for Saturday and Sunday, 2 to 7 for the
+     * other pairs of consecutive days, and 11 to 17 for a single day from Sunday to Saturday), or
+     * a string of 7 characters, starting with Monday, where 1 is a weekend day and 0 a workday.
+     *
+     * @return array<int, bool> Whether each day is a weekend day, keyed from 1 (Monday) to 7 (Sunday)
+     */
+    public static function getWeekendDays(mixed $weekend): array
+    {
+        $weekend = Functions::flattenSingleValue($weekend);
+        if ($weekend === null) {
+            $weekend = 1;
+        }
+
+        if (is_string($weekend)) {
+            if (!Preg::isMatch('/^[01]{7}$/', $weekend)) {
+                throw new Exception(ExcelError::VALUE());
+            }
+
+            $weekendDays = [];
+            for ($day = 1; $day <= 7; ++$day) {
+                $weekendDays[$day] = $weekend[$day - 1] === '1';
+            }
+
+            return $weekendDays;
+        }
+
+        if (!is_int($weekend) && !is_float($weekend)) {
+            throw new Exception(ExcelError::VALUE());
+        }
+        $weekend = (int) $weekend;
+        if ($weekend >= 1 && $weekend <= 7) {
+            // 1 is Saturday and Sunday, 2 is Sunday and Monday, and so on to 7, Friday and Saturday
+            $weekendDays = [($weekend + 4) % 7 + 1, ($weekend + 5) % 7 + 1];
+        } elseif ($weekend >= 11 && $weekend <= 17) {
+            // 11 is Sunday only, 12 is Monday only, and so on to 17, Saturday only
+            $weekendDays = [($weekend - 5) % 7 + 1];
+        } else {
+            throw new Exception(ExcelError::NAN());
+        }
+
+        $result = [];
+        for ($day = 1; $day <= 7; ++$day) {
+            $result[$day] = in_array($day, $weekendDays, true);
+        }
+
+        return $result;
     }
 
     /**
