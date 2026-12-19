@@ -102,15 +102,21 @@ class Replace
 
     private static function executeSubstitution(string $text, string $fromText, string $toText, int $instance): string
     {
-        $pos = -1;
-        while ($instance > 0) {
-            $pos = mb_strpos($text, $fromText, $pos + 1, 'UTF-8');
+        if ($fromText === '') {
+            return $text;
+        }
+
+        // Count complete matches, keeping the search and replacement offsets in bytes.
+        $length = strlen($fromText);
+        $offset = 0;
+        do {
+            $pos = strpos($text, $fromText, $offset);
             if ($pos === false) {
                 return $text;
             }
-            --$instance;
-        }
+            $offset = $pos + $length;
+        } while (--$instance > 0);
 
-        return StringHelper::convertToString(Functions::scalar(self::REPLACE($text, ++$pos, StringHelper::countCharacters($fromText), $toText)));
+        return substr_replace($text, $toText, $pos, $length);
     }
 }
