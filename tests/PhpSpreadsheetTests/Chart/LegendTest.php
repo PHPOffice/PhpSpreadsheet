@@ -33,10 +33,8 @@ class LegendTest extends AbstractFunctional
         $sheet = $spreadsheet->getSheetByName($sheetName);
         self::assertNotNull($sheet);
         self::assertSame(1, $sheet->getChartCount());
-        /** @var callable */
-        $callableReader = [$this, 'readCharts'];
-        /** @var callable */
-        $callableWriter = [$this, 'writeCharts'];
+        $callableReader = $this->readCharts(...);
+        $callableWriter = $this->writeCharts(...);
         $reloadedSpreadsheet = $this->writeAndReload($spreadsheet, 'Xlsx', $callableReader, $callableWriter);
         $spreadsheet->disconnectWorksheets();
 
@@ -63,10 +61,8 @@ class LegendTest extends AbstractFunctional
         $sheet = $spreadsheet->getSheetByName($sheetName);
         self::assertNotNull($sheet);
         self::assertSame(1, $sheet->getChartCount());
-        /** @var callable */
-        $callableReader = [$this, 'readCharts'];
-        /** @var callable */
-        $callableWriter = [$this, 'writeCharts'];
+        $callableReader = $this->readCharts(...);
+        $callableWriter = $this->writeCharts(...);
         $reloadedSpreadsheet = $this->writeAndReload($spreadsheet, 'Xlsx', $callableReader, $callableWriter);
         $spreadsheet->disconnectWorksheets();
 

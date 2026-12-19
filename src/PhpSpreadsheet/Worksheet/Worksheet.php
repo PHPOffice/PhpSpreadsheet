@@ -526,8 +526,7 @@ class Worksheet
      */
     public function getColumnDimensions(): array
     {
-        /** @var callable $callable */
-        $callable = [self::class, 'columnDimensionCompare'];
+        $callable = self::columnDimensionCompare(...);
         uasort($this->columnDimensions, $callable);
 
         return $this->columnDimensions;
@@ -1620,7 +1619,7 @@ class Worksheet
                 $outArray[] = $conditional;
             }
         }
-        usort($outArray, [self::class, 'comparePriority']);
+        usort($outArray, self::comparePriority(...));
 
         return $outArray;
     }
@@ -1824,14 +1823,12 @@ class Worksheet
     public function getBreaks(): array
     {
         $breaks = [];
-        /** @var callable $compareFunction */
-        $compareFunction = [self::class, 'compareRowBreaks'];
+        $compareFunction = self::compareRowBreaks(...);
         uksort($this->rowBreaks, $compareFunction);
         foreach ($this->rowBreaks as $break) {
             $breaks[$break->getCoordinate()] = self::BREAK_ROW;
         }
-        /** @var callable $compareFunction */
-        $compareFunction = [self::class, 'compareColumnBreaks'];
+        $compareFunction = self::compareColumnBreaks(...);
         uksort($this->columnBreaks, $compareFunction);
         foreach ($this->columnBreaks as $break) {
             $breaks[$break->getCoordinate()] = self::BREAK_COLUMN;
@@ -1847,8 +1844,7 @@ class Worksheet
      */
     public function getRowBreaks(): array
     {
-        /** @var callable $compareFunction */
-        $compareFunction = [self::class, 'compareRowBreaks'];
+        $compareFunction = self::compareRowBreaks(...);
         uksort($this->rowBreaks, $compareFunction);
 
         return $this->rowBreaks;
@@ -1877,8 +1873,7 @@ class Worksheet
      */
     public function getColumnBreaks(): array
     {
-        /** @var callable $compareFunction */
-        $compareFunction = [self::class, 'compareColumnBreaks'];
+        $compareFunction = self::compareColumnBreaks(...);
         uksort($this->columnBreaks, $compareFunction);
 
         return $this->columnBreaks;
