@@ -147,7 +147,7 @@ class Hex2DecTest extends TestCase
 
         $formula = "=HEX2DEC({$value})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerHex2DecArray(): array

@@ -83,7 +83,7 @@ class ImAbsTest extends AllSetupTeardown
 
         $formula = "=IMABS({$complex})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerImAbsArray(): array

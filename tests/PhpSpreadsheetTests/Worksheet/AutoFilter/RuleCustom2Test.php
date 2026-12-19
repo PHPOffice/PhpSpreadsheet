@@ -42,7 +42,7 @@ class RuleCustom2Test extends SetupTeardown
                 ''
             )
             ->setRuleType(Rule::AUTOFILTER_RULETYPE_CUSTOMFILTER);
-        self::assertEquals($expectedResult, $this->getVisible());
+        self::assertSame($expectedResult, $this->getVisible());
     }
 
     /** @return array<array{int[], string}> */

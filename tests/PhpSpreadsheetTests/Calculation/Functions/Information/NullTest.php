@@ -12,6 +12,6 @@ class NullTest extends TestCase
     public function testNULL(): void
     {
         $result = ExcelError::null();
-        self::assertEquals('#NULL!', $result);
+        self::assertSame('#NULL!', $result);
     }
 }

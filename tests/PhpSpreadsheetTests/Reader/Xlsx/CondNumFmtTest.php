@@ -23,18 +23,18 @@ class CondNumFmtTest extends TestCase
         $conditionalRule = $conditionalStyle[0];
         $conditions = $conditionalRule->getConditions();
         self::assertNotEmpty($conditions);
-        self::assertEquals(Conditional::CONDITION_EXPRESSION, $conditionalRule->getConditionType());
-        self::assertEquals('MONTH(A1)=10', $conditions[0]);
+        self::assertSame(Conditional::CONDITION_EXPRESSION, $conditionalRule->getConditionType());
+        self::assertSame('MONTH(A1)=10', $conditions[0]);
         $numfmt = $conditionalRule->getStyle()->getNumberFormat()->getFormatCode();
-        self::assertEquals('yyyy/mm/dd', $numfmt);
+        self::assertSame('yyyy/mm/dd', $numfmt);
         // NumberFormat not set in following conditional style
         $conditionalStyle = $worksheet->getConditionalStyles('B1');
         self::assertNotEmpty($conditionalStyle);
         $conditionalRule = $conditionalStyle[0];
         $conditions = $conditionalRule->getConditions();
         self::assertNotEmpty($conditions);
-        self::assertEquals(Conditional::CONDITION_EXPRESSION, $conditionalRule->getConditionType());
-        self::assertEquals('AND(B1>=2000,B1<3000)', $conditions[0]);
+        self::assertSame(Conditional::CONDITION_EXPRESSION, $conditionalRule->getConditionType());
+        self::assertSame('AND(B1>=2000,B1<3000)', $conditions[0]);
         $numfmt = $conditionalRule->getStyle()->getNumberFormat()->getFormatCode();
         self::assertEquals('', $numfmt);
     }

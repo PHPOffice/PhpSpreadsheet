@@ -33,10 +33,10 @@ class AverageIf2Test extends TestCase
         $sheet->getCell('C5')->setValue('=AVERAGEIF(A:A,"x",B:B)');
 
         self::assertEqualsWithDelta(5.75, $sheet->getCell('C1')->getCalculatedValue(), 1E-12);
-        self::assertEquals('#DIV/0!', $sheet->getCell('C2')->getCalculatedValue());
+        self::assertSame('#DIV/0!', $sheet->getCell('C2')->getCalculatedValue());
         self::assertEqualsWithDelta(4.75, $sheet->getCell('C3')->getCalculatedValue(), 1E-12);
         self::assertEqualsWithDelta(3, $sheet->getCell('C4')->getCalculatedValue(), 1E-12);
-        self::assertEquals('#DIV/0!', $sheet->getCell('C5')->getCalculatedValue());
+        self::assertSame('#DIV/0!', $sheet->getCell('C5')->getCalculatedValue());
         $spreadsheet->disconnectWorksheets();
     }
 

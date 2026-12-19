@@ -92,7 +92,7 @@ class ImSubTest extends ComplexAssert
 
         $formula = "=IMSUB({$subidend}, {$subisor})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerImSubArray(): array

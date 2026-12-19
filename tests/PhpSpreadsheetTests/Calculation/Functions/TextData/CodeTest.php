@@ -33,7 +33,7 @@ class CodeTest extends AllSetupTeardown
             $sheet->getCell('B1')->setValue('=CODE(A1)');
         }
         $result = $sheet->getCell('B1')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     #[DataProvider('providerCODE')]
@@ -54,7 +54,7 @@ class CodeTest extends AllSetupTeardown
             $sheet->getCell('B1')->setValue('=CODE(A1)');
         }
         $result = $sheet->getCell('B1')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerCODE(): array

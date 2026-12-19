@@ -92,7 +92,7 @@ class ImExpTest extends ComplexAssert
 
         $formula = "=IMEXP({$complex})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerImExpArray(): array

@@ -12,6 +12,6 @@ class ValueTest extends TestCase
     public function testVALUE(): void
     {
         $result = ExcelError::VALUE();
-        self::assertEquals('#VALUE!', $result);
+        self::assertSame('#VALUE!', $result);
     }
 }

@@ -67,7 +67,7 @@ class AutoFilterYearTest extends SetupTeardown
             $endDay = (int) $dtEnd->format('d');
         } while ($startDay !== $endDay);
 
-        self::assertEquals($expectedVisible, $this->getVisibleSheet($sheet));
+        self::assertSame($expectedVisible, $this->getVisibleSheet($sheet));
     }
 
     public function testYearToDate(): void
@@ -106,6 +106,6 @@ class AutoFilterYearTest extends SetupTeardown
         } while ($startDay !== $endDay);
 
         $expected = ($startMonth === 12 && $startDay === 31) ? [2, 3, 5] : [2, 5];
-        self::assertEquals($expected, $this->getVisibleSheet($sheet));
+        self::assertSame($expected, $this->getVisibleSheet($sheet));
     }
 }

@@ -34,10 +34,10 @@ class XmlRichTextTest extends TestCase
             EOT;
         $reader = new Xml();
         $spreadsheet = $reader->loadSpreadsheetFromString($xmldata);
-        self::assertEquals(1, $spreadsheet->getSheetCount());
+        self::assertSame(1, $spreadsheet->getSheetCount());
 
         $sheet = $spreadsheet->getActiveSheet();
-        self::assertEquals('Test', $sheet->getTitle());
+        self::assertSame('Test', $sheet->getTitle());
         $richText = $sheet->getCell('A1')->getValue();
         self::assertInstanceOf(RichText::class, $richText);
         $elements = $richText->getRichTextElements();
@@ -128,10 +128,10 @@ class XmlRichTextTest extends TestCase
             EOT;
         $reader = new Xml();
         $spreadsheet = $reader->loadSpreadsheetFromString($xmldata);
-        self::assertEquals(1, $spreadsheet->getSheetCount());
+        self::assertSame(1, $spreadsheet->getSheetCount());
 
         $sheet = $spreadsheet->getActiveSheet();
-        self::assertEquals('Test', $sheet->getTitle());
+        self::assertSame('Test', $sheet->getTitle());
         $richText = $sheet->getCell('A1')->getValue();
         self::assertInstanceOf(RichText::class, $richText);
         $elements = $richText->getRichTextElements();

@@ -83,7 +83,7 @@ class ImRealTest extends AllSetupTeardown
 
         $formula = "=IMREAL({$complex})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerImRealArray(): array

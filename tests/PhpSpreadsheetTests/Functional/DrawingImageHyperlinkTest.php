@@ -45,7 +45,7 @@ class DrawingImageHyperlinkTest extends AbstractFunctional
                 if ($getHyperlink === null) {
                     self::fail('getHyperlink returned null');
                 } else {
-                    self::assertEquals('https://github.com/PHPOffice/PhpSpreadsheet', $getHyperlink->getUrl(), 'functional test drawing hyperlink');
+                    self::assertSame('https://github.com/PHPOffice/PhpSpreadsheet', $getHyperlink->getUrl(), 'functional test drawing hyperlink');
                 }
             }
             $reloadedSpreadsheet->disconnectWorksheets();

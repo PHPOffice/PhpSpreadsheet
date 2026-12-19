@@ -91,7 +91,7 @@ class ImDivTest extends ComplexAssert
 
         $formula = "=IMDIV({$dividend}, {$divisor})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerImDivArray(): array

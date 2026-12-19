@@ -37,12 +37,12 @@ class RowCellIteratorTest extends TestCase
         $sheet = self::getPopulatedSheet($spreadsheet);
         $iterator = new RowCellIterator($sheet);
         $RowCellIndexResult = 'A';
-        self::assertEquals($RowCellIndexResult, $iterator->key());
+        self::assertSame($RowCellIndexResult, $iterator->key());
 
         $values = [];
         foreach ($iterator as $key => $RowCell) {
             $values[] = $RowCell->getValue();
-            self::assertEquals($RowCellIndexResult, $key);
+            self::assertSame($RowCellIndexResult, $key);
             StringHelper::stringIncrement($RowCellIndexResult);
         }
         self::assertSame(self::CELL_VALUES[0], $values);
@@ -55,12 +55,12 @@ class RowCellIteratorTest extends TestCase
         $sheet = self::getPopulatedSheet($spreadsheet);
         $iterator = new RowCellIterator($sheet, 2, 'B', 'D');
         $RowCellIndexResult = 'B';
-        self::assertEquals($RowCellIndexResult, $iterator->key());
+        self::assertSame($RowCellIndexResult, $iterator->key());
 
         $values = [];
         foreach ($iterator as $key => $RowCell) {
             $values[] = $RowCell->getValue();
-            self::assertEquals($RowCellIndexResult, $key);
+            self::assertSame($RowCellIndexResult, $key);
             StringHelper::stringIncrement($RowCellIndexResult);
         }
         self::assertSame([220, 230, 240], $values);
@@ -74,7 +74,7 @@ class RowCellIteratorTest extends TestCase
         $iterator = new RowCellIterator($sheet, 2, 'B', 'D');
         $RowCellIndexResult = 'D';
         $iterator->seek('D');
-        self::assertEquals($RowCellIndexResult, $iterator->key());
+        self::assertSame($RowCellIndexResult, $iterator->key());
 
         $values = [];
         while ($iterator->valid()) {
@@ -97,7 +97,7 @@ class RowCellIteratorTest extends TestCase
 
         $iterator = new RowCellIterator($sheet, 2, 'B', 'D');
         self::assertFalse($iterator->getIterateOnlyExistingCells());
-        self::assertEquals(2, $iterator->getCurrentColumnIndex());
+        self::assertSame(2, $iterator->getCurrentColumnIndex());
         $iterator->seek('A');
         $spreadsheet->disconnectWorksheets();
     }

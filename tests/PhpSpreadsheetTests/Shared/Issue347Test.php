@@ -48,7 +48,7 @@ class Issue347Test extends AbstractFunctional
         $spreadsheet->disconnectWorksheets();
         $rsheet = $reloadedSpreadsheet->getActiveSheet();
         $s2 = $rsheet->getCell('A1')->getValue();
-        self::assertNotEquals($s1, $s2);
+        self::assertNotSame($s1, $s2);
         self::assertSame("AB\nC\tD", $s2);
         $reloadedSpreadsheet->disconnectWorksheets();
     }

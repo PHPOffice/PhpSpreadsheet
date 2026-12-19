@@ -45,7 +45,7 @@ class DrawingTest extends TestCase
             $clonedWorksheet = clone $aSheet;
             $clonedDrawingCount = count($clonedWorksheet->getDrawingCollection());
 
-            self::assertEquals($originDrawingCount, $clonedDrawingCount);
+            self::assertSame($originDrawingCount, $clonedDrawingCount);
             self::assertNotSame($aSheet, $clonedWorksheet);
             self::assertNotSame($aSheet->getDrawingCollection(), $clonedWorksheet->getDrawingCollection());
             $spreadsheet->disconnectWorksheets();
@@ -61,8 +61,8 @@ class DrawingTest extends TestCase
         $drawing = new Drawing();
         $drawing->setName('Green Square');
         $drawing->setPath('tests/data/Writer/XLSX/green_square.gif');
-        self::assertEquals($drawing->getWidth(), 150);
-        self::assertEquals($drawing->getHeight(), 150);
+        self::assertSame(150, $drawing->getWidth());
+        self::assertSame(150, $drawing->getHeight());
         $drawing->setCoordinates('A1');
         $drawing->setOffsetX(30);
         $drawing->setOffsetY(10);
@@ -88,14 +88,14 @@ class DrawingTest extends TestCase
         $drawing1 = new HeaderFooterDrawing();
         $drawing1->setName('Blue Square');
         $drawing1->setPath('tests/data/Writer/XLSX/blue_square.png');
-        self::assertEquals($drawing1->getWidth(), 100);
-        self::assertEquals($drawing1->getHeight(), 100);
+        self::assertSame(100, $drawing1->getWidth());
+        self::assertSame(100, $drawing1->getHeight());
         $drawing2 = new HeaderFooterDrawing();
         $drawing2->setName('Blue Square');
         $drawing2->setPath('tests/data/Writer/XLSX/blue_square.png');
         self::assertSame($drawing1->getHashCode(), $drawing2->getHashCode());
         $drawing2->setOffsetX(100);
-        self::assertNotEquals($drawing1->getHashCode(), $drawing2->getHashCode());
+        self::assertNotSame($drawing1->getHashCode(), $drawing2->getHashCode());
     }
 
     public function testSetWidthAndHeight(): void

@@ -13,15 +13,15 @@ class MUnitTest extends AllSetupTeardown
     public function testMUNIT(): void
     {
         $identity = MatrixFunctions::identity(3);
-        self::assertEquals([[1, 0, 0], [0, 1, 0], [0, 0, 1]], $identity);
+        self::assertSame([[1, 0, 0], [0, 1, 0], [0, 0, 1]], $identity);
         $startArray = [[1, 2, 2], [4, 5, 6], [7, 8, 9]];
         $resultArray = MatrixFunctions::multiply($startArray, $identity);
-        self::assertEquals($startArray, $resultArray);
+        self::assertSame($startArray, $resultArray);
         $inverseArray = MatrixFunctions::inverse($startArray);
         $resultArray = MatrixFunctions::multiply($startArray, $inverseArray);
         self::assertEqualsWithDelta($identity, $resultArray, self::MU_PRECISION);
-        self::assertEquals('#VALUE!', MatrixFunctions::identity(0));
-        self::assertEquals('#VALUE!', MatrixFunctions::identity(-1));
-        self::assertEquals('#VALUE!', MatrixFunctions::identity('X'));
+        self::assertSame('#VALUE!', MatrixFunctions::identity(0));
+        self::assertSame('#VALUE!', MatrixFunctions::identity(-1));
+        self::assertSame('#VALUE!', MatrixFunctions::identity('X'));
     }
 }

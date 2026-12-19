@@ -36,12 +36,12 @@ class RowIteratorTest extends TestCase
         $sheet = self::getPopulatedSheet($spreadsheet);
         $iterator = new RowIterator($sheet);
         $rowIndexResult = 1;
-        self::assertEquals($rowIndexResult, $iterator->key());
+        self::assertSame($rowIndexResult, $iterator->key());
 
         $counter = 0;
         foreach ($iterator as $key => $row) {
             ++$counter;
-            self::assertEquals($rowIndexResult++, $key);
+            self::assertSame($rowIndexResult++, $key);
         }
         self::assertCount($counter, self::CELL_VALUES);
         $spreadsheet->disconnectWorksheets();
@@ -53,12 +53,12 @@ class RowIteratorTest extends TestCase
         $sheet = self::getPopulatedSheet($spreadsheet);
         $iterator = new RowIterator($sheet, 2, 4);
         $rowIndexResult = 2;
-        self::assertEquals($rowIndexResult, $iterator->key());
+        self::assertSame($rowIndexResult, $iterator->key());
 
         $counter = 0;
         foreach ($iterator as $key => $row) {
             ++$counter;
-            self::assertEquals($rowIndexResult++, $key);
+            self::assertSame($rowIndexResult++, $key);
         }
         self::assertSame(3, $counter);
         $spreadsheet->disconnectWorksheets();
@@ -71,12 +71,12 @@ class RowIteratorTest extends TestCase
         $iterator = new RowIterator($sheet, 2, 4);
         $columnIndexResult = 4;
         $iterator->seek(4);
-        self::assertEquals($columnIndexResult, $iterator->key());
+        self::assertSame($columnIndexResult, $iterator->key());
 
         $counter = 0;
         while ($iterator->valid() !== false) {
             ++$counter;
-            self::assertEquals($columnIndexResult, $iterator->key());
+            self::assertSame($columnIndexResult, $iterator->key());
             --$columnIndexResult;
             $iterator->prev();
         }

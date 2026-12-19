@@ -21,11 +21,11 @@ class HtmlArrayTest extends AbstractFunctional
         $sheet->getCell('B1')->setValue('=UNIQUE(A1:A3)');
         $reloadedSpreadsheet = $this->writeAndReload($spreadsheet, 'Html');
         $sheet = $reloadedSpreadsheet->getActiveSheet();
-        self::assertEquals('1', $sheet->getCell('A1')->getValue());
-        self::assertEquals('1', $sheet->getCell('A2')->getValue());
-        self::assertEquals('3', $sheet->getCell('A3')->getValue());
-        self::assertEquals('1', $sheet->getCell('B1')->getValue());
-        self::assertEquals('3', $sheet->getCell('B2')->getValue());
+        self::assertSame(1, $sheet->getCell('A1')->getValue());
+        self::assertSame(1, $sheet->getCell('A2')->getValue());
+        self::assertSame(3, $sheet->getCell('A3')->getValue());
+        self::assertSame(1, $sheet->getCell('B1')->getValue());
+        self::assertSame(3, $sheet->getCell('B2')->getValue());
         self::assertNull($sheet->getCell('B3')->getValue());
         $spreadsheet->disconnectWorksheets();
         $reloadedSpreadsheet->disconnectWorksheets();

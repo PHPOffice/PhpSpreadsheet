@@ -23,11 +23,11 @@ class HtmlImageTest extends TestCase
 
         /** @var Drawing $drawing */
         $drawing = $firstSheet->getDrawingCollection()[0];
-        self::assertEquals($imagePath, $drawing->getPath());
-        self::assertEquals('A1', $drawing->getCoordinates());
-        self::assertEquals('test image voilà', $drawing->getName());
-        self::assertEquals('100', $drawing->getWidth());
-        self::assertEquals('100', $drawing->getHeight());
+        self::assertSame($imagePath, $drawing->getPath());
+        self::assertSame('A1', $drawing->getCoordinates());
+        self::assertSame('test image voilà', $drawing->getName());
+        self::assertSame(100, $drawing->getWidth());
+        self::assertSame(100, $drawing->getHeight());
     }
 
     public function testCanInsertImageWidth(): void
@@ -44,8 +44,8 @@ class HtmlImageTest extends TestCase
 
         /** @var Drawing $drawing */
         $drawing = $firstSheet->getDrawingCollection()[0];
-        self::assertEquals('50', $drawing->getWidth());
-        self::assertEquals('50', $drawing->getHeight());
+        self::assertSame(50, $drawing->getWidth());
+        self::assertSame(50, $drawing->getHeight());
     }
 
     public function testCanInsertImageHeight(): void
@@ -62,9 +62,9 @@ class HtmlImageTest extends TestCase
 
         /** @var Drawing $drawing */
         $drawing = $firstSheet->getDrawingCollection()[0];
-        self::assertEquals('', $drawing->getName());
-        self::assertEquals('75', $drawing->getWidth());
-        self::assertEquals('75', $drawing->getHeight());
+        self::assertSame('', $drawing->getName());
+        self::assertSame(75, $drawing->getWidth());
+        self::assertSame(75, $drawing->getHeight());
     }
 
     public function testImageWithourSrc(): void

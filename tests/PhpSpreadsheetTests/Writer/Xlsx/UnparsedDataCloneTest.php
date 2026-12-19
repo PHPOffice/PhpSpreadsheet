@@ -52,7 +52,7 @@ class UnparsedDataCloneTest extends TestCase
             $zip->close();
         }
         unlink($resultFilename);
-        self::assertEquals('', $dupname);
+        self::assertSame('', $dupname);
     }
 
     /**
@@ -63,7 +63,7 @@ class UnparsedDataCloneTest extends TestCase
         $sampleFilename = 'tests/data/Writer/XLSX/drawing_on_2nd_page.xlsx';
         $resultFilename1 = File::temporaryFilename();
         $resultFilename2 = File::temporaryFilename();
-        self::assertNotEquals($resultFilename1, $resultFilename2);
+        self::assertNotSame($resultFilename1, $resultFilename2);
         $reader = new \PhpOffice\PhpSpreadsheet\Reader\Xlsx();
         $spreadsheet = $reader->load($sampleFilename);
         $sheet = $spreadsheet->setActiveSheetIndex(1);
@@ -90,14 +90,14 @@ class UnparsedDataCloneTest extends TestCase
         $sheet2c = $spreadsheet2->getSheetByNameOrThrow('Clone');
         $sheet2o = $spreadsheet2->getSheetByNameOrThrow('Original');
 
-        self::assertEquals($spreadsheet1->getSheetCount(), $spreadsheet2->getSheetCount());
+        self::assertSame($spreadsheet1->getSheetCount(), $spreadsheet2->getSheetCount());
         self::assertCount(1, $sheet1c->getDrawingCollection());
         self::assertCount(1, $sheet1o->getDrawingCollection());
         self::assertCount(1, $sheet2c->getDrawingCollection());
         self::assertCount(1, $sheet2o->getDrawingCollection());
-        self::assertEquals('original', $sheet1o->getCell('A8')->getValue());
-        self::assertEquals('original', $sheet2o->getCell('A8')->getValue());
-        self::assertEquals('cloned', $sheet1c->getCell('A8')->getValue());
-        self::assertEquals('cloned', $sheet2c->getCell('A8')->getValue());
+        self::assertSame('original', $sheet1o->getCell('A8')->getValue());
+        self::assertSame('original', $sheet2o->getCell('A8')->getValue());
+        self::assertSame('cloned', $sheet1c->getCell('A8')->getValue());
+        self::assertSame('cloned', $sheet2c->getCell('A8')->getValue());
     }
 }

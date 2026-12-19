@@ -84,7 +84,7 @@ class LocaleFloatsTest extends AbstractFunctional
         self::assertSame('=(10%+L2)/2', $sheet->getCell('L1')->getValue());
         self::assertEqualsWithDelta(0.2917, $sheet->getCell('L1')->getCalculatedValue(), 1E-8);
         self::assertIsFloat($sheet->getCell('L1')->getCalculatedValue());
-        self::assertEquals('29,17%', $sheet->getCell('L1')->getFormattedValue());
+        self::assertSame('29,17%', $sheet->getCell('L1')->getFormattedValue());
 
         $sheet->getCell('A10')->setValue(3.2);
         self::assertSame(NumberFormat::FORMAT_GENERAL, $sheet->getStyle('A10')->getNumberFormat()->getFormatCode());

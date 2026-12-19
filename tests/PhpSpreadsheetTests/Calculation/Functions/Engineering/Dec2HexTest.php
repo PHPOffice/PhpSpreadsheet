@@ -108,9 +108,9 @@ class Dec2HexTest extends AllSetupTeardown
 
     public function test32bitHex(): void
     {
-        self::assertEquals('A2DE246000', ConvertDecimal::hex32bit(-400000000000, 'DE246000', true));
-        self::assertEquals('7FFFFFFFFF', ConvertDecimal::hex32bit(549755813887, 'FFFFFFFF', true));
-        self::assertEquals('FFFFFFFFFF', ConvertDecimal::hex32bit(-1, 'FFFFFFFF', true));
+        self::assertSame('A2DE246000', ConvertDecimal::hex32bit(-400000000000, 'DE246000', true));
+        self::assertSame('7FFFFFFFFF', ConvertDecimal::hex32bit(549755813887, 'FFFFFFFF', true));
+        self::assertSame('FFFFFFFFFF', ConvertDecimal::hex32bit(-1, 'FFFFFFFF', true));
     }
 
     /** @param mixed[] $expectedResult */
@@ -121,7 +121,7 @@ class Dec2HexTest extends AllSetupTeardown
 
         $formula = "=DEC2HEX({$value})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerDec2HexArray(): array

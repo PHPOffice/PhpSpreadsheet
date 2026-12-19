@@ -38,12 +38,12 @@ class InvalidFileNameTest extends Functional\AbstractFunctional
         $spreadsheet->getActiveSheet()->getCell('A1')->setValue('Cell 1');
         $writer = new Mpdf($spreadsheet);
         $writer->setFont('Helvetica');
-        self::assertEquals('Helvetica', $writer->getFont());
+        self::assertSame('Helvetica', $writer->getFont());
         $writer->setPaperSize(PageSetup::PAPERSIZE_LEDGER);
-        self::assertEquals($writer->getPaperSize(), PageSetup::PAPERSIZE_LEDGER);
-        self::assertEquals(File::sysGetTempDir() . '/phpsppdf', $writer->getTempDir());
+        self::assertSame($writer->getPaperSize(), PageSetup::PAPERSIZE_LEDGER);
+        self::assertSame(File::sysGetTempDir() . '/phpsppdf', $writer->getTempDir());
         $writer->setTempDir(File::sysGetTempDir());
-        self::assertEquals(File::sysGetTempDir(), $writer->getTempDir());
+        self::assertSame(File::sysGetTempDir(), $writer->getTempDir());
     }
 
     public function testEmptyTempdirNamePdf(): void
@@ -57,8 +57,8 @@ class InvalidFileNameTest extends Functional\AbstractFunctional
 
     public function testWinFileNames(): void
     {
-        self::assertEquals('file:///C:/temp/filename.xlsx', Html::winFileToUrl('C:\temp\filename.xlsx'));
-        self::assertEquals('/tmp/filename.xlsx', Html::winFileToUrl('/tmp/filename.xlsx'));
-        self::assertEquals('a:bfile', Html::winFileToUrl('a:bfile'));
+        self::assertSame('file:///C:/temp/filename.xlsx', Html::winFileToUrl('C:\temp\filename.xlsx'));
+        self::assertSame('/tmp/filename.xlsx', Html::winFileToUrl('/tmp/filename.xlsx'));
+        self::assertSame('a:bfile', Html::winFileToUrl('a:bfile'));
     }
 }

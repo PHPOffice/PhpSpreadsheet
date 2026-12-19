@@ -29,7 +29,7 @@ class IndexOnSpreadsheetTest extends AllSetupTeardown
         $sheet->getCell('ZZ98')->setValue('x');
         $sheet->getCell('ZZ99')->setValue($formula);
         $result = $sheet->getCell('ZZ99')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerINDEXonSpreadsheet(): array
@@ -52,7 +52,7 @@ class IndexOnSpreadsheetTest extends AllSetupTeardown
         $sheet->getCell('X13')->setValue(13);
         $sheet->getCell('A1')->setValue("=INDEX($indexArgs)");
         $result = $sheet->getCell('A1')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerIndexLiteralArrays(): array
