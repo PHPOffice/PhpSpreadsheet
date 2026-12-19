@@ -16,33 +16,25 @@ namespace PhpOffice\PhpSpreadsheet\Worksheet\PivotTable;
  */
 class PivotDataField
 {
-    /**
-     * Zero-based index of the source (cache) field this aggregates, written as
-     * the dataField@fld attribute.
-     */
-    private int $fieldIndex;
-
-    /**
-     * Name of the source field, for convenience when inspecting the model.
-     */
-    private string $name;
-
-    /**
-     * Aggregation function, one of the PivotField::SUBTOTAL_* constants.
-     */
-    private ?string $subtotal;
-
-    /**
-     * Display caption, e.g. "Sum of Amount".
-     */
-    private ?string $caption;
-
-    public function __construct(int $fieldIndex, string $name = '', ?string $subtotal = null, ?string $caption = null)
-    {
-        $this->fieldIndex = $fieldIndex;
-        $this->name = $name;
-        $this->subtotal = $subtotal;
-        $this->caption = $caption;
+    public function __construct(
+        /**
+         * Zero-based index of the source (cache) field this aggregates, written as
+         * the dataField@fld attribute.
+         */
+        private int $fieldIndex,
+        /**
+         * Name of the source field, for convenience when inspecting the model.
+         */
+        private string $name = '',
+        /**
+         * Aggregation function, one of the PivotField::SUBTOTAL_* constants.
+         */
+        private ?string $subtotal = null,
+        /**
+         * Display caption, e.g. "Sum of Amount".
+         */
+        private ?string $caption = null,
+    ) {
     }
 
     public function getFieldIndex(): int
