@@ -113,10 +113,10 @@ class WorkDay
             $date = floor(Helpers::getDateValue($startDate));
             $days = (int) Helpers::validateNumericNull($days);
             $weekendDays = Helpers::getWeekendDays($weekend);
-            $holidayDates = array_map(
-                fn (mixed $holidayDate): int => (int) floor(Helpers::getDateValue($holidayDate)),
-                Functions::flattenArray($holidays)
-            );
+            $holidayDates = [];
+            foreach (Functions::flattenArray($holidays) as $holidayDate) {
+                $holidayDates[] = floor(Helpers::getDateValue($holidayDate));
+            }
         } catch (Exception $e) {
             return $e->getMessage();
         }
@@ -129,8 +129,8 @@ class WorkDay
         // Holidays on weekend days don't change the result
         $workdayHolidays = [];
         foreach ($holidayDates as $holidayDate) {
-            if (!$weekendDays[self::dayOfWeekAfter($dow, $holidayDate - (int) $date)]) {
-                $workdayHolidays[$holidayDate] = true;
+            if (!$weekendDays[self::dayOfWeekAfter($dow, (int) ($holidayDate - $date))]) {
+                $workdayHolidays[(int) $holidayDate] = true;
             }
         }
 
