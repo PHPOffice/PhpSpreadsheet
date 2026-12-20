@@ -144,11 +144,17 @@ class Functions
         return substr_count($idx, '.') === 0;
     }
 
-    public static function isCellValue(mixed $idx): bool
+    /**
+     * Whether an index from flattenArrayIndexed() belongs to a cell.
+     *
+     * @param int $periods The number of periods in the index before the cell part: 1 for an index
+     *     of a function's argument list (...$args), 0 for an index of a single argument
+     */
+    public static function isCellValue(mixed $idx, int $periods = 1): bool
     {
         $idx = StringHelper::convertToString($idx);
 
-        return substr_count($idx, '.') > 1;
+        return substr_count($idx, '.') > $periods;
     }
 
     public static function ifCondition(mixed $condition): string
