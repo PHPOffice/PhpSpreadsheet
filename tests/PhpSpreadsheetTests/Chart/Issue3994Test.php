@@ -11,6 +11,7 @@ use PhpOffice\PhpSpreadsheet\Chart\DataSeries;
 use PhpOffice\PhpSpreadsheet\Chart\DataSeriesValues;
 use PhpOffice\PhpSpreadsheet\Chart\PlotArea;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Exception as WriterException;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx as XlsxWriter;
 use PHPUnit\Framework\TestCase;
 
@@ -67,6 +68,13 @@ class Issue3994Test extends TestCase
         self::assertCount(3, array_unique($indices));
     }
 
+    public function testRejectsEmptyPlotArea(): void
+    {
+        $this->expectException(WriterException::class);
+        $this->expectExceptionMessage('Chart is not yet implemented');
+        self::writeChart();
+    }
+
     private static function writeChart(DataSeries ...$groups): DOMDocument
     {
         $spreadsheet = new Spreadsheet();
@@ -77,8 +85,12 @@ class Issue3994Test extends TestCase
 
         $writer = new XlsxWriter\Chart(new XlsxWriter($spreadsheet));
         $xml = new DOMDocument();
-        $xml->loadXML($writer->writeChart($chart));
-        $spreadsheet->disconnectWorksheets();
+
+        try {
+            $xml->loadXML($writer->writeChart($chart));
+        } finally {
+            $spreadsheet->disconnectWorksheets();
+        }
 
         return $xml;
     }
