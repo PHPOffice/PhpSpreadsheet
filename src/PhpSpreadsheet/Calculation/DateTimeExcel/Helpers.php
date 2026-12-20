@@ -39,7 +39,7 @@ class Helpers
     {
         // As in Excel, a reference to an empty cell counts as 0, which is not a weekend number, while an
         // omitted weekend means 1
-        $isCellReference = Functions::isCellValue(array_key_first(Functions::flattenArrayIndexed($weekend)), 0);
+        $isCellReference = Functions::isParamACell($weekend);
         $weekend = Functions::flattenSingleValue($weekend);
         if ($weekend === null) {
             $weekend = $isCellReference ? 0 : 1;

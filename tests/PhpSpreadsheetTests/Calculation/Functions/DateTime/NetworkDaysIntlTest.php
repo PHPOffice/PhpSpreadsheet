@@ -24,10 +24,18 @@ class NetworkDaysIntlTest extends TestCase
         $worksheet = $spreadsheet->getActiveSheet();
         $worksheet->getCell('A1')->setValue(39083);
         $worksheet->getCell('B1')->setValue(39092);
-        $worksheet->getCell('D1')->setValue('=NETWORKDAYS.INTL(A1,B1)');
-        $worksheet->getCell('E1')->setValue('=NETWORKDAYS.INTL(A1,B1,C1)');
+        $worksheet->getCell('D1')
+            ->setValue('=NETWORKDAYS.INTL(A1,B1)');
         self::assertSame(8, $worksheet->getCell('D1')->getCalculatedValue());
-        self::assertSame(ExcelError::NAN(), $worksheet->getCell('E1')->getCalculatedValue());
+        $worksheet->getCell('E1')
+            ->setValue('=NETWORKDAYS.INTL(A1,B1,)');
+        self::assertSame(8, $worksheet->getCell('E1')->getCalculatedValue(), 'null literal treated as 1');
+        $worksheet->getCell('F1')
+            ->setValue('=NETWORKDAYS.INTL(A1,B1,C1)');
+        self::assertSame(ExcelError::NAN(), $worksheet->getCell('F1')->getCalculatedValue(), 'null cell treated as 0');
+        $worksheet->getCell('G1')
+            ->setValue('=NETWORKDAYS.INTL(A1,B1,{11,13})');
+        self::assertSame(9, $worksheet->getCell('G1')->getCalculatedValue(), 'matrix literal handled correctly');
 
         $spreadsheet->disconnectWorksheets();
     }
