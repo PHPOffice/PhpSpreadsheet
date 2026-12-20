@@ -37,9 +37,12 @@ class Helpers
      */
     public static function getWeekendDays(mixed $weekend): array
     {
+        // A cell reference arrives as an array. As in Excel, an empty cell counts as 0, which is not a
+        // weekend number, while an omitted weekend means 1.
+        $isCellReference = is_array($weekend);
         $weekend = Functions::flattenSingleValue($weekend);
         if ($weekend === null) {
-            $weekend = 1;
+            $weekend = $isCellReference ? 0 : 1;
         }
 
         if (is_string($weekend)) {

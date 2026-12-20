@@ -6,6 +6,7 @@ namespace PhpOffice\PhpSpreadsheetTests\Calculation\Functions\DateTime;
 
 use PhpOffice\PhpSpreadsheet\Calculation\Calculation;
 use PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\NetworkDays;
+use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheetTests\Calculation\Functions\FormulaArguments;
@@ -14,6 +15,23 @@ use PHPUnit\Framework\TestCase;
 
 class NetworkDaysIntlTest extends TestCase
 {
+    public function testNETWORKDAYSINTLEmptyWeekendCell(): void
+    {
+        // As in Excel, an omitted weekend means 1, but a reference to an empty cell counts as 0
+        self::assertSame(8, NetworkDays::countIntl('1-Jan-2007', '10-Jan-2007', null));
+
+        $spreadsheet = new Spreadsheet();
+        $worksheet = $spreadsheet->getActiveSheet();
+        $worksheet->getCell('A1')->setValue(39083);
+        $worksheet->getCell('B1')->setValue(39092);
+        $worksheet->getCell('D1')->setValue('=NETWORKDAYS.INTL(A1,B1)');
+        $worksheet->getCell('E1')->setValue('=NETWORKDAYS.INTL(A1,B1,C1)');
+        self::assertSame(8, $worksheet->getCell('D1')->getCalculatedValue());
+        self::assertSame(ExcelError::NAN(), $worksheet->getCell('E1')->getCalculatedValue());
+
+        $spreadsheet->disconnectWorksheets();
+    }
+
     #[DataProvider('providerNETWORKDAYSINTL')]
     public function testDirectCallToNETWORKDAYSINTL(mixed $expectedResult, mixed ...$args): void
     {
