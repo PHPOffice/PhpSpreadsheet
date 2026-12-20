@@ -33,6 +33,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Fixed
 
+- Chart references follow their source cells when rows or columns are inserted or removed. [Issue #3480](https://github.com/PHPOffice/PhpSpreadsheet/issues/3480)
 - `SWITCH()` only matches values of the same type, as Excel does, so `1` no longer matches `TRUE` or `"1"`; text is compared without regard to case, and an error in the expression or in a value that is reached is returned. [PR #5216](https://github.com/PHPOffice/PhpSpreadsheet/pull/5216)
 - `WORKDAY()` ignores a holiday that falls on the start date instead of moving the result one more working day. [Issue #5234](https://github.com/PHPOffice/PhpSpreadsheet/issues/5234) [PR #5235](https://github.com/PHPOffice/PhpSpreadsheet/pull/5235)
 - Minor changes for hex and decimal conversions. [PR #5237](https://github.com/PHPOffice/PhpSpreadsheet/pull/5237)

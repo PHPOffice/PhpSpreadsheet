@@ -3,9 +3,12 @@
 namespace PhpOffice\PhpSpreadsheet;
 
 use PhpOffice\PhpSpreadsheet\Calculation\Calculation;
+use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
 use PhpOffice\PhpSpreadsheet\Cell\AddressRange;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
+use PhpOffice\PhpSpreadsheet\Chart\BoxWhisker;
+use PhpOffice\PhpSpreadsheet\Chart\Title;
 use PhpOffice\PhpSpreadsheet\Shared\StringHelper;
 use PhpOffice\PhpSpreadsheet\Style\Conditional;
 use PhpOffice\PhpSpreadsheet\Worksheet\AutoFilter;
@@ -678,8 +681,67 @@ class ReferenceHelper
             $this->updateDefinedNames($worksheet, $beforeCellAddress, $numberOfColumns, $numberOfRows);
         }
 
+        $this->updateChartReferences($worksheet);
+
         // Garbage collect
         $worksheet->garbageCollect();
+    }
+
+    private function updateChartReferences(Worksheet $worksheet): void
+    {
+        // Several series can share the same category range.
+        $updated = [];
+        foreach ($worksheet->getParentOrThrow()->getAllSheets() as $sheet) {
+            foreach ($sheet->getChartCollection() as $chart) {
+                $sources = [$chart->getTitle(), $chart->getXAxisLabel(), $chart->getYAxisLabel()];
+                foreach ($chart->getPlotArea()?->getPlotGroup() ?? [] as $group) {
+                    foreach ([$group->getPlotLabels(), $group->getPlotCategories(), $group->getPlotValues(), $group->getPlotBubbleSizes()] as $values) {
+                        array_push($sources, ...array_values($values));
+                    }
+                }
+                $chartEx = $chart->getChartEx();
+                if ($chartEx instanceof BoxWhisker) {
+                    foreach ($chartEx->getSeries() as $series) {
+                        array_push($sources, $series->getCategories(), $series->getLabel(), $series->getValues());
+                    }
+                }
+                foreach ($sources as $source) {
+                    if ($source === null || isset($updated[spl_object_id($source)])) {
+                        continue;
+                    }
+                    $formula = $source instanceof Title ? $source->getCellReference() : $source->getDataSource();
+                    if ($formula === null || $formula === '' || ($sheet !== $worksheet && !str_contains($formula, '!'))) {
+                        continue;
+                    }
+                    $newFormula = $this->rewriteFormulaReferences($formula, $worksheet->getTitle(), true, false, $sheet);
+                    if ($newFormula !== $formula) {
+                        $updated[spl_object_id($source)] = true;
+                        if ($source instanceof Title) {
+                            $source->setCellReference($newFormula);
+                        } else {
+                            $source->setDataSource($newFormula);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private function chartReferenceDeleted(string $reference): bool
+    {
+        foreach (explode(':', str_replace('$', '', $reference)) as $index => $cell) {
+            // Test opposite corners so deleting column A cannot delete an entire row reference.
+            if (ctype_digit($cell)) {
+                $cell = ($index === 0 ? 'A' : AddressRange::MAX_COLUMN) . $cell;
+            } elseif (ctype_alpha($cell)) {
+                $cell .= $index === 0 ? '1' : AddressRange::MAX_ROW;
+            }
+            if (!self::isValidCellReference($cell) || !$this->cellReferenceHelper?->cellAddressInDeleteRange($cell)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private function updatePrintAreas(Worksheet $worksheet, string $beforeCellAddress, int $numberOfColumns, int $numberOfRows): void
@@ -865,6 +927,16 @@ class ReferenceHelper
             $this->cellReferenceHelper = new CellReferenceHelper($beforeCellAddress, $numberOfColumns, $numberOfRows);
         }
 
+        return $this->rewriteFormulaReferences($formula, $worksheetName, $includeAbsoluteReferences, $onlyAbsoluteReferences);
+    }
+
+    private function rewriteFormulaReferences(
+        string $formula,
+        string $worksheetName,
+        bool $includeAbsoluteReferences,
+        bool $onlyAbsoluteReferences,
+        ?Worksheet $chartSheet = null
+    ): string {
         $referencePattern = self::REFERENCE_BEGIN . '(?<reference>' . self::CELL . '(?::' . self::CELL . ')?|'
             . self::ROW . ':' . self::ROW . '|' . self::COLUMN . ':' . self::COLUMN . ')' . self::REFERENCE_END;
         $sheetNameUpper = StringHelper::strToUpper($worksheetName);
@@ -884,12 +956,18 @@ class ReferenceHelper
             foreach ($matches as $match) {
                 [$token, $start] = $match[0];
                 $sheetName = $match['sheet'][0] ?? '';
+                if ($chartSheet !== null && $sheetName === '' && $chartSheet->getTitle() !== $worksheetName) {
+                    continue;
+                }
                 if ($sheetName !== '' && StringHelper::strToUpper(Worksheet::unApostrophizeTitle($sheetName)) !== $sheetNameUpper) {
                     continue;
                 }
 
                 $reference = $match['reference'][0];
-                if (str_contains($reference, ':')) {
+                if ($chartSheet !== null && $this->chartReferenceDeleted($reference)) {
+                    $sheetName = '';
+                    $replacement = ExcelError::REF();
+                } elseif (str_contains($reference, ':')) {
                     [$from, $to] = explode(':', $reference, 2);
                     $replacement = $this->updateFormulaRange($from, $to, $includeAbsoluteReferences, $onlyAbsoluteReferences);
                 } else {
