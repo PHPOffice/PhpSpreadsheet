@@ -134,6 +134,8 @@ class NetworkDays
         $startDate = min($sDate, $eDate);
         $endDate = max($sDate, $eDate);
         $startDow = Week::day($startDate, 2);
+        // I'm not sure how $startDow could ever be non-int here,
+        // but I'm not willing to skip the test, so the return remains uncovered.
         if (!is_int($startDow)) {
             return ExcelError::VALUE();
         }

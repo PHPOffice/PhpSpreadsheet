@@ -7,6 +7,8 @@ use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
 return [
     // Examples from the Excel documentation
     [22, '2006-01-01', '2006-01-31'],
+    [22, '2006-01-01', '2006-01-31', true],
+    [ExcelError::NAN(), '2006-01-01', '2006-01-31', false],
     [-21, '2006-02-28', '2006-01-31'],
     [22, '2006-01-01', '2006-02-01', 7, ['2006-01-02', '2006-01-16']],
     [20, '2006-01-01', '2006-02-01', '0010001', ['2006-01-02', '2006-01-16']],
@@ -45,4 +47,6 @@ return [
     [ExcelError::NAN(), '1-Jan-2007', '1-Feb-2007', 10],
     [ExcelError::NAN(), '1-Jan-2007', '1-Feb-2007', 18],
     [ExcelError::VALUE(), '1-Jan-2007', '1-Feb-2007', 1, ['2-Jan-2007', 'ABQZ']],
+    'example 1 from PR 5229' => [0, '2026-12-13', '2026-12-13'],
+    'example 2 from PR 5229' => [5, '2026-12-13', '2026-12-20'],
 ];

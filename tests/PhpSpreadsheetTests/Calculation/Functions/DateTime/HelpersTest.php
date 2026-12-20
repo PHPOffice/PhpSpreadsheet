@@ -16,4 +16,11 @@ class HelpersTest extends TestCase
         $this->expectExceptionMessage('#VALUE!');
         Helpers::getDateValue($this);
     }
+
+    public function testObjectAsWeekendDays(): void
+    {
+        $this->expectException(CalcExp::class);
+        $this->expectExceptionMessage('#VALUE!');
+        Helpers::getWeekendDays($this);
+    }
 }

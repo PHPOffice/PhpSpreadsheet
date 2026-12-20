@@ -58,7 +58,7 @@ class Helpers
             return $weekendDays;
         }
 
-        if (!is_int($weekend) && !is_float($weekend)) {
+        if (!is_int($weekend) && !is_float($weekend) && !is_bool($weekend)) {
             throw new Exception(ExcelError::VALUE());
         }
         $weekend = (int) $weekend;
