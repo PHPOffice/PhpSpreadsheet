@@ -78,7 +78,7 @@ class FloatToStringTest extends AbstractFunctional
             'large' => [1.2345678901234568E+17, '1.2345678901234568E+17'],
             'large whole number' => [1234567890123456.0, '1234567890123456'],
             'small' => [2.220446049250313E-16, '2.220446049250313E-16'],
-            'short scientific notation' => [1.0E+25, '1.0E+25'],
+            'short scientific notation' => [1.5E-7, '1.5E-7'],
         ];
     }
 }
