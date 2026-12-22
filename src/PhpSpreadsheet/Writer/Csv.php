@@ -299,17 +299,17 @@ class Csv extends BaseWriter
                 // Excel will "convert" file with pop-up
                 // if there are more than 15 digits precision.
                 $whole = $matches[2];
-                if ($whole !== '0') {
-                    $wholeLen = strlen($whole);
-                    $frac = $matches[3];
-                    $maxFracLen = 15 - $wholeLen;
-                    if ($maxFracLen >= 0 && strlen($frac) > $maxFracLen) {
-                        $result = sprintf("%.{$maxFracLen}F", $element);
-                        if (str_contains($result, '.')) {
-                            $element = Preg::replace('/[.]?0+$/', '', $result); // strip trailing zeros
-                        }
+                $frac = $matches[3];
+                // leading zeros of a number below 1 are not part of its precision
+                $maxFracLen = ($whole === '0') ? (15 + strspn($frac, '0')) : (15 - strlen($whole));
+                if ($maxFracLen >= 0 && strlen($frac) > $maxFracLen) {
+                    $result = sprintf("%.{$maxFracLen}F", $element);
+                    if (str_contains($result, '.')) {
+                        $element = Preg::replace('/[.]?0+$/', '', $result); // strip trailing zeros
                     }
                 }
+            } elseif (Preg::isMatch('/^[+-]?\d[.]\d{15,}E[+-]\d+$/D', $element) && !self::isTextCell($sheet, $key, $row)) {
+                $element = sprintf('%.15H', (float) $element);
             }
             // Add delimiter
             $line .= $delimiter;

@@ -33,6 +33,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Fixed
 
+- Floats below 1, and floats which Php shows in scientific notation, lost digits when converted to string, so they changed when saved to Xlsx or Ods and loaded again. A float is now converted to the shortest string which converts back to the same float, so `123.4` is no longer shown as `123.40000000000001`. [PR #5263](https://github.com/PHPOffice/PhpSpreadsheet/pull/5263)
 - `SWITCH()` only matches values of the same type, as Excel does, so `1` no longer matches `TRUE` or `"1"`; text is compared without regard to case, and an error in the expression or in a value that is reached is returned. [PR #5216](https://github.com/PHPOffice/PhpSpreadsheet/pull/5216)
 - `WORKDAY()` ignores a holiday that falls on the start date instead of moving the result one more working day. [Issue #5234](https://github.com/PHPOffice/PhpSpreadsheet/issues/5234) [PR #5235](https://github.com/PHPOffice/PhpSpreadsheet/pull/5235)
 - Minor changes for hex and decimal conversions. [PR #5237](https://github.com/PHPOffice/PhpSpreadsheet/pull/5237)
