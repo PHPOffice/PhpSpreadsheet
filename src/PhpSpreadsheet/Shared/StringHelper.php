@@ -749,15 +749,10 @@ class StringHelper
         }
         if (is_float($value) && !$lessFloatPrecision) {
             $string = (string) $value;
-            // look out for scientific notation
-            if (!Preg::isMatch('/[^-+0-9.]/', $string)) {
-                $minus = $value < 0 ? '-' : '';
-                $positive = abs($value);
-                $floor = floor($positive);
-                $oldFrac = (string) ($positive - $floor);
-                $frac = Preg::replace('/^0[.](\d+)$/', '$1', $oldFrac);
-                if ($frac !== $oldFrac) {
-                    return "$minus$floor.$frac";
+            if (is_finite($value)) {
+                // use more digits only when they are needed to get the same float back
+                for ($precision = 15; (float) $string !== $value && $precision <= 17; ++$precision) {
+                    $string = sprintf("%.{$precision}H", $value);
                 }
             }
 
