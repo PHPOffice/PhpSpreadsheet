@@ -1333,7 +1333,7 @@ class Worksheet extends BIFFwriter
         $grbit |= $level << 8;
 
         $header = pack('vv', $record, $length);
-        $data = pack('vvvvvv', $colFirst, $colLast, $coldx, $ixfe, $grbit, $reserved);
+        $data = pack('vvvvvv', $colFirst, $colLast, (int) $coldx, $ixfe, $grbit, $reserved);
         $this->append($header . $data);
     }
 
@@ -1354,10 +1354,12 @@ class Worksheet extends BIFFwriter
 
         [$colFirst, $rwFirst] = Coordinate::coordinateFromString($first);
         $colFirst = Coordinate::columnIndexFromString($colFirst) - 1; // base 0 column index
+        /** @var numeric-string $rwFirst */
         --$rwFirst; // base 0 row index
 
         [$colLast, $rwLast] = Coordinate::coordinateFromString($last);
         $colLast = Coordinate::columnIndexFromString($colLast) - 1; // base 0 column index
+        /** @var numeric-string $rwLast */
         --$rwLast; // base 0 row index
 
         // make sure we are not out of bounds

@@ -40,6 +40,7 @@ class VLookup extends LookupBase
         }
 
         $f = array_keys($lookupArray);
+        /** @var int|string */
         $firstRow = array_pop($f);
         if ((!is_array($lookupArray[$firstRow])) || ($indexNumber > count($lookupArray[$firstRow]))) {
             return ExcelError::REF();

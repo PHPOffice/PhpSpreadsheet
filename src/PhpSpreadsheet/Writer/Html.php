@@ -481,7 +481,7 @@ class Html extends BaseWriter
         foreach ($customProperties as $customProperty) {
             $propertyValue = $properties->getCustomPropertyValue($customProperty);
             $propertyType = $properties->getCustomPropertyType($customProperty);
-            $propertyQualifier = self::CUSTOM_TO_META[$propertyType] ?? null;
+            $propertyQualifier = self::CUSTOM_TO_META[$propertyType ?? ''] ?? null;
             if ($propertyQualifier !== null) {
                 if ($propertyType === Properties::PROPERTY_TYPE_BOOLEAN) {
                     $propertyValue = $propertyValue ? '1' : '0';
@@ -1254,9 +1254,6 @@ class Html extends BaseWriter
         $css['color'] = '#' . $font->getColor()->getRGB();
         if (!$conditional) {
             $css['font-family'] = "'" . self::cssEscape((string) $font->getName()) . "'";
-            if ($this instanceof Pdf\Tcpdf) {
-                $css['font-family'] .= ', serif';
-            }
             $css['font-size'] = $font->getSize() . 'pt';
         }
 

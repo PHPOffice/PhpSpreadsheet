@@ -23,7 +23,7 @@ class UnparsedDataCloneTest extends TestCase
         $sheet = $spreadsheet->getActiveSheet();
         $drawings = $sheet->getDrawingCollection();
         self::assertCount(1, $drawings);
-        $sheetCodeName = $sheet->getCodeName();
+        $sheetCodeName = $sheet->getCodeNameString();
         /** @var array<array<array<mixed>>> */
         $unparsedLoadedData = $spreadsheet->getUnparsedLoadedData();
         self::assertArrayHasKey('printerSettings', $unparsedLoadedData['sheets']["$sheetCodeName"]);

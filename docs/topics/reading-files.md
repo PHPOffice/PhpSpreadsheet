@@ -179,8 +179,8 @@ Once you have created a reader object for the workbook that you want to
 load, you have the opportunity to set additional options before
 executing the `load()` method.
 
-All of these options can be set by calling the appropriate methods against the Reader (as described below), but some options (those with only two possible values) can also be set through flags, either by calling the Reader's `setFlags()` method, or passing the flags as an argument in the call to `load()`.
-Those options that can be set through flags are:
+You can set each option by calling the corresponding method on the Reader.
+For the following options, you can also pass flags as the second argument to `load()`:
 
 Option             | Flag                                | Default
 -------------------|-------------------------------------|------------------------
@@ -189,7 +189,7 @@ Rows with no Cells | IReader::IGNORE_ROWS_WITH_NO_CELLS  | Load rows with no cel
 Data Only          | IReader::READ_DATA_ONLY             | Read data, structure and style
 Charts             | IReader::LOAD_WITH_CHARTS           | Don't read charts
 
-Several flags can be combined in a single call:
+For example, to ignore empty cells and load charts, set both options on the Reader:
 
 ```php
 $inputFileType = 'Xlsx';
@@ -197,20 +197,22 @@ $inputFileName = './sampleData/example1.xlsx';
 
 /**  Create a new Reader of the type defined in $inputFileType  **/
 $reader = \PhpOffice\PhpSpreadsheet\IOFactory::createReader($inputFileType);
-/** Set additional flags before the call to load() */
-$reader->setFlags(IReader::IGNORE_EMPTY_CELLS | IReader::LOAD_WITH_CHARTS);
-$reader->load($inputFileName);
+$reader->setReadEmptyCells(false);
+$reader->setIncludeCharts(true);
+$spreadsheet = $reader->load($inputFileName);
 ```
-or
+
+Alternatively, combine the corresponding flags with `|` and pass them to `load()`:
 
 ```php
+use PhpOffice\PhpSpreadsheet\Reader\IReader;
+
 $inputFileType = 'Xlsx';
 $inputFileName = './sampleData/example1.xlsx';
 
 /**  Create a new Reader of the type defined in $inputFileType  **/
 $reader = \PhpOffice\PhpSpreadsheet\IOFactory::createReader($inputFileType);
-/** Set additional flags in the call to load() */
-$reader->load($inputFileName, IReader::IGNORE_EMPTY_CELLS | IReader::LOAD_WITH_CHARTS);
+$spreadsheet = $reader->load($inputFileName, IReader::IGNORE_EMPTY_CELLS | IReader::LOAD_WITH_CHARTS);
 ```
 
 ### Ignoring Empty Cells
@@ -397,7 +399,11 @@ $sheetname = 'Data Sheet #3';
 /**  Define a Read Filter class implementing \PhpOffice\PhpSpreadsheet\Reader\IReadFilter  */
 class MyReadFilter implements \PhpOffice\PhpSpreadsheet\Reader\IReadFilter
 {
-    public function readCell($columnAddress, $row, $worksheetName = '') {
+    public function readCell(
+        string $columnAddress,
+        int $row,
+        string $worksheetName = ''
+    ): bool {
         //  Read rows 1 to 7 and columns A to E only
         if ($row >= 1 && $row <= 7) {
             if (in_array($columnAddress,range('A','E'))) {
@@ -442,7 +448,11 @@ class MyReadFilter implements \PhpOffice\PhpSpreadsheet\Reader\IReadFilter
         $this->columns  = $columns;
     }
 
-    public function readCell($columnAddress, $row, $worksheetName = '') {
+    public function readCell(
+        string $columnAddress,
+        int $row,
+        string $worksheetName = ''
+    ): bool {
         //  Only read the rows and columns that were configured
         if ($row >= $this->startRow && $row <= $this->endRow) {
             if (in_array($columnAddress,$this->columns)) {
@@ -467,7 +477,14 @@ database.
 
 Read Filtering does not renumber cell rows and columns. If you filter to read only rows 100-200, cells that you read will still be numbered A100-A200, not A1-A101. Cells A1-A99 will not be loaded, but if you then try to call `getCell()` for a cell outside your loaded range, then PHPSpreadsheet will create a new cell with a null value.
 
-Methods such as `toArray()` assume that all cells in a spreadsheet has been loaded from A1, so will return null values for rows and columns that fall outside your filter range: it is recommended that you keep track of the range that your filter has requested, and use `rangeToArray()` instead.
+A read filter selects cells. Row heights and column widths can still affect
+`getHighestRow()` and `getHighestColumn()`. For example, if the last loaded
+cell is in row 30 but row 70 has a custom height, `getHighestRow()` can
+return 70. Use `getHighestDataRow()` and `getHighestDataColumn()` to find
+the last row and column with loaded cells.
+
+`toArray()` starts at A1, so it can include null values outside the filtered
+range. If you know the range you requested, use `rangeToArray()` instead.
 
 ```php
 $inputFileType = 'Xls';
