@@ -93,9 +93,11 @@ class NetworkDays
     private static function calcStartDow(float $startDate): int
     {
         $startDow = 6 - (int) Week::day($startDate, 2);
-        if ($startDow < 0) {
-            $startDow = 5;
-        }
+        // startDow < 0 applies only to Sunday, and Sunday dates
+        // are adjusted before calling this method.
+        //if ($startDow < 0) {
+        //    $startDow = 5;
+        //}
 
         return $startDow;
     }
