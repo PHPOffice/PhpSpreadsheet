@@ -590,7 +590,7 @@ class ConvertUOM
             }
             $unitCategory = self::$conversionUnits[$uom]['Group'];
 
-            return [$uom, $unitCategory, self::$conversionMultipliers[$multiplierType]['multiplier']];
+            return [$uom, $unitCategory, self::getPrefixMultiplier($multiplierType, $uom)];
         }
 
         $multiplierType .= substr($uom, 0, 1);
@@ -603,7 +603,7 @@ class ConvertUOM
             }
             $unitCategory = self::$conversionUnits[$uom]['Group'];
 
-            return [$uom, $unitCategory, self::$conversionMultipliers[$multiplierType]['multiplier']];
+            return [$uom, $unitCategory, self::getPrefixMultiplier($multiplierType, $uom)];
         }
 
         // Check 2-character binary multiplier prefixes
@@ -620,6 +620,23 @@ class ConvertUOM
         }
 
         throw new Exception('UoM Not Found');
+    }
+
+    /**
+     * In a square or cubic unit, the prefix applies to the length, so a km2 is (1000 m)², and not 1000 m².
+     */
+    private static function getPrefixMultiplier(string $prefix, string $uom): float
+    {
+        $multiplier = self::$conversionMultipliers[$prefix]['multiplier'];
+
+        $power = match (substr($uom, -1)) {
+            '2' => 2,
+            '3' => 3,
+            default => 1,
+        };
+
+        // Multiplying the exponent avoids the rounding error of, for example, 0.01 ** 3
+        return ($power === 1) ? $multiplier : 10 ** ($power * round(log10($multiplier)));
     }
 
     protected static function convertTemperature(string $fromUOM, string $toUOM, float|int $value): float|int
