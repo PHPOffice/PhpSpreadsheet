@@ -556,8 +556,8 @@ class Ods extends BaseReader
                 // Check loadSheetsOnly
                 if (
                     $this->loadSheetsOnly !== null
-                    && $worksheetName
-                    && !in_array($worksheetName, $this->loadSheetsOnly)
+                    && $worksheetName !== ''
+                    && !in_array($worksheetName, $this->loadSheetsOnly, true)
                 ) {
                     continue;
                 }
@@ -703,8 +703,8 @@ class Ods extends BaseReader
                 // Check loadSheetsOnly
                 if (
                     $this->loadSheetsOnly !== null
-                    && $worksheetName
-                    && !in_array($worksheetName, $this->loadSheetsOnly)
+                    && $worksheetName !== ''
+                    && !in_array($worksheetName, $this->loadSheetsOnly, true)
                 ) {
                     continue;
                 }
