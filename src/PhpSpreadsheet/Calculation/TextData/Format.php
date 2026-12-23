@@ -210,6 +210,12 @@ class Format
             if (FormattedNumber::convertToNumberIfPercent($percentValue)) {
                 return (float) $percentValue;
             }
+            // A mixed fraction, such as "1 1/2". Without the whole part, "1/2" is left to be read as a date.
+            $fractionValue = $value;
+            if (Preg::isMatch('~\d\s+\d+/~', $value) && FormattedNumber::convertToNumberIfFraction($fractionValue)) {
+                // A zero denominator leaves an error string.
+                return is_numeric($fractionValue) ? (float) $fractionValue : ExcelError::VALUE();
+            }
 
             // Reject text that is not a date/time before DateValue's permissive parser.
             if (!self::isDateTimeString($value)) {
