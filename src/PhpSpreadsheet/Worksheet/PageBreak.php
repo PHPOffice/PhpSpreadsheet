@@ -8,11 +8,11 @@ use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 
 class PageBreak
 {
-    private int $breakType;
+    private readonly int $breakType;
 
-    private string $coordinate;
+    private readonly string $coordinate;
 
-    private int $maxColOrRow;
+    private readonly int $maxColOrRow;
 
     /**
      * @param array{0: int, 1: int}|CellAddress|string $coordinate

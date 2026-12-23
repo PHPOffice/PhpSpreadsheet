@@ -29,7 +29,7 @@ class Logger
     /**
      * The calculation engine cell reference stack.
      */
-    private CyclicReferenceStack $cellStack;
+    private readonly CyclicReferenceStack $cellStack;
 
     /**
      * Instantiate a Calculation engine logger.

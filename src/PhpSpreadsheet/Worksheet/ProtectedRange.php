@@ -10,7 +10,7 @@ class ProtectedRange
 
     private string $password = '';
 
-    private string $sqref;
+    private readonly string $sqref;
 
     private string $securityDescriptor = '';
 

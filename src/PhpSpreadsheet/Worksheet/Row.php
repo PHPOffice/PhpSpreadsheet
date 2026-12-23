@@ -11,7 +11,7 @@ class Row
     /**
      * Row index.
      */
-    private int $rowIndex;
+    private readonly int $rowIndex;
 
     /**
      * Create a new row.

@@ -47,7 +47,7 @@ class MemoryDrawing extends BaseDrawing
     /**
      * Unique name.
      */
-    private string $uniqueName;
+    private readonly string $uniqueName;
 
     /**
      * Create a new MemoryDrawing.

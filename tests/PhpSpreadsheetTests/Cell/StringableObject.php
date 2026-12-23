@@ -6,7 +6,7 @@ namespace PhpOffice\PhpSpreadsheetTests\Cell;
 
 class StringableObject
 {
-    private int|string $value;
+    private readonly int|string $value;
 
     public function __construct(int|string $value = 'abc')
     {

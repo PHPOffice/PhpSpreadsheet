@@ -9,7 +9,7 @@ abstract class WriterPart
     /**
      * Parent Ods object.
      */
-    private Ods $parentWriter;
+    private readonly Ods $parentWriter;
 
     /**
      * Get Ods writer.

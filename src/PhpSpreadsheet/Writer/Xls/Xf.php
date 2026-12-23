@@ -35,7 +35,7 @@ class Xf
     /**
      * 1 bit, apparently not used.
      */
-    private int $textJustLast;
+    private readonly int $textJustLast;
 
     /**
      * The cell's foreground color.
@@ -70,7 +70,7 @@ class Xf
     //private $diag; // theoretically int, not yet implemented
     private int $diagColor;
 
-    private Style $style;
+    private readonly Style $style;
 
     /**
      * Constructor.

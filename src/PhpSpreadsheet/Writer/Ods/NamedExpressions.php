@@ -12,11 +12,11 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 class NamedExpressions
 {
-    private XMLWriter $objWriter;
+    private readonly XMLWriter $objWriter;
 
-    private Spreadsheet $spreadsheet;
+    private readonly Spreadsheet $spreadsheet;
 
-    private Formula $formulaConvertor;
+    private readonly Formula $formulaConvertor;
 
     public function __construct(XMLWriter $objWriter, Spreadsheet $spreadsheet, Formula $formulaConvertor)
     {

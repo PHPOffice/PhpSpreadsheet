@@ -14,7 +14,7 @@ class Font
     /**
      * Font.
      */
-    private \PhpOffice\PhpSpreadsheet\Style\Font $font;
+    private readonly \PhpOffice\PhpSpreadsheet\Style\Font $font;
 
     /**
      * Constructor.

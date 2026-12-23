@@ -9,7 +9,7 @@ abstract class WriterPart
     /**
      * Parent Xlsx object.
      */
-    private Xlsx $parentWriter;
+    private readonly Xlsx $parentWriter;
 
     /**
      * Get parent Xlsx object.
