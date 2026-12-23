@@ -49,4 +49,23 @@ class IfsTest extends AllSetupTeardown
             ],
         ];
     }
+
+    #[DataProvider('providerEmptyCellBranch')]
+    public function testEmptyCellBranch(mixed $expected, string $formula): void
+    {
+        $sheet = $this->getSheet();
+        $sheet->setCellValue('A1', 'x');
+        $sheet->setCellValue('C1', $formula);
+        self::assertSame($expected, $sheet->getCell('C1')->getCalculatedValue());
+    }
+
+    /** @return array<string, array{mixed, string}> */
+    public static function providerEmptyCellBranch(): array
+    {
+        return [
+            'cell condition fallback empty cell' => [0, '=IFS(A1="",1,TRUE,B1)'],
+            'cell condition matched empty cell' => [0, '=IFS(A1="x",B1)'],
+            'literal condition empty cell' => [0, '=IFS(TRUE,B1)'],
+        ];
+    }
 }
