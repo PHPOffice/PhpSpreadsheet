@@ -45,14 +45,14 @@ class HtmlTagsTest extends TestCase
         $robj = $reader->loadFromString($html1);
         $sheet = $robj->getActiveSheet();
 
-        self::assertEquals('www.google.com', $sheet->getCell('A2')->getHyperlink()->getUrl());
+        self::assertSame('www.google.com', $sheet->getCell('A2')->getHyperlink()->getUrl());
         self::assertEquals('hyperlink', $sheet->getCell('A2')->getValue());
         self::assertEquals(-1, $sheet->getRowDimension(11)->getRowHeight());
         self::assertEquals(20, $sheet->getRowDimension(12)->getRowHeight());
         self::assertEquals(5, $sheet->getCell('B2')->getValue());
-        self::assertEquals(Border::BORDER_THIN, $sheet->getCell('B3')->getStyle()->getBorders()->getBottom()->getBorderStyle());
+        self::assertSame(Border::BORDER_THIN, $sheet->getCell('B3')->getStyle()->getBorders()->getBottom()->getBorderStyle());
         self::assertEquals(6, $sheet->getCell('C4')->getValue());
-        self::assertEquals(Border::BORDER_THIN, $sheet->getCell('A9')->getStyle()->getBorders()->getBottom()->getBorderStyle());
+        self::assertSame(Border::BORDER_THIN, $sheet->getCell('A9')->getStyle()->getBorders()->getBottom()->getBorderStyle());
 
         self::assertEquals(2, $sheet->getCell('B11')->getValue());
         self::assertTrue($sheet->getCell('B11')->getStyle()->getFont()->getItalic());
@@ -108,7 +108,7 @@ class HtmlTagsTest extends TestCase
 
         self::assertEquals(['C2:C3' => 'C2:C3', 'A4:B5' => 'A4:B5'], $sheet->getMergeCells());
         self::assertEquals('Away in March', $sheet->getCell('A4')->getValue());
-        self::assertEquals('00FFFF', $sheet->getCell('A4')->getStyle()->getFill()->getEndColor()->getRGB());
+        self::assertSame('00FFFF', $sheet->getCell('A4')->getStyle()->getFill()->getEndColor()->getRGB());
     }
 
     public static function testDoublyEmbeddedTable(): void
@@ -231,8 +231,8 @@ class HtmlTagsTest extends TestCase
             EOF;
         $robj = $reader->loadFromString($html1);
         $sheet = $robj->getActiveSheet();
-        self::assertEquals('https://google.com', $sheet->getCell('B1')->getHyperlink()->getUrl());
-        self::assertEquals('https://google.com', $sheet->getCell('B2')->getHyperlink()->getUrl());
-        self::assertEquals('https://google.com', $sheet->getCell('B3')->getHyperlink()->getUrl());
+        self::assertSame('https://google.com', $sheet->getCell('B1')->getHyperlink()->getUrl());
+        self::assertSame('https://google.com', $sheet->getCell('B2')->getHyperlink()->getUrl());
+        self::assertSame('https://google.com', $sheet->getCell('B3')->getHyperlink()->getUrl());
     }
 }

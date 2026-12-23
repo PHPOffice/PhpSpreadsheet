@@ -15,7 +15,7 @@ class Font2Test extends TestCase
     public function testCharsetFromFontName(string $fontName, int $expectedResult): void
     {
         $result = Font::getCharsetFromFontName($fontName);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public function testCharsetFromFontNameCoverage(): void

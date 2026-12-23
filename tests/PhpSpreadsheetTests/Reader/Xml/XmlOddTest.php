@@ -59,14 +59,14 @@ class XmlOddTest extends TestCase
         file_put_contents($this->filename, $xmldata);
         $reader = new Xml();
         $spreadsheet = $reader->load($this->filename);
-        self::assertEquals(1, $spreadsheet->getSheetCount());
+        self::assertSame(1, $spreadsheet->getSheetCount());
 
         $sheet = $spreadsheet->getActiveSheet();
-        self::assertEquals('Sample Data', $sheet->getTitle());
+        self::assertSame('Sample Data', $sheet->getTitle());
         self::assertEquals('Test String 1', $sheet->getCell('A8')->getValue());
 
         $props = $spreadsheet->getProperties();
-        self::assertEquals('Xml2003 Short Workbook', $props->getTitle());
+        self::assertSame('Xml2003 Short Workbook', $props->getTitle());
         self::assertEquals('2', $props->getCustomPropertyValue('myאInt'));
         $spreadsheet->disconnectWorksheets();
     }

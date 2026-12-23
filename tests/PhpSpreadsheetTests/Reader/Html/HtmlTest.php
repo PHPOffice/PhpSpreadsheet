@@ -36,7 +36,7 @@ class HtmlTest extends TestCase
     public function testInvalidFilename(): void
     {
         $reader = new Html();
-        self::assertEquals(0, $reader->getSheetIndex());
+        self::assertSame(0, $reader->getSheetIndex());
         self::assertFalse($reader->canRead(''));
     }
 
@@ -370,7 +370,7 @@ class HtmlTest extends TestCase
         self::assertTrue($firstSheet->getCell('C1')->getStyle()->getQuotePrefix());
 
         //check iso date
-        self::assertEqualsWithDelta($firstSheet->getCell('D1')->getValue(), 44613.43090277778, 1.0e-12);
+        self::assertEqualsWithDelta(44613.43090277778, $firstSheet->getCell('D1')->getValue(), 1.0e-12);
 
         //null
         self::assertNull($firstSheet->getCell('E1')->getValue());

@@ -100,7 +100,7 @@ class FontTest extends TestCase
         int $indent
     ): void {
         $columnWidth = Font::calculateColumnWidth($font, $text, $rotation, $defaultFont, $filter, $indent);
-        self::assertEquals($expectedWidth, $columnWidth);
+        self::assertSame($expectedWidth, $columnWidth);
     }
 
     public static function providerCalculateApproximateColumnWidth(): array
