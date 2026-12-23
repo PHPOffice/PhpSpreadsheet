@@ -96,7 +96,7 @@ class AdvancedValueBinderTest extends TestCase
         $sheet = $spreadsheet->getActiveSheet();
 
         $sheet->getCell('A1')->setValue($value);
-        self::assertEquals($valueBinded, $sheet->getCell('A1')->getValue());
+        self::assertSame($valueBinded, $sheet->getCell('A1')->getValue());
 
         $spreadsheet->disconnectWorksheets();
     }
@@ -127,7 +127,7 @@ class AdvancedValueBinderTest extends TestCase
         $sheet = $spreadsheet->getActiveSheet();
 
         $sheet->getCell('A1')->setValue($value);
-        self::assertEquals($valueBinded, $sheet->getCell('A1')->getValue());
+        self::assertSame($valueBinded, $sheet->getCell('A1')->getValue());
 
         $spreadsheet->disconnectWorksheets();
     }
@@ -164,7 +164,7 @@ class AdvancedValueBinderTest extends TestCase
         $sheet = $spreadsheet->getActiveSheet();
 
         $sheet->getCell('A1')->setValue($value);
-        self::assertEquals($valueBinded, $sheet->getCell('A1')->getValue());
+        self::assertSame($valueBinded, $sheet->getCell('A1')->getValue());
 
         $spreadsheet->disconnectWorksheets();
     }
@@ -212,7 +212,7 @@ class AdvancedValueBinderTest extends TestCase
         $sheet = $spreadsheet->getActiveSheet();
 
         $sheet->getCell('A1')->setValue($value);
-        self::assertEquals($value, $sheet->getCell('A1')->getValue());
+        self::assertSame($value, $sheet->getCell('A1')->getValue());
 
         $spreadsheet->disconnectWorksheets();
     }

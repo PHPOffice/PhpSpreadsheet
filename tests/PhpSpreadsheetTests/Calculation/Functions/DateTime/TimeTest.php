@@ -105,7 +105,7 @@ class TimeTest extends TestCase
         //    ... of the correct type
         self::assertInstanceOf(DateTimeInterface::class, $result);
         //    ... with the correct value
-        self::assertEquals($result->format('H:i:s'), '07:30:20');
+        self::assertSame('07:30:20', $result->format('H:i:s'));
     }
 
     public function testTIMEWith1904Calendar(): void
@@ -113,13 +113,13 @@ class TimeTest extends TestCase
         SharedDate::setExcelCalendar(SharedDate::CALENDAR_MAC_1904);
 
         $result = Time::fromHMS(0, 0, 0);
-        self::assertEquals(0, $result);
+        self::assertSame(0.0, $result);
     }
 
     public function testTIME1900(): void
     {
         $result = Time::fromHMS(0, 0, 0);
-        self::assertEquals(0, $result);
+        self::assertSame(0.0, $result);
     }
 
     /** @param mixed[] $expectedResult */

@@ -66,7 +66,7 @@ class AutoFilterCustomTextTest extends SetupTeardown
             )
             ->setRuleType(Rule::AUTOFILTER_RULETYPE_CUSTOMFILTER);
 
-        self::assertEquals($expectedVisible, $this->getVisible());
+        self::assertSame($expectedVisible, $this->getVisible());
     }
 
     public function testCustomTestNotEqualBlank(): void
@@ -84,7 +84,7 @@ class AutoFilterCustomTextTest extends SetupTeardown
             )
             ->setRuleType(Rule::AUTOFILTER_RULETYPE_CUSTOMFILTER);
 
-        self::assertEquals([2, 3, 4, 6, 7, 8, 9, 10, 11, 12], $this->getVisible());
+        self::assertSame([2, 3, 4, 6, 7, 8, 9, 10, 11, 12], $this->getVisible());
     }
 
     public function testCustomTestNotEqualString(): void
@@ -102,7 +102,7 @@ class AutoFilterCustomTextTest extends SetupTeardown
             )
             ->setRuleType(Rule::AUTOFILTER_RULETYPE_CUSTOMFILTER);
 
-        self::assertEquals([2, 4, 5, 6, 7, 8, 9, 10, 11, 12], $this->getVisible());
+        self::assertSame([2, 4, 5, 6, 7, 8, 9, 10, 11, 12], $this->getVisible());
     }
 
     public function testEqualsListSimple(): void
@@ -126,7 +126,7 @@ class AutoFilterCustomTextTest extends SetupTeardown
             )
             ->setRuleType(Rule::AUTOFILTER_RULETYPE_FILTER);
 
-        self::assertEquals([7, 8], $this->getVisible());
+        self::assertSame([7, 8], $this->getVisible());
     }
 
     public function testEqualsList(): void
@@ -151,7 +151,7 @@ class AutoFilterCustomTextTest extends SetupTeardown
             )
             ->setRuleType(Rule::AUTOFILTER_RULETYPE_CUSTOMFILTER);
 
-        self::assertEquals([2, 3, 4, 6, 7, 8, 9, 10], $this->getVisible());
+        self::assertSame([2, 3, 4, 6, 7, 8, 9, 10], $this->getVisible());
     }
 
     public function testNotEqualsList(): void
@@ -176,7 +176,7 @@ class AutoFilterCustomTextTest extends SetupTeardown
             )
             ->setRuleType(Rule::AUTOFILTER_RULETYPE_CUSTOMFILTER);
 
-        self::assertEquals([5, 11, 12], $this->getVisible());
+        self::assertSame([5, 11, 12], $this->getVisible());
     }
 
     public static function providerCustomRule(): array
@@ -208,6 +208,6 @@ class AutoFilterCustomTextTest extends SetupTeardown
             )
             ->setRuleType(Rule::AUTOFILTER_RULETYPE_CUSTOMFILTER);
 
-        self::assertEquals($expectedVisible, $this->getVisible());
+        self::assertSame($expectedVisible, $this->getVisible());
     }
 }

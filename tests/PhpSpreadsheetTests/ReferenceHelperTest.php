@@ -34,7 +34,7 @@ class ReferenceHelperTest extends TestCase
         shuffle($columnBase);
         usort($columnBase, [ReferenceHelper::class, 'columnSort']);
         foreach ($columnBase as $key => $value) {
-            self::assertEquals($columnExpectedResult[$key], $value);
+            self::assertSame($columnExpectedResult[$key], $value);
         }
     }
 
@@ -56,7 +56,7 @@ class ReferenceHelperTest extends TestCase
         $columnExpectedResult = array_reverse($columnExpectedResult);
         usort($columnBase, [ReferenceHelper::class, 'columnReverseSort']);
         foreach ($columnBase as $key => $value) {
-            self::assertEquals($columnExpectedResult[$key], $value);
+            self::assertSame($columnExpectedResult[$key], $value);
         }
     }
 
@@ -77,7 +77,7 @@ class ReferenceHelperTest extends TestCase
         shuffle($cellBase);
         usort($cellBase, [ReferenceHelper::class, 'cellSort']);
         foreach ($cellBase as $key => $value) {
-            self::assertEquals($columnExpectedResult[$key], $value);
+            self::assertSame($columnExpectedResult[$key], $value);
         }
     }
 
@@ -98,7 +98,7 @@ class ReferenceHelperTest extends TestCase
         shuffle($cellBase);
         usort($cellBase, [ReferenceHelper::class, 'cellReverseSort']);
         foreach ($cellBase as $key => $value) {
-            self::assertEquals($columnExpectedResult[$key], $value);
+            self::assertSame($columnExpectedResult[$key], $value);
         }
     }
 

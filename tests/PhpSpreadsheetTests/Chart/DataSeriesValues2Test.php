@@ -151,7 +151,7 @@ class DataSeriesValues2Test extends AbstractFunctional
         self::assertSame([15.0, 73.0, 61.0, 32.0], $plotValues2[1]->getDataValue());
         $labels2 = $plotGroup2->getPlotLabels();
         self::assertCount(3, $labels2);
-        self::assertEquals(2010, $labels2[0]->getDataValue());
+        self::assertSame('2010', $labels2[0]->getDataValue());
         $dataSeries = $plotArea2->getPlotGroup()[0];
         self::assertFalse($dataSeries->getPlotValuesByIndex(99));
         self::assertNotFalse($dataSeries->getPlotValuesByIndex(0));

@@ -22,7 +22,7 @@ class IsEvenTest extends TestCase
     public function testIsEven(bool|string $expectedResult, mixed $value): void
     {
         $result = Value::isEven($value);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerIsEven(): array

@@ -24,12 +24,12 @@ class RepeatedColumnsTest extends TestCase
         $spreadsheet = $reader->load('tests/data/Reader/Ods/RepeatedCells.ods');
         $worksheet = $spreadsheet->getActiveSheet();
 
-        self::assertEquals('TestA', $worksheet->getCell('A1')->getValue());
+        self::assertSame('TestA', $worksheet->getCell('A1')->getValue());
         self::assertNull($worksheet->getCell('C1')->getValue());
-        self::assertEquals('TestE', $worksheet->getCell('E1')->getValue());
-        self::assertEquals('TestG', $worksheet->getCell('G1')->getValue());
-        self::assertEquals('A', $worksheet->getCell('J1')->getValue());
-        self::assertEquals('TestK', $worksheet->getCell('K1')->getValue());
+        self::assertSame('TestE', $worksheet->getCell('E1')->getValue());
+        self::assertSame('TestG', $worksheet->getCell('G1')->getValue());
+        self::assertSame('A', $worksheet->getCell('J1')->getValue());
+        self::assertSame('TestK', $worksheet->getCell('K1')->getValue());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -57,8 +57,8 @@ class RepeatedColumnsTest extends TestCase
 
         // I1 is part of a repeated cell group (H-J) with value "SameValue"
         // The filter should correctly read I1 even though H (first in group) is not in the filter
-        self::assertEquals('SameValue', $worksheet->getCell('I1')->getValue());
-        self::assertEquals('TestK', $worksheet->getCell('K1')->getValue());
+        self::assertSame('SameValue', $worksheet->getCell('I1')->getValue());
+        self::assertSame('TestK', $worksheet->getCell('K1')->getValue());
 
         // Columns not in filter should not have data
         self::assertNull($worksheet->getCell('A1')->getValue());

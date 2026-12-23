@@ -102,9 +102,9 @@ class WeekDayTest extends TestCase
     {
         SharedDate::setExcelCalendar(SharedDate::CALENDAR_MAC_1904);
 
-        self::assertEquals(7, Week::day('1904-01-02'));
-        self::assertEquals(6, Week::day('1904-01-01'));
-        self::assertEquals(6, Week::day(null));
+        self::assertSame(7, Week::day('1904-01-02'));
+        self::assertSame(6, Week::day('1904-01-01'));
+        self::assertSame(6, Week::day(null));
     }
 
     /** @param mixed[] $expectedResult */

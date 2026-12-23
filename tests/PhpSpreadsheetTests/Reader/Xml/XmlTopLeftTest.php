@@ -98,11 +98,11 @@ class XmlTopLeftTest extends TestCase
             EOT;
         $reader = new Xml();
         $spreadsheet = $reader->loadSpreadsheetFromString($xmldata);
-        self::assertEquals(1, $spreadsheet->getSheetCount());
+        self::assertSame(1, $spreadsheet->getSheetCount());
 
         $sheet = $spreadsheet->getActiveSheet();
-        self::assertEquals('sheet 1', $sheet->getTitle());
-        self::assertEquals('B2', $sheet->getTopLeftCell());
+        self::assertSame('sheet 1', $sheet->getTitle());
+        self::assertSame('B2', $sheet->getTopLeftCell());
 
         $spreadsheet->disconnectWorksheets();
     }

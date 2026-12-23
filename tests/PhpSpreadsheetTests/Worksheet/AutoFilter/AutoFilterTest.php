@@ -22,7 +22,7 @@ class AutoFilterTest extends SetupTeardown
 
         //  magic __toString should return the active autofilter range
         $result = (string) $autoFilter;
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public function testGetParent(): void
@@ -55,7 +55,7 @@ class AutoFilterTest extends SetupTeardown
 
         //  Result should be the active autofilter range
         $result = $autoFilter->getRange();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public function testSetRange(): void
@@ -76,7 +76,7 @@ class AutoFilterTest extends SetupTeardown
 
             //  Result should be the new autofilter range
             $result = $temp->getRange();
-            self::assertEquals($actualRange, $result);
+            self::assertSame($actualRange, $result);
         }
     }
 
@@ -92,7 +92,7 @@ class AutoFilterTest extends SetupTeardown
 
         //  Result should be a clear range
         $result = $temp->getRange();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public function testSetRangeInvalidRowRange(): void
@@ -141,7 +141,7 @@ class AutoFilterTest extends SetupTeardown
         //    integer returned representing the column offset within the range
         foreach ($columnIndexes as $columnIndex => $columnOffset) {
             $result = $autoFilter->getColumnOffset($columnIndex);
-            self::assertEquals($columnOffset, $result);
+            self::assertSame($columnOffset, $result);
         }
     }
 
@@ -155,7 +155,7 @@ class AutoFilterTest extends SetupTeardown
 
         $sheet->removeColumn('K', 2);
         $result = $autoFilter->getRange();
-        self::assertEquals('H2:M256', $result);
+        self::assertSame('H2:M256', $result);
 
         // Check that the rule that was set for column L is no longer set
         self::assertEmpty($autoFilter->getColumn('L')->getRule(0)->getValue());
@@ -170,7 +170,7 @@ class AutoFilterTest extends SetupTeardown
 
         $sheet->removeRow(42, 128);
         $result = $autoFilter->getRange();
-        self::assertEquals('H2:O128', $result);
+        self::assertSame('H2:O128', $result);
     }
 
     public function testInsertColumns(): void
@@ -183,7 +183,7 @@ class AutoFilterTest extends SetupTeardown
 
         $sheet->insertNewColumnBefore('N', 3);
         $result = $autoFilter->getRange();
-        self::assertEquals('H2:R256', $result);
+        self::assertSame('H2:R256', $result);
 
         // Check that column N no longer has a rule set
         self::assertEmpty($autoFilter->getColumn('N')->getRule(0)->getValue());
@@ -200,7 +200,7 @@ class AutoFilterTest extends SetupTeardown
 
         $sheet->insertNewRowBefore(3, 4);
         $result = $autoFilter->getRange();
-        self::assertEquals('H2:O260', $result);
+        self::assertSame('H2:O260', $result);
     }
 
     public function testGetInvalidColumnOffset(): void
@@ -334,7 +334,7 @@ class AutoFilterTest extends SetupTeardown
         //    get a \PhpOffice\PhpSpreadsheet\Worksheet\Worksheet\AutoFilter\Column object returned
         foreach ($columnIndexes as $columnIndex => $columnID) {
             $result = $autoFilter->getColumnByOffset($columnIndex);
-            self::assertEquals($result->getColumnIndex(), $columnID);
+            self::assertSame($result->getColumnIndex(), $columnID);
         }
     }
 
@@ -378,7 +378,7 @@ class AutoFilterTest extends SetupTeardown
 
         //  Range should be cleared
         $result = $temp->getRange();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
 
         //  Column array should be cleared
         $result = $autoFilter->getColumns();
@@ -408,7 +408,7 @@ class AutoFilterTest extends SetupTeardown
 
         //  Range should be correctly set
         $result = $temp->getRange();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
 
         //  Only columns that existed in the original range and that
         //    still fall within the new range should be retained

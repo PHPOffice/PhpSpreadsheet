@@ -18,10 +18,10 @@ class IteratorTest extends TestCase
 
         $iterator = new Iterator($spreadsheet);
         $columnIndexResult = 0;
-        self::assertEquals($columnIndexResult, $iterator->key());
+        self::assertSame($columnIndexResult, $iterator->key());
 
         foreach ($iterator as $key => $column) {
-            self::assertEquals($columnIndexResult++, $key);
+            self::assertSame($columnIndexResult++, $key);
         }
         self::assertSame(3, $columnIndexResult);
     }

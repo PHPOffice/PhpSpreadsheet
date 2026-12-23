@@ -105,7 +105,7 @@ class XmlActiveSheetTest extends TestCase
             EOT;
         $reader = new Xml();
         $spreadsheet = $reader->loadSpreadsheetFromString($xmldata);
-        self::assertEquals(3, $spreadsheet->getSheetCount());
+        self::assertSame(3, $spreadsheet->getSheetCount());
 
         $sheet = $spreadsheet->getActiveSheet();
         self::assertSame('sheet 2', $sheet->getTitle());

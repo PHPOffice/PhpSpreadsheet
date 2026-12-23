@@ -51,7 +51,7 @@ class Charts32DsvGlowTest extends AbstractFunctional
         $dataSeriesValuesArray = $dataSeries->getPlotValues();
         self::assertCount(3, $dataSeriesValuesArray);
         $dataSeriesValues = $dataSeriesValuesArray[1];
-        self::assertEquals(5, $dataSeriesValues->getGlowSize());
+        self::assertSame(5.0, $dataSeriesValues->getGlowSize());
         self::assertSame('schemeClr', $dataSeriesValues->getGlowProperty(['color', 'type']));
         self::assertSame('accent2', $dataSeriesValues->getGlowProperty(['color', 'value']));
         self::assertSame(60, $dataSeriesValues->getGlowProperty(['color', 'alpha']));

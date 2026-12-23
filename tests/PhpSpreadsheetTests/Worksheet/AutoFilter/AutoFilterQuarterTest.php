@@ -66,6 +66,6 @@ class AutoFilterQuarterTest extends SetupTeardown
             $endDay = (int) $dtEnd->format('d');
         } while ($startDay !== $endDay);
 
-        self::assertEquals($expectedVisible, $this->getVisibleSheet($sheet));
+        self::assertSame($expectedVisible, $this->getVisibleSheet($sheet));
     }
 }

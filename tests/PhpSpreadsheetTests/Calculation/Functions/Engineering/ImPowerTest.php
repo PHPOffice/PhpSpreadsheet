@@ -90,7 +90,7 @@ class ImPowerTest extends ComplexAssert
 
         $formula = "=IMPOWER({$complex}, {$real})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerImPowerArray(): array

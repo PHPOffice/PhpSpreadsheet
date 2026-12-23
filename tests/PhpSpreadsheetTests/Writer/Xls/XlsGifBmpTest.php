@@ -49,7 +49,7 @@ class XlsGifBmpTest extends AbstractFunctional
         self::assertCount(1, $drawings);
         foreach ($worksheet->getDrawingCollection() as $drawing) {
             $mimeType = ($drawing instanceof MemoryDrawing) ? $drawing->getMimeType() : 'notmemorydrawing';
-            self::assertEquals('image/png', $mimeType);
+            self::assertSame('image/png', $mimeType);
         }
         $pgmend = (float) (new DateTime())->format('U');
 
@@ -79,7 +79,7 @@ class XlsGifBmpTest extends AbstractFunctional
         self::assertCount(1, $drawings);
         foreach ($worksheet->getDrawingCollection() as $drawing) {
             $mimeType = ($drawing instanceof MemoryDrawing) ? $drawing->getMimeType() : 'notmemorydrawing';
-            self::assertEquals('image/png', $mimeType);
+            self::assertSame('image/png', $mimeType);
         }
         $reloadedSpreadsheet->disconnectWorksheets();
     }
@@ -107,7 +107,7 @@ class XlsGifBmpTest extends AbstractFunctional
         self::assertCount(1, $drawings);
         foreach ($worksheet->getDrawingCollection() as $drawing) {
             $mimeType = ($drawing instanceof MemoryDrawing) ? $drawing->getMimeType() : 'notmemorydrawing';
-            self::assertEquals('image/png', $mimeType);
+            self::assertSame('image/png', $mimeType);
         }
         $reloadedSpreadsheet->disconnectWorksheets();
     }

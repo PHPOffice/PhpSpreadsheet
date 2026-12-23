@@ -52,10 +52,10 @@ class FontTest extends TestCase
         $cell->setValue('Cell A1');
         $font = $cell->getStyle()->getFont();
 
-        self::assertEquals(11, $font->getSize(), 'The default is 11');
+        self::assertSame(11.0, $font->getSize(), 'The default is 11');
 
         $font->setSize(12);
-        self::assertEquals(12, $font->getSize(), 'Accepted new font size');
+        self::assertSame(12.0, $font->getSize(), 'Accepted new font size');
 
         $invalidFontSizeValues = [
             '',
@@ -72,7 +72,7 @@ class FontTest extends TestCase
         foreach ($invalidFontSizeValues as $invalidFontSizeValue) {
             $font->setSize(12);
             $font->setSize($invalidFontSizeValue);
-            self::assertEquals(10, $font->getSize(), 'Set to 10 after trying to set an invalid value.');
+            self::assertSame(10.0, $font->getSize(), 'Set to 10 after trying to set an invalid value.');
         }
         $spreadsheet->disconnectWorksheets();
     }
@@ -84,11 +84,11 @@ class FontTest extends TestCase
         $cell = $sheet->getCell('A1');
         $cell->setValue('Cell A1');
         $font = $cell->getStyle()->getFont();
-        self::assertEquals('Calibri', $font->getName(), 'The default is Calibri');
+        self::assertSame('Calibri', $font->getName(), 'The default is Calibri');
         $font->setName('whatever');
-        self::assertEquals('whatever', $font->getName(), 'The default is Calibri');
+        self::assertSame('whatever', $font->getName(), 'The default is Calibri');
         $font->setName('');
-        self::assertEquals('Calibri', $font->getName(), 'Null string changed to default');
+        self::assertSame('Calibri', $font->getName(), 'Null string changed to default');
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -106,7 +106,7 @@ class FontTest extends TestCase
             ]
         );
         $font2bHash = $font2->getHashCode();
-        self::assertNotEquals($font1->getHashCode(), $font2bHash);
+        self::assertNotSame($font1->getHashCode(), $font2bHash);
     }
 
     public function testAutoColorSupervisor(): void

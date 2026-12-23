@@ -21,7 +21,7 @@ class IsNonTextTest extends TestCase
     public function testIsNonText(bool $expectedResult, mixed $value): void
     {
         $result = Value::isNonText($value);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerIsNonText(): array

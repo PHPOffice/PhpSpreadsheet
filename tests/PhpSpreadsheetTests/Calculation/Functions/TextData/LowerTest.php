@@ -22,7 +22,7 @@ class LowerTest extends AllSetupTeardown
             $sheet->getCell('B1')->setValue('=LOWER(A1)');
         }
         $result = $sheet->getCell('B1')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerLOWER(): array
@@ -41,7 +41,7 @@ class LowerTest extends AllSetupTeardown
         $this->setCell('A1', $value);
         $sheet->getCell('B1')->setValue('=LOWER(A1)');
         $result = $sheet->getCell('B1')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerLocaleLOWER(): array

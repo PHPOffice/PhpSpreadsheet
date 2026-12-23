@@ -80,7 +80,7 @@ class HtmlNumberFormatTest extends Functional\AbstractFunctional
         self::assertCount(1, $spans);
         $style = $spans?->item(0)?->getAttribute('style');
         self::assertSame(1, preg_match('/color:blue/', "$style"));
-        self::assertEquals('<br>', $tds?->item(0)?->textContent);
+        self::assertSame('<br>', $tds?->item(0)?->textContent);
 
         $rls = $this->writeAndReload($spreadsheet, 'Html');
         $spreadsheet->disconnectWorksheets();
@@ -166,7 +166,7 @@ class HtmlNumberFormatTest extends Functional\AbstractFunctional
 
         $tds = $rows?->item(0)?->getElementsByTagName('td');
         $nbsp = html_entity_decode('&nbsp;', Settings::htmlEntityFlags());
-        self::assertEquals($expectedResult, str_replace($nbsp, ' ', (string) $tds?->item(0)?->textContent));
+        self::assertSame($expectedResult, str_replace($nbsp, ' ', (string) $tds?->item(0)?->textContent));
 
         $rls = $this->writeAndReload($spreadsheet, 'Html');
         $spreadsheet->disconnectWorksheets();

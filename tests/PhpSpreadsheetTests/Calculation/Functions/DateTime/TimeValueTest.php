@@ -88,7 +88,7 @@ class TimeValueTest extends TestCase
         Functions::setReturnDateType(Functions::RETURNDATE_UNIX_TIMESTAMP);
 
         $result = TimeValue::fromString('7:30:20');
-        self::assertEquals(23420, $result);
+        self::assertSame(23420, $result);
         self::assertEqualsWithDelta(23420, $result, 1.0e-8);
     }
 
@@ -101,7 +101,7 @@ class TimeValueTest extends TestCase
         //    ... of the correct type
         self::assertInstanceOf(DateTimeInterface::class, $result);
         //    ... with the correct value
-        self::assertEquals($result->format('H:i:s'), '07:30:20');
+        self::assertSame('07:30:20', $result->format('H:i:s'));
     }
 
     #[DataProvider('providerUnhappyTIMEVALUE')]

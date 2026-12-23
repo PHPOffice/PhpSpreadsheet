@@ -50,7 +50,7 @@ class ReadFilterTest extends AbstractFunctional
         self::assertSame('J', $sheet->getHighestColumn());
 
         // test highest row (very specific num of rows because of some 3rd party software)
-        self::assertEquals(10, $sheet->getHighestRow());
+        self::assertSame(10, $sheet->getHighestRow());
 
         // test top left coordinate
         $sortedCoordinates = $sheet->getCellCollection()->getSortedCoordinates();
@@ -78,7 +78,7 @@ class ReadFilterTest extends AbstractFunctional
         self::assertSame('D', $sheet->getHighestColumn());
 
         // test highest row (very specific num of rows because of some 3rd party software)
-        self::assertEquals(6, $sheet->getHighestRow());
+        self::assertSame(6, $sheet->getHighestRow());
 
         // test top left coordinate
         $sortedCoordinates = $sheet->getCellCollection()->getSortedCoordinates();

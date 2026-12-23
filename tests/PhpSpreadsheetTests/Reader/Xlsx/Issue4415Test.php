@@ -41,7 +41,7 @@ class Issue4415Test extends TestCase
         self::assertSame(72, $drawings[1]->getShadow()->getAlpha());
         self::assertSame('', $drawings[1]->getCoordinates2(), 'one cell anchor');
         self::assertSame(90, $drawings[2]->getShadow()->getAlpha());
-        self::assertNotEquals('', $drawings[2]->getCoordinates2(), 'two cell anchor');
+        self::assertNotSame('', $drawings[2]->getCoordinates2(), 'two cell anchor');
         $spreadsheet->disconnectWorksheets();
     }
 }

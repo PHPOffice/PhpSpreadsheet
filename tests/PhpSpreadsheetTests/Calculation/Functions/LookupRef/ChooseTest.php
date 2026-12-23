@@ -15,7 +15,7 @@ class ChooseTest extends TestCase
     public function testCHOOSE(mixed $expectedResult, mixed ...$args): void
     {
         $result = LookupRef\Selection::choose(...$args);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerCHOOSE(): array

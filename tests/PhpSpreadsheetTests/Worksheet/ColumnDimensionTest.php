@@ -17,7 +17,7 @@ class ColumnDimensionTest extends TestCase
         $expected = 'A';
         $columnDimension = new ColumnDimension();
         $result = $columnDimension->getColumnIndex();
-        self::assertEquals($expected, $result);
+        self::assertSame($expected, $result);
     }
 
     public function testGetAndSetColumnIndex(): void

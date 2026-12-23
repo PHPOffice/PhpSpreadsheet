@@ -148,7 +148,7 @@ class Bin2DecTest extends TestCase
 
         $formula = "=BIN2DEC({$value})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerBin2DecArray(): array

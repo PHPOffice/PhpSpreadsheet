@@ -19,7 +19,7 @@ class TransposeTest extends TestCase
     public function testTRANSPOSE(mixed $expectedResult, mixed $matrix): void
     {
         $result = LookupRef\Matrix::transpose($matrix);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerTRANSPOSE(): array

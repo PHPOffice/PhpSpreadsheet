@@ -149,7 +149,7 @@ class DateValueTest extends TestCase
         Functions::setReturnDateType(Functions::RETURNDATE_UNIX_TIMESTAMP);
 
         $result = DateValue::fromString('2012-1-31');
-        self::assertEquals(1327968000, $result);
+        self::assertSame(1327968000, $result);
         self::assertEqualsWithDelta(1327968000, $result, 1E-8);
     }
 
@@ -162,17 +162,17 @@ class DateValueTest extends TestCase
         //    ... of the correct type
         self::assertInstanceOf(DateTimeInterface::class, $result);
         //    ... with the correct value
-        self::assertEquals($result->format('d-M-Y'), '31-Jan-2012');
+        self::assertSame('31-Jan-2012', $result->format('d-M-Y'));
     }
 
     public function testDATEVALUEWith1904Calendar(): void
     {
         SharedDate::setExcelCalendar(SharedDate::CALENDAR_MAC_1904);
 
-        self::assertEquals(5428, DateValue::fromString('1918-11-11'));
-        self::assertEquals(0, DateValue::fromString('1904-01-01'));
-        self::assertEquals('#VALUE!', DateValue::fromString('1903-12-31'));
-        self::assertEquals('#VALUE!', DateValue::fromString('1900-02-29'));
+        self::assertSame(5428.0, DateValue::fromString('1918-11-11'));
+        self::assertSame(0.0, DateValue::fromString('1904-01-01'));
+        self::assertSame('#VALUE!', DateValue::fromString('1903-12-31'));
+        self::assertSame('#VALUE!', DateValue::fromString('1900-02-29'));
     }
 
     /** @param mixed[] $expectedResult */

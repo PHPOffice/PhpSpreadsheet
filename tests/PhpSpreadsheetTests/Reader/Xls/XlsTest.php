@@ -19,7 +19,7 @@ class XlsTest extends AbstractFunctional
         $filename = 'tests/data/Reader/XLS/sample.xls';
         $reader = new Xls();
         $spreadsheet = $reader->load($filename);
-        self::assertEquals('Title', $spreadsheet->getSheet(0)->getCell('A1')->getValue());
+        self::assertSame('Title', $spreadsheet->getSheet(0)->getCell('A1')->getValue());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -40,13 +40,13 @@ class XlsTest extends AbstractFunctional
         $newcol = $newsheet->getHighestColumn();
         $newrow = $newsheet->getHighestRow();
 
-        self::assertEquals($spreadsheet->getSheetCount(), $newspreadsheet->getSheetCount());
-        self::assertEquals($sheet->getTitle(), $newsheet->getTitle());
+        self::assertSame($spreadsheet->getSheetCount(), $newspreadsheet->getSheetCount());
+        self::assertSame($sheet->getTitle(), $newsheet->getTitle());
         self::assertEquals($sheet->getColumnDimensions(), $newsheet->getColumnDimensions());
-        self::assertEquals($col, $newcol);
-        self::assertEquals($row, $newrow);
-        self::assertEquals($sheet->getCell('A1')->getFormattedValue(), $newsheet->getCell('A1')->getFormattedValue());
-        self::assertEquals($sheet->getCell("$col$row")->getFormattedValue(), $newsheet->getCell("$col$row")->getFormattedValue());
+        self::assertSame($col, $newcol);
+        self::assertSame($row, $newrow);
+        self::assertSame($sheet->getCell('A1')->getFormattedValue(), $newsheet->getCell('A1')->getFormattedValue());
+        self::assertSame($sheet->getCell("$col$row")->getFormattedValue(), $newsheet->getCell("$col$row")->getFormattedValue());
         $spreadsheet->disconnectWorksheets();
         $newspreadsheet->disconnectWorksheets();
     }
@@ -69,11 +69,11 @@ class XlsTest extends AbstractFunctional
         $newcol = $newsheet->getHighestColumn();
         $newrow = $newsheet->getHighestRow();
 
-        self::assertEquals($spreadsheet->getSheetCount(), $newspreadsheet->getSheetCount());
-        self::assertEquals($sheet->getTitle(), $newsheet->getTitle());
+        self::assertSame($spreadsheet->getSheetCount(), $newspreadsheet->getSheetCount());
+        self::assertSame($sheet->getTitle(), $newsheet->getTitle());
         self::assertEquals($sheet->getColumnDimensions(), $newsheet->getColumnDimensions());
-        self::assertEquals($col, $newcol);
-        self::assertEquals($row, $newrow);
+        self::assertSame($col, $newcol);
+        self::assertSame($row, $newrow);
 
         $rowIterator = $sheet->getRowIterator();
 
@@ -83,7 +83,7 @@ class XlsTest extends AbstractFunctional
                 $cell = $cellx;
                 $valOld = $cell->getFormattedValue();
                 $valNew = $newsheet->getCell($cell->getCoordinate())->getFormattedValue();
-                self::assertEquals($valOld, $valNew);
+                self::assertSame($valOld, $valNew);
             }
         }
         $spreadsheet->disconnectWorksheets();

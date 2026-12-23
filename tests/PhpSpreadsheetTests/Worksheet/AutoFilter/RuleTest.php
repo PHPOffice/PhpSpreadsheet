@@ -40,13 +40,13 @@ class RuleTest extends SetupTeardown
                 3
             );
         $autoFilterRuleObject = new Rule($columnFilter);
-        self::assertEquals(Rule::AUTOFILTER_RULETYPE_FILTER, $autoFilterRuleObject->getRuleType());
-        self::assertEquals([3], $this->getVisible());
+        self::assertSame(Rule::AUTOFILTER_RULETYPE_FILTER, $autoFilterRuleObject->getRuleType());
+        self::assertSame([3], $this->getVisible());
         $ruleParent = $autoFilterRuleObject->getParent();
         if ($ruleParent === null) {
             self::fail('Unexpected null parent');
         } else {
-            self::assertEquals('A', $ruleParent->getColumnIndex());
+            self::assertSame('A', $ruleParent->getColumnIndex());
             self::assertSame($columnFilter, $ruleParent);
         }
     }
@@ -66,8 +66,8 @@ class RuleTest extends SetupTeardown
                     Rule::AUTOFILTER_COLUMN_RULE_EQUAL,
                     3
                 );
-            self::assertEquals(Rule::AUTOFILTER_RULETYPE_FILTER, $autoFilterRuleObject->getRuleType());
-            self::assertEquals([4], $this->getVisible());
+            self::assertSame(Rule::AUTOFILTER_RULETYPE_FILTER, $autoFilterRuleObject->getRuleType());
+            self::assertSame([4], $this->getVisible());
         }
     }
 
