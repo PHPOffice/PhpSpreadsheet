@@ -807,24 +807,55 @@ class ReferenceHelper
             && (int) $parts[2] <= AddressRange::MAX_ROW;
     }
 
+    /**
+     * Cell address for one end of a cell range, row range or column range.
+     */
+    private static function rangeEndToCell(string $end): string
+    {
+        $end = str_replace('$', '', $end);
+        if (ctype_digit($end)) {
+            return "A$end";
+        }
+
+        return ctype_alpha($end) ? "{$end}1" : $end;
+    }
+
     private function updateFormulaRange(string $from, string $to, bool $includeAbsoluteReferences, bool $onlyAbsoluteReferences): string
     {
+        $fromIsTopLeft = true;
+        $toIsTopLeft = false;
+        if ($onlyAbsoluteReferences) {
+            $first = self::rangeEndToCell($from);
+            $last = self::rangeEndToCell($to);
+            /** @var CellReferenceHelper */
+            $cellReferenceHelper = $this->cellReferenceHelper;
+            if (!self::isValidCellReference($first) || !self::isValidCellReference($last)) {
+                $fromIsTopLeft = $toIsTopLeft = null;
+            } elseif ($cellReferenceHelper->cellAddressInDeleteRange($first) && $cellReferenceHelper->cellAddressInDeleteRange($last)) {
+                // A named range which is deleted altogether is left as it was, rather than inverted
+                return "$from:$to";
+            } elseif ($cellReferenceHelper->isRangeReversed($first, $last)) {
+                $fromIsTopLeft = false;
+                $toIsTopLeft = true;
+            }
+        }
+
         if (ctype_digit(ltrim($from, '$'))) {
             if (self::isValidCellReference('A' . $from) && self::isValidCellReference('A' . $to)) {
-                $from = substr($this->updateCellReference('$A' . $from, $includeAbsoluteReferences, $onlyAbsoluteReferences, true), 2);
-                $to = substr($this->updateCellReference('$A' . $to, $includeAbsoluteReferences, $onlyAbsoluteReferences, false), 2);
+                $from = substr($this->updateCellReference('$A' . $from, $includeAbsoluteReferences, $onlyAbsoluteReferences, $fromIsTopLeft), 2);
+                $to = substr($this->updateCellReference('$A' . $to, $includeAbsoluteReferences, $onlyAbsoluteReferences, $toIsTopLeft), 2);
             }
         } elseif (ctype_alpha(ltrim($from, '$'))) {
             if (self::isValidCellReference($from . '1') && self::isValidCellReference($to . '1')) {
-                $from = substr($this->updateCellReference($from . '$1', $includeAbsoluteReferences, $onlyAbsoluteReferences, true), 0, -2);
-                $to = substr($this->updateCellReference($to . '$1', $includeAbsoluteReferences, $onlyAbsoluteReferences, false), 0, -2);
+                $from = substr($this->updateCellReference($from . '$1', $includeAbsoluteReferences, $onlyAbsoluteReferences, $fromIsTopLeft), 0, -2);
+                $to = substr($this->updateCellReference($to . '$1', $includeAbsoluteReferences, $onlyAbsoluteReferences, $toIsTopLeft), 0, -2);
             }
         } else {
             if (self::isValidCellReference($from)) {
-                $from = $this->updateCellReference($from, $includeAbsoluteReferences, $onlyAbsoluteReferences, true);
+                $from = $this->updateCellReference($from, $includeAbsoluteReferences, $onlyAbsoluteReferences, $fromIsTopLeft);
             }
             if (self::isValidCellReference($to)) {
-                $to = $this->updateCellReference($to, $includeAbsoluteReferences, $onlyAbsoluteReferences, false);
+                $to = $this->updateCellReference($to, $includeAbsoluteReferences, $onlyAbsoluteReferences, $toIsTopLeft);
             }
         }
 
@@ -907,6 +938,10 @@ class ReferenceHelper
                     }
                     $topLeft = ($formulaBlock[$next] ?? '') === ':' ? true
                         : (($previous >= 0 && $formulaBlock[$previous] === ':') ? false : null);
+                    if ($onlyAbsoluteReferences) {
+                        // The ends of a named range can be in either order, and the other end is not known here
+                        $topLeft = null;
+                    }
                     $replacement = $this->updateCellReference($reference, $includeAbsoluteReferences, $onlyAbsoluteReferences, $topLeft);
                 }
                 if ($replacement === $reference) {

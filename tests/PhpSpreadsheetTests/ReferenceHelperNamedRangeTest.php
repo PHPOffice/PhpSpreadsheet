@@ -57,6 +57,64 @@ class ReferenceHelperNamedRangeTest extends AbstractFunctional
         $spreadsheet->disconnectWorksheets();
     }
 
+    public static function providerDeleteEdge(): array
+    {
+        return [
+            'last row' => ['$A$1:$A$3', 'row', 3, 1, '$A$1:$A$2'],
+            'first rows and the row above' => ['$A$2:$A$4', 'row', 1, 2, '$A$1:$A$2'],
+            'last rows and the row below' => ['$A$2:$A$4', 'row', 4, 2, '$A$2:$A$3'],
+            'last column' => ['$A$1:$C$1', 'column', 'C', 1, '$A$1:$B$1'],
+            'first columns and the column before' => ['$B$1:$D$1', 'column', 'A', 2, '$A$1:$B$1'],
+            'last row of row range' => ['$1:$3', 'row', 3, 1, '$1:$2'],
+            'last column of column range' => ['$A:$C', 'column', 'C', 1, '$A:$B'],
+            'first row of reversed range' => ['$A$5:$A$2', 'row', 2, 2, '$A$3:$A$2'],
+            'last row of reversed range' => ['$A$5:$A$2', 'row', 5, 1, '$A$4:$A$2'],
+            'first column of reversed range' => ['$C$1:$A$1', 'column', 'A', 1, '$B$1:$A$1'],
+            'last column of range with reversed rows' => ['$A$5:$C$2', 'column', 'C', 1, '$A$5:$B$2'],
+            'range from a name to a cell' => ['OTHER:$A$3', 'row', 3, 1, 'OTHER:$A$3'],
+            'range from a name to a cell in column A' => ['OTHER:$A$1', 'column', 'A', 1, 'OTHER:$A$1'],
+            'range from an invalid cell to a cell in row 1' => ['ZZZ2020:$A$1', 'row', 1, 1, 'ZZZ2020:$A$1'],
+            'reversed range with a sheet name on each end' => ['Data!$A$5:Data!$A$2', 'row', 2, 2, 'Data!$A$3:Data!$A$2'],
+            'whole range with a sheet name on each end' => ['Data!$A$2:Data!$A$3', 'row', 2, 2, 'Data!$A$2:Data!$A$3'],
+            'relative end is not moved' => ['$A$1:$A3', 'row', 3, 1, '$A$1:$A3'],
+            'whole range is left as it was' => ['$A$2:$A$3', 'row', 2, 2, '$A$2:$A$3'],
+            'row range when column A is removed' => ['$1:$3', 'column', 'A', 1, '$1:$3'],
+            'column range when row 1 is removed' => ['$A:$C', 'row', 1, 1, '$A:$C'],
+        ];
+    }
+
+    #[DataProvider('providerDeleteEdge')]
+    public function testDeleteEdgeOfRange(string $value, string $type, int|string $start, int $count, string $expected): void
+    {
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+        $sheet->setTitle('Data');
+        $spreadsheet->addNamedRange(new NamedRange('NAME', $sheet, $value));
+
+        if ($type === 'row') {
+            $sheet->removeRow((int) $start, $count);
+        } else {
+            $sheet->removeColumn((string) $start, $count);
+        }
+
+        self::assertSame($expected, $spreadsheet->getDefinedName('NAME')?->getValue());
+        $spreadsheet->disconnectWorksheets();
+    }
+
+    public function testSumAfterDeletingLastRow(): void
+    {
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+        $sheet->fromArray([[10], [20], [30], [1000]]);
+        $spreadsheet->addNamedRange(new NamedRange('SALES', $sheet, '$A$1:$A$3'));
+        $sheet->setCellValue('C1', '=SUM(SALES)');
+
+        $sheet->removeRow(3);
+
+        self::assertSame(30, $sheet->getCell('C1')->getCalculatedValue());
+        $spreadsheet->disconnectWorksheets();
+    }
+
     public function testInsertColumns(): void
     {
         $spreadsheet = new Spreadsheet();

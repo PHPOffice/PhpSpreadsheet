@@ -67,6 +67,13 @@ class CellReferenceHelper
         if ($onlyAbsoluteReferences === true) {
             $updateColumn = (($absoluteColumn === '$') && $newColumnIndex >= $this->beforeColumn);
             $updateRow = (($absoluteRow === '$') && $newRowIndex >= $this->beforeRow);
+            // A range which loses its first or last columns or rows shrinks, as it does in a cell formula
+            if ($absoluteColumn === '$' && $newColumnIndex < $this->beforeColumn) {
+                $newColumn = '$' . Coordinate::stringFromColumnIndex($this->computeNewColumnIndex($newColumnIndex, $topLeft));
+            }
+            if ($absoluteRow === '$' && $newRowIndex < $this->beforeRow) {
+                $newRow = '$' . $this->computeNewRowIndex($newRowIndex, $topLeft);
+            }
         } elseif ($includeAbsoluteReferences === false) {
             $updateColumn = (($absoluteColumn !== '$') && $newColumnIndex >= $this->beforeColumn);
             $updateRow = (($absoluteRow !== '$') && $newRowIndex >= $this->beforeRow);
@@ -159,6 +166,17 @@ class CellReferenceHelper
         }
 
         return false;
+    }
+
+    /**
+     * Is the first cell to the right of the last (when columns are inserted or deleted) or below it (when rows are)?
+     */
+    public function isRangeReversed(string $firstCell, string $lastCell): bool
+    {
+        [$firstColumn, $firstRow] = Coordinate::indexesFromString($firstCell);
+        [$lastColumn, $lastRow] = Coordinate::indexesFromString($lastCell);
+
+        return $this->numberOfColumns !== 0 ? $firstColumn > $lastColumn : $firstRow > $lastRow;
     }
 
     protected function updateColumnReference(int $newColumnIndex, string $absoluteColumn): string
