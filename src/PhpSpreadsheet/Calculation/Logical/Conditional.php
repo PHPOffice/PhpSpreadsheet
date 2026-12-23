@@ -60,7 +60,7 @@ class Conditional
         }
 
         $returnIfTrue = $returnIfTrue ?? 0;
-        $returnIfFalse = $returnIfFalse ?? false;
+        $returnIfFalse = $returnIfFalse ?? 0;
 
         return ((bool) $condition) ? $returnIfTrue : $returnIfFalse;
     }
@@ -237,7 +237,7 @@ class Conditional
         $falseValueException = new Exception();
         for ($i = 0; $i < $argumentCount; $i += 2) {
             $testValue = ($arguments[$i] === null) ? '' : Functions::flattenSingleValue($arguments[$i]);
-            $returnIfTrue = ($arguments[$i + 1] === null) ? '' : $arguments[$i + 1];
+            $returnIfTrue = $arguments[$i + 1] ?? 0;
             $result = self::statementIf($testValue, $returnIfTrue, $falseValueException);
 
             if ($result !== $falseValueException) {
