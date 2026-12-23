@@ -7,14 +7,10 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 
 abstract class BaseLoader
 {
-    protected Spreadsheet $spreadsheet;
-
-    protected string $tableNs;
-
-    public function __construct(Spreadsheet $spreadsheet, string $tableNs)
-    {
-        $this->spreadsheet = $spreadsheet;
-        $this->tableNs = $tableNs;
+    public function __construct(
+        protected Spreadsheet $spreadsheet,
+        protected string $tableNs,
+    ) {
     }
 
     abstract public function read(DOMElement $workbookData): void;

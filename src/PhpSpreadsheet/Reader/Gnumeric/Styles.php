@@ -14,10 +14,6 @@ use SimpleXMLElement;
 
 class Styles
 {
-    private Spreadsheet $spreadsheet;
-
-    protected bool $readDataOnly;
-
     /**
      * @deprecated 5.10.0 No longer used, replaced by const which is not user-accessible.
      *
@@ -86,10 +82,10 @@ class Styles
         ],
     ];
 
-    public function __construct(Spreadsheet $spreadsheet, bool $readDataOnly)
-    {
-        $this->spreadsheet = $spreadsheet;
-        $this->readDataOnly = $readDataOnly;
+    public function __construct(
+        private Spreadsheet $spreadsheet,
+        protected bool $readDataOnly,
+    ) {
     }
 
     public function read(SimpleXMLElement $sheet, int $maxRow, int $maxCol): void

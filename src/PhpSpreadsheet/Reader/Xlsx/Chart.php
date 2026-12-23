@@ -26,14 +26,10 @@ use SimpleXMLElement;
 
 class Chart
 {
-    private string $cNamespace;
-
-    private string $aNamespace;
-
-    public function __construct(string $cNamespace = Namespaces::CHART, string $aNamespace = Namespaces::DRAWINGML)
-    {
-        $this->cNamespace = $cNamespace;
-        $this->aNamespace = $aNamespace;
+    public function __construct(
+        private string $cNamespace = Namespaces::CHART,
+        private string $aNamespace = Namespaces::DRAWINGML,
+    ) {
     }
 
     private static function getAttributeString(SimpleXMLElement $component, string $name): string|null

@@ -8,11 +8,9 @@ use SimpleXMLElement;
 
 class Properties
 {
-    protected Spreadsheet $spreadsheet;
-
-    public function __construct(Spreadsheet $spreadsheet)
-    {
-        $this->spreadsheet = $spreadsheet;
+    public function __construct(
+        protected Spreadsheet $spreadsheet,
+    ) {
     }
 
     /** @param string[] $namespaces */
