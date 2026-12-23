@@ -4,6 +4,7 @@ namespace PhpOffice\PhpSpreadsheet\Calculation\Database;
 
 use PhpOffice\PhpSpreadsheet\Calculation\Calculation;
 use PhpOffice\PhpSpreadsheet\Calculation\Functions;
+use PhpOffice\PhpSpreadsheet\Calculation\Information\ErrorValue;
 use PhpOffice\PhpSpreadsheet\Calculation\Internal\WildcardMatch;
 use PhpOffice\PhpSpreadsheet\Shared\StringHelper;
 
@@ -82,10 +83,11 @@ abstract class DatabaseAbstract
      *                                        includes at least one column label and at least one cell below
      *                                        the column label in which you specify a condition for the
      *                                        column.
+     * @param bool $textBeginsWith Whether a plain text criterion matches all text that begins with it
      *
      * @return mixed[]
      */
-    protected static function filter(array $database, array $criteria): array
+    protected static function filter(array $database, array $criteria, bool $textBeginsWith = true): array
     {
         /** @var mixed[] */
         $fieldNames = array_shift($database);
@@ -93,7 +95,7 @@ abstract class DatabaseAbstract
 
         //    Convert the criteria into a set of AND/OR conditions with [:placeholders]
         /** @var string[] $criteriaNames */
-        $query = self::buildQuery($criteriaNames, $criteria);
+        $query = self::buildQuery($criteriaNames, $criteria, $textBeginsWith);
 
         //    Loop through each row of the database
         /** @var mixed[][] $criteriaNames */
@@ -106,10 +108,10 @@ abstract class DatabaseAbstract
      *
      * @return mixed[]
      */
-    protected static function getFilteredColumn(array $database, ?int $field, array $criteria): array
+    protected static function getFilteredColumn(array $database, ?int $field, array $criteria, bool $textBeginsWith = true): array
     {
         //    reduce the database to a set of rows that match all the criteria
-        $database = self::filter($database, $criteria);
+        $database = self::filter($database, $criteria, $textBeginsWith);
         $defaultReturnColumnValue = ($field === null) ? 1 : null;
 
         //    extract an array of values for the requested column
@@ -129,14 +131,14 @@ abstract class DatabaseAbstract
      * @param string[] $criteriaNames
      * @param mixed[][] $criteria
      */
-    private static function buildQuery(array $criteriaNames, array $criteria): string
+    private static function buildQuery(array $criteriaNames, array $criteria, bool $textBeginsWith): string
     {
         $baseQuery = [];
         foreach ($criteria as $key => $criterion) {
             foreach ($criterion as $field => $value) {
                 $criterionName = $criteriaNames[$field];
                 if ($value !== null) {
-                    $condition = self::buildCondition($value, $criterionName);
+                    $condition = self::buildCondition($value, $criterionName, $textBeginsWith);
                     $baseQuery[$key][] = $condition;
                 }
             }
@@ -150,9 +152,23 @@ abstract class DatabaseAbstract
         return (count($rowQuery) > 1) ? 'OR(' . implode(',', $rowQuery) . ')' : ($rowQuery[0] ?? '');
     }
 
-    private static function buildCondition(mixed $criterion, string $criterionName): string
+    private static function buildCondition(mixed $criterion, string $criterionName, bool $textBeginsWith): string
     {
         $ifCondition = Functions::ifCondition($criterion);
+
+        // As in Excel, plain text such as "Apple" matches "Apple Pie"; "=Apple" asks for an exact match
+        if (
+            $textBeginsWith
+            && $ifCondition !== '=""'
+            && str_starts_with($ifCondition, '="')
+            && !str_starts_with(StringHelper::convertToString($criterion), '=')
+        ) {
+            $wildcard = WildcardMatch::wildcard(substr($ifCondition, 2, -1));
+
+            // \A anchors to the start of the cell, not of a later line; (?s) lets * and ? cross line breaks.
+            // processCondition() does the match, so that the cell text does not lengthen the formula.
+            return "[W:{$criterionName}]\"\\A(?s){$wildcard}.*\"";
+        }
 
         // Check for wildcard characters used in the condition
         $result = preg_match('/(?<operator>[^"]*)(?<operand>".*[*?].*")/ui', $ifCondition, $matches);
@@ -235,6 +251,15 @@ abstract class DatabaseAbstract
     {
         $key = array_search($criterion, $fields, true);
 
+        // Replace each text match, [W:name]"pattern", with its TRUE or FALSE result
+        $value = $dataValues[$key];
+        $text = (is_string($value) && !ErrorValue::isError($value)) ? $value : null;
+        $conditions = (string) preg_replace_callback(
+            '/' . preg_quote("[W:{$criterion}]", '/') . '"((?:[^"]++|"")*+)"/',
+            fn (array $matches): string => WildcardMatch::compare($text, str_replace('""', '"', $matches[1])) ? 'TRUE' : 'FALSE',
+            $conditions
+        );
+
         $dataValue = 'NULL';
         if (is_bool($dataValues[$key])) {
             $dataValue = ($dataValues[$key]) ? 'TRUE' : 'FALSE';
@@ -250,7 +275,6 @@ abstract class DatabaseAbstract
             $dataValue = StringHelper::convertToString($dataValue);
         }
 
-        $value = $dataValues[$key];
         foreach (['N' => is_int($value) || is_float($value), 'L' => is_bool($value), 'T' => is_string($value)] as $type => $sameType) {
             $placeholder = "[{$type}:{$criterion}]";
             if (str_contains($conditions, $placeholder)) {

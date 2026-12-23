@@ -30,7 +30,7 @@ class DSum extends DatabaseAbstract
      *                                        the column label in which you specify a condition for the
      *                                        column.
      */
-    public static function evaluate(array $database, array|null|int|string $field, array $criteria, bool $returnNull = false): null|float|string
+    public static function evaluate(array $database, array|null|int|string $field, array $criteria, bool $returnNull = false, bool $textBeginsWith = true): null|float|string
     {
         $field = self::fieldExtract($database, $field);
         if ($field === null) {
@@ -38,7 +38,7 @@ class DSum extends DatabaseAbstract
         }
 
         return MathTrig\Sum::sumIgnoringStrings(
-            self::getFilteredColumn($database, $field, $criteria)
+            self::getFilteredColumn($database, $field, $criteria, $textBeginsWith)
         );
     }
 }
