@@ -143,7 +143,7 @@ class Difference
             }
         }
 
-        return (int) $retVal;
+        return $retVal;
     }
 
     private static function datedifYM(DateInterval $PHPDiffDateObject): int

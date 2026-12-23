@@ -58,7 +58,7 @@ class WorkDay
             return $e->getMessage();
         }
 
-        $startDate = (float) floor($startDate);
+        $startDate = floor($startDate);
         $endDays = (int) floor($endDays);
         //    If endDays is 0, we always return startDate
         if ($endDays == 0) {

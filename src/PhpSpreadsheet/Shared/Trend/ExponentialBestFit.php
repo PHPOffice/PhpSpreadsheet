@@ -102,7 +102,7 @@ class ExponentialBestFit extends BestFit
         parent::__construct($yValues, $xValues);
 
         if (!$this->error) {
-            $this->exponentialRegression($yValues, $xValues, (bool) $const);
+            $this->exponentialRegression($yValues, $xValues, $const);
         }
     }
 }
