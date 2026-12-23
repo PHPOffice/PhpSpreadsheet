@@ -254,11 +254,7 @@ class Column
      */
     public function getAttribute(string $name): null|float|int|string
     {
-        if (isset($this->attributes[$name])) {
-            return $this->attributes[$name];
-        }
-
-        return null;
+        return $this->attributes[$name] ?? null;
     }
 
     public function ruleCount(): int
@@ -283,9 +279,7 @@ class Column
      */
     public function getRule(int $index): Column\Rule
     {
-        if (!isset($this->ruleset[$index])) {
-            $this->ruleset[$index] = new Column\Rule($this);
-        }
+        $this->ruleset[$index] ??= new Column\Rule($this);
 
         return $this->ruleset[$index];
     }

@@ -208,9 +208,7 @@ class Csv extends BaseReader
         $this->delimiter = $inferenceEngine->infer();
 
         // If no delimiter could be detected, fall back to the default
-        if ($this->delimiter === null) {
-            $this->delimiter = $inferenceEngine->getDefaultDelimiter();
-        }
+        $this->delimiter ??= $inferenceEngine->getDefaultDelimiter();
 
         $this->skipBOM();
     }
@@ -437,7 +435,7 @@ class Csv extends BaseReader
             $columnLetter = 'A';
             foreach ($rowData as $rowDatum) {
                 if ($preserveBooleanString) {
-                    $rowDatum = $rowDatum ?? '';
+                    $rowDatum ??= '';
                 } else {
                     $this->convertBoolean($rowDatum);
                 }
@@ -482,7 +480,7 @@ class Csv extends BaseReader
                 $rowDatum = false;
             }
         } else {
-            $rowDatum = $rowDatum ?? '';
+            $rowDatum ??= '';
         }
     }
 
@@ -722,7 +720,7 @@ class Csv extends BaseReader
         ?string $escape = null,
         int $version = PHP_VERSION_ID
     ): array|false {
-        $escape = $escape ?? self::getDefaultEscapeCharacter();
+        $escape ??= self::getDefaultEscapeCharacter();
         if ($version >= 80400 && $escape !== '') {
             return @fgetcsv($stream, $length, $separator, $enclosure, $escape);
         }

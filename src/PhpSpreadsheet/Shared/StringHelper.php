@@ -630,9 +630,7 @@ class StringHelper
      */
     public static function getDecimalSeparator(): string
     {
-        if (!isset(static::$decimalSeparator)) {
-            static::$decimalSeparator = self::getLocaleValue('decimal_point', 'mon_decimal_point', '.');
-        }
+        static::$decimalSeparator ??= self::getLocaleValue('decimal_point', 'mon_decimal_point', '.');
 
         return static::$decimalSeparator;
     }
@@ -654,9 +652,7 @@ class StringHelper
      */
     public static function getThousandsSeparator(): string
     {
-        if (!isset(static::$thousandsSeparator)) {
-            static::$thousandsSeparator = self::getLocaleValue('thousands_sep', 'mon_thousands_sep', ',');
-        }
+        static::$thousandsSeparator ??= self::getLocaleValue('thousands_sep', 'mon_thousands_sep', ',');
 
         return static::$thousandsSeparator;
     }
@@ -678,9 +674,7 @@ class StringHelper
      */
     public static function getCurrencyCode(bool $trimAlt = false): string
     {
-        if (!isset(static::$currencyCode)) {
-            static::$currencyCode = self::getLocaleValue('currency_symbol', 'int_curr_symbol', '$', $trimAlt);
-        }
+        static::$currencyCode ??= self::getLocaleValue('currency_symbol', 'int_curr_symbol', '$', $trimAlt);
 
         return static::$currencyCode;
     }

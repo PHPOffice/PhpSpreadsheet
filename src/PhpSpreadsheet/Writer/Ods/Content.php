@@ -187,9 +187,7 @@ class Content extends WriterPart
             ++$this->drawingIndex;
             $coordinates = Coordinate::coordinateFromString($drawing->getCoordinates());
             $row = (int) $coordinates[1];
-            if (!isset($drawingsByRow[$row])) {
-                $drawingsByRow[$row] = [];
-            }
+            $drawingsByRow[$row] ??= [];
             $drawingsByRow[$row][] = ['drawing' => $drawing, 'index' => $this->drawingIndex];
         }
 
