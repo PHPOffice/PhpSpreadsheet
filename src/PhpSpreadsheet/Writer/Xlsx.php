@@ -488,7 +488,7 @@ class Xlsx extends BaseWriter
             $zipContent['xl/worksheets/_rels/sheet' . ($i + 1) . '.xml.rels'] = $this->getWriterPartRels()->writeWorksheetRelationships($this->spreadSheet->getSheet($i), ($i + 1), $this->includeCharts, $tableRef1, $zipContent);
 
             // Add unparsedLoadedData
-            $sheetCodeName = $this->spreadSheet->getSheet($i)->getCodeName();
+            $sheetCodeName = $this->spreadSheet->getSheet($i)->getCodeNameString();
             /** @var mixed[][][] */
             $unparsedLoadedData = $this->spreadSheet->getUnparsedLoadedData();
             /** @var mixed[][] */
@@ -540,7 +540,7 @@ class Xlsx extends BaseWriter
             // Add comment relationship parts
             /** @var mixed[][] */
             $legacyTemp = $unparsedLoadedData['sheets'] ?? [];
-            $legacyTemp = $legacyTemp[$this->spreadSheet->getSheet($i)->getCodeName()] ?? [];
+            $legacyTemp = $legacyTemp[$this->spreadSheet->getSheet($i)->getCodeNameString()] ?? [];
             $legacy = $legacyTemp['legacyDrawing'] ?? null;
             if (count($this->spreadSheet->getSheet($i)->getComments()) > 0 || $legacy !== null) {
                 // VML Comments relationships
@@ -1224,7 +1224,7 @@ class Xlsx extends BaseWriter
                 $content[$recordsPath] = PivotTableWriter::writeCacheRecords();
 
                 // Worksheet -> pivot table relationship data.
-                $sheetCode = $worksheet->getCodeName();
+                $sheetCode = $worksheet->getCodeNameString();
                 $sheetPivotTables[$sheetCode][] = [
                     'relFilePath' => "../pivotTables/pivotTable{$tableIndex}.xml",
                     'path' => $tablePath,

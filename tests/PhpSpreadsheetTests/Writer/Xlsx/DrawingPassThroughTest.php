@@ -34,7 +34,7 @@ class DrawingPassThroughTest extends AbstractFunctional
 
         // Verify that unparsed data contains the original drawing XML with shapes
         $unparsedData = $spreadsheet->getUnparsedLoadedData();
-        $codeName = $sheet->getCodeName();
+        $codeName = $sheet->getCodeNameString();
         self::assertArrayHasKey('sheets', $unparsedData);
         self::assertIsArray($unparsedData['sheets']);
         self::assertArrayHasKey($codeName, $unparsedData['sheets']);
@@ -79,7 +79,7 @@ class DrawingPassThroughTest extends AbstractFunctional
         $reader->setEnableDrawingPassThrough(true);
         $spreadsheet = $reader->load(self::TEMPLATE);
         $unparsedData = $spreadsheet->getUnparsedLoadedData();
-        $codeName = $spreadsheet->getActiveSheet()->getCodeName();
+        $codeName = $spreadsheet->getActiveSheet()->getCodeNameString();
         self::assertIsArray($unparsedData['sheets']);
         self::assertArrayHasKey($codeName, $unparsedData['sheets']);
         self::assertIsArray($unparsedData['sheets'][$codeName]);
@@ -104,7 +104,7 @@ class DrawingPassThroughTest extends AbstractFunctional
 
         // Verify that shape XML is NOT stored (because pass-through disabled)
         $unparsedData = $spreadsheet->getUnparsedLoadedData();
-        $codeName = $sheet->getCodeName();
+        $codeName = $sheet->getCodeNameString();
         self::assertIsArray($unparsedData['sheets']);
         $sheetData = $unparsedData['sheets'][$codeName] ?? [];
         self::assertArrayNotHasKey('Drawings', $sheetData, 'Drawings should NOT be stored without Reader pass-through flag');
@@ -147,7 +147,7 @@ class DrawingPassThroughTest extends AbstractFunctional
 
         // Verify that shapes and textboxes are in unparsed data
         $unparsedData = $spreadsheet->getUnparsedLoadedData();
-        $codeName = $sheet->getCodeName();
+        $codeName = $sheet->getCodeNameString();
         self::assertIsArray($unparsedData['sheets']);
         self::assertArrayHasKey($codeName, $unparsedData['sheets']);
         self::assertIsArray($unparsedData['sheets'][$codeName]);
@@ -268,7 +268,7 @@ class DrawingPassThroughTest extends AbstractFunctional
 
         // Get original drawing coordinates from XML
         $originalUnparsedData = $spreadsheet->getUnparsedLoadedData();
-        $codeName = $sheet->getCodeName();
+        $codeName = $sheet->getCodeNameString();
         self::assertIsArray($originalUnparsedData['sheets']);
         self::assertArrayHasKey($codeName, $originalUnparsedData['sheets']);
         self::assertIsArray($originalUnparsedData['sheets'][$codeName]);
@@ -325,7 +325,7 @@ class DrawingPassThroughTest extends AbstractFunctional
 
         // Get original drawing coordinates from XML
         $originalUnparsedData = $spreadsheet->getUnparsedLoadedData();
-        $codeName = $sheet->getCodeName();
+        $codeName = $sheet->getCodeNameString();
         self::assertIsArray($originalUnparsedData['sheets']);
         self::assertArrayHasKey($codeName, $originalUnparsedData['sheets']);
         self::assertIsArray($originalUnparsedData['sheets'][$codeName]);
@@ -397,7 +397,7 @@ class DrawingPassThroughTest extends AbstractFunctional
 
         $sheet = $spreadsheet->getActiveSheet();
         $unparsedData = $spreadsheet->getUnparsedLoadedData();
-        $codeName = $sheet->getCodeName();
+        $codeName = $sheet->getCodeNameString();
 
         // Verify that drawingPassThroughEnabled flag is NOT set when pass-through is disabled
         self::assertArrayHasKey('sheets', $unparsedData);
@@ -421,7 +421,7 @@ class DrawingPassThroughTest extends AbstractFunctional
 
         $sheet2 = $spreadsheet2->getActiveSheet();
         $unparsedData2 = $spreadsheet2->getUnparsedLoadedData();
-        $codeName2 = $sheet2->getCodeName();
+        $codeName2 = $sheet2->getCodeNameString();
 
         // Verify that drawingPassThroughEnabled flag IS set when pass-through is enabled
         self::assertArrayHasKey('sheets', $unparsedData2);
@@ -525,7 +525,7 @@ class DrawingPassThroughTest extends AbstractFunctional
 
         // Verify that pass-through data is stored
         $unparsedData = $spreadsheet->getUnparsedLoadedData();
-        $codeName = $sheet->getCodeName();
+        $codeName = $sheet->getCodeNameString();
         self::assertArrayHasKey('sheets', $unparsedData);
         self::assertIsArray($unparsedData['sheets']);
         self::assertArrayHasKey($codeName, $unparsedData['sheets']);
@@ -720,7 +720,7 @@ class DrawingPassThroughTest extends AbstractFunctional
 
         // Verify that pass-through data is stored
         $unparsedData = $spreadsheet->getUnparsedLoadedData();
-        $codeName = $sheet->getCodeName();
+        $codeName = $sheet->getCodeNameString();
         self::assertArrayHasKey('sheets', $unparsedData);
         self::assertIsArray($unparsedData['sheets']);
         self::assertArrayHasKey($codeName, $unparsedData['sheets']);

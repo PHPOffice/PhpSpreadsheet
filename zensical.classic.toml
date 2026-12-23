@@ -1,5 +1,8 @@
 [project]
-site_url = "https://github.com/PHPOffice/PhpSpreadsheet"
+# Note that site_url lacks !ENV support,
+# and is therefore not as flexible as mkdocs/properdocs.
+# Canonical link from stable will point to latest.
+site_url = "https://phpspreadsheet.readthedocs.io/en/latest/"
 site_name = "PhpSpreadsheet Documentation"
 # site_description = "Your project description"
 # site_author = "Your name"

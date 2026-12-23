@@ -194,7 +194,7 @@ class Ods extends BaseReader
             if ($xml->name === 'style:style') {
                 $styleType = $xml->getAttribute('style:family');
                 if ($styleType === 'table') {
-                    $lastTableStyle = $xml->getAttribute('style:name');
+                    $lastTableStyle = $xml->getAttribute('style:name') ?? '';
                 }
             } elseif ($xml->name === 'style:table-properties') {
                 $visibility = $xml->getAttribute('table:display');
@@ -556,8 +556,8 @@ class Ods extends BaseReader
                 // Check loadSheetsOnly
                 if (
                     $this->loadSheetsOnly !== null
-                    && $worksheetName
-                    && !in_array($worksheetName, $this->loadSheetsOnly)
+                    && $worksheetName !== ''
+                    && !in_array($worksheetName, $this->loadSheetsOnly, true)
                 ) {
                     continue;
                 }
@@ -703,8 +703,8 @@ class Ods extends BaseReader
                 // Check loadSheetsOnly
                 if (
                     $this->loadSheetsOnly !== null
-                    && $worksheetName
-                    && !in_array($worksheetName, $this->loadSheetsOnly)
+                    && $worksheetName !== ''
+                    && !in_array($worksheetName, $this->loadSheetsOnly, true)
                 ) {
                     continue;
                 }

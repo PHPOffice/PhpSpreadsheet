@@ -139,7 +139,7 @@ class Xlsx extends BaseReader
 
             $zip->close();
         }
-        unset($this->zip);
+        unset($this->zip); //* @phpstan-ignore unset.possiblyHookedProperty (we do not use hooks)
 
         return $result;
     }
@@ -331,7 +331,7 @@ class Xlsx extends BaseReader
         }
 
         $zip->close();
-        unset($this->zip);
+        unset($this->zip); //* @phpstan-ignore unset.possiblyHookedProperty (we do not use hooks)
 
         return $worksheetNames;
     }
@@ -457,7 +457,7 @@ class Xlsx extends BaseReader
         }
 
         $zip->close();
-        unset($this->zip);
+        unset($this->zip); //* @phpstan-ignore unset.possiblyHookedProperty (we do not use hooks)
 
         return $worksheetInfo;
     }
@@ -974,7 +974,7 @@ class Xlsx extends BaseReader
                             ++$oldSheetId;
 
                             // Check if sheet should be skipped
-                            if (is_array($this->loadSheetsOnly) && !in_array((string) $eleSheetAttr['name'], $this->loadSheetsOnly)) {
+                            if (is_array($this->loadSheetsOnly) && !in_array((string) $eleSheetAttr['name'], $this->loadSheetsOnly, true)) {
                                 ++$countSkippedSheets;
                                 $mapSheetId[$oldSheetId] = null;
 
@@ -1155,7 +1155,7 @@ class Xlsx extends BaseReader
                                     foreach ($mc->AlternateContent as $alternateContent) {
                                         $alternateContent = self::testSimpleXml($alternateContent);
                                         /** @var mixed[][][][] $unparsedLoadedData */
-                                        $unparsedLoadedData['sheets'][$docSheet->getCodeName()]['AlternateContents'][] = $alternateContent->asXML();
+                                        $unparsedLoadedData['sheets'][$docSheet->getCodeNameString()]['AlternateContents'][] = $alternateContent->asXML();
                                     }
                                 }
                             }
@@ -1390,7 +1390,7 @@ class Xlsx extends BaseReader
                                         /** @var mixed[][][] $unparsedLoadedData */
                                         $rId = substr($rId, 3); // rIdXXX
                                         /** @var mixed[][] */
-                                        $unparsedVmlDrawing = &$unparsedLoadedData['sheets'][$docSheet->getCodeName()]['vmlDrawings'];
+                                        $unparsedVmlDrawing = &$unparsedLoadedData['sheets'][$docSheet->getCodeNameString()]['vmlDrawings'];
                                         $unparsedVmlDrawing[$rId] = [];
                                         $unparsedVmlDrawing[$rId]['filePath'] = self::dirAdd("$dir/$fileWorksheet", $relPath);
                                         $unparsedVmlDrawing[$rId]['relFilePath'] = $relPath;
@@ -1553,7 +1553,7 @@ class Xlsx extends BaseReader
                                         if ($this->enableDrawingPassThrough) {
                                             $unparsedDrawings[$drawingRelId] = $xmlDrawing->asXML();
                                             // Mark that pass-through is enabled for this sheet
-                                            $sheetCodeName = $docSheet->getCodeName();
+                                            $sheetCodeName = $docSheet->getCodeNameString();
                                             if (!isset($unparsedLoadedData['sheets']) || !is_array($unparsedLoadedData['sheets'])) {
                                                 $unparsedLoadedData['sheets'] = [];
                                             }
@@ -1835,14 +1835,14 @@ class Xlsx extends BaseReader
 
                                     // store original rId of drawing files
                                     /** @var mixed[][][][] $unparsedLoadedData */
-                                    $unparsedLoadedData['sheets'][$docSheet->getCodeName()]['drawingOriginalIds'] = [];
+                                    $unparsedLoadedData['sheets'][$docSheet->getCodeNameString()]['drawingOriginalIds'] = [];
                                     foreach ($relsWorksheet->Relationship as $elex) {
                                         $ele = self::getAttributes($elex);
                                         if ((string) $ele['Type'] === "$xmlNamespaceBase/drawing") {
                                             $drawingRelId = (string) $ele['Id'];
-                                            $unparsedLoadedData['sheets'][$docSheet->getCodeName()]['drawingOriginalIds'][(string) $ele['Target']] = $drawingRelId;
+                                            $unparsedLoadedData['sheets'][$docSheet->getCodeNameString()]['drawingOriginalIds'][(string) $ele['Target']] = $drawingRelId;
                                             if (isset($unparsedDrawings[$drawingRelId])) {
-                                                $unparsedLoadedData['sheets'][$docSheet->getCodeName()]['Drawings'][$drawingRelId] = $unparsedDrawings[$drawingRelId];
+                                                $unparsedLoadedData['sheets'][$docSheet->getCodeNameString()]['Drawings'][$drawingRelId] = $unparsedDrawings[$drawingRelId];
                                             }
                                         }
                                     }
@@ -1851,7 +1851,7 @@ class Xlsx extends BaseReader
                                             $drawingRelId = self::getArrayItemString(self::getAttributes($drawing, $xmlNamespaceBase), 'id');
                                             if (isset($vmlDrawingContents[$drawingRelId])) {
                                                 if (self::onlyNoteVml($vmlDrawingContents[$drawingRelId]) === false) {
-                                                    $unparsedLoadedData['sheets'][$docSheet->getCodeName()]['legacyDrawing'] = $vmlDrawingContents[$drawingRelId];
+                                                    $unparsedLoadedData['sheets'][$docSheet->getCodeNameString()]['legacyDrawing'] = $vmlDrawingContents[$drawingRelId];
                                                 }
                                             }
                                         }
@@ -1864,7 +1864,7 @@ class Xlsx extends BaseReader
                                         foreach ($xmlAltDrawing->AlternateContent as $alternateContent) {
                                             $alternateContent = self::testSimpleXml($alternateContent);
                                             /** @var mixed[][][][][] $unparsedLoadedData */
-                                            $unparsedLoadedData['sheets'][$docSheet->getCodeName()]['drawingAlternateContents'][] = $alternateContent->asXML();
+                                            $unparsedLoadedData['sheets'][$docSheet->getCodeNameString()]['drawingAlternateContents'][] = $alternateContent->asXML();
                                         }
                                     }
                                 }
@@ -2105,7 +2105,7 @@ class Xlsx extends BaseReader
         $excel->setUnparsedLoadedData($unparsedLoadedData);
 
         $zip->close();
-        unset($this->zip);
+        unset($this->zip); //* @phpstan-ignore unset.possiblyHookedProperty (we do not use hooks)
 
         return $excel;
     }
@@ -2663,7 +2663,7 @@ class Xlsx extends BaseReader
         }
 
         /** @var mixed[][] */
-        $unparsedCtrlProps = &$unparsedLoadedData['sheets'][$docSheet->getCodeName()]['ctrlProps'];
+        $unparsedCtrlProps = &$unparsedLoadedData['sheets'][$docSheet->getCodeNameString()]['ctrlProps'];
         foreach ($ctrlProps as $rId => $ctrlProp) {
             $rId = substr($rId, 3); // rIdXXX
             $unparsedCtrlProps[$rId] = [];
@@ -2695,7 +2695,7 @@ class Xlsx extends BaseReader
         }
 
         /** @var mixed[][] */
-        $unparsedPrinterSettings = &$unparsedLoadedData['sheets'][$docSheet->getCodeName()]['printerSettings'];
+        $unparsedPrinterSettings = &$unparsedLoadedData['sheets'][$docSheet->getCodeNameString()]['printerSettings'];
         foreach ($sheetPrinterSettings as $rId => $printerSettings) {
             $rId = substr($rId, 3); // rIdXXX
             if (!str_ends_with($rId, 'ps')) {
@@ -2897,7 +2897,7 @@ class Xlsx extends BaseReader
             (new PivotTableReader($docSheet, $pivotTableXml, $cacheDefinitionXml))->load();
 
             // Preserve the raw pivot table part (and its rels) for write-back.
-            $sheetCodeName = $docSheet->getCodeName();
+            $sheetCodeName = $docSheet->getCodeNameString();
             if (!isset($unparsedLoadedData['sheets']) || !is_array($unparsedLoadedData['sheets'])) {
                 $unparsedLoadedData['sheets'] = [];
             }
