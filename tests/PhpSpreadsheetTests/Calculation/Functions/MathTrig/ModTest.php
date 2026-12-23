@@ -35,6 +35,15 @@ class ModTest extends AllSetupTeardown
         return require 'tests/data/Calculation/MathTrig/MOD.php';
     }
 
+    public function testZeroIsNotNegative(): void
+    {
+        $sheet = $this->getSheet();
+        $sheet->setCellValue('A1', '=MOD(-4,2)');
+        $sheet->setCellValue('A2', '=MOD(-4,-2)');
+        self::assertSame('0', $sheet->getCell('A1')->getFormattedValue());
+        self::assertSame('0', $sheet->getCell('A2')->getFormattedValue());
+    }
+
     #[\PHPUnit\Framework\Attributes\DataProvider('providerModArray')]
     public function testModArray(array $expectedResult, string $argument1, string $argument2): void
     {
