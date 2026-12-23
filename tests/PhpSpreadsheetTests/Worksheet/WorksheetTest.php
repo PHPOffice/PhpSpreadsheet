@@ -27,6 +27,14 @@ class WorksheetTest extends TestCase
         self::assertSame($testTitle, $worksheet->getTitle());
     }
 
+    public function testSetTitleNumericallyEqual(): void
+    {
+        $worksheet = new Worksheet();
+        $worksheet->setTitle('1.10');
+        $worksheet->setTitle('1.1');
+        self::assertSame('1.1', $worksheet->getTitle());
+    }
+
     public static function setTitleInvalidProvider(): array
     {
         return [

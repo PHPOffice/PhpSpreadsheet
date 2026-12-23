@@ -179,8 +179,8 @@ Once you have created a reader object for the workbook that you want to
 load, you have the opportunity to set additional options before
 executing the `load()` method.
 
-All of these options can be set by calling the appropriate methods against the Reader (as described below), but some options (those with only two possible values) can also be set through flags, either by calling the Reader's `setFlags()` method, or passing the flags as an argument in the call to `load()`.
-Those options that can be set through flags are:
+You can set each option by calling the corresponding method on the Reader.
+For the following options, you can also pass flags as the second argument to `load()`:
 
 Option             | Flag                                | Default
 -------------------|-------------------------------------|------------------------
@@ -189,7 +189,7 @@ Rows with no Cells | IReader::IGNORE_ROWS_WITH_NO_CELLS  | Load rows with no cel
 Data Only          | IReader::READ_DATA_ONLY             | Read data, structure and style
 Charts             | IReader::LOAD_WITH_CHARTS           | Don't read charts
 
-Several flags can be combined in a single call:
+For example, to ignore empty cells and load charts, set both options on the Reader:
 
 ```php
 $inputFileType = 'Xlsx';
@@ -197,20 +197,22 @@ $inputFileName = './sampleData/example1.xlsx';
 
 /**  Create a new Reader of the type defined in $inputFileType  **/
 $reader = \PhpOffice\PhpSpreadsheet\IOFactory::createReader($inputFileType);
-/** Set additional flags before the call to load() */
-$reader->setFlags(IReader::IGNORE_EMPTY_CELLS | IReader::LOAD_WITH_CHARTS);
-$reader->load($inputFileName);
+$reader->setReadEmptyCells(false);
+$reader->setIncludeCharts(true);
+$spreadsheet = $reader->load($inputFileName);
 ```
-or
+
+Alternatively, combine the corresponding flags with `|` and pass them to `load()`:
 
 ```php
+use PhpOffice\PhpSpreadsheet\Reader\IReader;
+
 $inputFileType = 'Xlsx';
 $inputFileName = './sampleData/example1.xlsx';
 
 /**  Create a new Reader of the type defined in $inputFileType  **/
 $reader = \PhpOffice\PhpSpreadsheet\IOFactory::createReader($inputFileType);
-/** Set additional flags in the call to load() */
-$reader->load($inputFileName, IReader::IGNORE_EMPTY_CELLS | IReader::LOAD_WITH_CHARTS);
+$spreadsheet = $reader->load($inputFileName, IReader::IGNORE_EMPTY_CELLS | IReader::LOAD_WITH_CHARTS);
 ```
 
 ### Ignoring Empty Cells

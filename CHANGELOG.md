@@ -33,6 +33,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Fixed
 
+- `IF()` and `IFS()` return `0` instead of `false` or an empty string when a branch evaluates to an empty cell after a cell-based condition. [Issue #5254](https://github.com/PHPOffice/PhpSpreadsheet/issues/5254)
 - `SUBSTITUTE()` counts complete matches when replacing a specific occurrence and leaves the text unchanged if the search string is empty. [Issue #5252](https://github.com/PHPOffice/PhpSpreadsheet/issues/5252)
 - `SWITCH()` only matches values of the same type, as Excel does, so `1` no longer matches `TRUE` or `"1"`; text is compared without regard to case, and an error in the expression or in a value that is reached is returned. [PR #5216](https://github.com/PHPOffice/PhpSpreadsheet/pull/5216)
 - `WORKDAY()` ignores a holiday that falls on the start date instead of moving the result one more working day. [Issue #5234](https://github.com/PHPOffice/PhpSpreadsheet/issues/5234) [PR #5235](https://github.com/PHPOffice/PhpSpreadsheet/pull/5235)
@@ -44,6 +45,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - `PROPER()` starts a new word after any character that is not a letter, as Excel does, so `HELLO.THERE` becomes `Hello.There` and `don't` becomes `Don'T`. [PR #5197](https://github.com/PHPOffice/PhpSpreadsheet/pull/5197)
 - `NUMBERVALUE()` of a text without a decimal separator, such as `"1,234"` or `"50%"`, returns the number instead of #VALUE!. [PR #5212](https://github.com/PHPOffice/PhpSpreadsheet/pull/5212)
 - `m` and `mm` in a date format are minutes next to hours or seconds whatever separates them, as in Excel, so `hhmm`, `hh-mm-ss` or `h"h" mm"m"` no longer show the month. [PR #5217](https://github.com/PHPOffice/PhpSpreadsheet/pull/5217)
+- Sheet names that are numerically equal, such as `1.1` and `1.10`, are no longer taken for the same sheet by `setLoadSheetsOnly()` and `Worksheet::setTitle()`. [PR #5260](https://github.com/PHPOffice/PhpSpreadsheet/pull/5260)
 
 ## 2026-12-13 - 5.13.0
 
