@@ -127,10 +127,8 @@ class PieFillTest extends AbstractFunctional
         // Add the chart to the worksheet
         $worksheet->addChart($chart1);
 
-        /** @var callable */
-        $callableReader = [$this, 'readCharts'];
-        /** @var callable */
-        $callableWriter = [$this, 'writeCharts'];
+        $callableReader = $this->readCharts(...);
+        $callableWriter = $this->writeCharts(...);
         $reloadedSpreadsheet = $this->writeAndReload($spreadsheet, 'Xlsx', $callableReader, $callableWriter);
         $spreadsheet->disconnectWorksheets();
 

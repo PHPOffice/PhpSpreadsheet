@@ -130,10 +130,8 @@ class DataSeriesValues2Test extends AbstractFunctional
         self::assertSame([], $plotValues[1]->getDataValues());
         self::assertNull($plotValues[1]->getDataValue());
 
-        /** @var callable */
-        $callableReader = [$this, 'readCharts'];
-        /** @var callable */
-        $callableWriter = [$this, 'writeCharts'];
+        $callableReader = $this->readCharts(...);
+        $callableWriter = $this->writeCharts(...);
         $reloadedSpreadsheet = $this->writeAndReload($spreadsheet, 'Xlsx', $callableReader, $callableWriter);
         $spreadsheet->disconnectWorksheets();
 

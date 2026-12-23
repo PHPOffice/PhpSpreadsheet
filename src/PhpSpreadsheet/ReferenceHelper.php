@@ -135,8 +135,8 @@ class ReferenceHelper
     {
         $aBreaks = $worksheet->getBreaks();
         ($numberOfColumns > 0 || $numberOfRows > 0)
-            ? uksort($aBreaks, [self::class, 'cellReverseSort'])
-            : uksort($aBreaks, [self::class, 'cellSort']);
+            ? uksort($aBreaks, self::cellReverseSort(...))
+            : uksort($aBreaks, self::cellSort(...));
 
         foreach ($aBreaks as $cellAddress => $value) {
             /** @var CellReferenceHelper */
@@ -192,8 +192,8 @@ class ReferenceHelper
     {
         $aHyperlinkCollection = $worksheet->getHyperlinkCollection();
         ($numberOfColumns > 0 || $numberOfRows > 0)
-            ? uksort($aHyperlinkCollection, [self::class, 'cellReverseSort'])
-            : uksort($aHyperlinkCollection, [self::class, 'cellSort']);
+            ? uksort($aHyperlinkCollection, self::cellReverseSort(...))
+            : uksort($aHyperlinkCollection, self::cellSort(...));
 
         foreach ($aHyperlinkCollection as $cellAddress => $value) {
             $newReference = $this->updateCellReference($cellAddress);
@@ -221,8 +221,8 @@ class ReferenceHelper
     {
         $aStyles = $worksheet->getConditionalStylesCollection();
         ($numberOfColumns > 0 || $numberOfRows > 0)
-            ? uksort($aStyles, [self::class, 'cellReverseSort'])
-            : uksort($aStyles, [self::class, 'cellSort']);
+            ? uksort($aStyles, self::cellReverseSort(...))
+            : uksort($aStyles, self::cellSort(...));
 
         foreach ($aStyles as $cellAddress => $cfRules) {
             $worksheet->removeConditionalStyles($cellAddress);
@@ -262,8 +262,8 @@ class ReferenceHelper
     {
         $aDataValidationCollection = $worksheet->getDataValidationCollection();
         ($numberOfColumns > 0 || $numberOfRows > 0)
-            ? uksort($aDataValidationCollection, [self::class, 'cellReverseSort'])
-            : uksort($aDataValidationCollection, [self::class, 'cellSort']);
+            ? uksort($aDataValidationCollection, self::cellReverseSort(...))
+            : uksort($aDataValidationCollection, self::cellSort(...));
         $remove = $numberOfColumns < 0 || $numberOfRows < 0;
 
         foreach ($aDataValidationCollection as $cellAddress => $dataValidation) {
@@ -955,8 +955,8 @@ class ReferenceHelper
             PREG_OFFSET_CAPTURE
         );
 
-        $columnLengths = array_map('strlen', array_column($splitRanges[6], 0));
-        $rowLengths = array_map('strlen', array_column($splitRanges[7], 0));
+        $columnLengths = array_map(strlen(...), array_column($splitRanges[6], 0));
+        $rowLengths = array_map(strlen(...), array_column($splitRanges[7], 0));
         $columnOffsets = array_column($splitRanges[6], 1);
         $rowOffsets = array_column($splitRanges[7], 1);
 
@@ -996,9 +996,9 @@ class ReferenceHelper
             PREG_OFFSET_CAPTURE
         );
 
-        $fromColumnLengths = array_map('strlen', array_column($splitRanges[1], 0));
+        $fromColumnLengths = array_map(strlen(...), array_column($splitRanges[1], 0));
         $fromColumnOffsets = array_column($splitRanges[1], 1);
-        $toColumnLengths = array_map('strlen', array_column($splitRanges[2], 0));
+        $toColumnLengths = array_map(strlen(...), array_column($splitRanges[2], 0));
         $toColumnOffsets = array_column($splitRanges[2], 1);
 
         $fromColumns = $splitRanges[1];
@@ -1035,9 +1035,9 @@ class ReferenceHelper
             PREG_OFFSET_CAPTURE
         );
 
-        $fromRowLengths = array_map('strlen', array_column($splitRanges[1], 0));
+        $fromRowLengths = array_map(strlen(...), array_column($splitRanges[1], 0));
         $fromRowOffsets = array_column($splitRanges[1], 1);
-        $toRowLengths = array_map('strlen', array_column($splitRanges[2], 0));
+        $toRowLengths = array_map(strlen(...), array_column($splitRanges[2], 0));
         $toRowOffsets = array_column($splitRanges[2], 1);
 
         $fromRows = $splitRanges[1];
