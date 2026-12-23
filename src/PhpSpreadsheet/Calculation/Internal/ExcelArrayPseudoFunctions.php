@@ -46,6 +46,9 @@ class ExcelArrayPseudoFunctions
         $worksheet = $cell->getWorksheet();
 
         [$referenceWorksheetName, $referenceCellCoordinate] = Worksheet::extractSheetTitle($cellReference, true, true);
+        if (Coordinate::coordinateIsRange((string) $referenceCellCoordinate)) {
+            return ExcelError::REF();
+        }
         $referenceCell = ($referenceWorksheetName === '')
             ? $worksheet->getCell((string) $referenceCellCoordinate)
             : $worksheet->getParentOrThrow()

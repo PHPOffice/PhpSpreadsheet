@@ -65,14 +65,36 @@ class Indirect
      */
     public static function INDIRECT($cellAddress, mixed $a1fmt, Cell $cell): string|array
     {
-        [$baseCol, $baseRow] = Coordinate::indexesFromString($cell->getCoordinate());
-
         try {
-            $a1 = self::a1Format($a1fmt);
-            $cellAddress = self::validateAddress($cellAddress);
+            [$worksheet, $reference] = self::resolveReference($cellAddress, $a1fmt, $cell);
         } catch (Exception $e) {
             return $e->getMessage();
         }
+
+        return self::extractRequiredCells($worksheet, $reference);
+    }
+
+    /**
+     * Resolve the reference that a text string points at, without reading the
+     * cells it covers.
+     *
+     * INDIRECT() itself only needs the values, but functions which are handed
+     * their argument by reference (OFFSET, ROW, COLUMN, ...) need the reference
+     * itself, so it is resolved here where the worksheet is still known.
+     *
+     * @param null|mixed[]|string $cellAddress
+     *
+     * @throws Exception with the Excel error message as its text
+     *
+     * @return array{0: ?Worksheet, 1: string} the worksheet, and the reference
+     *         qualified with its sheet title in A1 notation
+     */
+    public static function resolveReference($cellAddress, mixed $a1fmt, Cell $cell): array
+    {
+        [$baseCol, $baseRow] = Coordinate::indexesFromString($cell->getCoordinate());
+
+        $a1 = self::a1Format($a1fmt);
+        $cellAddress = self::validateAddress($cellAddress);
 
         [$cellAddress, $worksheet, $sheetName] = Helpers::extractWorksheet($cellAddress, $cell);
 
@@ -85,17 +107,36 @@ class Indirect
         try {
             [$cellAddress1, $cellAddress2, $cellAddress] = Helpers::extractCellAddresses($cellAddress, $a1, $cell->getWorkSheet(), $sheetName, $baseRow, $baseCol);
         } catch (Exception) {
-            return ExcelError::REF();
+            throw new Exception(ExcelError::REF());
         }
 
         if (
             (!preg_match('/^' . Calculation::CALCULATION_REGEXP_CELLREF . '$/miu', $cellAddress1, $matches))
             || (($cellAddress2 !== null) && (!preg_match('/^' . Calculation::CALCULATION_REGEXP_CELLREF . '$/miu', $cellAddress2, $matches)))
         ) {
-            return ExcelError::REF();
+            throw new Exception(ExcelError::REF());
         }
 
-        return self::extractRequiredCells($worksheet, $cellAddress);
+        return [$worksheet, self::qualifyReference($worksheet, $cellAddress)];
+    }
+
+    /**
+     * Prefix a reference with the title of the worksheet it belongs to, so the
+     * reference keeps pointing there once it leaves this class.
+     */
+    private static function qualifyReference(?Worksheet $worksheet, string $cellAddress): string
+    {
+        $cellAddress = str_replace('$', '', $cellAddress);
+        if ($worksheet === null || str_contains($cellAddress, '!')) {
+            return $cellAddress;
+        }
+
+        $title = $worksheet->getTitle();
+        if (preg_match('/^[A-Za-z_][A-Za-z0-9_.]*$/', $title) === 1) {
+            return $title . '!' . $cellAddress;
+        }
+
+        return "'" . str_replace("'", "''", $title) . "'!" . $cellAddress;
     }
 
     /**
