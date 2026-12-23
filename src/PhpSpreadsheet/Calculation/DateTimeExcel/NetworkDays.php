@@ -5,6 +5,7 @@ namespace PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel;
 use PhpOffice\PhpSpreadsheet\Calculation\ArrayEnabled;
 use PhpOffice\PhpSpreadsheet\Calculation\Exception;
 use PhpOffice\PhpSpreadsheet\Calculation\Functions;
+use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
 
 class NetworkDays
 {
@@ -80,6 +81,81 @@ class NetworkDays
         }
 
         return self::applySign($wholeWeekDays + $partWeekDays, $sDate, $eDate);
+    }
+
+    /**
+     * NETWORKDAYS.INTL.
+     *
+     * Returns the number of whole working days between start_date and end_date, like NETWORKDAYS,
+     * with the weekend days given by the weekend argument instead of always Saturday and Sunday.
+     *
+     * Excel Function:
+     *        NETWORKDAYS.INTL(startDate,endDate[,weekend[,holidays]])
+     *
+     * @param mixed $startDate Excel date serial value (float), PHP date timestamp (integer),
+     *                                            PHP DateTime object, or a standard date string
+     *                         Or can be an array of date values
+     * @param mixed $endDate Excel date serial value (float), PHP date timestamp (integer),
+     *                                            PHP DateTime object, or a standard date string
+     *                         Or can be an array of date values
+     * @param mixed $weekend A weekend number (1 to 7 or 11 to 17), or a string of 7 characters, starting with
+     *                                            Monday, where 1 is a weekend day and 0 a workday
+     * @param mixed $holidays A date or an array of dates to exclude from the calculation
+     *
+     * @return array<mixed>|int|string Number of working days between the dates
+     *         If an array of values is passed for the $startDate or $endDate arguments, then the returned result
+     *            will also be an array with matching dimensions
+     */
+    public static function countIntl(mixed $startDate, mixed $endDate, mixed $weekend = 1, mixed $holidays = []): array|string|int
+    {
+        if (is_array($startDate) || is_array($endDate)) {
+            return self::evaluateArrayArgumentsSubset(
+                [self::class, __FUNCTION__],
+                2,
+                $startDate,
+                $endDate,
+                $weekend,
+                $holidays
+            );
+        }
+
+        try {
+            $sDate = floor(Helpers::getDateValue($startDate));
+            $eDate = floor(Helpers::getDateValue($endDate));
+            $weekendDays = Helpers::getWeekendDays($weekend);
+            $holidayDates = [];
+            foreach (Functions::flattenArray($holidays) as $holidayDate) {
+                $holidayDates[] = floor(Helpers::getDateValue($holidayDate));
+            }
+        } catch (Exception $e) {
+            return $e->getMessage();
+        }
+
+        $startDate = min($sDate, $eDate);
+        $endDate = max($sDate, $eDate);
+        $startDow = Week::day($startDate, 2);
+        // I'm not sure how $startDow could ever be non-int here,
+        // but I'm not willing to skip the test, so the return remains uncovered.
+        if (!is_int($startDow)) {
+            return ExcelError::VALUE();
+        }
+
+        // Each run of 7 days has the same number of workdays, so only the days after the last whole week are counted one by one
+        $days = (int) ($endDate - $startDate);
+        $result = intdiv($days, 7) * count(array_filter($weekendDays, fn (bool $isWeekend): bool => !$isWeekend));
+        for ($day = $days - $days % 7; $day <= $days; ++$day) {
+            if (!$weekendDays[($startDow - 1 + $day) % 7 + 1]) {
+                ++$result;
+            }
+        }
+
+        foreach (array_unique($holidayDates) as $holidayDate) {
+            if ($holidayDate >= $startDate && $holidayDate <= $endDate && !$weekendDays[($startDow - 1 + (int) ($holidayDate - $startDate)) % 7 + 1]) {
+                --$result;
+            }
+        }
+
+        return self::applySign($result, $sDate, $eDate);
     }
 
     private static function calcStartDow(float $startDate): int
