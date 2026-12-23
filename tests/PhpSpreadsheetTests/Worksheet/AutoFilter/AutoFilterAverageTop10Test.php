@@ -140,6 +140,43 @@ class AutoFilterAverageTop10Test extends SetupTeardown
         self::assertEquals($expectedVisible, $this->getVisible());
     }
 
+    public static function providerTop10Zeros(): array
+    {
+        return [
+            'bottom keeps zero' => [[2, 3], [0, 1, 5, 6, 7], Rule::AUTOFILTER_COLUMN_RULE_TOPTEN_BOTTOM, 1],
+            'top cut-off is zero' => [[2, 3], [0, 0, -5, -6], Rule::AUTOFILTER_COLUMN_RULE_TOPTEN_TOP, 0],
+            'blank is not zero' => [[3, 4], [null, 0, 1, 5], Rule::AUTOFILTER_COLUMN_RULE_TOPTEN_BOTTOM, 1],
+            'text is ignored' => [[3, 4], ['-', 0, 1, 5], Rule::AUTOFILTER_COLUMN_RULE_TOPTEN_BOTTOM, 1],
+            'booleans are ignored' => [[4, 5], [false, true, 0, 1, 5], Rule::AUTOFILTER_COLUMN_RULE_TOPTEN_BOTTOM, 1],
+        ];
+    }
+
+    /**
+     * @param int[] $expectedVisible
+     * @param array<null|bool|int|string> $values
+     */
+    #[DataProvider('providerTop10Zeros')]
+    public function testTop10Zeros(array $expectedVisible, array $values, string $ruleType, int $expectedCutOff): void
+    {
+        $sheet = $this->getSheet();
+        $sheet->fromArray(array_chunk(['Header', ...$values], 1), null, 'A1', true);
+        $this->maxRow = $maxRow = count($values) + 1;
+        $autoFilter = $sheet->getAutoFilter();
+        $autoFilter->setRange("A1:A$maxRow");
+        $columnFilter = $autoFilter->getColumn('A');
+        $columnFilter->setFilterType(Column::AUTOFILTER_FILTERTYPE_TOPTENFILTER);
+        $columnFilter->createRule()
+            ->setRule(
+                Rule::AUTOFILTER_COLUMN_RULE_TOPTEN_BY_VALUE,
+                2,
+                $ruleType
+            )
+            ->setRuleType(Rule::AUTOFILTER_RULETYPE_TOPTENFILTER);
+
+        self::assertSame($expectedVisible, $this->getVisible());
+        self::assertSame($expectedCutOff, $columnFilter->getAttribute('maxVal'));
+    }
+
     public function testTop10Exceeds500(): void
     {
         $sheet = $this->getSheet();
