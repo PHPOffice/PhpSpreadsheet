@@ -31,7 +31,7 @@ class DMin extends DatabaseAbstract
      *                                        the column label in which you specify a condition for the
      *                                        column.
      */
-    public static function evaluate(array $database, array|null|int|string $field, array $criteria, bool $returnError = true): float|string|null
+    public static function evaluate(array $database, array|null|int|string $field, array $criteria, bool $returnError = true, bool $textBeginsWith = true): float|string|null
     {
         $field = self::fieldExtract($database, $field);
         if ($field === null) {
@@ -39,7 +39,7 @@ class DMin extends DatabaseAbstract
         }
 
         return Minimum::min(
-            self::getFilteredColumn($database, $field, $criteria)
+            self::getFilteredColumn($database, $field, $criteria, $textBeginsWith)
         );
     }
 }
