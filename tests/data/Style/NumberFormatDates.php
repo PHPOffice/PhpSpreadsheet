@@ -244,4 +244,34 @@ return [
         45322.545243056,
         'h AM/PM, mm/dd',
     ],
+    'first letter of month' => [
+        'M',
+        45369,
+        'mmmmm',
+    ],
+    'first letter of month is upper case in upper case format' => [
+        'M',
+        45369,
+        'MMMMM',
+    ],
+    'first letter of month with locale' => [
+        'J-24',
+        45292,
+        '[$-409]mmmmm-yy;@',
+    ],
+    'first letter of month which is a PHP format code' => [
+        'D 2024',
+        45627,
+        'mmmmm yyyy',
+    ],
+    'first letter of month with quoted literal' => [
+        'month: S',
+        45536,
+        '"month: "mmmmm',
+    ],
+    'first letter of month when time is rounded up to the next month' => [
+        'F 00:00:00',
+        45322.999999,
+        'mmmmm hh:mm:ss',
+    ],
 ];
