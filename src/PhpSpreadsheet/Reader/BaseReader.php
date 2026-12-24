@@ -183,7 +183,8 @@ abstract class BaseReader implements IReader2
             return $this->setLoadAllSheets();
         }
 
-        $this->loadSheetsOnly = is_array($sheetList) ? $sheetList : [$sheetList];
+        // The readers compare names strictly, so an array of integers has to be converted
+        $this->loadSheetsOnly = array_map('strval', (array) $sheetList);
 
         return $this;
     }
