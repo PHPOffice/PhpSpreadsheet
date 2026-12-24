@@ -35,6 +35,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 ### Fixed
 
 - NETWORKDAYS counted 5 extra days for a range from a Sunday to a Sunday. [Issue #5228](https://github.com/PHPOffice/PhpSpreadsheet/issues/5228) [PR #5229](https://github.com/PHPOffice/PhpSpreadsheet/pull/5229)
+- `MOD()` returns 0 when the number is a multiple of the divisor and only one of them is negative, so `MOD(-4,2)` is 0 instead of 2. [PR #5281](https://github.com/PHPOffice/PhpSpreadsheet/pull/5281)
 - `ROUNDDOWN()`, `TRUNC()` and `ROUNDUP()` on PHP before 8.4 handle a number smaller than one unit of the requested precision, so `TRUNC(1E-17)` is 0 instead of -1 and `ROUNDUP(1E-17,0)` is 1 instead of 0. [PR #5246](https://github.com/PHPOffice/PhpSpreadsheet/pull/5246)
 - `IF()` and `IFS()` return `0` instead of `false` or an empty string when a branch evaluates to an empty cell after a cell-based condition. [Issue #5254](https://github.com/PHPOffice/PhpSpreadsheet/issues/5254)
 - `SWITCH()` only matches values of the same type, as Excel does, so `1` no longer matches `TRUE` or `"1"`; text is compared without regard to case, and an error in the expression or in a value that is reached is returned. [PR #5216](https://github.com/PHPOffice/PhpSpreadsheet/pull/5216)
