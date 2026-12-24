@@ -332,42 +332,32 @@ class Chart extends WriterPart
 
         $this->writeLayout($objWriter, $layout);
 
-        $chartTypes = self::getChartType($plotArea);
         $catIsMultiLevelSeries = $valIsMultiLevelSeries = false;
         $plotGroupingType = '';
         $chartType = null;
-        foreach ($chartTypes as $chartType) {
+        foreach (self::getPlotGroups($plotArea) as [$chartType, $plotGroup]) {
             $objWriter->startElement('c:' . $chartType);
             $this->chartType = $chartType;
 
-            $groupCount = $plotArea->getPlotGroupCount();
-            $plotGroup = null;
-            for ($i = 0; $i < $groupCount; ++$i) {
-                $plotGroup = $plotArea->getPlotGroupByIndex($i);
-                $groupType = $plotGroup->getPlotType();
-                if ($groupType == $chartType) {
-                    $plotStyle = $plotGroup->getPlotStyle();
-                    if (!empty($plotStyle) && $groupType === DataSeries::TYPE_RADARCHART) {
-                        $objWriter->startElement('c:radarStyle');
-                        $objWriter->writeAttribute('val', $plotStyle);
-                        $objWriter->endElement();
-                    } elseif (!empty($plotStyle) && $groupType === DataSeries::TYPE_SCATTERCHART) {
-                        $objWriter->startElement('c:scatterStyle');
-                        $objWriter->writeAttribute('val', $plotStyle);
-                        $objWriter->endElement();
-                    } elseif ($groupType === DataSeries::TYPE_SURFACECHART_3D || $groupType === DataSeries::TYPE_SURFACECHART) {
-                        $objWriter->startElement('c:wireframe');
-                        $objWriter->writeAttribute('val', $plotStyle ? '1' : '0');
-                        $objWriter->endElement();
-                    }
-
-                    $this->writePlotGroup($plotGroup, $chartType, $objWriter, $catIsMultiLevelSeries, $valIsMultiLevelSeries, $plotGroupingType);
-                }
+            $plotStyle = $plotGroup->getPlotStyle();
+            if (!empty($plotStyle) && $chartType === DataSeries::TYPE_RADARCHART) {
+                $objWriter->startElement('c:radarStyle');
+                $objWriter->writeAttribute('val', $plotStyle);
+                $objWriter->endElement();
+            } elseif (!empty($plotStyle) && $chartType === DataSeries::TYPE_SCATTERCHART) {
+                $objWriter->startElement('c:scatterStyle');
+                $objWriter->writeAttribute('val', $plotStyle);
+                $objWriter->endElement();
+            } elseif ($chartType === DataSeries::TYPE_SURFACECHART_3D || $chartType === DataSeries::TYPE_SURFACECHART) {
+                $objWriter->startElement('c:wireframe');
+                $objWriter->writeAttribute('val', $plotStyle ? '1' : '0');
+                $objWriter->endElement();
             }
 
+            $this->writePlotGroup($plotGroup, $chartType, $objWriter, $catIsMultiLevelSeries, $valIsMultiLevelSeries, $plotGroupingType);
             $this->writeDataLabels($objWriter, $layout);
 
-            if ($chartType === DataSeries::TYPE_LINECHART && $plotGroup) {
+            if ($chartType === DataSeries::TYPE_LINECHART) {
                 //    Line only, Line3D can't be smoothed
                 $objWriter->startElement('c:smooth');
                 $objWriter->writeAttribute('val', (string) (int) $plotGroup->getSmoothLine());
@@ -383,7 +373,7 @@ class Chart extends WriterPart
                     $objWriter->endElement();
                 }
             } elseif ($chartType === DataSeries::TYPE_BUBBLECHART) {
-                $scale = ($plotGroup === null) ? '' : (string) $plotGroup->getPlotStyle();
+                $scale = (string) $plotStyle;
                 if ($scale !== '') {
                     $objWriter->startElement('c:bubbleScale');
                     $objWriter->writeAttribute('val', $scale);
@@ -1090,32 +1080,24 @@ class Chart extends WriterPart
     }
 
     /**
-     * Get the data series type(s) for a chart plot series.
+     * Keep the chart type order used for series indices and axes, without merging plot groups.
      *
-     * @return string[]
+     * @return array<array{string, DataSeries}>
      */
-    private static function getChartType(PlotArea $plotArea): array
+    private static function getPlotGroups(PlotArea $plotArea): array
     {
-        $groupCount = $plotArea->getPlotGroupCount();
-
-        if ($groupCount == 1) {
-            $plotType = $plotArea->getPlotGroupByIndex(0)->getPlotType();
-            $chartType = ($plotType === null) ? [] : [$plotType];
-        } else {
-            $chartTypes = [];
-            for ($i = 0; $i < $groupCount; ++$i) {
-                $plotType = $plotArea->getPlotGroupByIndex($i)->getPlotType();
-                if ($plotType !== null) {
-                    $chartTypes[] = $plotType;
-                }
+        $groupsByType = [];
+        foreach ($plotArea->getPlotGroup() as $group) {
+            $type = $group->getPlotType();
+            if ($type !== null) {
+                $groupsByType[$type][] = [$type, $group];
             }
-            $chartType = array_unique($chartTypes);
         }
-        if (count($chartType) == 0) {
+        if ($groupsByType === []) {
             throw new WriterException('Chart is not yet implemented');
         }
 
-        return $chartType;
+        return array_merge(...array_values($groupsByType));
     }
 
     /**
