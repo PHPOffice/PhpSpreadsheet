@@ -164,7 +164,7 @@ class LoadSpreadsheet extends Xls
             }
 
             // check if sheet should be skipped
-            if (isset($xls->loadSheetsOnly) && !in_array($sheet['name'], $xls->loadSheetsOnly)) {
+            if (isset($xls->loadSheetsOnly) && !in_array($sheet['name'], $xls->loadSheetsOnly, true)) {
                 continue;
             }
 
