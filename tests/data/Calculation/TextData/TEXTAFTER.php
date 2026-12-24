@@ -257,4 +257,46 @@ return [
             '/',
         ],
     ],
+    'adjacent delimiters Offset 1' => [
+        ',b',
+        [
+            'a,,b',
+            ',',
+            1,
+        ],
+    ],
+    'adjacent delimiters Offset 2' => [
+        'b',
+        [
+            'a,,b',
+            ',',
+            2,
+        ],
+    ],
+    'adjacent delimiters Offset -1' => [
+        'b',
+        [
+            'a,,b',
+            ',',
+            -1,
+        ],
+    ],
+    'only delimiters Offset 2' => [
+        '',
+        [
+            ',,',
+            ',',
+            2,
+        ],
+    ],
+    'instance beyond the end of text with match end' => [
+        ExcelError::NA(),
+        [
+            'a-b',
+            '-',
+            3,
+            0,
+            1,
+        ],
+    ],
 ];
