@@ -1217,8 +1217,8 @@ class Ods extends BaseReader
                             $days = intdiv($timeArray[0], 24);
                             $hours = $timeArray[0] % 24;
                             $dt = new DateTime("1899-12-30 $hours:{$timeArray[1]}:{$timeArray[2]}", new DateTimeZone('UTC'));
-                            $dt->modify("+$days days");
-                            $dataValue = Date::PHPToExcel($dt);
+                            // A duration is not a date, so it does not depend on the calendar
+                            $dataValue = $days + Date::dateTimeToExcel($dt, Date::CALENDAR_WINDOWS_1900);
                             if ($minus === '-') {
                                 $dataValue *= -1;
                                 $formatting = '[hh]:mm:ss';

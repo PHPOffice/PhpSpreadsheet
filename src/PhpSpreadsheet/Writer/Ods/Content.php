@@ -378,27 +378,15 @@ class Content extends WriterPart
                         if (Preg::isMatch('/[HhSs]/', $numFmt) && !Preg::isMatch('/[YyDd]/', $numFmt)) {
                             $type = 'time';
                             $valueType = 'time-value';
+                            // Not converted to int, because that overflows on 32-bit PHP
+                            $totalSeconds = round(86400 * abs((float) $valueCalc));
+                            $hours = floor($totalSeconds / 3600);
+                            $minutes = floor(fmod($totalSeconds, 3600) / 60);
+                            $seconds = fmod($totalSeconds, 60);
+                            $value = sprintf('PT%02.0fH%02.0fM%02.0fS', $hours, $minutes, $seconds);
                             if (str_starts_with($valueCalc, '-')) {
-                                $absVal = fmod(abs((float) $value), 1.0);
-                                $hms = (int) round(86400 * $absVal);
-                                $hours = intdiv($hms, 3600);
-                                $hms -= $hours * 3600;
-                                $minutes = intdiv($hms, 60);
-                                $seconds = $hms % 60;
-                                $value = sprintf('-PT%02dH%02dM%02dS', $hours, $minutes, $seconds);
-                                $formatted = sprintf('-%02d:%02d:%02d', $hours, $minutes, $seconds);
-                            } else {
-                                $hhmmss = NumberFormat::toFormattedString(
-                                    $value,
-                                    NumberFormat::FORMAT_DATE_TIME_INTERVAL_HMS
-                                );
-                                $daysAndHours = 24 * (int) $valueCalc + (int) substr($hhmmss, 0, 2);
-                                $value = "PT$daysAndHours"
-                                    . 'H'
-                                    . substr($hhmmss, 3, 2)
-                                    . 'M'
-                                    . substr($hhmmss, 6, 2)
-                                    . 'S';
+                                $value = "-$value";
+                                $formatted = sprintf('-%02.0f:%02.0f:%02.0f', $hours, $minutes, $seconds);
                             }
                         } else {
                             $type = 'date';
