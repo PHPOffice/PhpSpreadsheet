@@ -477,12 +477,10 @@ class Style extends Supervisor
 
                     break;
                 case 'CELL':
-                    for ($col = $rangeStartIndexes[0]; $col <= $rangeEndIndexes[0]; ++$col) {
-                        for ($row = $rangeStartIndexes[1]; $row <= $rangeEndIndexes[1]; ++$row) {
-                            $cell = $this->getActiveSheet()->getCell([$col, $row]);
-                            $oldXfIndex = $cell->getXfIndex();
-                            $cell->setXfIndex($newXfIndexes[$oldXfIndex]);
-                        }
+                    $sheet = $this->getActiveSheet();
+                    foreach ($this->cellCoordinates($rangeStartIndexes, $rangeEndIndexes) as $coordinate) {
+                        /** @var int[] $newXfIndexes */
+                        $sheet->setCellXfIndex($coordinate, $newXfIndexes[$sheet->getCellXfIndex($coordinate)]);
                     }
 
                     break;
@@ -584,18 +582,33 @@ class Style extends Supervisor
 
                 break;
             case 'CELL':
-                for ($col = $rangeStart[0]; $col <= $rangeEnd[0]; ++$col) {
-                    /** @var int $col */
-                    for ($row = $rangeStart[1]; $row <= $rangeEnd[1]; ++$row) {
-                        /** @var int $row */
-                        $oldXfIndexes[$this->getActiveSheet()->getCell([$col, $row])->getXfIndex()] = true;
-                    }
+                $sheet = $this->getActiveSheet();
+                foreach ($this->cellCoordinates($rangeStart, $rangeEnd) as $coordinate) {
+                    $oldXfIndexes[$sheet->getCellXfIndex($coordinate)] = true;
                 }
 
                 break;
         }
 
         return $oldXfIndexes;
+    }
+
+    /**
+     * @param mixed[] $rangeStart [column index, row]
+     * @param mixed[] $rangeEnd [column index, row]
+     *
+     * @return iterable<string>
+     */
+    private function cellCoordinates(array $rangeStart, array $rangeEnd): iterable
+    {
+        /** @var int[] $rangeStart */
+        /** @var int[] $rangeEnd */
+        for ($col = $rangeStart[0]; $col <= $rangeEnd[0]; ++$col) {
+            $column = Coordinate::stringFromColumnIndex($col);
+            for ($row = $rangeStart[1]; $row <= $rangeEnd[1]; ++$row) {
+                yield $column . $row;
+            }
+        }
     }
 
     /**

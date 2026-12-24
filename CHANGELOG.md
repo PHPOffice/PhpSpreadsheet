@@ -15,6 +15,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 - `T.TEST()` and `TTEST()`, which returned nothing, now perform paired, equal-variance and unequal-variance (Welch) Student's t-tests. [PR #5210](https://github.com/PHPOffice/PhpSpreadsheet/pull/5210)
 - `NETWORKDAYS.INTL()` and `WORKDAY.INTL()`, which returned `#Not Yet Implemented`, now count working days with the weekend given by a weekend number or a string such as `0000011`. [PR #5250](https://github.com/PHPOffice/PhpSpreadsheet/pull/5250)
+- `Worksheet::getCellXfIndex()` and `Worksheet::setCellXfIndex()` read and set a cell's style index without creating the cell unless its style changes. [PR #5213](https://github.com/PHPOffice/PhpSpreadsheet/pull/5213)
 
 ### Removed
 
@@ -22,7 +23,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Changed
 
-- Nothing yet.
+- Styling a cell range no longer creates every cell in it to read its style, and only creates a cell whose style actually changes. In a benchmark of repeated range styling this halved memory and cut time by around 60%. [PR #5213](https://github.com/PHPOffice/PhpSpreadsheet/pull/5213)
 
 ### Moved
 
@@ -50,6 +51,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - Xlsx Writer keeps plot groups of the same type separate so that a chart with multiple bar groups no longer has duplicate settings in a single bar chart element. [Issue #3994](https://github.com/PHPOffice/PhpSpreadsheet/issues/3994) [PR #5248](https://github.com/PHPOffice/PhpSpreadsheet/pull/5248)
 - `SLOPE()`, `INTERCEPT()`, `FORECAST()`, `STEYX()`, `CORREL()`, `PEARSON()`, `RSQ()` and `COVAR()` no longer throw a `DivisionByZeroError` when all the x values or all the y values are equal. As in Excel, they return #DIV/0! when the x values are all equal (for `CORREL()`, `PEARSON()` and `RSQ()`, also when the y values are), and otherwise return the result, so `SLOPE()` of equal y values is 0.
 - Sheet names that are numerically equal, such as `1.1` and `1.10`, are no longer taken for the same sheet by `setLoadSheetsOnly()` and `Worksheet::setTitle()`. [PR #5260](https://github.com/PHPOffice/PhpSpreadsheet/pull/5260)
+- `Worksheet::isCellLocked()` reports a missing cell as unlocked when the default style is unlocked, and ignores a row style index of 0 as cell creation does. [PR #5213](https://github.com/PHPOffice/PhpSpreadsheet/pull/5213)
 
 ## 2026-12-13 - 5.13.0
 
