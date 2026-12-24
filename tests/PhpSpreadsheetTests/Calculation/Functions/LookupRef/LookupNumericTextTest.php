@@ -46,7 +46,7 @@ class LookupNumericTextTest extends AllSetupTeardown
             'HLOOKUP leading zeros' => ['col123', '=HLOOKUP("123",A11:F12,2,FALSE)'],
             'HLOOKUP no such text' => ['#N/A', '=HLOOKUP("123.0",A11:F12,2,FALSE)'],
             'HLOOKUP approximate' => ['col20', '=HLOOKUP("25",A14:D15,2,TRUE)'],
-            'LOOKUP' => ['row20', '=LOOKUP("25",D1:D4,E1:E4)'],
+            'LOOKUP' => ['row20', '=LOOKUP("25",{"10";"20";"3";"4"},{"row10";"row20";"row3";"row4"})'],
             'XLOOKUP trailing zero' => ['row1.10', '=XLOOKUP("1.10",A1:A6,B1:B6)'],
             'XLOOKUP no such text' => ['#N/A', '=XLOOKUP("123.0",A1:A6,B1:B6)'],
             'XLOOKUP next larger' => ['row3', '=XLOOKUP("25",D1:D4,E1:E4,"none",1)'],
