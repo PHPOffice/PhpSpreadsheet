@@ -93,10 +93,10 @@ class Ceiling
             }
         }
         if (self::ceilingMathTest((float) $significance, (float) $number, (int) $mode)) {
-            return floor($number / $significance) * $significance;
+            return floor(Helpers::quotientForRounding($number, $significance)) * $significance;
         }
 
-        return ceil($number / $significance) * $significance;
+        return ceil(Helpers::quotientForRounding($number, $significance)) * $significance;
     }
 
     /**
@@ -132,7 +132,7 @@ class Ceiling
         if (!$significance) {
             return 0.0;
         }
-        $result = $number / abs($significance);
+        $result = Helpers::quotientForRounding($number, abs($significance));
 
         return ceil($result) * $significance * (($significance < 0) ? -1 : 1);
     }
@@ -176,7 +176,7 @@ class Ceiling
             ($signSig === 1 && ($signNum === 1 || Functions::getCompatibilityMode() !== Functions::COMPATIBILITY_GNUMERIC))
             || ($signSig === -1 && $signNum === -1)
         ) {
-            return ceil($number / $significance) * $significance;
+            return ceil(Helpers::quotientForRounding($number, $significance)) * $significance;
         }
 
         return ExcelError::NAN();

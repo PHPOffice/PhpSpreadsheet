@@ -24,4 +24,9 @@ return [
     [2, 'A3, 1'],
     [-4, 'A4, 1'],
     [-6, 'A5, 1'],
+    'multiple of significance' => [0.3, '0.3, 0.1'],
+    'multiple of significance other than power of 10' => [4.35, '4.35, 0.05'],
+    'negative multiple of significance' => [-0.3, '-0.3, -0.1'],
+    'just below multiple of significance' => [0.2, '0.2999999, 0.1'],
+    '15 digits just below multiple of significance' => [2.0, '2.99999999999999, 1'],
 ];
