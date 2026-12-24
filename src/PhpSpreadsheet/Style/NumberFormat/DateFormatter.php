@@ -10,6 +10,11 @@ use Throwable;
 class DateFormatter
 {
     /**
+     * Stands for the first letter of the month, which has no PHP equivalent.
+     */
+    private const MONTH_FIRST_LETTER = "\x03";
+
+    /**
      * Search/replace values to convert Excel date/time format masks to PHP format masks.
      */
     private const DATE_FORMAT_REPLACEMENTS = [
@@ -22,8 +27,8 @@ class DateFormatter
         'yyyy' => 'Y',
         //    2-digit year
         'yy' => 'y',
-        //    first letter of month - no php equivalent
-        'mmmmm' => 'M',
+        //    first letter of month
+        'mmmmm' => self::MONTH_FIRST_LETTER,
         //    full month name
         'mmmm' => 'F',
         //    short month name
@@ -238,6 +243,7 @@ class DateFormatter
         }
 
         $format = str_replace(self::MINUTES_NO_LEADING_ZERO, (string) (int) $dateObj->format('i'), $format);
+        $format = str_replace(self::MONTH_FIRST_LETTER, '\\' . $dateObj->format('F')[0], $format);
 
         return $dateObj->format($format);
     }
