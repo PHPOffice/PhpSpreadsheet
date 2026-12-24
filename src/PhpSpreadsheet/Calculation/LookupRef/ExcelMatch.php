@@ -144,7 +144,7 @@ class ExcelMatch
                 }
             }
             $typeMatch = gettype($lookupValue) === gettype($lookupArrayValue);
-            if ($typeMatch && ($lookupArrayValue <= $lookupValue)) {
+            if ($typeMatch && self::compareSameType($lookupArrayValue, $lookupValue) <= 0) {
                 return array_search($i, $keySet);
             }
         }
@@ -183,15 +183,21 @@ class ExcelMatch
             if ($bothNumeric && $lookupValue == $lookupArrayValue) {
                 return $i; // exact match, as above
             }
-            if (($typeMatch || $bothNumeric) && $lookupArrayValue >= $lookupValue) {
+            if (($typeMatch || $bothNumeric) && self::compareSameType($lookupArrayValue, $lookupValue) >= 0) {
                 $valueKey = $i;
-            } elseif ($typeMatch && $lookupArrayValue < $lookupValue) {
+            } elseif ($typeMatch && self::compareSameType($lookupArrayValue, $lookupValue) < 0) {
                 //Excel algorithm gives up immediately if the first element is smaller than the searched value
                 break;
             }
         }
 
         return $valueKey;
+    }
+
+    private static function compareSameType(mixed $value1, mixed $value2): int
+    {
+        // PHP would compare numeric strings as numbers
+        return (is_string($value1) && is_string($value2)) ? strcmp($value1, $value2) : ($value1 <=> $value2);
     }
 
     private static function validateLookupValue(mixed $lookupValue): void

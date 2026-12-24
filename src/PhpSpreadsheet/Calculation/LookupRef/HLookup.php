@@ -78,14 +78,15 @@ class HLookup extends LookupBase
             }
             // break if we have passed possible keys
             /** @var string $rowKey */
-            $bothNumeric = is_numeric($lookupValue) && is_numeric($rowData);
-            $bothNotNumeric = !is_numeric($lookupValue) && !is_numeric($rowData);
+            $bothText = is_string($lookupValue) && is_string($rowData);
+            $bothNumeric = !$bothText && is_numeric($lookupValue) && is_numeric($rowData);
+            $bothNotNumeric = $bothText || (!is_numeric($lookupValue) && !is_numeric($rowData));
             /** @var scalar $rowData */
             $cellDataLower = StringHelper::strToLower((string) $rowData);
 
             if (
                 $notExactMatch
-                && (($bothNumeric && $rowData > $lookupValue) || ($bothNotNumeric && $cellDataLower > $lookupLower))
+                && (($bothNumeric && $rowData > $lookupValue) || ($bothNotNumeric && strcmp($cellDataLower, $lookupLower) > 0))
             ) {
                 break;
             }
