@@ -137,7 +137,8 @@ class ChiSquared
             return $e->getMessage();
         }
 
-        if ($degrees < 1) {
+        // the inverse of 0 is infinite
+        if ($degrees < 1 || $probability == 0.0) {
             return ExcelError::NAN();
         }
 
