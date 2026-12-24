@@ -224,13 +224,13 @@ class XLookup extends LookupBase
      */
     private static function compareValues(mixed $a, mixed $b): int
     {
+        // String comparison (case-insensitive, like Excel), also for numeric strings
+        if (is_string($a) && is_string($b)) {
+            return strcasecmp($a, $b);
+        }
         // Numeric comparison
         if (is_numeric($a) && is_numeric($b)) {
             return $a <=> $b;
-        }
-        // String comparison (case-insensitive, like Excel)
-        if (is_string($a) && is_string($b)) {
-            return strcasecmp($a, $b);
         }
         // Bool comparison
         if (is_bool($a) && is_bool($b)) {

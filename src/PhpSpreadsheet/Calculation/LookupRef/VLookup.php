@@ -83,7 +83,7 @@ class VLookup extends LookupBase
             if (
                 $notExactMatch
                 && (($bothNumeric && ($rowData[$column] > $lookupValue))
-                || ($bothNotNumeric && ($cellDataLower > $lookupLower)))
+                || ($bothNotNumeric && (strcmp($cellDataLower, $lookupLower) > 0)))
             ) {
                 break;
             }

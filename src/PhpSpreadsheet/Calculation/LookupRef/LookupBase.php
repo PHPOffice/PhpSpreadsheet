@@ -57,8 +57,12 @@ abstract class LookupBase
             // we want the first one (by its initial index)
             if ($notExactMatch) {
                 $rowNumber = $rowKey;
-            } elseif (($cellDataLower == $lookupLower) && (($rowNumber === null) || ($rowKey < $rowNumber))) {
-                $rowNumber = $rowKey;
+            } else {
+                // text such as 1.1 and 1.10 is not equal, even if the numbers are
+                $equal = $bothNumeric ? ($cellDataLower == $lookupLower) : ($cellDataLower === $lookupLower);
+                if ($equal && (($rowNumber === null) || ($rowKey < $rowNumber))) {
+                    $rowNumber = $rowKey;
+                }
             }
         }
 
