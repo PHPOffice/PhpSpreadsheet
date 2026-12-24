@@ -64,7 +64,7 @@ class Leading0Test extends AbstractFunctional
         $sheet = $spreadsheet->getActiveSheet();
         $expected = [
             ['1235'],
-            ['-012'],
+            ['-0012'],
             ['-21235'],
         ];
         self::assertSame($expected, $sheet->toArray());
@@ -81,8 +81,8 @@ class Leading0Test extends AbstractFunctional
         $sheet = $spreadsheet->getActiveSheet();
         $expected = [
             ['0001235'],
-            ['-000012'],
-            ['-021235'],
+            ['-0000012'],
+            ['-0021235'],
         ];
         self::assertSame($expected, $sheet->toArray());
         $spreadsheet->disconnectWorksheets();
