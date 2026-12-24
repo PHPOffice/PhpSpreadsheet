@@ -159,6 +159,10 @@ many rules as you want
 Simple filters are always a comparison match of EQUALS, and multiple
 standard filters are always treated as being joined by an OR condition.
 
+A number matches a rule for its stored value, or a string rule for the text
+that the cell displays: `0.5` formatted as a percentage matches both `0.5`
+and `'50%'`.
+
 #### Matching Blanks
 
 If you want to create a filter to select blank cells, you would use:

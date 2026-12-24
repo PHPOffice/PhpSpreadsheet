@@ -797,6 +797,7 @@ class AutoFilter implements Stringable
         $this->workSheet->getRowDimension($rangeStart[1])->setVisible(true);
 
         $columnFilterTests = [];
+        $simpleFilterValues = [];
         foreach ($this->columns as $columnID => $filterColumn) {
             $rules = $filterColumn->getRules();
             switch ($filterColumn->getFilterType()) {
@@ -816,6 +817,7 @@ class AutoFilter implements Stringable
                     }
                     if ($ruleType == Rule::AUTOFILTER_RULETYPE_FILTER) {
                         //    Filter on absolute values
+                        $simpleFilterValues[$columnID] = $ruleDataSet;
                         $columnFilterTests[$columnID] = [
                             'method' => 'filterTestInSimpleDataSet',
                             'arguments' => ['filterValues' => $ruleDataSet, 'blanks' => $blanks],
@@ -1011,13 +1013,18 @@ class AutoFilter implements Stringable
         for ($row = $rangeStart[1] + 1; $row <= $rangeEnd[1]; ++$row) {
             $result = true;
             foreach ($columnFilterTests as $columnID => $columnFilterTest) {
-                $cellValue = $this->workSheet->getCell($columnID . $row)->getCalculatedValue();
+                $cell = $this->workSheet->getCell($columnID . $row);
+                $cellValue = $cell->getCalculatedValue();
                 //    Execute the filter test
                 /** @var callable */
                 $temp = [self::class, $columnFilterTest['method']];
                 /** @var bool */
                 $result // $result && // phpstan says $result is always true here
                     = call_user_func_array($temp, [$cellValue, $columnFilterTest['arguments']]);
+                if (!$result && isset($simpleFilterValues[$columnID]) && (is_int($cellValue) || is_float($cellValue))) {
+                    //    Excel saves the selected values as the cells display them, e.g. 50% for 0.5
+                    $result = in_array($cell->getFormattedValue(), $simpleFilterValues[$columnID], true);
+                }
                 //    If filter test has resulted in FALSE, exit the loop straightaway rather than running any more tests
                 if (!$result) {
                     break;
