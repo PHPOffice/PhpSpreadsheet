@@ -33,4 +33,9 @@ return [
     [3, 'A3, 1'],
     [-4, 'A4, -1'],
     [-6, 'A5, -1'],
+    'multiple of significance' => [0.07, '0.07, 0.01'],
+    'multiple of significance other than power of 10' => [0.14, '0.14, 0.02'],
+    'negative multiple of significance' => [-0.07, '-0.07, -0.01'],
+    'just above multiple of significance' => [0.08, '0.0700001, 0.01'],
+    '15 digits just above multiple of significance' => [4.0, '3.00000000000001, 1'],
 ];
