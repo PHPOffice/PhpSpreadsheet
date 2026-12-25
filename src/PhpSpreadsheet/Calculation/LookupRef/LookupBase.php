@@ -3,7 +3,9 @@
 namespace PhpOffice\PhpSpreadsheet\Calculation\LookupRef;
 
 use PhpOffice\PhpSpreadsheet\Calculation\Exception;
+use PhpOffice\PhpSpreadsheet\Calculation\Information\ErrorValue;
 use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
+use PhpOffice\PhpSpreadsheet\Calculation\Internal\WildcardMatch;
 
 abstract class LookupBase
 {
@@ -39,6 +41,30 @@ abstract class LookupBase
         }
 
         return (int) $index_number;
+    }
+
+    /**
+     * Excel only uses wildcards when it looks for an exact match of a text.
+     *
+     * @return ?string the pattern for matchesWildcard, or null if there are no wildcards to use
+     */
+    protected static function getWildcard(mixed $lookupValue, bool $notExactMatch): ?string
+    {
+        if ($notExactMatch || !is_string($lookupValue) || strpbrk($lookupValue, '*?~') === false) {
+            return null;
+        }
+
+        return WildcardMatch::wildcard($lookupValue);
+    }
+
+    /**
+     * Wildcards only match text, not numbers, booleans, errors or empty cells.
+     */
+    protected static function matchesWildcard(mixed $cellData, string $wildcard): bool
+    {
+        return is_string($cellData)
+            && !ErrorValue::isError($cellData)
+            && WildcardMatch::compare($cellData, $wildcard);
     }
 
     protected static function checkMatch(

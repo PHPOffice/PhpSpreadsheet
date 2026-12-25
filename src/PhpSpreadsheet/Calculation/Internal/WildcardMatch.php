@@ -34,6 +34,6 @@ class WildcardMatch
             return false;
         }
 
-        return (bool) preg_match("/^{$wildcard}\$/mui", $value);
+        return (bool) preg_match("/^{$wildcard}\$/suiD", $value);
     }
 }

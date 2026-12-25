@@ -69,8 +69,17 @@ class VLookup extends LookupBase
     {
         $lookupLower = StringHelper::strToLower(StringHelper::convertToString($lookupValue));
 
+        $wildcard = self::getWildcard($lookupValue, $notExactMatch);
+
         $rowNumber = null;
         foreach ($lookupArray as $rowKey => $rowData) {
+            if ($wildcard !== null) {
+                if (self::matchesWildcard($rowData[$column], $wildcard)) {
+                    return $rowKey;
+                }
+
+                continue;
+            }
             // an exact match never matches an empty cell
             if (!$notExactMatch && $rowData[$column] === null) {
                 continue;

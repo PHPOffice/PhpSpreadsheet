@@ -70,8 +70,17 @@ class HLookup extends LookupBase
     {
         $lookupLower = StringHelper::strToLower(StringHelper::convertToString($lookupValue));
 
+        $wildcard = self::getWildcard($lookupValue, $notExactMatch);
+
         $rowNumber = null;
         foreach ($lookupArray[$column] as $rowKey => $rowData) {
+            if ($wildcard !== null) {
+                if (self::matchesWildcard($rowData, $wildcard)) {
+                    return Coordinate::columnIndexFromString($rowKey);
+                }
+
+                continue;
+            }
             // an exact match never matches an empty cell
             if (!$notExactMatch && $rowData === null) {
                 continue;
