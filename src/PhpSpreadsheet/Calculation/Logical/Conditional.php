@@ -53,7 +53,7 @@ class Conditional
         if (is_array($condition)) {
             return self::evaluateArrayArguments([self::class, 'statementIf'], $condition, $returnIfTrue, $returnIfFalse);
         }
-        $condition = ($condition === null) ? true : Functions::flattenSingleValue($condition);
+        $condition ??= false; // an empty cell counts as FALSE
 
         if (ErrorValue::isError($condition, true)) {
             return $condition;
