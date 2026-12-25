@@ -778,36 +778,46 @@ class Xls extends XlsBase
         // followed by the continuation records containing the actual text and formatting
         $grbitOpts = self::getUInt2d($recordData, 0);
         $rot = self::getUInt2d($recordData, 2);
-        //$cchText = self::getUInt2d($recordData, 10);
+        $cchText = self::getUInt2d($recordData, 10);
         $cbRuns = self::getUInt2d($recordData, 12);
-        $text = $this->getSplicedRecordData();
 
-        /** @var int[] */
-        $tempSplice = $text['spliceOffsets'];
-        /** @var int */
-        $temp = $tempSplice[0];
-        /** @var int */
-        $temp1 = $tempSplice[1];
-        $textByte = $temp1 - $temp - 1;
-        /** @var string */
-        $textRecordData = $text['recordData'];
-        $textStr = substr($textRecordData, $temp + 1, $textByte);
-        // get 1 byte
-        $is16Bit = ord($textRecordData[0]);
-        // it is possible to use a compressed format,
-        // which omits the high bytes of all characters, if they are all zero
-        if (($is16Bit & 0x01) === 0) {
-            $textStr = StringHelper::ConvertEncoding($textStr, 'UTF-8', 'ISO-8859-1');
-        } else {
-            $textStr = $this->decodeCodepage($textStr);
+        // Read only the CONTINUE records that belong to this text object.
+        // Any that follow them hold the next part of the sheet's drawing data, see readContinue().
+        $textStr = '';
+        while ($cchText > 0 && self::getUInt2d($this->data, $this->pos) === self::XLS_TYPE_CONTINUE) {
+            $continueData = $this->readContinueData();
+            // the first byte tells whether the high bytes, if they are all zero, are omitted
+            if ((ord($continueData[0] ?? "\x00") & 0x01) === 0) {
+                $cchText -= strlen($continueData) - 1;
+                $textStr .= StringHelper::ConvertEncoding(substr($continueData, 1), 'UTF-8', 'ISO-8859-1');
+            } else {
+                $cchText -= intdiv(strlen($continueData) - 1, 2);
+                $textStr .= $this->decodeCodepage(substr($continueData, 1));
+            }
+        }
+        $format = '';
+        while (strlen($format) < $cbRuns && self::getUInt2d($this->data, $this->pos) === self::XLS_TYPE_CONTINUE) {
+            $format .= $this->readContinueData();
         }
 
         $this->textObjects[$this->textObjRef] = [
             'text' => $textStr,
-            'format' => substr($textRecordData, $tempSplice[1], $cbRuns),
+            'format' => substr($format, 0, $cbRuns),
             'alignment' => $grbitOpts,
             'rotation' => $rot,
         ];
+    }
+
+    /**
+     * Return the data of the CONTINUE record at the current position and move to the next record.
+     */
+    private function readContinueData(): string
+    {
+        $length = self::getUInt2d($this->data, $this->pos + 2);
+        $recordData = $this->readRecordData($this->data, $this->pos + 4, $length);
+        $this->pos += 4 + $length;
+
+        return $recordData;
     }
 
     /**
