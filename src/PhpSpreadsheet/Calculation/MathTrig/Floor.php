@@ -168,7 +168,7 @@ class Floor
             return 0.0;
         }
 
-        return floor($number / abs($significance)) * abs($significance);
+        return floor(Helpers::quotientForRounding($number, abs($significance))) * abs($significance);
     }
 
     /**
@@ -185,10 +185,10 @@ class Floor
             return 0.0;
         }
         if (self::floorMathTest($number, $significance, $mode)) {
-            return ceil($number / $significance) * $significance;
+            return ceil(Helpers::quotientForRounding($number, $significance)) * $significance;
         }
 
-        return floor($number / $significance) * $significance;
+        return floor(Helpers::quotientForRounding($number, $significance)) * $significance;
     }
 
     /**
@@ -216,7 +216,7 @@ class Floor
             ($signSig === 1 && ($signNum === 1 || Functions::getCompatibilityMode() !== Functions::COMPATIBILITY_GNUMERIC))
             || ($signNum === -1 && $signSig === -1)
         ) {
-            return floor($number / $significance) * $significance;
+            return floor(Helpers::quotientForRounding($number, $significance)) * $significance;
         }
 
         return ExcelError::NAN();

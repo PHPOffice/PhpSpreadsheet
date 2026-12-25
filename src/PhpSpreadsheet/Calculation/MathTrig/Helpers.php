@@ -102,6 +102,20 @@ class Helpers
     }
 
     /**
+     * Divide number by significance, for rounding the result with floor() or ceil().
+     * A quotient which differs from an integer only by floating point error
+     * (0.3 / 0.1 is 2.9999999999999996) is returned as that integer,
+     * so that a multiple of significance is not rounded to the next one.
+     */
+    public static function quotientForRounding(float $number, float $significance): float
+    {
+        $quotient = $number / $significance;
+        $nearest = round($quotient);
+
+        return (abs($quotient - $nearest) <= Functions::PRECISION * abs($quotient)) ? $nearest : $quotient;
+    }
+
+    /**
      * Return NAN or value depending on argument.
      */
     public static function numberOrNan(float $result): float|string
