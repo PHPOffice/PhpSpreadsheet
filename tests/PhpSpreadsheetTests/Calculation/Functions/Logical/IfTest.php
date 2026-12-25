@@ -107,6 +107,8 @@ class IfTest extends AllSetupTeardown
             'range of empty cells' => [0, '=SUM(IF(B1:B3,1,0))'],
             'range with empty cells' => [1, '=SUM(IF(A1:A3,1,0))'],
             'lookup returns empty cell' => [0, '=IF(VLOOKUP(1,H1:I1,2,FALSE),"yes",)'],
+            'empty arguments in true branch' => [5, '=IF(B1,SUM(1,,2,,3),5)'],
+            'empty arguments in false branch' => [6, '=IF(VLOOKUP(1,H1:I1,2,FALSE),5,SUM(1,,2,,3))'],
             'omitted condition' => [0, '=IF(,1,0)'],
             'non-empty cell' => ['yes', '=IF(A1,"yes","no")'],
         ];
