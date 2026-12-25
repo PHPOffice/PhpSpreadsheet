@@ -37,6 +37,18 @@ return [
     [39682, '22/8/2008'],
     [39682, '22/8/08'],
     [39682, '22-AUG-2008'],
+    // The last of 3 short numbers is the year: 0 to 29 are 2000 to 2029, 30 to 99 are 1930 to 1999
+    'month, day, 2-digit year' => [36978, '03/28/01'],
+    'day, month, 2-digit year' => [36978, '28/03/01'],
+    '1-digit year' => [36978, '3/28/1'],
+    'year is 12 or less and day is over 12' => [40172, '12/25/09'],
+    'day first, year is 12 or less' => [40172, '25/12/09'],
+    'every number could be the year' => [41223, '10/11/12'],
+    'year 0' => [36585, '02/29/00'],
+    'no such day in that year' => [ExcelError::VALUE(), '02/29/01'],
+    'last year of 2000 to 2029' => [47477, '12/25/29'],
+    'first year of 1930 to 1999' => [11317, '12/25/30'],
+    '2-digit year and a time' => [36978, '03/28/01 10:30'],
     [39501, '2008/02/23'],
     [39635, '6-7-2008'],
     // MS Excel success or failure dependent on country settings

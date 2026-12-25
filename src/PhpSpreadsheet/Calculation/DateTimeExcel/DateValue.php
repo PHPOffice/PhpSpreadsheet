@@ -88,11 +88,40 @@ class DateValue
         }
         unset($t);
 
+        if (!$yearFound) {
+            self::expandTrailingYear($t1);
+        }
+
         $dateValue = self::t1ToString($t1, $dti, $yearFound);
 
         $PHPDateArray = self::setUpArray($dateValue, $dti);
 
         return self::finalResults($PHPDateArray, $dti, $baseYear);
+    }
+
+    /**
+     * In a date such as 3/28/01 or 28/3/01, the year is last. Write it with 4 digits,
+     * or PHP may take it for the day and the first number for the year.
+     * As in Excel, 0 to 29 are 2000 to 2029. A year over 31 already has 4 digits here.
+     *
+     * @param list<float|int|string> $t1
+     */
+    private static function expandTrailingYear(array &$t1): void
+    {
+        if (count($t1) < 3) {
+            return;
+        }
+        foreach ([0, 1, 2] as $i) {
+            if (preg_match('/^\d{1,2}$/', (string) $t1[$i]) !== 1) {
+                return;
+            }
+        }
+        $first = (int) $t1[0];
+        $second = (int) $t1[1];
+        if (min($first, $second) >= 1 && min($first, $second) <= 12) {
+            $year = (int) $t1[2];
+            $t1[2] = $year + ($year < 30 ? 2000 : 1900);
+        }
     }
 
     /** @param list<float|int|string> $t1 */
