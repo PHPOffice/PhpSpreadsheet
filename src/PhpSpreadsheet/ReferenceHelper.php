@@ -657,6 +657,7 @@ class ReferenceHelper
         }
 
         $this->updatePrintAreas($worksheet, $beforeCellAddress, $numberOfColumns, $numberOfRows);
+        $this->updatePrintTitles($worksheet, $beforeCellAddress, $numberOfColumns, $numberOfRows);
 
         // Update worksheet: drawings
         $aDrawings = $worksheet->getDrawingCollection();
@@ -701,6 +702,34 @@ class ReferenceHelper
             $pageSetup->clearPrintArea();
         } else {
             $pageSetup->setPrintArea($result);
+        }
+    }
+
+    private function updatePrintTitles(Worksheet $worksheet, string $beforeCellAddress, int $numberOfColumns, int $numberOfRows): void
+    {
+        $pageSetup = $worksheet->getPageSetup();
+        if ($numberOfRows !== 0 && $pageSetup->isRowsToRepeatAtTopSet()) {
+            [$firstRow, $lastRow] = $pageSetup->getRowsToRepeatAtTop();
+            $range = $this->updatePrintArea("A{$firstRow}:A{$lastRow}", $beforeCellAddress, 0, $numberOfRows);
+            if ($range === '') {
+                $pageSetup->setRowsToRepeatAtTop([0, 0]);
+            } else {
+                [$start, $end] = Coordinate::rangeBoundaries($range);
+                $pageSetup->setRowsToRepeatAtTopByStartAndEnd($start[1], $end[1]);
+            }
+        }
+        if ($numberOfColumns !== 0 && $pageSetup->isColumnsToRepeatAtLeftSet()) {
+            [$firstColumn, $lastColumn] = $pageSetup->getColumnsToRepeatAtLeft();
+            $range = $this->updatePrintArea("{$firstColumn}1:{$lastColumn}1", $beforeCellAddress, $numberOfColumns, 0);
+            if ($range === '') {
+                $pageSetup->setColumnsToRepeatAtLeft([]);
+            } else {
+                [$start, $end] = Coordinate::rangeBoundaries($range);
+                $pageSetup->setColumnsToRepeatAtLeftByStartAndEnd(
+                    Coordinate::stringFromColumnIndex($start[0]),
+                    Coordinate::stringFromColumnIndex($end[0])
+                );
+            }
         }
     }
 
