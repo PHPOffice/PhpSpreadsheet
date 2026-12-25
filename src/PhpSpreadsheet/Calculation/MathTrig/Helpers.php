@@ -112,7 +112,7 @@ class Helpers
         $quotient = $number / $significance;
         $nearest = round($quotient);
 
-        return (abs($quotient - $nearest) <= 4 * PHP_FLOAT_EPSILON * abs($quotient)) ? $nearest : $quotient;
+        return (abs($quotient - $nearest) <= Functions::PRECISION * abs($quotient)) ? $nearest : $quotient;
     }
 
     /**
