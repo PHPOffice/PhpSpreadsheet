@@ -66,7 +66,10 @@ class Cell implements Stringable
      */
     private ?array $formulaAttributes = null;
 
-    private IgnoredErrors $ignoredErrors;
+    /**
+     * Created only when requested, because very few cells need it.
+     */
+    private ?IgnoredErrors $ignoredErrors = null;
 
     /**
      * Update the cell into the cell collection.
@@ -119,7 +122,6 @@ class Cell implements Stringable
                 throw new SpreadsheetException('Value could not be bound to cell.');
             }
         }
-        $this->ignoredErrors = new IgnoredErrors();
     }
 
     /**
@@ -220,9 +222,12 @@ class Cell implements Stringable
 
     protected static function updateIfCellIsTableHeader(?Worksheet $workSheet, self $cell, mixed $oldValue, mixed $newValue): void
     {
+        if ($workSheet === null || count($workSheet->getTableCollection()) === 0) {
+            return;
+        }
         $oldValue = StringHelper::convertToString($oldValue, false);
         $newValue = StringHelper::convertToString($newValue, false);
-        if (StringHelper::strToLower($oldValue) === StringHelper::strToLower($newValue) || $workSheet === null) {
+        if (StringHelper::strToLower($oldValue) === StringHelper::strToLower($newValue)) {
             return;
         }
 
@@ -1079,7 +1084,16 @@ class Cell implements Stringable
 
     public function getIgnoredErrors(): IgnoredErrors
     {
-        return $this->ignoredErrors;
+        return $this->ignoredErrors ??= new IgnoredErrors();
+    }
+
+    /**
+     * Whether getIgnoredErrors() has been called for this cell.
+     * Lets callers avoid creating the object just to find that nothing is set.
+     */
+    public function hasIgnoredErrors(): bool
+    {
+        return $this->ignoredErrors !== null;
     }
 
     public function isLocked(): bool

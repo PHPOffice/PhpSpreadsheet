@@ -22,7 +22,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Changed
 
-- Nothing yet.
+- Reduce memory used per cell, and time taken to set cell values.
 
 ### Moved
 

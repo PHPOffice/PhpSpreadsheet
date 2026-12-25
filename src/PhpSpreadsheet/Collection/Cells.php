@@ -441,16 +441,19 @@ class Cells
         if ($cellCoordinate !== $this->currentCoordinate) {
             $this->storeCurrentCell();
         }
-        $column = 0;
-        $row = '';
-        sscanf($cellCoordinate, '%[A-Z]%d', $column, $row);
-        /** @var int $row */
-        $this->index[$cellCoordinate] = (--$row * AddressRange::MAX_COLUMN_INT) + Coordinate::columnIndexFromString((string) $column);
+        // Overwriting an existing cell changes neither its index nor the sort order
+        if (!isset($this->index[$cellCoordinate])) {
+            $column = 0;
+            $row = '';
+            sscanf($cellCoordinate, '%[A-Z]%d', $column, $row);
+            /** @var int $row */
+            $this->index[$cellCoordinate] = (--$row * AddressRange::MAX_COLUMN_INT) + Coordinate::columnIndexFromString((string) $column);
 
-        // Clear index sorted flag and index caches
-        $this->indexSorted = false;
-        $this->indexKeysCache = null;
-        $this->indexValuesCache = null;
+            // Clear index sorted flag and index caches
+            $this->indexSorted = false;
+            $this->indexKeysCache = null;
+            $this->indexValuesCache = null;
+        }
 
         $this->currentCoordinate = $cellCoordinate;
         $this->currentCell = $cell;
