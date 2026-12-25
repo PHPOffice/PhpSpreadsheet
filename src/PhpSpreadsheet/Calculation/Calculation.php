@@ -1928,11 +1928,17 @@ class Calculation extends CalculationLocale
                     case ':': // Range
                         if ($operand1Data['type'] === 'Error') {
                             $stack->push($operand1Data['type'], $operand1Data['value'], null);
+                            if (isset($storeKey)) {
+                                $branchStore[$storeKey] = $operand1Data['value'];
+                            }
 
                             break;
                         }
                         if ($operand2Data['type'] === 'Error') {
                             $stack->push($operand2Data['type'], $operand2Data['value'], null);
+                            if (isset($storeKey)) {
+                                $branchStore[$storeKey] = $operand2Data['value'];
+                            }
 
                             break;
                         }
@@ -1997,6 +2003,9 @@ class Calculation extends CalculationLocale
                                     $oRow[] = $oCR[1];
                                 } catch (\Exception) {
                                     $stack->push('Error', ExcelError::REF(), null);
+                                    if (isset($storeKey)) {
+                                        $branchStore[$storeKey] = ExcelError::REF();
+                                    }
                                     $breakNeeded = true;
 
                                     break;
@@ -2018,9 +2027,15 @@ class Calculation extends CalculationLocale
 
                             $this->debugLog->writeDebugLog('Evaluation Result is %s', $this->showTypeDetails($cellValue));
                             $stack->push('Cell Reference', $cellValue, $cellRef);
+                            if (isset($storeKey)) {
+                                $branchStore[$storeKey] = $cellValue;
+                            }
                         } else {
                             $this->debugLog->writeDebugLog('Evaluation Result is a #REF! Error');
                             $stack->push('Error', ExcelError::REF(), null);
+                            if (isset($storeKey)) {
+                                $branchStore[$storeKey] = ExcelError::REF();
+                            }
                         }
 
                         break;

@@ -50,9 +50,20 @@ class Conditional
      */
     public static function statementIf(mixed $condition = true, mixed $returnIfTrue = 0, mixed $returnIfFalse = false): mixed
     {
-        if (is_array($condition)) {
-            return self::evaluateArrayArguments([self::class, 'statementIf'], $condition, $returnIfTrue, $returnIfFalse);
+        if (self::isMultiElementArray($condition)) {
+            return self::evaluateArrayBroadcast(
+                [self::class, 'evaluateScalarIf'],
+                $condition,
+                $returnIfTrue,
+                $returnIfFalse
+            );
         }
+
+        return self::evaluateScalarIf($condition, $returnIfTrue, $returnIfFalse);
+    }
+
+    private static function evaluateScalarIf(mixed $condition, mixed $returnIfTrue, mixed $returnIfFalse): mixed
+    {
         $condition = ($condition === null) ? true : Functions::flattenSingleValue($condition);
 
         if (ErrorValue::isError($condition, true)) {
@@ -228,17 +239,24 @@ class Conditional
             return ExcelError::NA();
         }
         for ($i = 0; $i < $argumentCount; $i += 2) {
-            if (is_array($arguments[$i])) {
+            if (self::isMultiElementArray($arguments[$i])) {
                 // An array condition is evaluated element by element
-                return self::evaluateArrayArguments([self::class, 'IFS'], ...$arguments);
+                return self::evaluateArrayBroadcast([self::class, 'evaluateScalarIfs'], ...$arguments);
             }
         }
+
+        return self::evaluateScalarIfs(...$arguments);
+    }
+
+    private static function evaluateScalarIfs(mixed ...$arguments): mixed
+    {
+        $argumentCount = count($arguments);
         // We use instance of Exception as a falseValue in order to prevent string collision with value in cell
         $falseValueException = new Exception();
         for ($i = 0; $i < $argumentCount; $i += 2) {
             $testValue = ($arguments[$i] === null) ? '' : Functions::flattenSingleValue($arguments[$i]);
             $returnIfTrue = $arguments[$i + 1] ?? 0;
-            $result = self::statementIf($testValue, $returnIfTrue, $falseValueException);
+            $result = self::evaluateScalarIf($testValue, $returnIfTrue, $falseValueException);
 
             if ($result !== $falseValueException) {
                 return $result;
@@ -246,5 +264,89 @@ class Conditional
         }
 
         return ExcelError::NA();
+    }
+
+    private static function isMultiElementArray(mixed $value): bool
+    {
+        if (!is_array($value)) {
+            return false;
+        }
+
+        [, $rows, $columns] = self::normalizeMatrix($value);
+
+        return $rows > 1 || $columns > 1;
+    }
+
+    /**
+     * Normalize a scalar or 1D/2D array into a 0-indexed 2D matrix along with its dimensions.
+     *
+     * @return array{list<list<mixed>>, int, int}
+     */
+    private static function normalizeMatrix(mixed $value): array
+    {
+        if (!is_array($value)) {
+            return [[[$value]], 1, 1];
+        }
+        if ($value === []) {
+            return [[], 0, 0];
+        }
+
+        $matrix = [];
+        $columns = 0;
+        foreach ($value as $row) {
+            if (is_array($row)) {
+                $rowValues = array_values($row);
+                $matrix[] = $rowValues;
+                $columns = max($columns, count($rowValues));
+            } else {
+                $matrix[] = [$row];
+                $columns = max($columns, 1);
+            }
+        }
+
+        return [$matrix, count($matrix), $columns];
+    }
+
+    /**
+     * Evaluate a scalar conditional function across broadcasted 2D array arguments.
+     *
+     * @return list<list<mixed>>
+     */
+    private static function evaluateArrayBroadcast(callable $method, mixed ...$arguments): array
+    {
+        $normalized = [];
+        $maxRows = 1;
+        $maxColumns = 1;
+        foreach ($arguments as $argument) {
+            [$matrix, $rows, $columns] = self::normalizeMatrix($argument);
+            $normalized[] = [$matrix, $rows, $columns];
+            $maxRows = max($maxRows, $rows);
+            $maxColumns = max($maxColumns, $columns);
+        }
+
+        $result = [];
+        for ($row = 0; $row < $maxRows; ++$row) {
+            $rowResult = [];
+            for ($column = 0; $column < $maxColumns; ++$column) {
+                $callArguments = [];
+                foreach ($normalized as [$matrix, $argRows, $argColumns]) {
+                    $rowIndex = ($argRows === 1) ? 0 : $row;
+                    $columnIndex = ($argColumns === 1) ? 0 : $column;
+                    if (
+                        $rowIndex < $argRows
+                        && $columnIndex < $argColumns
+                        && array_key_exists($columnIndex, $matrix[$rowIndex])
+                    ) {
+                        $callArguments[] = $matrix[$rowIndex][$columnIndex];
+                    } else {
+                        $callArguments[] = ExcelError::NA();
+                    }
+                }
+                $rowResult[] = $method(...$callArguments);
+            }
+            $result[] = $rowResult;
+        }
+
+        return $result;
     }
 }
