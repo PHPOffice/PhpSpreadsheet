@@ -521,4 +521,16 @@ return [
         [8, 6, 3, 1],
         -1,
     ],
+    'wildcard match looks at the whole text, not at each line' => [
+        2, // Expected
+        'Gree?',
+        ["Red\nGreen", 'Green'],
+        0,
+    ],
+    'wildcard matches a line break' => [
+        2, // Expected
+        'Red*Green',
+        ['Red', "Red\nGreen"],
+        0,
+    ],
 ];
