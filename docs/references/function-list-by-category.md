@@ -467,10 +467,10 @@ NORMSDIST                | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Dis
 NORMSINV                 | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Distributions\StandardNormal::inverse
 PEARSON                  | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Trends::CORREL
 PERCENTILE               | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Percentiles::PERCENTILE
-PERCENTILE.EXC           | **Not yet Implemented**
+PERCENTILE.EXC           | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Percentiles::percentileExclusive
 PERCENTILE.INC           | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Percentiles::PERCENTILE
 PERCENTRANK              | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Percentiles::PERCENTRANK
-PERCENTRANK.EXC          | **Not yet Implemented**
+PERCENTRANK.EXC          | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Percentiles::percentRankExclusive
 PERCENTRANK.INC          | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Percentiles::PERCENTRANK
 PERMUT                   | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Permutations::PERMUT
 PERMUTATIONA             | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Permutations::PERMUTATIONA
@@ -479,10 +479,10 @@ POISSON                  | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Dis
 POISSON.DIST             | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Distributions\Poisson::distribution
 PROB                     | **Not yet Implemented**
 QUARTILE                 | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Percentiles::QUARTILE
-QUARTILE.EXC             | **Not yet Implemented**
+QUARTILE.EXC             | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Percentiles::quartileExclusive
 QUARTILE.INC             | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Percentiles::QUARTILE
 RANK                     | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Percentiles::RANK
-RANK.AVG                 | **Not yet Implemented**
+RANK.AVG                 | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Percentiles::rankAverage
 RANK.EQ                  | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Percentiles::RANK
 RSQ                      | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Trends::RSQ
 SKEW                     | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Deviations::skew
