@@ -23,6 +23,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 ### Changed
 
 - Reduce memory used per cell, and time taken to set cell values.
+- Xlsx Reader parses each worksheet once rather than twice, reducing memory and time.
 
 ### Moved
 

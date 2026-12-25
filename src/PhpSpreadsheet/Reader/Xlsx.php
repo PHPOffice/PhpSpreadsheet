@@ -270,6 +270,26 @@ class Xlsx extends BaseReader
         return self::testSimpleXml($rels);
     }
 
+    /**
+     * Same results as loadZipNonamespace and loadZip, but parsing the file only once.
+     * Both elements refer to the same document, so a change to one affects the other.
+     *
+     * @return array{SimpleXMLElement, SimpleXMLElement} without namespace, with namespace
+     */
+    private function loadZipBothWays(string $filename, string $ns): array
+    {
+        $contents = $this->getFromZipArchive($this->zip, $filename);
+        $withNamespace = self::testSimpleXml(simplexml_load_string(
+            $this->getSecurityScannerOrThrow()->scan($contents),
+            SimpleXMLElement::class,
+            $this->parseHuge ? LIBXML_PARSEHUGE : 0,
+            $ns
+        ));
+        $withoutNamespace = simplexml_import_dom(dom_import_simplexml($withNamespace));
+
+        return [self::testSimpleXml($withoutNamespace), $withNamespace];
+    }
+
     private const REL_TO_MAIN = [
         Namespaces::PURL_OFFICE_DOCUMENT => Namespaces::PURL_MAIN,
         Namespaces::THUMBNAIL => '',
@@ -1015,8 +1035,7 @@ class Xlsx extends BaseReader
                             } else {
                                 $targetWorksheet = "$dir/$fileWorksheet";
                             }
-                            $xmlSheet = $this->loadZipNoNamespace($targetWorksheet, $mainNS);
-                            $xmlSheetNS = $this->loadZip($targetWorksheet, $mainNS);
+                            [$xmlSheet, $xmlSheetNS] = $this->loadZipBothWays($targetWorksheet, $mainNS);
 
                             // Shared Formula table is unique to each Worksheet, so we need to reset it here
                             $this->sharedFormulae = [];
