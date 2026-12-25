@@ -1,7 +1,8 @@
 # Memory saving
 
-PhpSpreadsheet uses an average of about 1k per cell (1.6k on 64-bit PHP) in your worksheets, so
-large workbooks can quickly use up available memory. Cell caching
+PhpSpreadsheet uses an average of about 0.5k per cell on 64-bit PHP in your worksheets
+(more for cells with long text, rich text, or formulas), so large workbooks
+can quickly use up available memory. Cell caching
 provides a mechanism that allows PhpSpreadsheet to maintain the cell
 objects in a smaller size of memory, or off-memory (eg: on disk, in APCu,
 memcache or redis). This allows you to reduce the memory usage for large
@@ -27,6 +28,21 @@ automatically created when the worksheet is instantiated based on the
 settings that you have configured. You cannot change
 the configuration settings once you have started to read a workbook, or
 have created your first worksheet.
+
+## Loading large Xlsx files
+
+The Xlsx reader parses the rows of each worksheet in batches, so that it does not need
+memory for the Xml of all the cells at the same time. It has to parse the worksheet as a
+whole, which needs several times as much memory, if either:
+
+- the worksheet Xml has comments, CDATA, or other content which spreadsheet programs do not normally write; or
+- you use your own reader which extends `Reader\Xlsx` and overrides `loadSheetData()`.
+
+The memory used to parse Xml is not counted by `memory_get_usage()`, and is not
+restricted by `memory_limit`, so the PHP process can use more memory than PHP reports.
+
+If you do not need all the worksheets at the same time, you can save memory by
+[loading only the ones you need](./reading-files.md#reading-only-named-worksheets-from-a-file).
 
 ## Beware of TTL
 

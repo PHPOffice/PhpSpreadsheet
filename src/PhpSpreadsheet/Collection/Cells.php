@@ -367,21 +367,43 @@ class Cells
      */
     public function removeRow($row): void
     {
+        $this->removeRows((int) $row, 1);
+    }
+
+    /**
+     * Remove consecutive rows, deleting all cells in those rows.
+     */
+    public function removeRows(int $row, int $numberOfRows): void
+    {
         $this->storeCurrentCell();
-        $row = (int) $row;
         if ($row <= 0) {
             throw new PhpSpreadsheetException('Row number must be a positive integer');
         }
 
-        $toRow = $row * AddressRange::MAX_COLUMN_INT;
-        $fromRow = --$row * AddressRange::MAX_COLUMN_INT;
-        foreach ($this->index as $coordinate) {
-            if ($coordinate >= $fromRow && $coordinate < $toRow) {
-                $row = (int) floor($coordinate / AddressRange::MAX_COLUMN_INT) + 1;
-                $column = Coordinate::stringFromColumnIndex($coordinate % AddressRange::MAX_COLUMN_INT);
-                $this->delete("{$column}{$row}");
+        // Column numbers start at 1, so the last column of a row is an exact multiple
+        $afterIndex = ($row - 1) * AddressRange::MAX_COLUMN_INT;
+        $lastIndex = $afterIndex + $numberOfRows * AddressRange::MAX_COLUMN_INT;
+        foreach ($this->index as $coordinate => $index) {
+            if ($index > $afterIndex && $index <= $lastIndex) {
+                $this->delete($coordinate);
             }
         }
+    }
+
+    /**
+     * Move a cell to coordinates which are not in use.
+     *
+     * @internal
+     */
+    public function move(string $from, string $to): void
+    {
+        $cell = $this->get($from);
+        if ($cell === null || isset($this->index[$to])) {
+            throw new PhpSpreadsheetException("Unable to move cell $from to $to");
+        }
+        $this->delete($from);
+        $cell->attach($this);
+        $this->add($to, $cell);
     }
 
     /**
@@ -441,16 +463,19 @@ class Cells
         if ($cellCoordinate !== $this->currentCoordinate) {
             $this->storeCurrentCell();
         }
-        $column = 0;
-        $row = '';
-        sscanf($cellCoordinate, '%[A-Z]%d', $column, $row);
-        /** @var int $row */
-        $this->index[$cellCoordinate] = (--$row * AddressRange::MAX_COLUMN_INT) + Coordinate::columnIndexFromString((string) $column);
+        // Overwriting an existing cell changes neither its index nor the sort order
+        if (!isset($this->index[$cellCoordinate])) {
+            $column = 0;
+            $row = '';
+            sscanf($cellCoordinate, '%[A-Z]%d', $column, $row);
+            /** @var int $row */
+            $this->index[$cellCoordinate] = (--$row * AddressRange::MAX_COLUMN_INT) + Coordinate::columnIndexFromString((string) $column);
 
-        // Clear index sorted flag and index caches
-        $this->indexSorted = false;
-        $this->indexKeysCache = null;
-        $this->indexValuesCache = null;
+            // Clear index sorted flag and index caches
+            $this->indexSorted = false;
+            $this->indexKeysCache = null;
+            $this->indexValuesCache = null;
+        }
 
         $this->currentCoordinate = $cellCoordinate;
         $this->currentCell = $cell;

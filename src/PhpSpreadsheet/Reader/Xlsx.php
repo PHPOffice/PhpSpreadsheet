@@ -23,6 +23,7 @@ use PhpOffice\PhpSpreadsheet\Reader\Xlsx\PageSetup;
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx\PivotTableReader;
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx\Properties as PropertyReader;
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx\SharedFormula;
+use PhpOffice\PhpSpreadsheet\Reader\Xlsx\SheetRows;
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx\SheetViewOptions;
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx\SheetViews;
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx\Sparklines;
@@ -47,6 +48,7 @@ use PhpOffice\PhpSpreadsheet\Style\Style;
 use PhpOffice\PhpSpreadsheet\Worksheet\HeaderFooterDrawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Table\TableDxfsStyle;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
+use ReflectionMethod;
 use SimpleXMLElement;
 use Throwable;
 use XMLReader;
@@ -268,6 +270,34 @@ class Xlsx extends BaseReader
         );
 
         return self::testSimpleXml($rels);
+    }
+
+    /**
+     * Same results as loadZipNonamespace and loadZip, but parsing the worksheet only once.
+     * Both elements refer to the same document, so a change to one affects the other.
+     * If the rows are returned separately, that document does not include any cells.
+     *
+     * @return array{SimpleXMLElement, SimpleXMLElement, ?SheetRows} without namespace, with namespace, rows
+     */
+    private function loadWorksheetXml(string $filename, string $ns): array
+    {
+        $contents = $this->getSecurityScannerOrThrow()->scan($this->getFromZipArchive($this->zip, $filename));
+        $options = $this->parseHuge ? LIBXML_PARSEHUGE : 0;
+        $rows = null;
+        // A subclass with its own loadSheetData expects to find the cells in the document
+        if ((new ReflectionMethod($this, 'loadSheetData'))->getDeclaringClass()->getName() === self::class) {
+            $everyRow = $this->readFilter::class !== DefaultReadFilter::class;
+            $rows = SheetRows::create($contents, $ns, $options, $everyRow);
+        }
+        $withNamespace = self::testSimpleXml(simplexml_load_string(
+            ($rows === null) ? $contents : $rows->getOutline(),
+            SimpleXMLElement::class,
+            $options,
+            $ns
+        ));
+        $withoutNamespace = simplexml_import_dom(dom_import_simplexml($withNamespace));
+
+        return [self::testSimpleXml($withoutNamespace), $withNamespace, $rows];
     }
 
     private const REL_TO_MAIN = [
@@ -1015,8 +1045,7 @@ class Xlsx extends BaseReader
                             } else {
                                 $targetWorksheet = "$dir/$fileWorksheet";
                             }
-                            $xmlSheet = $this->loadZipNoNamespace($targetWorksheet, $mainNS);
-                            $xmlSheetNS = $this->loadZip($targetWorksheet, $mainNS);
+                            [$xmlSheet, $xmlSheetNS, $sheetRows] = $this->loadWorksheetXml($targetWorksheet, $mainNS);
 
                             // Shared Formula table is unique to each Worksheet, so we need to reset it here
                             $this->sharedFormulae = [];
@@ -1060,8 +1089,10 @@ class Xlsx extends BaseReader
                                     // this array can be expanded with additional entries to make it easier to extend
                                     'mainNS' => $mainNS,
                                     'fileWorksheetPath' => "$dir/$fileWorksheet",
+                                    'sheetRows' => $sheetRows,
                                 ],
                             );
+                            unset($sheetRows);
 
                             $docSheet->setSelectedCells($holdSelectedCells);
                             if (!$this->readDataOnly && $xmlSheetNS && $xmlSheetNS->ignoredErrors) {
@@ -2127,12 +2158,17 @@ class Xlsx extends BaseReader
         array $styles,
         array $extraParameters = [],
     ): void {
-        if (!($xmlSheetNS && $xmlSheetNS->sheetData && $xmlSheetNS->sheetData->row)) {
-            return; // @codeCoverageIgnore
+        $sheetRows = $extraParameters['sheetRows'] ?? null;
+        if ($sheetRows instanceof SheetRows) {
+            $rows = $sheetRows->getRows();
+        } elseif ($xmlSheetNS && $xmlSheetNS->sheetData && $xmlSheetNS->sheetData->row) {
+            $rows = $xmlSheetNS->sheetData->row;
+        } else {
+            return;
         }
 
         $cIndex = 1; // Cell Start from 1
-        foreach ($xmlSheetNS->sheetData->row as $row) {
+        foreach ($rows as $row) {
             $rowIndex = 1;
             foreach ($row->c as $c) {
                 $cAttr = self::getAttributes($c);
