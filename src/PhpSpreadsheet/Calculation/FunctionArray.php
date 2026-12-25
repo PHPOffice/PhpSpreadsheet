@@ -1817,7 +1817,7 @@ class FunctionArray extends CalculationBase
         ],
         'PERCENTILE.EXC' => [
             'category' => Category::CATEGORY_STATISTICAL,
-            'functionCall' => [Functions::class, 'DUMMY'],
+            'functionCall' => [Statistical\Percentiles::class, 'percentileExclusive'],
             'argumentCount' => '2',
         ],
         'PERCENTILE.INC' => [
@@ -1832,7 +1832,7 @@ class FunctionArray extends CalculationBase
         ],
         'PERCENTRANK.EXC' => [
             'category' => Category::CATEGORY_STATISTICAL,
-            'functionCall' => [Functions::class, 'DUMMY'],
+            'functionCall' => [Statistical\Percentiles::class, 'percentRankExclusive'],
             'argumentCount' => '2,3',
         ],
         'PERCENTRANK.INC' => [
@@ -1932,7 +1932,7 @@ class FunctionArray extends CalculationBase
         ],
         'QUARTILE.EXC' => [
             'category' => Category::CATEGORY_STATISTICAL,
-            'functionCall' => [Functions::class, 'DUMMY'],
+            'functionCall' => [Statistical\Percentiles::class, 'quartileExclusive'],
             'argumentCount' => '2',
         ],
         'QUARTILE.INC' => [
@@ -1972,7 +1972,7 @@ class FunctionArray extends CalculationBase
         ],
         'RANK.AVG' => [
             'category' => Category::CATEGORY_STATISTICAL,
-            'functionCall' => [Functions::class, 'DUMMY'],
+            'functionCall' => [Statistical\Percentiles::class, 'rankAverage'],
             'argumentCount' => '2,3',
         ],
         'RANK.EQ' => [
