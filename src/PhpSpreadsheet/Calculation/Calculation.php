@@ -1801,7 +1801,7 @@ class Calculation extends CalculationLocale
 
                 if (
                     !$storeValueIsArray
-                    && (isset($storeValue) || $tokenData['reference'] === 'NULL')
+                    && isset($storeValue)
                     && (!$storeValueAsBool || Information\ErrorValue::isError($storeValue) || ($storeValue === 'Pruned branch'))
                 ) {
                     // If branching value is not true, we don't need to compute
@@ -1839,7 +1839,7 @@ class Calculation extends CalculationLocale
 
                 if (
                     !$storeValueIsArray
-                    && (isset($storeValue) || $tokenData['reference'] === 'NULL')
+                    && isset($storeValue)
                     && ($storeValueAsBool || Information\ErrorValue::isError($storeValue) || ($storeValue === 'Pruned branch'))
                 ) {
                     // If branching value is true, we don't need to compute

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PhpOffice\PhpSpreadsheetTests\Calculation\Functions\Logical;
 
+use PhpOffice\PhpSpreadsheet\Worksheet\Table;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 class IfTest extends AllSetupTeardown
@@ -72,6 +73,63 @@ class IfTest extends AllSetupTeardown
             'literal false branch empty cell' => [0, '=IF(FALSE,"",B1)'],
             'cell condition true branch empty cell' => [0, '=IF(A1="x",B1,"")'],
             'cell condition omitted false branch' => [false, '=IF(A1="","")'],
+        ];
+    }
+
+    #[DataProvider('providerEmptyCellCondition')]
+    public function testEmptyCellCondition(mixed $expected, string $formula): void
+    {
+        $sheet = $this->getSheet();
+        $sheet->setCellValue('A1', 1);
+        $sheet->setCellValue('H1', 1);
+        $sheet->setCellValue('C1', $formula);
+        self::assertSame($expected, $sheet->getCell('C1')->getCalculatedValue());
+    }
+
+    #[DataProvider('providerEmptyCellCondition')]
+    public function testEmptyCellConditionArrayMode(mixed $expected, string $formula): void
+    {
+        $this->getSpreadsheet()->returnArrayAsArray();
+        $sheet = $this->getSheet();
+        $sheet->setCellValue('A1', 1);
+        $sheet->setCellValue('H1', 1);
+        $sheet->setCellValue('C1', $formula);
+        self::assertSame($expected, $sheet->getCell('C1')->getCalculatedValue());
+    }
+
+    /** @return array<string, array{mixed, string}> */
+    public static function providerEmptyCellCondition(): array
+    {
+        return [
+            'empty cell' => ['no', '=IF(B1,"yes","no")'],
+            'empty cell no false branch' => [false, '=IF(B1,"yes")'],
+            'empty cell with empty false branch' => [0, '=IF(B1,"yes",)'],
+            'range of empty cells' => [0, '=SUM(IF(B1:B3,1,0))'],
+            'range with empty cells' => [1, '=SUM(IF(A1:A3,1,0))'],
+            'lookup returns empty cell' => [0, '=IF(VLOOKUP(1,H1:I1,2,FALSE),"yes",)'],
+            'omitted condition' => [0, '=IF(,1,0)'],
+            'non-empty cell' => ['yes', '=IF(A1,"yes","no")'],
+        ];
+    }
+
+    #[DataProvider('providerStructuredReferenceCondition')]
+    public function testStructuredReferenceCondition(mixed $expected, string $formula): void
+    {
+        $sheet = $this->getSheet();
+        $sheet->fromArray([['one', 'zero', 'empty', 'result'], [1, 0, null, null]], null, 'A1', true);
+        $sheet->addTable(new Table('A1:D2', 'Table1'));
+        $sheet->setCellValue('D2', $formula);
+        self::assertSame($expected, $sheet->getCell('D2')->getCalculatedValue());
+    }
+
+    /** @return array<string, array{mixed, string}> */
+    public static function providerStructuredReferenceCondition(): array
+    {
+        return [
+            'true with empty true branch' => [0, '=IF(Table1[[#This Row],[one]],,"no")'],
+            'false with empty false branch' => [0, '=IF(Table1[[#This Row],[zero]],"yes",)'],
+            'empty cell with empty true branch' => ['no', '=IF(Table1[[#This Row],[empty]],,"no")'],
+            'empty cell with empty false branch' => [0, '=IF(Table1[[#This Row],[empty]],"yes",)'],
         ];
     }
 }
