@@ -1406,6 +1406,19 @@ class Worksheet
     }
 
     /**
+     * Move a cell, with its value and style, to coordinates which are not in use.
+     *
+     * @internal
+     */
+    public function moveCell(string $from, string $to, int $toColumn, int $toRow): void
+    {
+        $this->cellCollection->get($from)?->resetForMove();
+        $this->cellCollection->move($from, $to);
+        $this->cachedHighestColumn = max($this->cachedHighestColumn, $toColumn);
+        $this->cachedHighestRow = max($this->cachedHighestRow, $toRow);
+    }
+
+    /**
      * Does the cell at a specific coordinate exist?
      *
      * @param array{0: int, 1: int}|CellAddress|string $coordinate Coordinate of the cell as a string, eg: 'C5';
@@ -2711,20 +2724,15 @@ class Worksheet
 
         $holdRowDimensions = $this->removeRowDimensions($row, $numberOfRows);
         $highestRow = $this->getHighestDataRow();
-        $removedRowsCounter = 0;
-
-        for ($r = 0; $r < $numberOfRows; ++$r) {
-            if ($row + $r <= $highestRow) {
-                $this->cellCollection->removeRow($row + $r);
-                ++$removedRowsCounter;
-            }
+        $removedRowsCounter = max(0, min($numberOfRows, $highestRow - $row + 1));
+        if ($removedRowsCounter > 0) {
+            $this->cellCollection->removeRows($row, $removedRowsCounter);
         }
 
         $objReferenceHelper = ReferenceHelper::getInstance();
         $objReferenceHelper->insertNewBefore('A' . ($row + $numberOfRows), 0, -$numberOfRows, $this);
-        for ($r = 0; $r < $removedRowsCounter; ++$r) {
-            $this->cellCollection->removeRow($highestRow);
-            --$highestRow;
+        if ($removedRowsCounter > 0) {
+            $this->cellCollection->removeRows($highestRow - $removedRowsCounter + 1, $removedRowsCounter);
         }
 
         $this->rowDimensions = $holdRowDimensions;

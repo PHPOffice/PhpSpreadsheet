@@ -24,6 +24,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 - Reduce memory used per cell, and time taken to set cell values.
 - Xlsx Reader parses worksheet rows in batches, and no longer parses each worksheet twice, greatly reducing memory.
+- Inserting and removing rows and columns takes less time, especially when removing many rows.
 
 ### Moved
 

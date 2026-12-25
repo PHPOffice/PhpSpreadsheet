@@ -98,6 +98,37 @@ class Cell implements Stringable
     }
 
     /**
+     * Whether setting the same value and type in a new cell would store exactly
+     * the same value and type, without the need to change the style of that cell.
+     * This is not so for formulas, nor for text which needs quotePrefix.
+     *
+     * @internal
+     */
+    public function canBeMoved(): bool
+    {
+        return match ($this->dataType) {
+            DataType::TYPE_NULL => $this->value === null,
+            DataType::TYPE_NUMERIC => is_int($this->value) || is_float($this->value),
+            DataType::TYPE_BOOL => is_bool($this->value),
+            DataType::TYPE_STRING => is_string($this->value) && !str_starts_with($this->value, '=') && !str_contains($this->value, "\r"),
+            default => false,
+        };
+    }
+
+    /**
+     * Discard everything except the value, type, and style, as if they had been set in a new cell.
+     *
+     * @internal
+     */
+    public function resetForMove(): void
+    {
+        $this->calculatedValue = null;
+        $this->formulaAttributes = null;
+        $this->ignoredErrors = null;
+        $this->hadHyperlink = false;
+    }
+
+    /**
      * Create a new Cell.
      *
      * @throws SpreadsheetException
