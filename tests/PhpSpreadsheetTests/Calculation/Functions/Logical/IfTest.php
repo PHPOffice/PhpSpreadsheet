@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace PhpOffice\PhpSpreadsheetTests\Calculation\Functions\Logical;
 
+use PhpOffice\PhpSpreadsheet\Calculation\Calculation;
+use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx as XlsxWriter;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 class IfTest extends AllSetupTeardown
@@ -73,5 +76,187 @@ class IfTest extends AllSetupTeardown
             'cell condition true branch empty cell' => [0, '=IF(A1="x",B1,"")'],
             'cell condition omitted false branch' => [false, '=IF(A1="","")'],
         ];
+    }
+
+    #[DataProvider('providerRangeConditionWithRangeBranches')]
+    public function testRangeConditionWithRangeBranches(mixed $expected, string $formula): void
+    {
+        $sheet = $this->getSheet();
+        $sheet->fromArray([
+            [1, 5, 10],
+            [1, 6, 20],
+            [1, 7, 30],
+        ]);
+        $sheet->setCellValue('E1', $formula);
+        self::assertSame($expected, $sheet->getCell('E1')->getCalculatedValue());
+    }
+
+    #[DataProvider('providerRangeConditionWithRangeBranches')]
+    public function testRangeConditionWithRangeBranchesArrayMode(mixed $expected, string $formula): void
+    {
+        $this->getSpreadsheet()->returnArrayAsArray();
+        $sheet = $this->getSheet();
+        $sheet->fromArray([
+            [1, 5, 10],
+            [1, 6, 20],
+            [1, 7, 30],
+        ]);
+        $sheet->setCellValue('E1', $formula);
+        self::assertSame($expected, $sheet->getCell('E1')->getCalculatedValue());
+    }
+
+    /** @return array<string, array{mixed, string}> */
+    public static function providerRangeConditionWithRangeBranches(): array
+    {
+        return [
+            'range true branch' => [18, '=SUM(IF(A1:A3>0,B1:B3,0))'],
+            'range false branch' => [60, '=SUM(IF(A1:A3>1,0,C1:C3))'],
+            'both branches are ranges' => [18, '=SUM(IF(A1:A3>0,B1:B3,C1:C3))'],
+            'mixed condition with range true branch' => [50, '=SUM(IF(B1:B3>5,C1:C3,0))'],
+            'mixed condition with both branches as ranges' => [55, '=SUM(IF(B1:B3>5,C1:C3,B1:B3))'],
+            'shifted row range branch with empty cell' => [13, '=SUM(IF(A1:A3>0,B2:B4,0))'],
+            'row vectors across different rows' => [27, '=SUM(IF(A1:C1>2,A2:C2,A3:C3))'],
+            '2D matrices across different columns' => [30, '=SUM(IF(A1:B2>2,B1:C2,0))'],
+            'mismatched unselected false branch' => [18, '=SUM(IF(A1:A3>0,B1:B3,C1:C2))'],
+            'single cell condition with mismatched branches' => [18, '=SUM(IF(A1,B1:B3,C1:C2))'],
+            'nested IF with range conditions' => [50, '=SUM(IF(A1:A3>0,IF(B1:B3>5,C1:C3,0),0))'],
+        ];
+    }
+
+    #[DataProvider('providerRangeConditionArrayResult')]
+    public function testRangeConditionArrayResult(mixed $expected, string $formula): void
+    {
+        $this->getSpreadsheet()->returnArrayAsArray();
+        $sheet = $this->getSheet();
+        $sheet->fromArray([
+            [1, 5, 10],
+            [1, 6, 20],
+            [1, 7, 30],
+        ]);
+        $sheet->setCellValue('E1', $formula);
+        self::assertSame($expected, $sheet->getCell('E1')->getCalculatedValue());
+    }
+
+    /** @return array<string, array{mixed, string}> */
+    public static function providerRangeConditionArrayResult(): array
+    {
+        return [
+            'range true branch' => [[[5], [6], [7]], '=IF(A1:A3>0,B1:B3,0)'],
+            'range false branch' => [[[10], [20], [30]], '=IF(A1:A3>1,0,C1:C3)'],
+            'both branches are ranges' => [[[5], [6], [7]], '=IF(A1:A3>0,B1:B3,C1:C3)'],
+            'mixed condition with range true branch' => [[[0], [20], [30]], '=IF(B1:B3>5,C1:C3,0)'],
+            'mixed condition with both branches as ranges' => [[[5], [20], [30]], '=IF(B1:B3>5,C1:C3,B1:B3)'],
+            'column condition with 2D matrix branch' => [[[5, 10], [6, 20]], '=IF(A1:A2>0,B1:C2,0)'],
+            'column and row vectors broadcast' => [[[10, 20], [200, 200]], '=IF({TRUE;FALSE},{10,20},{100;200})'],
+            'mismatched unselected false branch' => [[[5], [6], [7]], '=IF(A1:A3>0,B1:B3,C1:C2)'],
+            'range of empty cells in selected branch' => [[[0], [0], [0]], '=IF(A1:A3>0,D1:D3,1)'],
+            'single cell range condition selects branch without broadcasting' => [[[5], [6], [7]], '=IF(A1:A1,B1:B3,C1:C2)'],
+            'array literal condition with range branches' => [[[5], [20], [7]], '=IF({TRUE;FALSE;TRUE},B1:B3,C1:C3)'],
+        ];
+    }
+
+    public function testRangeConditionIgnoresUnselectedBranchErrors(): void
+    {
+        $this->getSpreadsheet()->returnArrayAsArray();
+        $sheet = $this->getSheet();
+        $sheet->fromArray([
+            [0, 10],
+            [1, 20],
+            [2, 30],
+        ], null, 'A1', true);
+        $sheet->setCellValue('D1', '=IF(A1:A3>0,B1:B3/A1:A3,0)');
+        $sheet->setCellValue('E1', '=SUM(IF(A1:A3>0,B1:B3/A1:A3,0))');
+
+        self::assertSame([[0], [20], [15]], $sheet->getCell('D1')->getCalculatedValue());
+        self::assertSame(35, $sheet->getCell('E1')->getCalculatedValue());
+    }
+
+    public function testRangeConditionPropagatesElementError(): void
+    {
+        $this->getSpreadsheet()->returnArrayAsArray();
+        $sheet = $this->getSheet();
+        $sheet->fromArray([
+            [1, 5, 10],
+            ['=1/0', 6, 20],
+            [0, 7, 30],
+        ], null, 'A1', true);
+        $sheet->setCellValue('E1', '=IF(A1:A3,B1:B3,C1:C3)');
+
+        self::assertSame([[5], [ExcelError::DIV0()], [30]], $sheet->getCell('E1')->getCalculatedValue());
+    }
+
+    public function testBareRangeConditionIsNotPruned(): void
+    {
+        $sheet = $this->getSheet();
+        $sheet->fromArray([
+            [true, 5, 10],
+            [true, 6, 20],
+            [false, 7, 30],
+        ], null, 'A1', true);
+        $sheet->setCellValue('E1', '=SUM(IF(A1:A3,B1:B3,C1:C3))');
+        $sheet->setCellValue('E2', '=SUM(IF(A1:A3,B1:B3,0))');
+
+        self::assertSame(41, $sheet->getCell('E1')->getCalculatedValue());
+        self::assertSame(11, $sheet->getCell('E2')->getCalculatedValue());
+    }
+
+    public function testSingleCellConditionWithoutBranchPruning(): void
+    {
+        $spreadsheet = $this->getSpreadsheet();
+        Calculation::getInstance($spreadsheet)->disableBranchPruning();
+        $sheet = $this->getSheet();
+        $sheet->fromArray([
+            [1, 5, 10],
+            [0, 6, 20],
+            [1, 7, 30],
+        ], null, 'A1', true);
+        $sheet->setCellValue('E1', '=SUM(IF(A1,B1:B3,C1:C2))');
+        $sheet->setCellValue('E2', '=SUM(IF(A2,B1:B3,C1:C2))');
+
+        self::assertSame(18, $sheet->getCell('E1')->getCalculatedValue());
+        self::assertSame(30, $sheet->getCell('E2')->getCalculatedValue());
+    }
+
+    #[DataProvider('providerRangeConditionMismatchedDimensions')]
+    public function testRangeConditionMismatchedDimensions(mixed $expected, string $formula): void
+    {
+        $this->getSpreadsheet()->returnArrayAsArray();
+        $sheet = $this->getSheet();
+        $sheet->fromArray([
+            [1, 5, 10],
+            [1, 6, 20],
+            [1, 7, 30],
+        ]);
+        $sheet->setCellValue('E1', $formula);
+        self::assertSame($expected, $sheet->getCell('E1')->getCalculatedValue());
+    }
+
+    /** @return array<string, array{mixed, string}> */
+    public static function providerRangeConditionMismatchedDimensions(): array
+    {
+        return [
+            'shorter selected false branch produces NA' => [[[10], [20], [ExcelError::NA()]], '=IF(A1:A3>1,B1:B3,C1:C2)'],
+            'shorter condition than branch produces NA' => [[[5], [6], [ExcelError::NA()]], '=IF(A1:A2>0,B1:B3,0)'],
+        ];
+    }
+
+    public function testSaveXlsxWithThreeRangeIfFormula(): void
+    {
+        $spreadsheet = $this->getSpreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+        $sheet->fromArray([
+            [1, 5, 10],
+            [1, 6, 20],
+            [1, 7, 30],
+        ]);
+        $sheet->setCellValue('E1', '=SUM(IF(A1:A3>0,B1:B3,C1:C3))');
+
+        $writer = new XlsxWriter($spreadsheet);
+        $stream = fopen('php://memory', 'r+b');
+        self::assertIsResource($stream);
+        $writer->save($stream);
+        fclose($stream);
+
+        self::assertSame(18, $sheet->getCell('E1')->getCalculatedValue());
     }
 }
