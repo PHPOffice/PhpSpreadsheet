@@ -48,4 +48,13 @@ return [
     'Basic Information conversion' => [2, 16, 'bit', 'byte'],
     'Information with standard metric prefix' => [1000, 1, 'kbyte', 'byte'],
     'Information with binary prefix' => [1024, 1, 'kibyte', 'byte'],
+    'Joule to erg' => [1.0, 1.0E-7, 'J', 'e'],
+    'Joule to thermodynamic calorie' => [1.0, 4.184, 'J', 'c'],
+    'Joule to IT calorie' => [1.0, 4.1868, 'J', 'cal'],
+    'Joule to electronvolt' => [1.0, 1.602176487E-19, 'J', 'eV'],
+    'Joule to horsepower-hour' => [1.0, 2684519.53769617, 'J', 'HPh'],
+    'Joule to watt-hour' => [1.0, 3600.0, 'J', 'Wh'],
+    'Joule to foot-pound' => [1.0, 1.3558179483314, 'J', 'flb'],
+    'Joule to BTU' => [1.0, 1055.05585262, 'J', 'BTU'],
+    'Newton to pound-force' => [1.0, 4.4482216152605, 'N', 'lbf'],
 ];
