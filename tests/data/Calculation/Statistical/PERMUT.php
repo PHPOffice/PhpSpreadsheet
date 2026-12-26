@@ -59,4 +59,7 @@ return [
         '#VALUE!',
         49, 'NaN',
     ],
+    'factorial too large for a float' => [39800, 200, 2],
+    'result too large for a float' => ['#NUM!', 171, 171],
+    'negative number in set' => ['#NUM!', 5, -1],
 ];

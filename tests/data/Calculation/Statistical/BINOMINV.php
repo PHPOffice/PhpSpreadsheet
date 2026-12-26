@@ -59,4 +59,5 @@ return [
         '#NUM!',
         100, 0.5, 1.9,
     ],
+    'factorial too large for a float' => [250, 500, 0.5, 0.5],
 ];
