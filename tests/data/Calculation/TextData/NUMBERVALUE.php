@@ -64,4 +64,7 @@ return [
     'percentage without decimal separator' => [0.5, '50%'],
     'double percentage without decimal separator' => [0.0009, '9%%'],
     'group separator and percentage without decimal separator' => [12.34, '1,234%'],
+    'spaces around and in the middle of the text' => [3000, ' 3 000 '],
+    'spaces next to the separators' => [1234.5, '1, 234 .5'],
+    'space as decimal separator' => [3.5, '3 5', ' ', ','],
 ];
