@@ -61,7 +61,7 @@ class Time
         self::adjustMinute($minute, $hour);
 
         if ($hour > 23) {
-            $hour = $hour % 24;
+            $hour %= 24;
         } elseif ($hour < 0) {
             return ExcelError::NAN();
         }
@@ -94,7 +94,7 @@ class Time
             }
         } elseif ($second >= 60) {
             $minute += intdiv($second, 60);
-            $second = $second % 60;
+            $second %= 60;
         }
     }
 
@@ -108,7 +108,7 @@ class Time
             }
         } elseif ($minute >= 60) {
             $hour += intdiv($minute, 60);
-            $minute = $minute % 60;
+            $minute %= 60;
         }
     }
 

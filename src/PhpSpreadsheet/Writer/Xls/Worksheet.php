@@ -984,7 +984,7 @@ class Worksheet extends BIFFwriter
         // Convert URL to a null terminated wchar string
 
         $url = implode("\0", Preg::split("''", $url, -1, PREG_SPLIT_NO_EMPTY));
-        $url = $url . "\0\0\0";
+        $url .= "\0\0\0";
 
         // Pack the length of the URL
         $url_len = pack('V', strlen($url));
@@ -2406,7 +2406,7 @@ class Worksheet extends BIFFwriter
                 if ($colorAt !== false) {
                     $color = imagecolorsforindex($image, $colorAt);
                     foreach (['red', 'green', 'blue'] as $key) {
-                        $color[$key] = $color[$key] + (int) round((255 - $color[$key]) * $color['alpha'] / 127);
+                        $color[$key] += (int) round((255 - $color[$key]) * $color['alpha'] / 127);
                     }
                     $data .= chr($color['blue']) . chr($color['green']) . chr($color['red']);
                 }

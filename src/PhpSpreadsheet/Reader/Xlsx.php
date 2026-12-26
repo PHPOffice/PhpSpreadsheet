@@ -2739,7 +2739,7 @@ class Xlsx extends BaseReader
         foreach ($sheetPrinterSettings as $rId => $printerSettings) {
             $rId = substr($rId, 3); // rIdXXX
             if (!str_ends_with($rId, 'ps')) {
-                $rId = $rId . 'ps'; // rIdXXX, add 'ps' suffix to avoid identical resource identifier collision with unparsed vmlDrawing
+                $rId .= 'ps'; // rIdXXX, add 'ps' suffix to avoid identical resource identifier collision with unparsed vmlDrawing
             }
             $unparsedPrinterSettings[$rId] = [];
             $target = (string) str_replace('/xl/', '../', (string) $printerSettings['Target']);

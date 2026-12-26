@@ -212,7 +212,7 @@ class NumberFormatter extends BaseFormatter
         } else {
             // Handle the number itself
             // scale number
-            $value = $value / $scale;
+            $value /= $scale;
             $paddingPlaceholder = (str_contains($format, '?'));
 
             // Replace # or ? with 0

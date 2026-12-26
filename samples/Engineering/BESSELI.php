@@ -16,7 +16,7 @@ $spreadsheet = new Spreadsheet();
 $worksheet = $spreadsheet->getActiveSheet();
 
 for ($n = 0; $n <= 5; ++$n) {
-    for ($x = 0; $x <= 5; $x = $x + 0.25) {
+    for ($x = 0; $x <= 5; $x += 0.25) {
         Calculation::getInstance($spreadsheet)->flushInstance();
         $formula = "BESSELI({$x}, {$n})";
         $worksheet->setCellValue('A1', "=$formula");
