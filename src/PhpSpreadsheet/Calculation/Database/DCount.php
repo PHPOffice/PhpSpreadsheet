@@ -31,7 +31,7 @@ class DCount extends DatabaseAbstract
      *                                        the column label in which you specify a condition for the
      *                                        column.
      */
-    public static function evaluate(array $database, array|null|int|string $field, array $criteria, bool $returnError = true): string|int
+    public static function evaluate(array $database, array|null|int|string $field, array $criteria, bool $returnError = true, bool $textBeginsWith = true): string|int
     {
         $field = self::fieldExtract($database, $field);
         if ($returnError && $field === null) {
@@ -39,7 +39,7 @@ class DCount extends DatabaseAbstract
         }
 
         return Counts::COUNT(
-            self::getFilteredColumn($database, $field, $criteria)
+            self::getFilteredColumn($database, $field, $criteria, $textBeginsWith)
         );
     }
 }

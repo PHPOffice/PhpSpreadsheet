@@ -48,7 +48,7 @@ class Conditional
         $condition = Functions::flattenSingleValue($condition);
         $condition = [[self::CONDITION_COLUMN_NAME, self::VALUE_COLUMN_NAME], [$condition, null]];
 
-        return DAverage::evaluate($database, self::VALUE_COLUMN_NAME, $condition);
+        return DAverage::evaluate($database, self::VALUE_COLUMN_NAME, $condition, false);
     }
 
     /**
@@ -78,7 +78,7 @@ class Conditional
         $conditions = self::buildConditionSetForValueRange(...$args);
         $database = self::buildDatabaseWithValueRange(...$args);
 
-        return DAverage::evaluate($database, self::VALUE_COLUMN_NAME, $conditions);
+        return DAverage::evaluate($database, self::VALUE_COLUMN_NAME, $conditions, false);
     }
 
     /**
@@ -117,7 +117,7 @@ class Conditional
         $range = array_merge([[self::CONDITION_COLUMN_NAME]], array_chunk($range, 1));
         $condition = array_merge([[self::CONDITION_COLUMN_NAME]], [[$condition]]);
 
-        return DCount::evaluate($range, null, $condition, false);
+        return DCount::evaluate($range, null, $condition, false, false);
     }
 
     /**
@@ -141,7 +141,7 @@ class Conditional
         $database = self::buildDatabase(...$args);
         $conditions = self::buildConditionSet(...$args);
 
-        return DCount::evaluate($database, null, $conditions, false);
+        return DCount::evaluate($database, null, $conditions, false, false);
     }
 
     /**
@@ -163,7 +163,7 @@ class Conditional
         $conditions = self::buildConditionSetForValueRange(...$args);
         $database = self::buildDatabaseWithValueRange(...$args);
 
-        return DMax::evaluate($database, self::VALUE_COLUMN_NAME, $conditions, false);
+        return DMax::evaluate($database, self::VALUE_COLUMN_NAME, $conditions, false, false);
     }
 
     /**
@@ -185,7 +185,7 @@ class Conditional
         $conditions = self::buildConditionSetForValueRange(...$args);
         $database = self::buildDatabaseWithValueRange(...$args);
 
-        return DMin::evaluate($database, self::VALUE_COLUMN_NAME, $conditions, false);
+        return DMin::evaluate($database, self::VALUE_COLUMN_NAME, $conditions, false, false);
     }
 
     /**
@@ -218,7 +218,7 @@ class Conditional
         $condition = Functions::flattenSingleValue($condition);
         $condition = [[self::CONDITION_COLUMN_NAME, self::VALUE_COLUMN_NAME], [$condition, null]];
 
-        return DSum::evaluate($database, self::VALUE_COLUMN_NAME, $condition);
+        return DSum::evaluate($database, self::VALUE_COLUMN_NAME, $condition, false, false);
     }
 
     /**
@@ -242,7 +242,7 @@ class Conditional
         $conditions = self::buildConditionSetForValueRange(...$args);
         $database = self::buildDatabaseWithValueRange(...$args);
 
-        return DSum::evaluate($database, self::VALUE_COLUMN_NAME, $conditions);
+        return DSum::evaluate($database, self::VALUE_COLUMN_NAME, $conditions, false, false);
     }
 
     /**
