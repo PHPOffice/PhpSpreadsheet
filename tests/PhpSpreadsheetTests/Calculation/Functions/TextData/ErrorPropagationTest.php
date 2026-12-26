@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace PhpOffice\PhpSpreadsheetTests\Calculation\Functions\TextData;
 
+use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
+use PHPUnit\Framework\Attributes\DataProvider;
+
 class ErrorPropagationTest extends AllSetupTeardown
 {
     public function testErrorPropagation(): void
@@ -92,5 +95,44 @@ class ErrorPropagationTest extends AllSetupTeardown
         self::assertSame('#VALUE!', $sheet->getCell('J1')->getCalculatedValue());
         $sheet->getCell('J2')->setValue('=CLEAN(A2)');
         self::assertSame('#NUM!', $sheet->getCell('J2')->getCalculatedValue());
+    }
+
+    #[DataProvider('providerNumberArgument')]
+    public function testErrorInNumberArgument(string $formula): void
+    {
+        $sheet = $this->getSheet();
+        $sheet->getCell('A2')->setValue('=SQRT(-1)');
+        $sheet->getCell('B2')->setValue($formula);
+        self::assertSame(ExcelError::NAN(), $sheet->getCell('B2')->getCalculatedValue());
+    }
+
+    public static function providerNumberArgument(): array
+    {
+        return [
+            'LEFT' => ['=LEFT("abc",A2)'],
+            'RIGHT' => ['=RIGHT("abc",A2)'],
+            'MID start' => ['=MID("abc",A2,1)'],
+            'MID length' => ['=MID("abc",1,A2)'],
+            'REPLACE' => ['=REPLACE("abc",A2,1,"x")'],
+            'SUBSTITUTE' => ['=SUBSTITUTE("aa","a","x",A2)'],
+            'FIND' => ['=FIND("a","abc",A2)'],
+            'SEARCH' => ['=SEARCH("a","abc",A2)'],
+            'FIXED' => ['=FIXED(1.5,A2)'],
+            'DOLLAR' => ['=DOLLAR(1.5,A2)'],
+        ];
+    }
+
+    public function testIfNaCatchesErrorInNumberArgument(): void
+    {
+        $sheet = $this->getSheet();
+        $sheet->getCell('A1')->setValue('=IFNA(LEFT("abc",MATCH("x",{"a","b"},0)),"none")');
+        self::assertSame('none', $sheet->getCell('A1')->getCalculatedValue());
+    }
+
+    public function testTextInNumberArgument(): void
+    {
+        $sheet = $this->getSheet();
+        $sheet->getCell('A1')->setValue('=LEFT("abc","x")');
+        self::assertSame(ExcelError::VALUE(), $sheet->getCell('A1')->getCalculatedValue());
     }
 }
