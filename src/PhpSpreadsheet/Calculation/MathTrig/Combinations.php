@@ -34,20 +34,15 @@ class Combinations
         try {
             $numObjs = Helpers::validateNumericNullSubstitution($numObjs, null);
             $numInSet = Helpers::validateNumericNullSubstitution($numInSet, null);
+            $numObjs = floor($numObjs);
+            $numInSet = floor($numInSet);
             Helpers::validateNotNegative($numInSet);
             Helpers::validateNotNegative($numObjs - $numInSet);
         } catch (Exception $e) {
             return $e->getMessage();
         }
 
-        /** @var float */
-        $quotient = Factorial::fact($numObjs);
-        /** @var float */
-        $divisor1 = Factorial::fact($numObjs - $numInSet);
-        /** @var float */
-        $divisor2 = Factorial::fact($numInSet);
-
-        return round($quotient / ($divisor1 * $divisor2));
+        return self::combinations($numObjs, $numInSet);
     }
 
     /**
@@ -91,13 +86,25 @@ class Combinations
             return $e->getMessage();
         }
 
-        /** @var float */
-        $quotient = Factorial::fact($numObjs + $numInSet - 1);
-        /** @var float */
-        $divisor1 = Factorial::fact($numObjs - 1);
-        /** @var float */
-        $divisor2 = Factorial::fact($numInSet);
+        return self::combinations((float) $numObjs + $numInSet - 1, (float) $numInSet);
+    }
 
-        return round($quotient / ($divisor1 * $divisor2));
+    /**
+     * Multiply step by step instead of dividing factorials,
+     *     which are too large for a float above 170.
+     * Above 2 ** 53, a float can't represent every integer.
+     */
+    private static function combinations(float $numObjs, float $numInSet): float
+    {
+        if ($numObjs > 2 ** 53) {
+            return NAN;
+        }
+        $numInSet = min($numInSet, $numObjs - $numInSet);
+        $result = 1.0;
+        for ($i = 1; $i <= $numInSet && $result < INF; ++$i) {
+            $result = round($result * ($numObjs - $numInSet + $i) / $i);
+        }
+
+        return $result;
     }
 }
