@@ -1875,7 +1875,16 @@ class Calculation extends CalculationLocale
                         $this->debugLog->writeDebugLog('Evaluated Structured Reference %s as value %s', $token->value(), $this->showValue($rangeValue));
                     } else {
                         $this->debugLog->writeDebugLog('Evaluating Structured Reference %s as Cell %s', $token->value(), $cellRange);
-                        $cellValue = $cell->getWorksheet()->getCell($cellRange)->getCalculatedValue(false);
+                        $cellSheet = $cell->getWorksheet();
+                        $cellAddress = $cellRange;
+                        if (str_contains($cellRange, '!')) {
+                            [$sheetName, $cellAddress] = Worksheet::extractSheetTitle($cellRange, true, true);
+                            $cellSheet = $cellSheet->getParentOrThrow()->getSheetByNameOrThrow($sheetName);
+                        }
+                        $cellValue = $cellSheet->getCell($cellAddress)->getCalculatedValue(false);
+                        if ($pCellParent !== null) {
+                            $cell->attach($pCellParent);
+                        }
                         $stack->push('Cell Reference', $cellValue, $cellRange);
                         $this->debugLog->writeDebugLog('Evaluated Structured Reference %s as value %s', $token->value(), $this->showValue($cellValue));
                     }
