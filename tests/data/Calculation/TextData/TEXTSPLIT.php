@@ -122,4 +122,22 @@ return [
             '/',
         ],
     ],
+    'case-sensitive by default' => [
+        [['aXb', 'c']],
+        [
+            'aXbxc',
+            'x',
+            '',
+        ],
+    ],
+    'case-insensitive on request' => [
+        [['a', 'b', 'c']],
+        [
+            'aXbxc',
+            'x',
+            '',
+            null,
+            '1',
+        ],
+    ],
 ];
