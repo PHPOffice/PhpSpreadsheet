@@ -34,6 +34,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Fixed
 
+- Xls Reader: keep the drawing data that follows a text box. [Issue #5304](https://github.com/PHPOffice/PhpSpreadsheet/issues/5304) [PR #5305](https://github.com/PHPOffice/PhpSpreadsheet/pull/5305)
 - NETWORKDAYS counted 5 extra days for a range from a Sunday to a Sunday. [Issue #5228](https://github.com/PHPOffice/PhpSpreadsheet/issues/5228) [PR #5229](https://github.com/PHPOffice/PhpSpreadsheet/pull/5229)
 - `ROUNDDOWN()`, `TRUNC()` and `ROUNDUP()` on PHP before 8.4 handle a number smaller than one unit of the requested precision, so `TRUNC(1E-17)` is 0 instead of -1 and `ROUNDUP(1E-17,0)` is 1 instead of 0. [PR #5246](https://github.com/PHPOffice/PhpSpreadsheet/pull/5246)
 - `IF()` and `IFS()` return `0` instead of `false` or an empty string when a branch evaluates to an empty cell after a cell-based condition. [Issue #5254](https://github.com/PHPOffice/PhpSpreadsheet/issues/5254)
@@ -51,6 +52,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - `SLOPE()`, `INTERCEPT()`, `FORECAST()`, `STEYX()`, `CORREL()`, `PEARSON()`, `RSQ()` and `COVAR()` no longer throw a `DivisionByZeroError` when all the x values or all the y values are equal. As in Excel, they return #DIV/0! when the x values are all equal (for `CORREL()`, `PEARSON()` and `RSQ()`, also when the y values are), and otherwise return the result, so `SLOPE()` of equal y values is 0.
 - Sheet names that are numerically equal, such as `1.1` and `1.10`, are no longer taken for the same sheet by `setLoadSheetsOnly()` and `Worksheet::setTitle()`. [PR #5260](https://github.com/PHPOffice/PhpSpreadsheet/pull/5260)
 - `CONVERT()` takes the foot-pound (`flb`) as 1.3558 J instead of 0.0421 J, and the other energy units and `lbf` with the same size as in Excel, so `CONVERT(1,"Wh","J")` is 3600. [Issue #5317](https://github.com/PHPOffice/PhpSpreadsheet/issues/5317) [PR #5318](https://github.com/PHPOffice/PhpSpreadsheet/pull/5318)
+- Xls Reader opens workbooks with many text boxes again. Drawing data after a text box was skipped, which since 5.13.0 stopped the file from loading with "Invalid Escher record length" and before that lost pictures and comments. [Issue #5304](https://github.com/PHPOffice/PhpSpreadsheet/issues/5304)
 
 ## 2026-12-13 - 5.13.0
 
