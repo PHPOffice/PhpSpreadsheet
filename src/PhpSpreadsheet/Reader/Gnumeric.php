@@ -52,6 +52,20 @@ class Gnumeric extends BaseReader
     private ReferenceHelper $referenceHelper;
 
     /**
+     * Maximum number of cells, counted over all style regions in one load,
+     * to which style regions are applied cell by cell.
+     * Beyond that, a style region is applied only to cells which exist.
+     */
+    protected int $maxStyleRegionCells = 50000;
+
+    /**
+     * Maximum number of cells, counted over all style regions in one load,
+     * visited to apply style regions to cells which exist.
+     * Beyond that, such style regions are not applied.
+     */
+    protected int $maxStyleRegionVisits = 1000000;
+
+    /**
      * @deprecated 5.10.0 No longer used, replaced by const which is not user-accessible.
      *
      * @var array{'dataType': string[]}
@@ -280,6 +294,7 @@ class Gnumeric extends BaseReader
 
         $worksheetID = 0;
         $sheetCreated = false;
+        $styles = new Styles($this->spreadsheet, $this->readDataOnly, $this->maxStyleRegionCells, $this->maxStyleRegionVisits);
         foreach ($gnmXML->Sheets->Sheet as $sheetOrNull) {
             $sheet = self::testSimpleXml($sheetOrNull);
             $worksheetName = (string) $sheet->Name;
@@ -329,7 +344,7 @@ class Gnumeric extends BaseReader
             }
 
             if ($sheet->Styles !== null) {
-                (new Styles($this->spreadsheet, $this->readDataOnly))->read($sheet, $maxRow, $maxCol);
+                $styles->read($sheet, $maxRow, $maxCol);
             }
 
             $this->processComments($sheet);
