@@ -19,4 +19,7 @@ return [
     'propagate NUM' => ['#NUM!', '=SQRT(-1)', 5],
     'propagate REF' => ['#REF!', '=sheet99!A1', 5],
     'null string' => ['', '', 5],
+    'empty cell as count' => ['', 'ABC', null],
+    'boolean as count' => ['ABC', 'ABC', true],
+    'propagate error in count' => ['#NUM!', 'ABC', '=SQRT(-1)'],
 ];
