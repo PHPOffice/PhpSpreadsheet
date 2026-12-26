@@ -169,7 +169,7 @@ DROP                     | LOOKUP_AND_REFERENCE  | LookupRef\ChooseRowsEtc::drop
 DSTDEV                   | DATABASE              | Database\DStDev::evaluate
 DSTDEVP                  | DATABASE              | Database\DStDevP::evaluate
 DSUM                     | DATABASE              | Database\DSum::evaluate
-DURATION                 | FINANCIAL             | **Not yet Implemented**
+DURATION                 | FINANCIAL             | Financial\Securities\Duration::macaulay
 DVAR                     | DATABASE              | Database\DVar::evaluate
 DVARP                    | DATABASE              | Database\DVarP::evaluate
 
@@ -370,7 +370,7 @@ MAX                      | STATISTICAL           | Statistical\Maximum::max
 MAXA                     | STATISTICAL           | Statistical\Maximum::maxA
 MAXIFS                   | STATISTICAL           | Statistical\Conditional::MAXIFS
 MDETERM                  | MATH_AND_TRIG         | MathTrig\MatrixFunctions::determinant
-MDURATION                | FINANCIAL             | **Not yet Implemented**
+MDURATION                | FINANCIAL             | Financial\Securities\Duration::modified
 MEDIAN                   | STATISTICAL           | Statistical\Averages::median
 MEDIANIF                 | STATISTICAL           | **Not yet Implemented**
 MID                      | TEXT_AND_DATA         | TextData\Extract::mid
@@ -651,7 +651,7 @@ Excel Function           | Category              | PhpSpreadsheet Function
 -------------------------|-----------------------|--------------------------------------
 YEAR                     | DATE_AND_TIME         | DateTimeExcel\DateParts::year
 YEARFRAC                 | DATE_AND_TIME         | DateTimeExcel\YearFrac::fraction
-YIELD                    | FINANCIAL             | **Not yet Implemented**
+YIELD                    | FINANCIAL             | Financial\Securities\Yields::yieldPeriodic
 YIELDDISC                | FINANCIAL             | Financial\Securities\Yields::yieldDiscounted
 YIELDMAT                 | FINANCIAL             | Financial\Securities\Yields::yieldAtMaturity
 

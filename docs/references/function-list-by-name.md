@@ -165,7 +165,7 @@ DROP                     | CATEGORY_LOOKUP_AND_REFERENCE  | \PhpOffice\PhpSpread
 DSTDEV                   | CATEGORY_DATABASE              | \PhpOffice\PhpSpreadsheet\Calculation\Database\DStDev::evaluate
 DSTDEVP                  | CATEGORY_DATABASE              | \PhpOffice\PhpSpreadsheet\Calculation\Database\DStDevP::evaluate
 DSUM                     | CATEGORY_DATABASE              | \PhpOffice\PhpSpreadsheet\Calculation\Database\DSum::evaluate
-DURATION                 | CATEGORY_FINANCIAL             | **Not yet Implemented**
+DURATION                 | CATEGORY_FINANCIAL             | \PhpOffice\PhpSpreadsheet\Calculation\Financial\Securities\Duration::macaulay
 DVAR                     | CATEGORY_DATABASE              | \PhpOffice\PhpSpreadsheet\Calculation\Database\DVar::evaluate
 DVARP                    | CATEGORY_DATABASE              | \PhpOffice\PhpSpreadsheet\Calculation\Database\DVarP::evaluate
 
@@ -366,7 +366,7 @@ MAX                      | CATEGORY_STATISTICAL           | \PhpOffice\PhpSpread
 MAXA                     | CATEGORY_STATISTICAL           | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Maximum::maxA
 MAXIFS                   | CATEGORY_STATISTICAL           | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Conditional::MAXIFS
 MDETERM                  | CATEGORY_MATH_AND_TRIG         | \PhpOffice\PhpSpreadsheet\Calculation\MathTrig\MatrixFunctions::determinant
-MDURATION                | CATEGORY_FINANCIAL             | **Not yet Implemented**
+MDURATION                | CATEGORY_FINANCIAL             | \PhpOffice\PhpSpreadsheet\Calculation\Financial\Securities\Duration::modified
 MEDIAN                   | CATEGORY_STATISTICAL           | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Averages::median
 MEDIANIF                 | CATEGORY_STATISTICAL           | **Not yet Implemented**
 MID                      | CATEGORY_TEXT_AND_DATA         | \PhpOffice\PhpSpreadsheet\Calculation\TextData\Extract::mid
@@ -647,7 +647,7 @@ Excel Function           | Category                       | PhpSpreadsheet Funct
 -------------------------|--------------------------------|--------------------------------------
 YEAR                     | CATEGORY_DATE_AND_TIME         | \PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\DateParts::year
 YEARFRAC                 | CATEGORY_DATE_AND_TIME         | \PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\YearFrac::fraction
-YIELD                    | CATEGORY_FINANCIAL             | **Not yet Implemented**
+YIELD                    | CATEGORY_FINANCIAL             | \PhpOffice\PhpSpreadsheet\Calculation\Financial\Securities\Yields::yieldPeriodic
 YIELDDISC                | CATEGORY_FINANCIAL             | \PhpOffice\PhpSpreadsheet\Calculation\Financial\Securities\Yields::yieldDiscounted
 YIELDMAT                 | CATEGORY_FINANCIAL             | \PhpOffice\PhpSpreadsheet\Calculation\Financial\Securities\Yields::yieldAtMaturity
 
