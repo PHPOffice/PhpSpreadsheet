@@ -165,6 +165,19 @@ class Html extends BaseWriter
     protected bool $isPdf = false;
 
     /**
+     * Image types which the PDF writers embed.
+     * A PDF library renders an SVG image, and an SVG can point to other files and URLs.
+     */
+    private const PDF_IMAGE_TYPES = [
+        'image/bmp',
+        'image/gif',
+        'image/jpeg',
+        'image/png',
+        'image/webp',
+        'image/x-ms-bmp',
+    ];
+
+    /**
      * Generate the Navigation block.
      */
     private bool $generateSheetNavigationBlock = true;
@@ -801,7 +814,7 @@ class Html extends BaseWriter
                     if ($picture !== null) {
                         $finfo = new finfo(FILEINFO_MIME_TYPE);
                         $mimeContentType = $finfo->buffer($picture) ?: 'application/octet-stream';
-                        if (str_starts_with($mimeContentType, 'image/')) {
+                        if ($this->canEmbedImageType($mimeContentType)) {
                             // base64 encode the binary data
                             $base64 = base64_encode($picture);
                             $imageData = 'data:' . $mimeContentType . ';base64,' . $base64;
@@ -839,6 +852,18 @@ class Html extends BaseWriter
         }
 
         return $html;
+    }
+
+    /**
+     * Can an image of this type be embedded as data URI?
+     */
+    private function canEmbedImageType(string $mimeType): bool
+    {
+        if ($this->isPdf) {
+            return in_array($mimeType, self::PDF_IMAGE_TYPES, true);
+        }
+
+        return str_starts_with($mimeType, 'image/');
     }
 
     /**
@@ -1001,7 +1026,7 @@ class Html extends BaseWriter
             $css["table.sheet$sheetIndex"]['break-inside'] = 'avoid';
         }
         $picture = $sheet->getBackgroundImage();
-        if ($picture !== '') {
+        if ($picture !== '' && $this->canEmbedImageType($sheet->getBackgroundMime())) {
             $base64 = base64_encode($picture);
             $css["table.sheet$sheetIndex"]['background-image'] = 'url(data:' . $sheet->getBackgroundMime() . ';base64,' . $base64 . ')';
         }
