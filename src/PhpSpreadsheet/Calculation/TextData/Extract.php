@@ -152,15 +152,10 @@ class Extract
             return ($instance > 0) ? '' : $text;
         }
 
-        // Adjustment for a match as the first element of the split
-        $flags = self::matchFlags($matchMode);
-        $delimiter = self::buildDelimiter($delimiter);
-        $adjust = preg_match('/^' . $delimiter . "\$/{$flags}", $split[0]);
-        $oddReverseAdjustment = count($split) % 2;
-
+        // The split alternates between text (even offsets) and delimiters (odd offsets)
         $split = ($instance < 0)
-            ? array_slice($split, 0, max(count($split) - (abs($instance) * 2 - 1) - $adjust - $oddReverseAdjustment, 0))
-            : array_slice($split, 0, $instance * 2 - 1 - $adjust);
+            ? array_slice($split, 0, max(count($split) - abs($instance) * 2, 0))
+            : array_slice($split, 0, $instance * 2 - 1);
 
         return implode('', $split);
     }
@@ -216,15 +211,10 @@ class Extract
             return ($instance < 0) ? '' : $text;
         }
 
-        // Adjustment for a match as the first element of the split
-        $flags = self::matchFlags($matchMode);
-        $delimiter = self::buildDelimiter($delimiter);
-        $adjust = preg_match('/^' . $delimiter . "\$/{$flags}", $split[0]);
-        $oddReverseAdjustment = count($split) % 2;
-
+        // The split alternates between text (even offsets) and delimiters (odd offsets)
         $split = ($instance < 0)
-            ? array_slice($split, count($split) - ((int) abs($instance + 1) * 2) - $adjust - $oddReverseAdjustment)
-            : array_slice($split, $instance * 2 - $adjust);
+            ? array_slice($split, max(count($split) - abs($instance) * 2 + 1, 0))
+            : array_slice($split, $instance * 2);
 
         return implode('', $split);
     }
@@ -244,7 +234,7 @@ class Extract
             return is_array($ifNotFound) ? $ifNotFound : StringHelper::convertToString($ifNotFound);
         }
 
-        $split = preg_split('/' . $delimiter . "/{$flags}", $text, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        $split = preg_split('/' . $delimiter . "/{$flags}", $text, 0, PREG_SPLIT_DELIM_CAPTURE);
         if ($split === false) {
             return ExcelError::NA();
         }
@@ -255,7 +245,7 @@ class Extract
 
         if ($matchEnd === 0 && (abs($instance) > floor(count($split) / 2))) {
             return ExcelError::NA();
-        } elseif ($matchEnd !== 0 && (abs($instance) - 1 > ceil(count($split) / 2))) {
+        } elseif ($matchEnd !== 0 && (abs($instance) - 1 > floor(count($split) / 2))) {
             return ExcelError::NA();
         }
 
