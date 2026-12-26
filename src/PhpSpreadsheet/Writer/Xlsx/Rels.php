@@ -35,7 +35,7 @@ class Rels extends WriterPart
         $objWriter->writeAttribute('xmlns', Namespaces::RELATIONSHIPS);
 
         $customPropertyList = $spreadsheet->getProperties()->getCustomProperties();
-        if (!empty($customPropertyList)) {
+        if ($customPropertyList !== []) {
             // Relationship docProps/app.xml
             $this->writeRelationship(
                 $objWriter,

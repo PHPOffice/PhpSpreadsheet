@@ -182,7 +182,7 @@ class Trends
         $const = ($const === null) ? true : (bool) Functions::flattenSingleValue($const);
 
         $bestFitExponential = Trend::calculate(Trend::TREND_EXPONENTIAL, $yValues, $xValues, $const);
-        if (empty($newValues)) {
+        if ($newValues === []) {
             $newValues = $bestFitExponential->getXValues();
         }
 
@@ -441,7 +441,7 @@ class Trends
         $const = ($const === null) ? true : (bool) Functions::flattenSingleValue($const);
 
         $bestFitLinear = Trend::calculate(Trend::TREND_LINEAR, $yValues, $xValues, $const);
-        if (empty($newValues)) {
+        if ($newValues === []) {
             $newValues = $bestFitLinear->getXValues();
         }
 

@@ -192,7 +192,7 @@ class WorkDay
         }
 
         //    Test any extra holiday parameters
-        if (!empty($holidayArray)) {
+        if ($holidayArray !== []) {
             $endDate = self::incrementingArray($originalStartDate, $endDate, $holidayArray);
         }
 
@@ -256,7 +256,7 @@ class WorkDay
         }
 
         //    Test any extra holiday parameters
-        if (!empty($holidayArray)) {
+        if ($holidayArray !== []) {
             $endDate = self::decrementingArray($originalStartDate, $endDate, $holidayArray);
         }
 

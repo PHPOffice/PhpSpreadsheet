@@ -432,7 +432,7 @@ class Ods extends BaseReader
                 foreach ($automaticStyle->getElementsByTagNameNS($styleNs, 'text-properties') as $textProperty) {
                     $fonts = $this->getFontStyles($textProperty, $styleNs, $fontNs);
                 }
-                if (!empty($fonts)) {
+                if ($fonts !== []) {
                     $spreadsheet->getDefaultStyle()
                         ->getFont()
                         ->applyFromArray($fonts);
@@ -452,7 +452,7 @@ class Ods extends BaseReader
                     $fills = $this->getFillStyles($tableCellProperty, $fontNs);
                 }
                 if ($styleName !== '') {
-                    if (!empty($fonts)) {
+                    if ($fonts !== []) {
                         $this->allStyles[$styleName]['font'] = $fonts;
                         if ($styleName === 'Default') {
                             $spreadsheet->getDefaultStyle()
@@ -460,7 +460,7 @@ class Ods extends BaseReader
                                 ->applyFromArray($fonts);
                         }
                     }
-                    if (!empty($fills)) {
+                    if ($fills !== []) {
                         $this->allStyles[$styleName]['fill'] = $fills;
                         if ($styleName === 'Default') {
                             $spreadsheet->getDefaultStyle()
@@ -545,20 +545,20 @@ class Ods extends BaseReader
                     $alignment2 = $this->getAlignment2Styles($paragraphProperty, $styleNs, $fontNs);
                 }
                 if ($styleName !== '') {
-                    if (!empty($fonts)) {
+                    if ($fonts !== []) {
                         $this->allStyles[$styleName]['font'] = $fonts;
                     }
-                    if (!empty($fills)) {
+                    if ($fills !== []) {
                         $this->allStyles[$styleName]['fill'] = $fills;
                     }
                     $alignment = array_merge($alignment1, $alignment2);
-                    if (!empty($alignment)) {
+                    if ($alignment !== []) {
                         $this->allStyles[$styleName]['alignment'] = $alignment;
                     }
-                    if (!empty($protection)) {
+                    if ($protection !== []) {
                         $this->allStyles[$styleName]['protection'] = $protection;
                     }
-                    if (!empty($borders)) {
+                    if ($borders !== []) {
                         $this->allStyles[$styleName]['borders'] = $borders;
                     }
                     if ($numberFormat !== '') {
@@ -748,7 +748,7 @@ class Ods extends BaseReader
                 $tableColumnIndex = 1;
                 foreach ($worksheetDataSet->childNodes as $childNode) {
                     /** @var DOMElement $childNode */
-                    if (empty($columnWidths) || $this->readEmptyCells) {
+                    if ($columnWidths === [] || $this->readEmptyCells) {
                         break;
                     }
 

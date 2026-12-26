@@ -4263,7 +4263,7 @@ class Xls extends XlsBase
     private function createFormulaFromTokens(array $tokens, string $additionalData): string
     {
         // empty formula?
-        if (empty($tokens)) {
+        if ($tokens === []) {
             return '';
         }
 

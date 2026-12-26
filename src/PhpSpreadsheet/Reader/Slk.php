@@ -403,7 +403,7 @@ class Slk extends BaseReader
     /** @param mixed[] $styleData */
     private function addStyle(Spreadsheet &$spreadsheet, array $styleData, string $row, string $column): void
     {
-        if ((!empty($styleData)) && $column > '' && $row > '') {
+        if ($styleData !== [] && $column > '' && $row > '') {
             $columnLetter = Coordinate::stringFromColumnIndex((int) $column);
             $spreadsheet->getActiveSheet()->getStyle($columnLetter . $row)->applyFromArray($styleData);
         }

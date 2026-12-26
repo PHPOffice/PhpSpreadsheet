@@ -439,7 +439,7 @@ class StringHelper
         // character count
         $ln = self::countCharacters($textValue, 'UTF-8');
         // option flags
-        if (empty($arrcRuns)) {
+        if ($arrcRuns === []) {
             $data = pack('CC', $ln, 0x0001);
             // characters
             $data .= self::convertEncoding($textValue, 'UTF-16LE', 'UTF-8');

@@ -457,7 +457,7 @@ class PageSetup
      */
     public function setColumnsToRepeatAtLeft(array $columnsToRepeatAtLeft): static
     {
-        $this->columnsToRepeatAtLeft = empty($columnsToRepeatAtLeft) ? ['', ''] : $columnsToRepeatAtLeft;
+        $this->columnsToRepeatAtLeft = $columnsToRepeatAtLeft === [] ? ['', ''] : $columnsToRepeatAtLeft;
 
         return $this;
     }
@@ -482,7 +482,7 @@ class PageSetup
      */
     public function isRowsToRepeatAtTopSet(): bool
     {
-        if (!empty($this->rowsToRepeatAtTop)) {
+        if ($this->rowsToRepeatAtTop !== []) {
             if ($this->rowsToRepeatAtTop[0] != 0 && $this->rowsToRepeatAtTop[1] != 0) {
                 return true;
             }

@@ -533,7 +533,7 @@ class Worksheet extends BIFFwriter
                 }
             }
         }
-        if (!empty($arrConditionalStyles)) {
+        if ($arrConditionalStyles !== []) {
             // Write ConditionalFormattingTable records
             foreach ($arrConditionalStyles as $cellCoordinate => $conditionalStyles) {
                 $cfHeaderWritten = false;
@@ -2013,7 +2013,7 @@ class Worksheet extends BIFFwriter
         }
 
         //horizontal page breaks
-        if (!empty($hbreaks)) {
+        if ($hbreaks !== []) {
             // Sort and filter array of page breaks
             sort($hbreaks, SORT_NUMERIC);
             if ($hbreaks[0] == 0) { // don't use first break if it's 0
@@ -2036,7 +2036,7 @@ class Worksheet extends BIFFwriter
         }
 
         // vertical page breaks
-        if (!empty($vbreaks)) {
+        if ($vbreaks !== []) {
             // 1000 vertical pagebreaks appears to be an internal Excel 5 limit.
             // It is slightly higher in Excel 97/200, approx. 1026
             $vbreaks = array_slice($vbreaks, 0, 1000);
@@ -2649,7 +2649,7 @@ class Worksheet extends BIFFwriter
         }
 
         // Write data validations?
-        if (!empty($dataValidationCollection)) {
+        if ($dataValidationCollection !== []) {
             // DATAVALIDATIONS record
             $record = 0x01B2; // Record identifier
             $length = 0x0012; // Bytes to follow

@@ -401,7 +401,7 @@ class Chart
                                 if ($plotNoFill) {
                                     $plotArea->setNoFill(true);
                                 }
-                                if (!empty($gradientArray)) {
+                                if ($gradientArray !== []) {
                                     $plotArea->setGradientFillProperties($gradientArray, $gradientLin);
                                 }
                                 if (is_int($gapWidth)) {
@@ -915,7 +915,7 @@ class Chart
                             $seriesValues[$seriesIndex]->setBubble3D($bubble3D);
                         }
                     }
-                    if (!empty($dptColors)) {
+                    if ($dptColors !== []) {
                         if (isset($seriesLabel[$seriesIndex])) {
                             $seriesLabel[$seriesIndex]->setFillColor($dptColors);
                         }
@@ -959,7 +959,7 @@ class Chart
                             $seriesValues[$seriesIndex]->setSmoothLine(true);
                         }
                     }
-                    if (!empty($trendLines)) {
+                    if ($trendLines !== []) {
                         if (isset($seriesLabel[$seriesIndex])) {
                             $seriesLabel[$seriesIndex]->setTrendLines($trendLines);
                         }

@@ -358,7 +358,7 @@ class XlsxStreamingReadClass extends Xlsx
         if (isset($attributes['ref'])) {
             $formulaAttributes['ref'] = (string) $attributes['ref'];
         }
-        if (!empty($formulaAttributes)) {
+        if ($formulaAttributes !== []) {
             $docSheet->getCell($r)->setFormulaAttributes($formulaAttributes);
         }
     }

@@ -1494,7 +1494,7 @@ class Spreadsheet implements JsonSerializable
         }
 
         // make sure there is always at least one cellXf (there should be)
-        if (empty($this->cellXfCollection)) {
+        if ($this->cellXfCollection === []) {
             $this->cellXfCollection[] = new Style();
         }
 

@@ -22,7 +22,7 @@ class Filter
             ? self::filterByRow($lookupArray, $matchArray)
             : self::filterByColumn($lookupArray, $matchArray);
 
-        if (empty($result)) {
+        if ($result === []) {
             return $ifEmpty ?? ExcelError::CALC();
         }
         /** @var callable(mixed): mixed */

@@ -276,7 +276,7 @@ final class StructuredReference implements Operand, Stringable
     {
         $columns = array_keys($this->columns);
         $firstColumn = array_shift($columns);
-        $lastColumn = (empty($columns)) ? $firstColumn : array_pop($columns);
+        $lastColumn = $columns === [] ? $firstColumn : array_pop($columns);
 
         return "{$firstColumn}{$startRow}:{$lastColumn}{$endRow}";
     }
