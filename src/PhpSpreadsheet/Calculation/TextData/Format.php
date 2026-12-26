@@ -353,7 +353,8 @@ class Format
                 return ExcelError::VALUE();
             }
 
-            $value = str_replace([$groupSeparator, $decimalSeparator], ['', '.'], $value);
+            // Excel ignores spaces, even in the middle of the text
+            $value = str_replace([$groupSeparator, $decimalSeparator, ' '], ['', '.', ''], $value);
 
             // Handle the special case of trailing % signs
             $percentageString = rtrim($value, '%');
