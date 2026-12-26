@@ -4,6 +4,7 @@ namespace PhpOffice\PhpSpreadsheet\Calculation\TextData;
 
 use PhpOffice\PhpSpreadsheet\Calculation\ArrayEnabled;
 use PhpOffice\PhpSpreadsheet\Calculation\Calculation;
+use PhpOffice\PhpSpreadsheet\Calculation\Exception as CalcExp;
 use PhpOffice\PhpSpreadsheet\Calculation\Functions;
 use PhpOffice\PhpSpreadsheet\Calculation\Information\ErrorValue;
 use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
@@ -208,12 +209,15 @@ class Concatenate
             return self::evaluateArrayArguments([self::class, __FUNCTION__], $stringValue, $repeatCount);
         }
 
-        $stringValue = Helpers::extractString($stringValue);
+        try {
+            $stringValue = Helpers::extractString($stringValue, true);
+            $repeatCount = Helpers::extractFloat($repeatCount);
+        } catch (CalcExp $e) {
+            return $e->getMessage();
+        }
 
-        if (!is_numeric($repeatCount) || $repeatCount < 0) {
+        if ($repeatCount < 0) {
             $returnValue = ExcelError::VALUE();
-        } elseif (ErrorValue::isError($stringValue, true)) {
-            $returnValue = $stringValue;
         } elseif ($stringValue === '') {
             $returnValue = '';
         } else {
