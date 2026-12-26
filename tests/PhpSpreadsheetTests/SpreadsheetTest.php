@@ -39,7 +39,7 @@ class SpreadsheetTest extends TestCase
 
     public static function dataProviderForSheetNames(): array
     {
-        $array = [
+        return [
             [0, 'someSheet1'],
             [0, "'someSheet1'"],
             [1, 'someSheet2'],
@@ -48,8 +48,6 @@ class SpreadsheetTest extends TestCase
             [2, "'someSheet 3'"],
             [null, 'someSheet 33'],
         ];
-
-        return $array;
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('dataProviderForSheetNames')]

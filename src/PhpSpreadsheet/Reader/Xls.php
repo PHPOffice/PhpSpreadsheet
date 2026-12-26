@@ -4247,9 +4247,7 @@ class Xls extends XlsBase
             $formulaData = substr($formulaData, $token['size']);
         }
 
-        $formulaString = $this->createFormulaFromTokens($tokens, $additionalData);
-
-        return $formulaString;
+        return $this->createFormulaFromTokens($tokens, $additionalData);
     }
 
     /**
@@ -4430,9 +4428,8 @@ class Xls extends XlsBase
                     break;
             }
         }
-        $formulaString = $formulaStrings[0];
 
-        return $formulaString;
+        return $formulaStrings[0];
     }
 
     /**

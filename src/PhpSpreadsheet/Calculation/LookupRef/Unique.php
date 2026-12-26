@@ -112,9 +112,7 @@ class Unique
             return ExcelError::CALC();
         }
 
-        $result = array_keys($result);
-
-        return $result;
+        return array_keys($result);
     }
 
     /**

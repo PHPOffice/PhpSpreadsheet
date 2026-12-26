@@ -770,9 +770,7 @@ class Parser
                 ++$nameReference;
             }
 
-            $ptgRef = pack('Cvxx', $this->ptg['ptgName'], $nameReference);
-
-            return $ptgRef;
+            return pack('Cvxx', $this->ptg['ptgName'], $nameReference);
             // @codeCoverageIgnoreEnd
         }
 

@@ -272,9 +272,7 @@ class LocaleGenerator
 
     protected function getTranslationSheet(string $sheetName): Worksheet
     {
-        $worksheet = $this->translationSpreadsheet->setActiveSheetIndexByName($sheetName);
-
-        return $worksheet;
+        return $this->translationSpreadsheet->setActiveSheetIndexByName($sheetName);
     }
 
     /** @return string[] */
