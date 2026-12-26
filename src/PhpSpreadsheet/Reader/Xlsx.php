@@ -1348,6 +1348,7 @@ class Xlsx extends BaseReader
                                                     $objDrawing = new \PhpOffice\PhpSpreadsheet\Worksheet\Drawing();
                                                     $objDrawing->setName($fillImageTitle);
                                                     $imagePath = str_replace(['../', '/xl/'], 'xl/', $drowingImages[$fillImageRelId]);
+                                                    $this->checkZipMemberSize($zip, $imagePath);
                                                     $objDrawing->setPath(
                                                         'zip://' . File::realpath($filename) . '#' . $imagePath,
                                                         true,
@@ -1459,6 +1460,7 @@ class Xlsx extends BaseReader
                                                     }
                                                     $hfImages[$shapeId]->setDescription((string) $shape['alt']);
 
+                                                    $this->checkZipMemberSize($zip, $drawings[(string) $imageData['relid']]);
                                                     $hfImages[$shapeId]->setPath('zip://' . File::realpath($filename) . '#' . $drawings[(string) $imageData['relid']], false, $zip);
                                                     $hfImages[$shapeId]->setResizeProportional(false);
                                                     $hfImages[$shapeId]->setWidth($style['width']);
@@ -1595,6 +1597,7 @@ class Xlsx extends BaseReader
                                                         'embed'
                                                     );
                                                     if (isset($images[$embedImageKey])) {
+                                                        $this->checkZipMemberSize($zip, $images[$embedImageKey]);
                                                         $objDrawing->setPath(
                                                             'zip://' . File::realpath($filename) . '#'
                                                             . $images[$embedImageKey],
@@ -1708,6 +1711,7 @@ class Xlsx extends BaseReader
                                                         'embed'
                                                     );
                                                     if (isset($images[$embedImageKey])) {
+                                                        $this->checkZipMemberSize($zip, $images[$embedImageKey]);
                                                         $objDrawing->setPath(
                                                             'zip://' . File::realpath($filename) . '#'
                                                             . $images[$embedImageKey],
@@ -2214,6 +2218,7 @@ class Xlsx extends BaseReader
                         if (isset($cAttr->vm, $richData['image']['rId' . $cAttr->vm]) && !$useFormula) {
                             $imagePath = $dir . '/' . str_replace('../', '', $richData['image']['rId' . $cAttr->vm]);
                             $objDrawing = new \PhpOffice\PhpSpreadsheet\Worksheet\Drawing();
+                            $this->checkZipMemberSize($this->zip, $imagePath);
                             $objDrawing->setPath(
                                 'zip://' . File::realpath($filename) . '#' . $imagePath,
                                 false,

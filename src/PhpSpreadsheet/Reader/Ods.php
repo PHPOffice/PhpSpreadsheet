@@ -1341,6 +1341,7 @@ class Ods extends BaseReader
             && $xlinkType === 'simple'
             && $xlinkShow === 'embed'
         ) {
+            $this->checkZipMemberSize($this->zip, $xlinkHref);
             $drawing = new Drawing();
             $drawing->setPath(
                 "zip://{$this->filename}#$xlinkHref",
