@@ -26,4 +26,7 @@ return [
     ['HelloWorld', $richText2, 0],
     ['"Hello World"', $richText1, 1],
     ['"HelloWorld"', $richText2, 1],
+    'quotes in concise format' => ['say "hi"', 'say "hi"', 0],
+    'quotes in strict format' => ['"say ""hi"""', 'say "hi"', 1],
+    'error in strict format' => ['#NUM!', '=SQRT(-1)', 1],
 ];
