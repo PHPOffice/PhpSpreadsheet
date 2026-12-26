@@ -11,8 +11,6 @@ use PhpOffice\PhpSpreadsheet\Shared\StringHelper;
 class Service
 {
     /**
-     * WEBSERVICE.
-     *
      * Returns data from a web service on the Internet or Intranet.
      *
      * Excel Function:
@@ -50,8 +48,6 @@ class Service
     }
 
     /**
-     * URLENCODE.
-     *
      * Returns data from a web service on the Internet or Intranet.
      *
      * Excel Function:

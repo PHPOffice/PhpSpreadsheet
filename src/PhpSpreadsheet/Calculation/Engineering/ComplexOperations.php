@@ -13,8 +13,6 @@ class ComplexOperations
     use ArrayEnabled;
 
     /**
-     * IMDIV.
-     *
      * Returns the quotient of two complex numbers in x + yi or x + yj text format.
      *
      * Excel Function:
@@ -42,8 +40,6 @@ class ComplexOperations
     }
 
     /**
-     * IMSUB.
-     *
      * Returns the difference of two complex numbers in x + yi or x + yj text format.
      *
      * Excel Function:
@@ -71,8 +67,6 @@ class ComplexOperations
     }
 
     /**
-     * IMSUM.
-     *
      * Returns the sum of two or more complex numbers in x + yi or x + yj text format.
      *
      * Excel Function:
@@ -99,8 +93,6 @@ class ComplexOperations
     }
 
     /**
-     * IMPRODUCT.
-     *
      * Returns the product of two or more complex numbers in x + yi or x + yj text format.
      *
      * Excel Function:

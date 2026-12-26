@@ -11,14 +11,8 @@ abstract class Dimension
      */
     private bool $visible = true;
 
-    /**
-     * Outline level.
-     */
     private int $outlineLevel = 0;
 
-    /**
-     * Collapsed.
-     */
     private bool $collapsed = false;
 
     /**
@@ -37,17 +31,12 @@ abstract class Dimension
         $this->xfIndex = $initialValue;
     }
 
-    /**
-     * Get Visible.
-     */
     public function getVisible(): bool
     {
         return $this->visible;
     }
 
     /**
-     * Set Visible.
-     *
      * @return $this
      */
     public function setVisible(bool $visible)
@@ -57,16 +46,12 @@ abstract class Dimension
         return $this;
     }
 
-    /**
-     * Get Outline Level.
-     */
     public function getOutlineLevel(): int
     {
         return $this->outlineLevel;
     }
 
     /**
-     * Set Outline Level.
      * Value must be between 0 and 7.
      *
      * @return $this
@@ -82,17 +67,12 @@ abstract class Dimension
         return $this;
     }
 
-    /**
-     * Get Collapsed.
-     */
     public function getCollapsed(): bool
     {
         return $this->collapsed;
     }
 
     /**
-     * Set Collapsed.
-     *
      * @return $this
      */
     public function setCollapsed(bool $collapsed)

@@ -56,14 +56,8 @@ class DataSeries
      */
     private ?string $plotGrouping;
 
-    /**
-     * Plot Direction.
-     */
     private string $plotDirection;
 
-    /**
-     * Plot Style.
-     */
     private ?string $plotStyle;
 
     /**
@@ -74,15 +68,11 @@ class DataSeries
     private array $plotOrder;
 
     /**
-     * Plot Label.
-     *
      * @var DataSeriesValues[]
      */
     private array $plotLabel;
 
     /**
-     * Plot Category.
-     *
      * @var DataSeriesValues[]
      */
     private array $plotCategory;
@@ -93,15 +83,11 @@ class DataSeries
     private bool $smoothLine;
 
     /**
-     * Plot Values.
-     *
      * @var DataSeriesValues[]
      */
     private array $plotValues;
 
     /**
-     * Plot Bubble Sizes.
-     *
      * @var DataSeriesValues[]
      */
     private array $plotBubbleSizes = [];
@@ -149,17 +135,12 @@ class DataSeries
         $this->plotDirection = $plotDirection;
     }
 
-    /**
-     * Get Plot Type.
-     */
     public function getPlotType(): ?string
     {
         return $this->plotType;
     }
 
     /**
-     * Set Plot Type.
-     *
      * @return $this
      */
     public function setPlotType(string $plotType): static
@@ -189,17 +170,12 @@ class DataSeries
         return $this;
     }
 
-    /**
-     * Get Plot Direction.
-     */
     public function getPlotDirection(): string
     {
         return $this->plotDirection;
     }
 
     /**
-     * Set Plot Direction.
-     *
      * @return $this
      */
     public function setPlotDirection(string $plotDirection): static
@@ -210,8 +186,6 @@ class DataSeries
     }
 
     /**
-     * Get Plot Order.
-     *
      * @return int[]
      */
     public function getPlotOrder(): array
@@ -220,8 +194,6 @@ class DataSeries
     }
 
     /**
-     * Get Plot Labels.
-     *
      * @return DataSeriesValues[]
      */
     public function getPlotLabels(): array
@@ -230,8 +202,6 @@ class DataSeries
     }
 
     /**
-     * Get Plot Label by Index.
-     *
      * @return DataSeriesValues|false
      */
     public function getPlotLabelByIndex(int $index): bool|DataSeriesValues
@@ -245,8 +215,6 @@ class DataSeries
     }
 
     /**
-     * Get Plot Categories.
-     *
      * @return DataSeriesValues[]
      */
     public function getPlotCategories(): array
@@ -255,8 +223,6 @@ class DataSeries
     }
 
     /**
-     * Get Plot Category by Index.
-     *
      * @return DataSeriesValues|false
      */
     public function getPlotCategoryByIndex(int $index): bool|DataSeriesValues
@@ -271,17 +237,12 @@ class DataSeries
         return false;
     }
 
-    /**
-     * Get Plot Style.
-     */
     public function getPlotStyle(): ?string
     {
         return $this->plotStyle;
     }
 
     /**
-     * Set Plot Style.
-     *
      * @return $this
      */
     public function setPlotStyle(?string $plotStyle): static
@@ -292,8 +253,6 @@ class DataSeries
     }
 
     /**
-     * Get Plot Values.
-     *
      * @return DataSeriesValues[]
      */
     public function getPlotValues(): array
@@ -302,8 +261,6 @@ class DataSeries
     }
 
     /**
-     * Get Plot Values by Index.
-     *
      * @return DataSeriesValues|false
      */
     public function getPlotValuesByIndex(int $index): bool|DataSeriesValues
@@ -317,8 +274,6 @@ class DataSeries
     }
 
     /**
-     * Get Plot Bubble Sizes.
-     *
      * @return DataSeriesValues[]
      */
     public function getPlotBubbleSizes(): array
@@ -327,8 +282,6 @@ class DataSeries
     }
 
     /**
-     * Set Plot Bubble Sizes.
-     *
      * @param DataSeriesValues[] $plotBubbleSizes
      */
     public function setPlotBubbleSizes(array $plotBubbleSizes): self
@@ -346,17 +299,12 @@ class DataSeries
         return count($this->plotValues);
     }
 
-    /**
-     * Get Smooth Line.
-     */
     public function getSmoothLine(): bool
     {
         return $this->smoothLine;
     }
 
     /**
-     * Set Smooth Line.
-     *
      * @return $this
      */
     public function setSmoothLine(bool $smoothLine): static

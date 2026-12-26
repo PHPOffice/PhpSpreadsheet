@@ -34,9 +34,6 @@ class Spreadsheet implements JsonSerializable
 
     protected int $excelCalendar = Date::CALENDAR_WINDOWS_1900;
 
-    /**
-     * Unique ID.
-     */
     private string $uniqueID;
 
     /**
@@ -56,14 +53,8 @@ class Spreadsheet implements JsonSerializable
      */
     private array $workSheetCollection;
 
-    /**
-     * Calculation Engine.
-     */
     private Calculation $calculationEngine;
 
-    /**
-     * Active sheet index.
-     */
     private int $activeSheetIndex;
 
     /**
@@ -73,21 +64,14 @@ class Spreadsheet implements JsonSerializable
      */
     private array $definedNames;
 
-    /**
-     * CellXf supervisor.
-     */
     private Style $cellXfSupervisor;
 
     /**
-     * CellXf collection.
-     *
      * @var Style[]
      */
     private array $cellXfCollection = [];
 
     /**
-     * CellStyleXf collection.
-     *
      * @var Style[]
      */
     private array $cellStyleXfCollection = [];
@@ -232,9 +216,6 @@ class Spreadsheet implements JsonSerializable
         $this->hasMacros = (bool) $hasMacros;
     }
 
-    /**
-     * Set the macros code.
-     */
     public function setMacrosCode(?string $macroCode): void
     {
         $this->macrosCode = $macroCode;
@@ -249,9 +230,6 @@ class Spreadsheet implements JsonSerializable
         return $this->macrosCode;
     }
 
-    /**
-     * Set the macros certificate.
-     */
     public function setMacrosCertificate(?string $certificate): void
     {
         $this->macrosCertificate = $certificate;
@@ -285,9 +263,6 @@ class Spreadsheet implements JsonSerializable
         $this->macrosCertificate = null;
     }
 
-    /**
-     * set ribbon XML data.
-     */
     public function setRibbonXMLData(mixed $target, mixed $xmlData): void
     {
         if (is_string($target) && is_string($xmlData)) {
@@ -535,41 +510,26 @@ class Spreadsheet implements JsonSerializable
         return $this->calculationEngine;
     }
 
-    /**
-     * Get properties.
-     */
     public function getProperties(): Properties
     {
         return $this->properties;
     }
 
-    /**
-     * Set properties.
-     */
     public function setProperties(Properties $documentProperties): void
     {
         $this->properties = $documentProperties;
     }
 
-    /**
-     * Get security.
-     */
     public function getSecurity(): Security
     {
         return $this->security;
     }
 
-    /**
-     * Set security.
-     */
     public function setSecurity(Security $documentSecurity): void
     {
         $this->security = $documentSecurity;
     }
 
-    /**
-     * Get active sheet.
-     */
     public function getActiveSheet(): Worksheet
     {
         return $this->getSheet($this->activeSheetIndex);
@@ -608,8 +568,6 @@ class Spreadsheet implements JsonSerializable
     }
 
     /**
-     * Add sheet.
-     *
      * @param Worksheet $worksheet The worksheet to add
      * @param null|int $sheetIndex Index where sheet should go (0,1,..., or null for last)
      */
@@ -664,8 +622,6 @@ class Spreadsheet implements JsonSerializable
     }
 
     /**
-     * Remove sheet by index.
-     *
      * @param int $sheetIndex Index position of the worksheet to remove
      */
     public function removeSheetByIndex(int $sheetIndex): void
@@ -725,8 +681,6 @@ class Spreadsheet implements JsonSerializable
     }
 
     /**
-     * Get all sheets.
-     *
      * @return Worksheet[]
      */
     public function getAllSheets(): array
@@ -735,8 +689,6 @@ class Spreadsheet implements JsonSerializable
     }
 
     /**
-     * Get sheet by name.
-     *
      * @param string $worksheetName Sheet name
      */
     public function getSheetByName(string $worksheetName): ?Worksheet
@@ -809,17 +761,12 @@ class Spreadsheet implements JsonSerializable
         return $newIndexPosition;
     }
 
-    /**
-     * Get sheet count.
-     */
     public function getSheetCount(): int
     {
         return count($this->workSheetCollection);
     }
 
     /**
-     * Get active sheet index.
-     *
      * @return int Active sheet index
      */
     public function getActiveSheetIndex(): int
@@ -828,8 +775,6 @@ class Spreadsheet implements JsonSerializable
     }
 
     /**
-     * Set active sheet index.
-     *
      * @param int $worksheetIndex Active sheet index
      */
     public function setActiveSheetIndex(int $worksheetIndex): Worksheet
@@ -847,8 +792,6 @@ class Spreadsheet implements JsonSerializable
     }
 
     /**
-     * Set active sheet index by name.
-     *
      * @param string $worksheetName Sheet title
      */
     public function setActiveSheetIndexByName(string $worksheetName): Worksheet
@@ -863,8 +806,6 @@ class Spreadsheet implements JsonSerializable
     }
 
     /**
-     * Get sheet names.
-     *
      * @return string[]
      */
     public function getSheetNames(): array
@@ -879,8 +820,6 @@ class Spreadsheet implements JsonSerializable
     }
 
     /**
-     * Add external sheet.
-     *
      * @param Worksheet $worksheet External sheet to add
      * @param null|int $sheetIndex Index where sheet should go (0,1,..., or null for last)
      */
@@ -960,7 +899,6 @@ class Spreadsheet implements JsonSerializable
     }
 
     /**
-     * Add a named range.
      * If a named range with this name already exists, then this will replace the existing value.
      */
     public function addNamedRange(NamedRange $namedRange): void
@@ -969,7 +907,6 @@ class Spreadsheet implements JsonSerializable
     }
 
     /**
-     * Add a named formula.
      * If a named formula with this name already exists, then this will replace the existing value.
      */
     public function addNamedFormula(NamedFormula $namedFormula): void
@@ -994,8 +931,6 @@ class Spreadsheet implements JsonSerializable
     }
 
     /**
-     * Get named range.
-     *
      * @param null|Worksheet $worksheet Scope. Use null for global scope
      */
     public function getNamedRange(string $namedRange, ?Worksheet $worksheet = null): ?NamedRange
@@ -1014,8 +949,6 @@ class Spreadsheet implements JsonSerializable
     }
 
     /**
-     * Get named formula.
-     *
      * @param null|Worksheet $worksheet Scope. Use null for global scope
      */
     public function getNamedFormula(string $namedFormula, ?Worksheet $worksheet = null): ?NamedFormula
@@ -1101,8 +1034,6 @@ class Spreadsheet implements JsonSerializable
     }
 
     /**
-     * Remove named range.
-     *
      * @param null|Worksheet $worksheet scope: use null for global scope
      *
      * @return $this
@@ -1117,8 +1048,6 @@ class Spreadsheet implements JsonSerializable
     }
 
     /**
-     * Remove named formula.
-     *
      * @param null|Worksheet $worksheet scope: use null for global scope
      *
      * @return $this
@@ -1133,8 +1062,6 @@ class Spreadsheet implements JsonSerializable
     }
 
     /**
-     * Remove defined name.
-     *
      * @param null|Worksheet $worksheet scope: use null for global scope
      *
      * @return $this
@@ -1158,9 +1085,6 @@ class Spreadsheet implements JsonSerializable
         return $this;
     }
 
-    /**
-     * Get worksheet iterator.
-     */
     public function getWorksheetIterator(): Iterator
     {
         return new Iterator($this);
@@ -1286,9 +1210,6 @@ class Spreadsheet implements JsonSerializable
         return $this->cellXfCollection;
     }
 
-    /**
-     * Get cellXf by index.
-     */
     public function getCellXfByIndex(int $cellStyleIndex): Style
     {
         return $this->cellXfCollection[$cellStyleIndex];
@@ -1300,8 +1221,6 @@ class Spreadsheet implements JsonSerializable
     }
 
     /**
-     * Get cellXf by hash code.
-     *
      * @return false|Style
      */
     public function getCellXfByHashCode(string $hashcode): bool|Style
@@ -1323,9 +1242,6 @@ class Spreadsheet implements JsonSerializable
         return in_array($cellStyleIndex, $this->cellXfCollection, true);
     }
 
-    /**
-     * Get default style.
-     */
     public function getDefaultStyle(): Style
     {
         if (isset($this->cellXfCollection[0])) {
@@ -1374,9 +1290,6 @@ class Spreadsheet implements JsonSerializable
         }
     }
 
-    /**
-     * Get the cellXf supervisor.
-     */
     public function getCellXfSupervisor(): Style
     {
         return $this->cellXfSupervisor;
@@ -1393,8 +1306,6 @@ class Spreadsheet implements JsonSerializable
     }
 
     /**
-     * Get cellStyleXf by index.
-     *
      * @param int $cellStyleIndex Index to cellXf
      */
     public function getCellStyleXfByIndex(int $cellStyleIndex): Style
@@ -1403,8 +1314,6 @@ class Spreadsheet implements JsonSerializable
     }
 
     /**
-     * Get cellStyleXf by hash code.
-     *
      * @return false|Style
      */
     public function getCellStyleXfByHashCode(string $hashcode): bool|Style
@@ -1428,8 +1337,6 @@ class Spreadsheet implements JsonSerializable
     }
 
     /**
-     * Remove cellStyleXf by index.
-     *
      * @param int $cellStyleIndex Index to cellXf
      */
     public function removeCellStyleXfByIndex(int $cellStyleIndex): void

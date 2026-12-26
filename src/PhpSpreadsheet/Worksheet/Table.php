@@ -19,14 +19,8 @@ class Table implements Stringable
      */
     private string $name;
 
-    /**
-     * Show Header Row.
-     */
     private bool $showHeaderRow = true;
 
-    /**
-     * Show Totals Row.
-     */
     private bool $showTotalsRow = false;
 
     /**
@@ -201,17 +195,11 @@ class Table implements Stringable
         }
     }
 
-    /**
-     * Get show Header Row.
-     */
     public function getShowHeaderRow(): bool
     {
         return $this->showHeaderRow;
     }
 
-    /**
-     * Set show Header Row.
-     */
     public function setShowHeaderRow(bool $showHeaderRow): self
     {
         $this->showHeaderRow = $showHeaderRow;
@@ -219,17 +207,11 @@ class Table implements Stringable
         return $this;
     }
 
-    /**
-     * Get show Totals Row.
-     */
     public function getShowTotalsRow(): bool
     {
         return $this->showTotalsRow;
     }
 
-    /**
-     * Set show Totals Row.
-     */
     public function setShowTotalsRow(bool $showTotalsRow): self
     {
         $this->showTotalsRow = $showTotalsRow;
@@ -251,7 +233,6 @@ class Table implements Stringable
     }
 
     /**
-     * Get allow filter.
      * If false, autofiltering is disabled for the table, if true it is enabled.
      */
     public function getAllowFilter(): bool
@@ -535,17 +516,11 @@ class Table implements Stringable
         return $this;
     }
 
-    /**
-     * Get AutoFilter.
-     */
     public function getAutoFilter(): AutoFilter
     {
         return $this->autoFilter;
     }
 
-    /**
-     * Set AutoFilter.
-     */
     public function setAutoFilter(AutoFilter $autoFilter): self
     {
         $this->autoFilter = $autoFilter;

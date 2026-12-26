@@ -318,8 +318,6 @@ class ContentTypes extends WriterPart
     private static int $three = 3; // phpstan silliness
 
     /**
-     * Get image mime type.
-     *
      * @param string $filename Filename
      *
      * @return string Mime Type
@@ -339,8 +337,6 @@ class ContentTypes extends WriterPart
     }
 
     /**
-     * Write Default content type.
-     *
      * @param string $partName Part name
      * @param string $contentType Content type
      */
@@ -358,8 +354,6 @@ class ContentTypes extends WriterPart
     }
 
     /**
-     * Write Override content type.
-     *
      * @param string $partName Part name
      * @param string $contentType Content type
      */

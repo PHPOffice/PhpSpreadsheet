@@ -18,9 +18,7 @@ class ExcelMatch
     public const MATCHTYPE_LARGEST_VALUE = 1;
 
     /**
-     * MATCH.
-     *
-     * The MATCH function searches for a specified item in a range of cells
+     * The MATCH function searches for a specified item in a range of cells.
      *
      * Excel Function:
      *        =MATCH(lookup_value, lookup_array, [match_type])

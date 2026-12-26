@@ -7,9 +7,6 @@ use PhpOffice\PhpSpreadsheet\Style\Font;
 
 class Run extends TextElement implements ITextElement
 {
-    /**
-     * Font.
-     */
     private ?Font $font;
 
     /**
@@ -24,9 +21,6 @@ class Run extends TextElement implements ITextElement
         $this->font = new Font();
     }
 
-    /**
-     * Get font.
-     */
     public function getFont(): ?Font
     {
         return $this->font;
@@ -42,8 +36,6 @@ class Run extends TextElement implements ITextElement
     }
 
     /**
-     * Set font.
-     *
      * @param ?Font $font Font
      *
      * @return $this
@@ -56,8 +48,6 @@ class Run extends TextElement implements ITextElement
     }
 
     /**
-     * Get hash code.
-     *
      * @return string Hash code
      */
     public function getHashCode(): string

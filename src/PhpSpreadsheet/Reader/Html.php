@@ -42,9 +42,6 @@ class Html extends BaseReader
 
     private const DECLARES_CHARSET = '/\bcharset=/i';
 
-    /**
-     * Input encoding.
-     */
     protected string $inputEncoding = 'ANSI';
 
     protected int $maxBorderSpannedCells = 2500;
@@ -295,8 +292,6 @@ class Html extends BaseReader
     }
 
     /**
-     * Flush cell.
-     *
      * @param string[] $attributeArray
      *
      * @param-out string $cellContentx
@@ -1083,17 +1078,12 @@ class Html extends BaseReader
         return $spreadsheet;
     }
 
-    /**
-     * Get sheet index.
-     */
     public function getSheetIndex(): int
     {
         return $this->sheetIndex;
     }
 
     /**
-     * Set sheet index.
-     *
      * @param int $sheetIndex Sheet index
      *
      * @return $this

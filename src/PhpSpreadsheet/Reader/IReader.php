@@ -59,7 +59,6 @@ interface IReader
     public function getReadDataOnly(): bool;
 
     /**
-     * Set read data only
      *        Set to true, to advise the Reader only to read data values for cells, and to ignore any formatting
      *            or structural information (like merges).
      *        Set to false (the default) to advise the Reader to read both data and formatting for cells.
@@ -76,7 +75,6 @@ interface IReader
     public function getReadEmptyCells(): bool;
 
     /**
-     * Set read empty cells
      *        Set to true (the default) to advise the Reader read data values for all cells, irrespective of value.
      *        Set to false to advise the Reader to ignore cells containing a null value or an empty string.
      *
@@ -136,8 +134,6 @@ interface IReader
     public function getReadFilter(): IReadFilter;
 
     /**
-     * Set read filter.
-     *
      * @return $this
      */
     public function setReadFilter(IReadFilter $readFilter): self;

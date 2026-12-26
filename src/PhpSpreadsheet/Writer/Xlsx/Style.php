@@ -162,9 +162,6 @@ class Style extends WriterPart
         return $objWriter->getData();
     }
 
-    /**
-     * Write Fill.
-     */
     private function writeFill(XMLWriter $objWriter, Fill $fill): void
     {
         // Check if this is a pattern type or gradient type
@@ -180,9 +177,6 @@ class Style extends WriterPart
         }
     }
 
-    /**
-     * Write Gradient Fill.
-     */
     private function writeGradientFill(XMLWriter $objWriter, Fill $fill): void
     {
         // fill
@@ -233,9 +227,6 @@ class Style extends WriterPart
         return $fill->getFillType() === Fill::FILL_SOLID || $fill->getColorsChanged();
     }
 
-    /**
-     * Write Pattern Fill.
-     */
     private function writePatternFill(XMLWriter $objWriter, Fill $fill): void
     {
         // fill
@@ -283,9 +274,6 @@ class Style extends WriterPart
         }
     }
 
-    /**
-     * Write Font.
-     */
     private function writeFont(XMLWriter $objWriter, Font $font, Spreadsheet $spreadsheet): void
     {
         $fontStarted = false;
@@ -392,9 +380,6 @@ class Style extends WriterPart
         }
     }
 
-    /**
-     * Write Border.
-     */
     private function writeBorder(XMLWriter $objWriter, Borders $borders): void
     {
         // Write border
@@ -427,9 +412,6 @@ class Style extends WriterPart
         $objWriter->endElement();
     }
 
-    /**
-     * Write Cell Style Xf.
-     */
     private function writeCellStyleXf(XMLWriter $objWriter, \PhpOffice\PhpSpreadsheet\Style\Style $style, Spreadsheet $spreadsheet, string $defaultAlignHash): void
     {
         // xf
@@ -526,9 +508,6 @@ class Style extends WriterPart
         $objWriter->endElement();
     }
 
-    /**
-     * Write Cell Style Dxf.
-     */
     private function writeCellStyleDxf(XMLWriter $objWriter, \PhpOffice\PhpSpreadsheet\Style\Style $style, Spreadsheet $spreadsheet): void
     {
         // dxf
@@ -550,8 +529,6 @@ class Style extends WriterPart
     }
 
     /**
-     * Write BorderPr.
-     *
      * @param string $name Element name
      */
     private function writeBorderPr(XMLWriter $objWriter, string $name, Border $border): void

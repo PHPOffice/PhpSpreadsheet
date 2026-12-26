@@ -13,8 +13,6 @@ class Erf
     private const TWO_SQRT_PI = 1.128379167095512574;
 
     /**
-     * ERF.
-     *
      * Returns the error function integrated between the lower and upper bound arguments.
      *
      *    Note: In Excel 2007 or earlier, if you input a negative value for the upper or lower bound arguments,
@@ -53,8 +51,6 @@ class Erf
     }
 
     /**
-     * ERFPRECISE.
-     *
      * Returns the error function integrated between the lower and upper bound arguments.
      *
      *    Excel Function:

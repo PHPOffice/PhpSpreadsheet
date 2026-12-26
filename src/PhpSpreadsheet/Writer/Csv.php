@@ -16,19 +16,10 @@ class Csv extends BaseWriter
      */
     private Spreadsheet $spreadsheet;
 
-    /**
-     * Delimiter.
-     */
     private string $delimiter = ',';
 
-    /**
-     * Enclosure.
-     */
     private string $enclosure = '"';
 
-    /**
-     * Line ending.
-     */
     private string $lineEnding = PHP_EOL;
 
     /**
@@ -52,9 +43,6 @@ class Csv extends BaseWriter
      */
     private bool $excelCompatibility = false;
 
-    /**
-     * Output encoding.
-     */
     private string $outputEncoding = '';
 
     /**

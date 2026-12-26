@@ -22,7 +22,6 @@ class CustomFunction
     }
 
     /**
-     * ASC.
      * Converts full-width (double-byte) characters to half-width (single-byte) characters.
      * There are many difficulties with implementing this into PhpSpreadsheet.
      */

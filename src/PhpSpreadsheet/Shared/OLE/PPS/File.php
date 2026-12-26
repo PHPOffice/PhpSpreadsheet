@@ -31,8 +31,6 @@ use PhpOffice\PhpSpreadsheet\Shared\OLE\PPS;
 class File extends PPS
 {
     /**
-     * The constructor.
-     *
      * @param string $name The name of the file (in Unicode)
      *
      * @see OLE::ascToUcs()

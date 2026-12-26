@@ -35,8 +35,6 @@ class Axis extends Properties
     private ?GridLines $minorGridlines = null;
 
     /**
-     * Axis Number.
-     *
      * @var array{format: string, source_linked: int, numeric: ?bool}
      */
     private array $axisNumber = [
@@ -52,8 +50,6 @@ class Axis extends Properties
     private ?Title $dispUnitsTitle = null;
 
     /**
-     * Axis Options.
-     *
      * @var array<string, null|string>
      */
     private array $axisOptions = [
@@ -133,9 +129,6 @@ class Axis extends Properties
         return $this->axisNumber['format'];
     }
 
-    /**
-     * Get Axis Number Source Linked.
-     */
     public function getAxisNumberSourceLinked(): string
     {
         return (string) $this->axisNumber['source_linked'];
@@ -153,9 +146,6 @@ class Axis extends Properties
         }
     }
 
-    /**
-     * Set Axis Options Properties.
-     */
     public function setAxisOptionsProperties(
         string $axisLabels,
         ?string $horizontalCrossesValue = null,
@@ -194,9 +184,6 @@ class Axis extends Properties
         $this->setAxisOption('dispUnitsBuiltIn', $dispUnitsBuiltIn);
     }
 
-    /**
-     * Get Axis Options Property.
-     */
     public function getAxisOptionsProperty(string $property): ?string
     {
         if ($property === 'textRotation') {
@@ -242,9 +229,6 @@ class Axis extends Properties
         $this->fillColor->setColorProperties($color, $alpha, $AlphaType);
     }
 
-    /**
-     * Get Fill Property.
-     */
     public function getFillProperty(string $property): string
     {
         return (string) $this->fillColor->getColorProperty($property);

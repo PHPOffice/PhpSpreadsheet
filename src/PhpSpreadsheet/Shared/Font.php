@@ -221,9 +221,6 @@ class Font
         return self::$extraFontArray;
     }
 
-    /**
-     * AutoSize method.
-     */
     private static string $autoSizeMethod = self::AUTOSIZE_METHOD_APPROX;
 
     /**
@@ -279,8 +276,6 @@ class Font
     ];
 
     /**
-     * Set autoSize method.
-     *
      * @param string $method see self::AUTOSIZE_METHOD_*
      *
      * @return bool Success or failure
@@ -295,9 +290,6 @@ class Font
         return true;
     }
 
-    /**
-     * Get autoSize method.
-     */
     public static function getAutoSizeMethod(): string
     {
         return self::$autoSizeMethod;

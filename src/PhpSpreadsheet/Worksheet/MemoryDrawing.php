@@ -27,26 +27,15 @@ class MemoryDrawing extends BaseDrawing
         self::MIMETYPE_PNG,
     ];
 
-    /**
-     * Image resource.
-     */
     private null|GdImage $imageResource = null;
 
     /**
-     * Rendering function.
-     *
      * @var callable-string
      */
     private string $renderingFunction;
 
-    /**
-     * Mime type.
-     */
     private string $mimeType;
 
-    /**
-     * Unique name.
-     */
     private string $uniqueName;
 
     /**
@@ -221,17 +210,12 @@ class MemoryDrawing extends BaseDrawing
         return null;
     }
 
-    /**
-     * Get image resource.
-     */
     public function getImageResource(): ?GdImage
     {
         return $this->imageResource;
     }
 
     /**
-     * Set image resource.
-     *
      * @return $this
      */
     public function setImageResource(?GdImage $value): static
@@ -248,8 +232,6 @@ class MemoryDrawing extends BaseDrawing
     }
 
     /**
-     * Get rendering function.
-     *
      * @return callable-string
      */
     public function getRenderingFunction(): string
@@ -258,8 +240,6 @@ class MemoryDrawing extends BaseDrawing
     }
 
     /**
-     * Set rendering function.
-     *
      * @param callable-string $value see self::RENDERING_*
      *
      * @return $this
@@ -271,17 +251,12 @@ class MemoryDrawing extends BaseDrawing
         return $this;
     }
 
-    /**
-     * Get mime type.
-     */
     public function getMimeType(): string
     {
         return $this->mimeType;
     }
 
     /**
-     * Set mime type.
-     *
      * @param string $value see self::MIMETYPE_*
      *
      * @return $this
@@ -306,8 +281,6 @@ class MemoryDrawing extends BaseDrawing
     }
 
     /**
-     * Get hash code.
-     *
      * @return string Hash code
      */
     public function getHashCode(): string

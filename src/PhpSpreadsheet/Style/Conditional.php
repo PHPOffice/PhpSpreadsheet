@@ -74,19 +74,10 @@ class Conditional implements IComparable
     const TIMEPERIOD_THIS_MONTH = 'thisMonth';
     const TIMEPERIOD_NEXT_MONTH = 'nextMonth';
 
-    /**
-     * Condition type.
-     */
     private string $conditionType = self::CONDITION_NONE;
 
-    /**
-     * Operator type.
-     */
     private string $operatorType = self::OPERATOR_NONE;
 
-    /**
-     * Text.
-     */
     private string $text = '';
 
     /**
@@ -95,8 +86,6 @@ class Conditional implements IComparable
     private bool $stopIfTrue = false;
 
     /**
-     * Condition.
-     *
      * @var (bool|float|int|string)[]
      */
     private array $condition = [];
@@ -146,17 +135,12 @@ class Conditional implements IComparable
         return $this;
     }
 
-    /**
-     * Get Condition type.
-     */
     public function getConditionType(): string
     {
         return $this->conditionType;
     }
 
     /**
-     * Set Condition type.
-     *
      * @param string $type Condition type, see self::CONDITION_*
      *
      * @return $this
@@ -168,17 +152,12 @@ class Conditional implements IComparable
         return $this;
     }
 
-    /**
-     * Get Operator type.
-     */
     public function getOperatorType(): string
     {
         return $this->operatorType;
     }
 
     /**
-     * Set Operator type.
-     *
      * @param string $type Conditional operator type, see self::OPERATOR_*
      *
      * @return $this
@@ -190,17 +169,12 @@ class Conditional implements IComparable
         return $this;
     }
 
-    /**
-     * Get text.
-     */
     public function getText(): string
     {
         return $this->text;
     }
 
     /**
-     * Set text.
-     *
      * @return $this
      */
     public function setText(string $text): static
@@ -210,17 +184,12 @@ class Conditional implements IComparable
         return $this;
     }
 
-    /**
-     * Get StopIfTrue.
-     */
     public function getStopIfTrue(): bool
     {
         return $this->stopIfTrue;
     }
 
     /**
-     * Set StopIfTrue.
-     *
      * @return $this
      */
     public function setStopIfTrue(bool $stopIfTrue): static
@@ -231,8 +200,6 @@ class Conditional implements IComparable
     }
 
     /**
-     * Get Conditions.
-     *
      * @return (bool|float|int|string)[]
      */
     public function getConditions(): array
@@ -241,8 +208,6 @@ class Conditional implements IComparable
     }
 
     /**
-     * Set Conditions.
-     *
      * @param bool|(bool|float|int|string)[]|float|int|string $conditions Condition
      *
      * @return $this
@@ -258,8 +223,6 @@ class Conditional implements IComparable
     }
 
     /**
-     * Add Condition.
-     *
      * @param bool|float|int|string $condition Condition
      *
      * @return $this
@@ -271,9 +234,6 @@ class Conditional implements IComparable
         return $this;
     }
 
-    /**
-     * Get Style.
-     */
     public function getStyle(mixed $cellData = null): Style
     {
         if ($this->conditionType === self::CONDITION_COLORSCALE && $cellData !== null && $this->colorScale !== null && is_numeric($cellData)) {
@@ -288,8 +248,6 @@ class Conditional implements IComparable
     }
 
     /**
-     * Set Style.
-     *
      * @return $this
      */
     public function setStyle(Style $style): static
@@ -336,8 +294,6 @@ class Conditional implements IComparable
     }
 
     /**
-     * Get hash code.
-     *
      * @return string Hash code
      */
     public function getHashCode(): string

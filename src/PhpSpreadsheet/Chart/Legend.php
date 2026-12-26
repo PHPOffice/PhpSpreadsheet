@@ -129,9 +129,6 @@ class Legend
         $this->overlay = $overlay;
     }
 
-    /**
-     * Get Layout.
-     */
     public function getLayout(): ?Layout
     {
         return $this->layout;

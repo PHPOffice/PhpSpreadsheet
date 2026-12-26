@@ -16,8 +16,6 @@ class Coupons
     private const PERIOD_DATE_NEXT = true;
 
     /**
-     * COUPDAYBS.
-     *
      * Returns the number of days from the beginning of the coupon period to the settlement date.
      *
      * Excel Function:
@@ -75,8 +73,6 @@ class Coupons
     }
 
     /**
-     * COUPDAYS.
-     *
      * Returns the number of days in the coupon period that contains the settlement date.
      *
      * Excel Function:
@@ -142,8 +138,6 @@ class Coupons
     }
 
     /**
-     * COUPDAYSNC.
-     *
      * Returns the number of days from the settlement date to the next coupon date.
      *
      * Excel Function:
@@ -203,8 +197,6 @@ class Coupons
     }
 
     /**
-     * COUPNCD.
-     *
      * Returns the next coupon date after the settlement date.
      *
      * Excel Function:
@@ -254,8 +246,6 @@ class Coupons
     }
 
     /**
-     * COUPNUM.
-     *
      * Returns the number of coupons payable between the settlement date and maturity date,
      * rounded up to the nearest whole coupon.
      *
@@ -310,8 +300,6 @@ class Coupons
     }
 
     /**
-     * COUPPCD.
-     *
      * Returns the previous coupon date before the settlement date.
      *
      * Excel Function:

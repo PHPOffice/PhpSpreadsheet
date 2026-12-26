@@ -11,8 +11,6 @@ class BesselY
     use ArrayEnabled;
 
     /**
-     * BESSELY.
-     *
      * Returns the Bessel function, which is also called the Weber function or the Neumann function.
      *
      *    Excel Function:

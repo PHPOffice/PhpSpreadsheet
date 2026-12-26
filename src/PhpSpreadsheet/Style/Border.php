@@ -23,9 +23,6 @@ class Border extends Supervisor
     const BORDER_THIN = 'thin';
     const BORDER_OMIT = 'omit'; // should be used only for Conditional
 
-    /**
-     * Border style.
-     */
     protected string $borderStyle = self::BORDER_NONE;
 
     /**
@@ -133,9 +130,6 @@ class Border extends Supervisor
         return $this;
     }
 
-    /**
-     * Get Border style.
-     */
     public function getBorderStyle(): string
     {
         if ($this->isSupervisor) {
@@ -146,8 +140,6 @@ class Border extends Supervisor
     }
 
     /**
-     * Set Border style.
-     *
      * @param bool|string $style When passing a boolean, FALSE equates Border::BORDER_NONE
      *                                and TRUE to Border::BORDER_MEDIUM
      *
@@ -200,8 +192,6 @@ class Border extends Supervisor
     }
 
     /**
-     * Get hash code.
-     *
      * @return string Hash code
      */
     public function getHashCode(): string

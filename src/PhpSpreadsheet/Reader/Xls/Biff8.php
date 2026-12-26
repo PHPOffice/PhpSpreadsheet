@@ -137,7 +137,6 @@ class Biff8 extends Xls
     }
 
     /**
-     * Read BIFF8 cell range address list
      * section 2.5.15.
      *
      * @return array{size: int, cellRangeAddresses: mixed[]}

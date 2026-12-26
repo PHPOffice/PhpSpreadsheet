@@ -32,8 +32,6 @@ class PlotArea
     private ?Layout $layout;
 
     /**
-     * Plot Series.
-     *
      * @var DataSeries[]
      */
     private array $plotSeries;
@@ -96,8 +94,6 @@ class PlotArea
     }
 
     /**
-     * Set Plot Series.
-     *
      * @param DataSeries[] $plotSeries
      *
      * @return $this
@@ -137,17 +133,12 @@ class PlotArea
         return $this;
     }
 
-    /**
-     * Get gradientFillAngle.
-     */
     public function getGradientFillAngle(): ?float
     {
         return $this->gradientFillAngle;
     }
 
     /**
-     * Get gradientFillStops.
-     *
      * @return array<array{float, ChartColor}>
      */
     public function getGradientFillStops(): array

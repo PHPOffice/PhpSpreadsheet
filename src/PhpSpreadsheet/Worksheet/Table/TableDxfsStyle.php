@@ -22,19 +22,10 @@ class TableDxfsStyle
      */
     private ?int $secondRowStripe = null;
 
-    /**
-     * Header row Style.
-     */
     private ?Style $headerRowStyle = null;
 
-    /**
-     * First row stripe Style.
-     */
     private ?Style $firstRowStripeStyle = null;
 
-    /**
-     * Second row stripe Style.
-     */
     private ?Style $secondRowStripeStyle = null;
 
     /**
@@ -52,9 +43,6 @@ class TableDxfsStyle
         $this->name = $name;
     }
 
-    /**
-     * Get name.
-     */
     public function getName(): string
     {
         return $this->name;
@@ -114,9 +102,6 @@ class TableDxfsStyle
         return $this->secondRowStripe;
     }
 
-    /**
-     * Set Header row Style.
-     */
     public function setHeaderRowStyle(Style $style): self
     {
         $this->headerRowStyle = $style;
@@ -124,17 +109,11 @@ class TableDxfsStyle
         return $this;
     }
 
-    /**
-     * Get Header row Style.
-     */
     public function getHeaderRowStyle(): ?Style
     {
         return $this->headerRowStyle;
     }
 
-    /**
-     * Set first row stripe Style.
-     */
     public function setFirstRowStripeStyle(Style $style): self
     {
         $this->firstRowStripeStyle = $style;
@@ -142,17 +121,11 @@ class TableDxfsStyle
         return $this;
     }
 
-    /**
-     * Get first row stripe Style.
-     */
     public function getFirstRowStripeStyle(): ?Style
     {
         return $this->firstRowStripeStyle;
     }
 
-    /**
-     * Set second row stripe Style.
-     */
     public function setSecondRowStripeStyle(Style $style): self
     {
         $this->secondRowStripeStyle = $style;
@@ -160,9 +133,6 @@ class TableDxfsStyle
         return $this;
     }
 
-    /**
-     * Get second row stripe Style.
-     */
     public function getSecondRowStripeStyle(): ?Style
     {
         return $this->secondRowStripeStyle;

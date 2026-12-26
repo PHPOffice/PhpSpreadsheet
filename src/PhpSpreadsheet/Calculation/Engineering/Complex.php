@@ -13,8 +13,6 @@ class Complex
     use ArrayEnabled;
 
     /**
-     * COMPLEX.
-     *
      * Converts real and imaginary coefficients into a complex number of the form x +/- yi or x +/- yj.
      *
      * Excel Function:
@@ -58,8 +56,6 @@ class Complex
     }
 
     /**
-     * IMAGINARY.
-     *
      * Returns the imaginary coefficient of a complex number in x + yi or x + yj text format.
      *
      * Excel Function:
@@ -89,8 +85,6 @@ class Complex
     }
 
     /**
-     * IMREAL.
-     *
      * Returns the real coefficient of a complex number in x + yi or x + yj text format.
      *
      * Excel Function:

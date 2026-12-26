@@ -71,9 +71,6 @@ class Html extends BaseWriter
      */
     protected ?int $sheetIndex = 0;
 
-    /**
-     * Images root.
-     */
     protected string $imagesRoot = '';
 
     /**
@@ -135,9 +132,6 @@ class Html extends BaseWriter
      */
     private array $columnWidths;
 
-    /**
-     * Default font.
-     */
     private Font $defaultFont;
 
     /**
@@ -337,8 +331,6 @@ class Html extends BaseWriter
     }
 
     /**
-     * Map VAlign.
-     *
      * @param string $vAlign Vertical alignment
      */
     private function mapVAlign(string $vAlign): string
@@ -347,8 +339,6 @@ class Html extends BaseWriter
     }
 
     /**
-     * Map HAlign.
-     *
      * @param string $hAlign Horizontal alignment
      */
     private function mapHAlign(string $hAlign): string
@@ -373,8 +363,6 @@ class Html extends BaseWriter
     ];
 
     /**
-     * Map border style.
-     *
      * @param int|string $borderStyle Sheet index
      */
     private function mapBorderStyle($borderStyle): string
@@ -382,17 +370,12 @@ class Html extends BaseWriter
         return self::BORDER_ARR[$borderStyle] ?? '1px solid';
     }
 
-    /**
-     * Get sheet index.
-     */
     public function getSheetIndex(): ?int
     {
         return $this->sheetIndex;
     }
 
     /**
-     * Set sheet index.
-     *
      * @param int $sheetIndex Sheet index
      *
      * @return $this
@@ -457,8 +440,6 @@ class Html extends BaseWriter
     ];
 
     /**
-     * Generate HTML header.
-     *
      * @param bool $includeStyles Include styles?
      */
     public function generateHTMLHeader(bool $includeStyles = false): string
@@ -582,9 +563,6 @@ class Html extends BaseWriter
 
     private int $printAreaHighCol = -1;
 
-    /**
-     * Generate sheet data.
-     */
     public function generateSheetData(bool $capCells = true): string
     {
 
@@ -1204,8 +1182,6 @@ class Html extends BaseWriter
     }
 
     /**
-     * Create CSS style.
-     *
      * @return string[]
      */
     private function createCSSStyle(Style $style, bool $conditional = false): array
@@ -1393,9 +1369,6 @@ class Html extends BaseWriter
         return $css;
     }
 
-    /**
-     * Generate HTML footer.
-     */
     public function generateHTMLFooter(): string
     {
         // Construct HTML
@@ -1483,8 +1456,6 @@ class Html extends BaseWriter
     }
 
     /**
-     * Generate table header.
-     *
      * @param Worksheet $worksheet The worksheet for the table we are writing
      * @param bool $showid whether or not to add id to table tag
      */
@@ -1521,17 +1492,12 @@ class Html extends BaseWriter
         return $html;
     }
 
-    /**
-     * Generate table footer.
-     */
     private function generateTableFooter(): string
     {
         return '    </tbody></table>' . $this->lineEnding . '</div>' . $this->lineEnding;
     }
 
     /**
-     * Generate row start.
-     *
      * @param int $sheetIndex Sheet index (0-based)
      * @param int $row row number
      */
@@ -1971,8 +1937,6 @@ class Html extends BaseWriter
     }
 
     /**
-     * Generate row.
-     *
      * @param array<int, string> $values Array containing cells in a row
      * @param int $row Row number (0-based)
      * @param string $cellType eg: 'td'
@@ -2097,17 +2061,12 @@ class Html extends BaseWriter
         return $string;
     }
 
-    /**
-     * Get images root.
-     */
     public function getImagesRoot(): string
     {
         return $this->imagesRoot;
     }
 
     /**
-     * Set images root.
-     *
      * @return $this
      */
     public function setImagesRoot(string $imagesRoot): static
@@ -2117,17 +2076,12 @@ class Html extends BaseWriter
         return $this;
     }
 
-    /**
-     * Get embed images.
-     */
     public function getEmbedImages(): bool
     {
         return $this->embedImages;
     }
 
     /**
-     * Set embed images.
-     *
      * @return $this
      */
     public function setEmbedImages(bool $embedImages): static

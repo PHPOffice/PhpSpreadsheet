@@ -11,8 +11,6 @@ class Cotangent
     use ArrayEnabled;
 
     /**
-     * COT.
-     *
      * Returns the cotangent of an angle.
      *
      * @param array<mixed>|float $angle Number, or can be an array of numbers
@@ -37,8 +35,6 @@ class Cotangent
     }
 
     /**
-     * COTH.
-     *
      * Returns the hyperbolic cotangent of an angle.
      *
      * @param array<mixed>|float $angle Number, or can be an array of numbers
@@ -63,8 +59,6 @@ class Cotangent
     }
 
     /**
-     * ACOT.
-     *
      * Returns the arccotangent of a number.
      *
      * @param array<mixed>|float $number Number, or can be an array of numbers
@@ -89,8 +83,6 @@ class Cotangent
     }
 
     /**
-     * ACOTH.
-     *
      * Returns the hyperbolic arccotangent of a number.
      *
      * @param array<mixed>|float $number Number, or can be an array of numbers

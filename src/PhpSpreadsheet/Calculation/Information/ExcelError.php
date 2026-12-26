@@ -60,8 +60,6 @@ class ExcelError
     }
 
     /**
-     * NULL.
-     *
      * Returns the error value #NULL!
      *
      * @return string #NULL!
@@ -72,8 +70,6 @@ class ExcelError
     }
 
     /**
-     * NaN.
-     *
      * Returns the error value #NUM!
      *
      * @return string #NUM!
@@ -84,8 +80,6 @@ class ExcelError
     }
 
     /**
-     * REF.
-     *
      * Returns the error value #REF!
      *
      * @return string #REF!
@@ -96,8 +90,6 @@ class ExcelError
     }
 
     /**
-     * NA.
-     *
      * Excel Function:
      *        =NA()
      *
@@ -112,8 +104,6 @@ class ExcelError
     }
 
     /**
-     * VALUE.
-     *
      * Returns the error value #VALUE!
      *
      * @return string #VALUE!
@@ -124,8 +114,6 @@ class ExcelError
     }
 
     /**
-     * NAME.
-     *
      * Returns the error value #NAME?
      *
      * @return string #NAME?
@@ -136,8 +124,6 @@ class ExcelError
     }
 
     /**
-     * DIV0.
-     *
      * @return string #DIV/0!
      */
     public static function DIV0(): string
@@ -146,8 +132,6 @@ class ExcelError
     }
 
     /**
-     * CALC.
-     *
      * @return string #CALC!
      */
     public static function CALC(): string
@@ -156,8 +140,6 @@ class ExcelError
     }
 
     /**
-     * SPILL.
-     *
      * @return string #SPILL!
      */
     public static function SPILL(): string

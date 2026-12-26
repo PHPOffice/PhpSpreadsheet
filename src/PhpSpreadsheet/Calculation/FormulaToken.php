@@ -55,9 +55,6 @@ class FormulaToken
     const TOKEN_SUBTYPE_INTERSECTION = 'Intersection';
     const TOKEN_SUBTYPE_UNION = 'Union';
 
-    /**
-     * Value.
-     */
     private string $value;
 
     /**
@@ -84,17 +81,11 @@ class FormulaToken
         $this->tokenSubType = $tokenSubType;
     }
 
-    /**
-     * Get Value.
-     */
     public function getValue(): string
     {
         return $this->value;
     }
 
-    /**
-     * Set Value.
-     */
     public function setValue(string $value): void
     {
         $this->value = $value;

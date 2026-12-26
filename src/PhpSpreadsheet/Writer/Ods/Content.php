@@ -137,9 +137,6 @@ class Content extends WriterPart
         return $this->drawingWriter;
     }
 
-    /**
-     * Write sheets.
-     */
     private function writeSheets(XMLWriter $objWriter): void
     {
         $spreadsheet = $this->getParentWriter()->getSpreadsheet();

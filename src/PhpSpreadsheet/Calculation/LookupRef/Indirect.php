@@ -48,8 +48,6 @@ class Indirect
     }
 
     /**
-     * INDIRECT.
-     *
      * Returns the reference specified by a text string.
      * References are immediately evaluated to display their contents.
      *

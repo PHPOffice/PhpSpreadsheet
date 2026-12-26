@@ -6,9 +6,6 @@ namespace PhpOffice\PhpSpreadsheetTests\Calculation\Functions\LookupRef;
 
 use PhpOffice\PhpSpreadsheet\Calculation\LookupRef\Formula;
 
-/**
- * Class FormulaTextTest.
- */
 class FormulaTextTest extends AllSetupTeardown
 {
     #[\PHPUnit\Framework\Attributes\DataProvider('providerFormulaText')]

@@ -8,8 +8,6 @@ use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
 class ConvertOctal extends ConvertBase
 {
     /**
-     * toBinary.
-     *
      * Return an octal value as binary.
      *
      * Excel Function:
@@ -62,8 +60,6 @@ class ConvertOctal extends ConvertBase
     }
 
     /**
-     * toDecimal.
-     *
      * Return an octal value as decimal.
      *
      * Excel Function:
@@ -111,8 +107,6 @@ class ConvertOctal extends ConvertBase
     }
 
     /**
-     * toHex.
-     *
      * Return an octal value as hex.
      *
      * Excel Function:

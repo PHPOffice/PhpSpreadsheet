@@ -16,8 +16,6 @@ class ConvertDecimal extends ConvertBase
     const SMALLEST_HEX_IN_DECIMAL = -549755813888;
 
     /**
-     * toBinary.
-     *
      * Return a decimal value as binary.
      *
      * Excel Function:
@@ -74,8 +72,6 @@ class ConvertDecimal extends ConvertBase
     }
 
     /**
-     * toHex.
-     *
      * Return a decimal value as hex.
      *
      * Excel Function:
@@ -151,8 +147,6 @@ class ConvertDecimal extends ConvertBase
     }
 
     /**
-     * toOctal.
-     *
      * Return a decimal value as octal.
      *
      * Excel Function:

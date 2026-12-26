@@ -27,9 +27,6 @@ class DataSeriesValues extends Properties
      */
     private ?string $dataSource;
 
-    /**
-     * Format Code.
-     */
     private ?string $formatCode;
 
     /**
@@ -52,8 +49,6 @@ class DataSeriesValues extends Properties
     private int $pointCount;
 
     /**
-     * Data Values.
-     *
      * @var null|mixed[]
      */
     private ?array $dataValues;
@@ -157,17 +152,12 @@ class DataSeriesValues extends Properties
         return $this;
     }
 
-    /**
-     * Get Point Marker.
-     */
     public function getPointMarker(): ?string
     {
         return $this->pointMarker;
     }
 
     /**
-     * Set Point Marker.
-     *
      * @return $this
      */
     public function setPointMarker(string $marker): static
@@ -187,17 +177,12 @@ class DataSeriesValues extends Properties
         return $this->markerBorderColor;
     }
 
-    /**
-     * Get Point Size.
-     */
     public function getPointSize(): int
     {
         return $this->pointSize;
     }
 
     /**
-     * Set Point Size.
-     *
      * @return $this
      */
     public function setPointSize(int $size = 3): static
@@ -236,8 +221,6 @@ class DataSeriesValues extends Properties
     }
 
     /**
-     * Get fill color object.
-     *
      * @return null|ChartColor|ChartColor[]
      */
     public function getFillColorObject()
@@ -281,8 +264,6 @@ class DataSeriesValues extends Properties
     }
 
     /**
-     * Get fill color.
-     *
      * @return string|string[] HEX color or array with HEX colors
      */
     public function getFillColor(): string|array
@@ -508,17 +489,12 @@ class DataSeriesValues extends Properties
      */
     private bool $smoothLine = false;
 
-    /**
-     * Get Smooth Line.
-     */
     public function getSmoothLine(): bool
     {
         return $this->smoothLine;
     }
 
     /**
-     * Set Smooth Line.
-     *
      * @return $this
      */
     public function setSmoothLine(bool $smoothLine): static

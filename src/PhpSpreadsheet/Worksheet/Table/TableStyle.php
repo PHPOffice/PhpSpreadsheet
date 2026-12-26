@@ -69,29 +69,14 @@ class TableStyle
     const TABLE_STYLE_DARK10 = 'TableStyleDark10';
     const TABLE_STYLE_DARK11 = 'TableStyleDark11';
 
-    /**
-     * Theme.
-     */
     private string $theme;
 
-    /**
-     * Show First Column.
-     */
     private bool $showFirstColumn = false;
 
-    /**
-     * Show Last Column.
-     */
     private bool $showLastColumn = false;
 
-    /**
-     * Show Row Stripes.
-     */
     private bool $showRowStripes = false;
 
-    /**
-     * Show Column Stripes.
-     */
     private bool $showColumnStripes = false;
 
     /**
@@ -99,9 +84,6 @@ class TableStyle
      */
     private ?TableDxfsStyle $tableStyle = null;
 
-    /**
-     * Table.
-     */
     private ?Table $table = null;
 
     /**
@@ -114,17 +96,11 @@ class TableStyle
         $this->theme = $theme;
     }
 
-    /**
-     * Get theme.
-     */
     public function getTheme(): string
     {
         return $this->theme;
     }
 
-    /**
-     * Set theme.
-     */
     public function setTheme(string $theme): self
     {
         $this->theme = $theme;
@@ -132,17 +108,11 @@ class TableStyle
         return $this;
     }
 
-    /**
-     * Get show First Column.
-     */
     public function getShowFirstColumn(): bool
     {
         return $this->showFirstColumn;
     }
 
-    /**
-     * Set show First Column.
-     */
     public function setShowFirstColumn(bool $showFirstColumn): self
     {
         $this->showFirstColumn = $showFirstColumn;
@@ -150,17 +120,11 @@ class TableStyle
         return $this;
     }
 
-    /**
-     * Get show Last Column.
-     */
     public function getShowLastColumn(): bool
     {
         return $this->showLastColumn;
     }
 
-    /**
-     * Set show Last Column.
-     */
     public function setShowLastColumn(bool $showLastColumn): self
     {
         $this->showLastColumn = $showLastColumn;
@@ -168,17 +132,11 @@ class TableStyle
         return $this;
     }
 
-    /**
-     * Get show Row Stripes.
-     */
     public function getShowRowStripes(): bool
     {
         return $this->showRowStripes;
     }
 
-    /**
-     * Set show Row Stripes.
-     */
     public function setShowRowStripes(bool $showRowStripes): self
     {
         $this->showRowStripes = $showRowStripes;
@@ -186,17 +144,11 @@ class TableStyle
         return $this;
     }
 
-    /**
-     * Get show Column Stripes.
-     */
     public function getShowColumnStripes(): bool
     {
         return $this->showColumnStripes;
     }
 
-    /**
-     * Set show Column Stripes.
-     */
     public function setShowColumnStripes(bool $showColumnStripes): self
     {
         $this->showColumnStripes = $showColumnStripes;

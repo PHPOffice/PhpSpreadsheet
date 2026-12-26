@@ -38,9 +38,6 @@ class Escher
      */
     private array $spTypes;
 
-    /**
-     * Constructor.
-     */
     public function __construct(Blip|BSE|BstoreContainer|DgContainer|DggContainer|self|SpContainer|SpgrContainer|SharedEscher $object)
     {
         $this->object = $object;

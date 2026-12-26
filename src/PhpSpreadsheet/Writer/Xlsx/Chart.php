@@ -520,9 +520,6 @@ class Chart extends WriterPart
         }
     }
 
-    /**
-     * Write Data Labels.
-     */
     private function writeDataLabels(XMLWriter $objWriter, ?Layout $chartLayout = null): void
     {
         if (!isset($chartLayout)) {
@@ -586,9 +583,6 @@ class Chart extends WriterPart
         $objWriter->endElement(); // c:dLbls
     }
 
-    /**
-     * Write Category Axis.
-     */
     private function writeCategoryAxis(XMLWriter $objWriter, ?Title $xAxisLabel, string $id1, string $id2, bool $isMultiLevelSeries, Axis $yAxis): void
     {
         // N.B. writeCategoryAxis may be invoked with the last parameter($yAxis) using $xAxis for ScatterChart, etc
@@ -810,8 +804,6 @@ class Chart extends WriterPart
     }
 
     /**
-     * Write Value Axis.
-     *
      * @param null|string $groupType Chart type
      */
     private function writeValueAxis(XMLWriter $objWriter, ?Title $yAxisLabel, ?string $groupType, string $id1, string $id2, bool $isMultiLevelSeries, Axis $xAxis): void
@@ -1438,9 +1430,6 @@ class Chart extends WriterPart
         $this->seriesIndex += $plotSeriesIdx + 1;
     }
 
-    /**
-     * Write Plot Series Label.
-     */
     private function writePlotSeriesLabel(?DataSeriesValues $plotSeriesLabel, XMLWriter $objWriter): void
     {
         if ($plotSeriesLabel === null) {
@@ -1470,8 +1459,6 @@ class Chart extends WriterPart
     }
 
     /**
-     * Write Plot Series Values.
-     *
      * @param string $groupType Type of plot for dataseries
      * @param string $dataType Datatype of series values
      */
@@ -1612,9 +1599,6 @@ class Chart extends WriterPart
         $objWriter->endElement();
     }
 
-    /**
-     * Write Layout.
-     */
     private function writeLayout(XMLWriter $objWriter, ?Layout $layout = null): void
     {
         $objWriter->startElement('c:layout');

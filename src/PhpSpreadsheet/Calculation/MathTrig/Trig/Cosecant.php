@@ -11,8 +11,6 @@ class Cosecant
     use ArrayEnabled;
 
     /**
-     * CSC.
-     *
      * Returns the cosecant of an angle.
      *
      * @param array<mixed>|float $angle Number, or can be an array of numbers
@@ -37,8 +35,6 @@ class Cosecant
     }
 
     /**
-     * CSCH.
-     *
      * Returns the hyperbolic cosecant of an angle.
      *
      * @param array<mixed>|float $angle Number, or can be an array of numbers

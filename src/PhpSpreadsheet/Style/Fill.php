@@ -31,24 +31,12 @@ class Fill extends Supervisor
 
     public ?int $endcolorIndex = null;
 
-    /**
-     * Fill type.
-     */
     protected ?string $fillType = self::FILL_NONE;
 
-    /**
-     * Rotation.
-     */
     protected float $rotation = 0.0;
 
-    /**
-     * Start color.
-     */
     protected Color $startColor;
 
-    /**
-     * End color.
-     */
     protected Color $endColor;
 
     private bool $colorChanged = false;
@@ -158,9 +146,6 @@ class Fill extends Supervisor
         return $this;
     }
 
-    /**
-     * Get Fill Type.
-     */
     public function getFillType(): ?string
     {
         if ($this->isSupervisor) {
@@ -171,8 +156,6 @@ class Fill extends Supervisor
     }
 
     /**
-     * Set Fill Type.
-     *
      * @param string $fillType Fill type, see self::FILL_*
      *
      * @return $this
@@ -189,9 +172,6 @@ class Fill extends Supervisor
         return $this;
     }
 
-    /**
-     * Get Rotation.
-     */
     public function getRotation(): float
     {
         if ($this->isSupervisor) {
@@ -202,8 +182,6 @@ class Fill extends Supervisor
     }
 
     /**
-     * Set Rotation.
-     *
      * @return $this
      */
     public function setRotation(float $angleInDegrees): static
@@ -218,17 +196,12 @@ class Fill extends Supervisor
         return $this;
     }
 
-    /**
-     * Get Start Color.
-     */
     public function getStartColor(): Color
     {
         return $this->startColor;
     }
 
     /**
-     * Set Start Color.
-     *
      * @return $this
      */
     public function setStartColor(Color $color): static
@@ -247,17 +220,12 @@ class Fill extends Supervisor
         return $this;
     }
 
-    /**
-     * Get End Color.
-     */
     public function getEndColor(): Color
     {
         return $this->endColor;
     }
 
     /**
-     * Set End Color.
-     *
      * @return $this
      */
     public function setEndColor(Color $color): static
@@ -288,8 +256,6 @@ class Fill extends Supervisor
     }
 
     /**
-     * Get hash code.
-     *
      * @return string Hash code
      */
     public function getHashCode(): string

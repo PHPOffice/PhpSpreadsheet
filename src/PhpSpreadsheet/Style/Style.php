@@ -13,34 +13,16 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 class Style extends Supervisor
 {
-    /**
-     * Font.
-     */
     protected Font $font;
 
-    /**
-     * Fill.
-     */
     protected Fill $fill;
 
-    /**
-     * Borders.
-     */
     protected Borders $borders;
 
-    /**
-     * Alignment.
-     */
     protected Alignment $alignment;
 
-    /**
-     * Number Format.
-     */
     protected NumberFormat $numberFormat;
 
-    /**
-     * Protection.
-     */
     protected Protection $protection;
 
     /**
@@ -598,25 +580,17 @@ class Style extends Supervisor
         return $oldXfIndexes;
     }
 
-    /**
-     * Get Fill.
-     */
     public function getFill(): Fill
     {
         return $this->fill;
     }
 
-    /**
-     * Get Font.
-     */
     public function getFont(): Font
     {
         return $this->font;
     }
 
     /**
-     * Set font.
-     *
      * @return $this
      */
     public function setFont(Font $font): static
@@ -626,25 +600,16 @@ class Style extends Supervisor
         return $this;
     }
 
-    /**
-     * Get Borders.
-     */
     public function getBorders(): Borders
     {
         return $this->borders;
     }
 
-    /**
-     * Get Alignment.
-     */
     public function getAlignment(): Alignment
     {
         return $this->alignment;
     }
 
-    /**
-     * Get Number Format.
-     */
     public function getNumberFormat(): NumberFormat
     {
         return $this->numberFormat;
@@ -674,17 +639,11 @@ class Style extends Supervisor
         return $this;
     }
 
-    /**
-     * Get Protection.
-     */
     public function getProtection(): Protection
     {
         return $this->protection;
     }
 
-    /**
-     * Get quote prefix.
-     */
     public function getQuotePrefix(): bool
     {
         if ($this->isSupervisor) {
@@ -695,8 +654,6 @@ class Style extends Supervisor
     }
 
     /**
-     * Set quote prefix.
-     *
      * @return $this
      */
     public function setQuotePrefix(bool $quotePrefix): static
@@ -737,8 +694,6 @@ class Style extends Supervisor
     }
 
     /**
-     * Get hash code.
-     *
      * @return string Hash code
      */
     public function getHashCode(): string

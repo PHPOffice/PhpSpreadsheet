@@ -11,9 +11,7 @@ class ErfC
     use ArrayEnabled;
 
     /**
-     * ERFC.
-     *
-     *    Returns the complementary ERF function integrated between x and infinity
+     *    Returns the complementary ERF function integrated between x and infinity.
      *
      *    Note: In Excel 2007 or earlier, if you input a negative value for the lower bound argument,
      *        the function would return a #NUM! error. However, in Excel 2010, the function algorithm was

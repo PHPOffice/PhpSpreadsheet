@@ -88,9 +88,6 @@ class Worksheet
      */
     private array $rowDimensions = [];
 
-    /**
-     * Default row dimension.
-     */
     private RowDimension $defaultRowDimension;
 
     /**
@@ -100,9 +97,6 @@ class Worksheet
      */
     private array $columnDimensions = [];
 
-    /**
-     * Default column dimension.
-     */
     private ColumnDimension $defaultColumnDimension;
 
     /**
@@ -152,19 +146,10 @@ class Worksheet
      */
     private string $title = '';
 
-    /**
-     * Sheet state.
-     */
     private string $sheetState;
 
-    /**
-     * Page setup.
-     */
     private PageSetup $pageSetup;
 
-    /**
-     * Page margins.
-     */
     private PageMargins $pageMargins;
 
     /**
@@ -172,14 +157,8 @@ class Worksheet
      */
     private HeaderFooter $headerFooter;
 
-    /**
-     * Sheet view.
-     */
     private SheetView $sheetView;
 
-    /**
-     * Protection.
-     */
     private Protection $protection;
 
     /**
@@ -222,9 +201,6 @@ class Worksheet
      */
     private AutoFilter $autoFilter;
 
-    /**
-     * Freeze pane.
-     */
     private ?string $freezePane = null;
 
     /**
@@ -291,19 +267,10 @@ class Worksheet
      */
     private string $activeCell = 'A1';
 
-    /**
-     * Selected cells.
-     */
     private string $selectedCells = 'A1';
 
-    /**
-     * Cached highest column.
-     */
     private int $cachedHighestColumn = 1;
 
-    /**
-     * Cached highest row.
-     */
     private int $cachedHighestRow = 1;
 
     /**
@@ -326,14 +293,8 @@ class Worksheet
      */
     private array $dataValidationCollection = [];
 
-    /**
-     * Tab color.
-     */
     private ?Color $tabColor = null;
 
-    /**
-     * CodeName.
-     */
     private ?string $codeName = null;
 
     /**
@@ -511,9 +472,6 @@ class Worksheet
         return $this->rowDimensions;
     }
 
-    /**
-     * Get default row dimension.
-     */
     public function getDefaultRowDimension(): RowDimension
     {
         return $this->defaultRowDimension;
@@ -538,9 +496,6 @@ class Worksheet
         return $a->getColumnNumeric() - $b->getColumnNumeric();
     }
 
-    /**
-     * Get default column dimension.
-     */
     public function getDefaultColumnDimension(): ColumnDimension
     {
         return $this->defaultColumnDimension;
@@ -661,8 +616,6 @@ class Worksheet
     }
 
     /**
-     * Refresh column dimensions.
-     *
      * @return $this
      */
     public function refreshColumnDimensions(): static
@@ -678,8 +631,6 @@ class Worksheet
     }
 
     /**
-     * Refresh row dimensions.
-     *
      * @return $this
      */
     public function refreshRowDimensions(): static
@@ -697,8 +648,6 @@ class Worksheet
     }
 
     /**
-     * Calculate worksheet dimension.
-     *
      * @return string String containing the dimension of this worksheet
      */
     public function calculateWorksheetDimension(): string
@@ -708,8 +657,6 @@ class Worksheet
     }
 
     /**
-     * Calculate worksheet data dimension.
-     *
      * @return string String containing the dimension of this worksheet that actually contain data
      */
     public function calculateWorksheetDataDimension(): string
@@ -859,8 +806,6 @@ class Worksheet
     }
 
     /**
-     * Re-bind parent.
-     *
      * @return $this
      */
     public function rebindParent(Spreadsheet $parent): static
@@ -887,17 +832,12 @@ class Worksheet
         return $this;
     }
 
-    /**
-     * Get title.
-     */
     public function getTitle(): string
     {
         return $this->title;
     }
 
     /**
-     * Set title.
-     *
      * @param string $title String containing the dimension of this worksheet
      * @param bool $updateFormulaCellReferences Flag indicating whether cell references in formulae should
      *            be updated to reflect the new sheet name.
@@ -1018,8 +958,6 @@ class Worksheet
     }
 
     /**
-     * Get sheet state.
-     *
      * @return string Sheet state (visible, hidden, veryHidden)
      */
     public function getSheetState(): string
@@ -1028,8 +966,6 @@ class Worksheet
     }
 
     /**
-     * Set sheet state.
-     *
      * @param string $value Sheet state (visible, hidden, veryHidden)
      *
      * @return $this
@@ -1041,17 +977,12 @@ class Worksheet
         return $this;
     }
 
-    /**
-     * Get page setup.
-     */
     public function getPageSetup(): PageSetup
     {
         return $this->pageSetup;
     }
 
     /**
-     * Set page setup.
-     *
      * @return $this
      */
     public function setPageSetup(PageSetup $pageSetup): static
@@ -1061,17 +992,12 @@ class Worksheet
         return $this;
     }
 
-    /**
-     * Get page margins.
-     */
     public function getPageMargins(): PageMargins
     {
         return $this->pageMargins;
     }
 
     /**
-     * Set page margins.
-     *
      * @return $this
      */
     public function setPageMargins(PageMargins $pageMargins): static
@@ -1101,17 +1027,12 @@ class Worksheet
         return $this;
     }
 
-    /**
-     * Get sheet view.
-     */
     public function getSheetView(): SheetView
     {
         return $this->sheetView;
     }
 
     /**
-     * Set sheet view.
-     *
      * @return $this
      */
     public function setSheetView(SheetView $sheetView): static
@@ -1121,17 +1042,12 @@ class Worksheet
         return $this;
     }
 
-    /**
-     * Get Protection.
-     */
     public function getProtection(): Protection
     {
         return $this->protection;
     }
 
     /**
-     * Set Protection.
-     *
      * @return $this
      */
     public function setProtection(Protection $protection): static
@@ -1212,8 +1128,6 @@ class Worksheet
     }
 
     /**
-     * Set a cell value.
-     *
      * @param array{0: int, 1: int}|CellAddress|string $coordinate Coordinate of the cell as a string, eg: 'C5';
      *               or as an array of [$columnIndex, $row] (e.g. [3, 5]), or a CellAddress object.
      * @param mixed $value Value for the cell
@@ -1697,8 +1611,6 @@ class Worksheet
     }
 
     /**
-     * Set conditional styles.
-     *
      * @param string $coordinate eg: 'A1'
      * @param Conditional[] $styles
      *
@@ -1817,8 +1729,6 @@ class Worksheet
     }
 
     /**
-     * Get breaks.
-     *
      * @return int[]
      */
     public function getBreaks(): array
@@ -1841,8 +1751,6 @@ class Worksheet
     }
 
     /**
-     * Get row breaks.
-     *
      * @return PageBreak[]
      */
     public function getRowBreaks(): array
@@ -1871,8 +1779,6 @@ class Worksheet
     }
 
     /**
-     * Get column breaks.
-     *
      * @return PageBreak[]
      */
     public function getColumnBreaks(): array
@@ -2118,17 +2024,12 @@ class Worksheet
         return $this->protectedCells;
     }
 
-    /**
-     * Get Autofilter.
-     */
     public function getAutoFilter(): AutoFilter
     {
         return $this->autoFilter;
     }
 
     /**
-     * Set AutoFilter.
-     *
      * @param AddressRange<CellAddress>|AddressRange<int>|AddressRange<string>|array{0: int, 1: int, 2: int, 3: int}|array{0: int, 1: int}|AutoFilter|string $autoFilterOrRange
      *            A simple string containing a Cell range like 'A1:E10' is permitted for backward compatibility
      *              or passing in an array of [$fromColumnIndex, $fromRow, $toColumnIndex, $toRow] (e.g. [3, 5, 6, 8]),
@@ -2149,9 +2050,6 @@ class Worksheet
         return $this;
     }
 
-    /**
-     * Remove autofilter.
-     */
     public function removeAutoFilter(): self
     {
         $this->autoFilter->setRange('');
@@ -2170,8 +2068,6 @@ class Worksheet
     }
 
     /**
-     * Add Table.
-     *
      * @param bool $updateTotalsRowCells Set the empty cells of the table's totals row
      *            from the totals row formula, function or label of its columns
      *
@@ -2234,8 +2130,6 @@ class Worksheet
     }
 
     /**
-     * Remove Table by name.
-     *
      * @param string $name Table name
      *
      * @return $this
@@ -2272,8 +2166,6 @@ class Worksheet
     }
 
     /**
-     * Add a SparklineGroup.
-     *
      * @return $this
      */
     public function addSparklineGroup(SparklineGroup $sparklineGroup): self
@@ -2388,17 +2280,12 @@ class Worksheet
         return $this;
     }
 
-    /**
-     * Get Freeze Pane.
-     */
     public function getFreezePane(): ?string
     {
         return $this->freezePane;
     }
 
     /**
-     * Freeze Pane.
-     *
      * Examples:
      *
      *     - A2 will freeze the rows above cell A2 (i.e row 1)
@@ -2471,8 +2358,6 @@ class Worksheet
     }
 
     /**
-     * Unfreeze Pane.
-     *
      * @return $this
      */
     public function unfreezePane(): static
@@ -2897,8 +2782,6 @@ class Worksheet
     }
 
     /**
-     * Set show gridlines.
-     *
      * @param bool $showGridLines Show gridlines (true/false)
      *
      * @return $this
@@ -2919,8 +2802,6 @@ class Worksheet
     }
 
     /**
-     * Set print gridlines.
-     *
      * @param bool $printGridLines Print gridlines (true/false)
      *
      * @return $this
@@ -2963,8 +2844,6 @@ class Worksheet
     }
 
     /**
-     * Set show summary below.
-     *
      * @param bool $showSummaryBelow Show summary below (true/false)
      *
      * @return $this
@@ -2985,8 +2864,6 @@ class Worksheet
     }
 
     /**
-     * Set show summary right.
-     *
      * @param bool $showSummaryRight Show summary right (true/false)
      *
      * @return $this
@@ -2999,8 +2876,6 @@ class Worksheet
     }
 
     /**
-     * Get comments.
-     *
      * @return Comment[]
      */
     public function getComments(): array
@@ -3082,8 +2957,6 @@ class Worksheet
     }
 
     /**
-     * Get active cell.
-     *
      * @return string Example: 'A1'
      */
     public function getActiveCell(): string
@@ -3091,9 +2964,6 @@ class Worksheet
         return $this->activeCell;
     }
 
-    /**
-     * Get selected cells.
-     */
     public function getSelectedCells(): string
     {
         return $this->selectedCells;
@@ -3167,17 +3037,12 @@ class Worksheet
         }
     }
 
-    /**
-     * Get right-to-left.
-     */
     public function getRightToLeft(): bool
     {
         return $this->rightToLeft;
     }
 
     /**
-     * Set right-to-left.
-     *
      * @param bool $value Right-to-left true/false
      *
      * @return $this
@@ -3633,8 +3498,6 @@ class Worksheet
     }
 
     /**
-     * Get row iterator.
-     *
      * @param int $startRow The row number at which to start iterating
      * @param ?int $endRow The row number at which to stop iterating
      */
@@ -3644,8 +3507,6 @@ class Worksheet
     }
 
     /**
-     * Get column iterator.
-     *
      * @param string $startColumn The column address at which to start iterating
      * @param ?string $endColumn The column address at which to stop iterating
      */
@@ -3748,8 +3609,6 @@ class Worksheet
     }
 
     /**
-     * Get hyperlink.
-     *
      * @param string $cellCoordinate Cell coordinate to get hyperlink for, eg: 'A1'
      */
     public function getHyperlink(string $cellCoordinate): Hyperlink
@@ -3767,8 +3626,6 @@ class Worksheet
     }
 
     /**
-     * Set hyperlink.
-     *
      * @param string $cellCoordinate Cell coordinate to insert hyperlink, eg: 'A1'
      *
      * @return $this
@@ -3810,8 +3667,6 @@ class Worksheet
     }
 
     /**
-     * Get data validation.
-     *
      * @param string $cellCoordinate Cell coordinate to get data validation for, eg: 'A1'
      */
     public function getDataValidation(string $cellCoordinate): DataValidation
@@ -3846,8 +3701,6 @@ class Worksheet
     }
 
     /**
-     * Set data validation.
-     *
      * @param string $cellCoordinate Cell coordinate to insert data validation, eg: 'A1'
      *
      * @return $this
@@ -3946,9 +3799,6 @@ class Worksheet
         return implode(' ', $rangeBlocks);
     }
 
-    /**
-     * Get tab color.
-     */
     public function getTabColor(): Color
     {
         if ($this->tabColor === null) {
@@ -3959,8 +3809,6 @@ class Worksheet
     }
 
     /**
-     * Reset tab color.
-     *
      * @return $this
      */
     public function resetTabColor(): static
@@ -4263,7 +4111,6 @@ class Worksheet
     }
 
     /**
-     * Set background image.
      * Used on read/write for Xlsx.
      * Used on write for Html.
      *

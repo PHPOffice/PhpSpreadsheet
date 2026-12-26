@@ -82,8 +82,6 @@ class StandardNormal
     }
 
     /**
-     * GAUSS.
-     *
      * Calculates the probability that a member of a standard normal population will fall between
      *     the mean and z standard deviations from the mean.
      *
@@ -109,8 +107,6 @@ class StandardNormal
     }
 
     /**
-     * PHI.
-     *
      * Returns the value of the density function for a standard normal distribution.
      *
      * @param mixed $value Or can be an array of values
@@ -133,8 +129,6 @@ class StandardNormal
     }
 
     /**
-     * ZTEST.
-     *
      * Returns the one-tailed P-value of a z-test.
      *
      * For a given hypothesized population mean, x, Z.TEST returns the probability that the sample mean would be

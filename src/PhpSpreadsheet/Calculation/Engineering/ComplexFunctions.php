@@ -12,8 +12,6 @@ class ComplexFunctions
     use ArrayEnabled;
 
     /**
-     * IMABS.
-     *
      * Returns the absolute value (modulus) of a complex number in x + yi or x + yj text format.
      *
      * Excel Function:
@@ -41,8 +39,6 @@ class ComplexFunctions
     }
 
     /**
-     * IMARGUMENT.
-     *
      * Returns the argument theta of a complex number, i.e. the angle in radians from the real
      * axis to the representation of the number in polar coordinates.
      *
@@ -75,8 +71,6 @@ class ComplexFunctions
     }
 
     /**
-     * IMCONJUGATE.
-     *
      * Returns the complex conjugate of a complex number in x + yi or x + yj text format.
      *
      * Excel Function:
@@ -104,8 +98,6 @@ class ComplexFunctions
     }
 
     /**
-     * IMCOS.
-     *
      * Returns the cosine of a complex number in x + yi or x + yj text format.
      *
      * Excel Function:
@@ -133,8 +125,6 @@ class ComplexFunctions
     }
 
     /**
-     * IMCOSH.
-     *
      * Returns the hyperbolic cosine of a complex number in x + yi or x + yj text format.
      *
      * Excel Function:
@@ -162,8 +152,6 @@ class ComplexFunctions
     }
 
     /**
-     * IMCOT.
-     *
      * Returns the cotangent of a complex number in x + yi or x + yj text format.
      *
      * Excel Function:
@@ -191,8 +179,6 @@ class ComplexFunctions
     }
 
     /**
-     * IMCSC.
-     *
      * Returns the cosecant of a complex number in x + yi or x + yj text format.
      *
      * Excel Function:
@@ -220,8 +206,6 @@ class ComplexFunctions
     }
 
     /**
-     * IMCSCH.
-     *
      * Returns the hyperbolic cosecant of a complex number in x + yi or x + yj text format.
      *
      * Excel Function:
@@ -249,8 +233,6 @@ class ComplexFunctions
     }
 
     /**
-     * IMSIN.
-     *
      * Returns the sine of a complex number in x + yi or x + yj text format.
      *
      * Excel Function:
@@ -278,8 +260,6 @@ class ComplexFunctions
     }
 
     /**
-     * IMSINH.
-     *
      * Returns the hyperbolic sine of a complex number in x + yi or x + yj text format.
      *
      * Excel Function:
@@ -307,8 +287,6 @@ class ComplexFunctions
     }
 
     /**
-     * IMSEC.
-     *
      * Returns the secant of a complex number in x + yi or x + yj text format.
      *
      * Excel Function:
@@ -336,8 +314,6 @@ class ComplexFunctions
     }
 
     /**
-     * IMSECH.
-     *
      * Returns the hyperbolic secant of a complex number in x + yi or x + yj text format.
      *
      * Excel Function:
@@ -365,8 +341,6 @@ class ComplexFunctions
     }
 
     /**
-     * IMTAN.
-     *
      * Returns the tangent of a complex number in x + yi or x + yj text format.
      *
      * Excel Function:
@@ -394,8 +368,6 @@ class ComplexFunctions
     }
 
     /**
-     * IMSQRT.
-     *
      * Returns the square root of a complex number in x + yi or x + yj text format.
      *
      * Excel Function:
@@ -428,8 +400,6 @@ class ComplexFunctions
     }
 
     /**
-     * IMLN.
-     *
      * Returns the natural logarithm of a complex number in x + yi or x + yj text format.
      *
      * Excel Function:
@@ -461,8 +431,6 @@ class ComplexFunctions
     }
 
     /**
-     * IMLOG10.
-     *
      * Returns the common logarithm (base 10) of a complex number in x + yi or x + yj text format.
      *
      * Excel Function:
@@ -494,8 +462,6 @@ class ComplexFunctions
     }
 
     /**
-     * IMLOG2.
-     *
      * Returns the base-2 logarithm of a complex number in x + yi or x + yj text format.
      *
      * Excel Function:
@@ -527,8 +493,6 @@ class ComplexFunctions
     }
 
     /**
-     * IMEXP.
-     *
      * Returns the exponential of a complex number in x + yi or x + yj text format.
      *
      * Excel Function:
@@ -556,8 +520,6 @@ class ComplexFunctions
     }
 
     /**
-     * IMPOWER.
-     *
      * Returns a complex number in x + yi or x + yj text format raised to a power.
      *
      * Excel Function:

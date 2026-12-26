@@ -14,7 +14,6 @@ class Sort extends LookupRefValidations
     public const ORDER_DESCENDING = -1;
 
     /**
-     * SORT
      * The SORT function returns a sorted array of the elements in an array.
      * The returned array is the same shape as the provided array argument.
      * Both $sortIndex and $sortOrder can be arrays, to provide multi-level sorting.
@@ -72,7 +71,6 @@ class Sort extends LookupRefValidations
     }
 
     /**
-     * SORTBY
      * The SORTBY function sorts the contents of a range or array based on the values in a corresponding range or array.
      * The returned array is the same shape as the provided array argument.
      * Both $sortIndex and $sortOrder can be arrays, to provide multi-level sorting.

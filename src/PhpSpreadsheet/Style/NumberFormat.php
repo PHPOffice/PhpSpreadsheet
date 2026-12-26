@@ -134,14 +134,9 @@ class NumberFormat extends Supervisor
      */
     protected static array $flippedBuiltInFormats;
 
-    /**
-     * Format Code.
-     */
     protected ?string $formatCode = self::FORMAT_GENERAL;
 
     /**
-     * Built-in format Code.
-     *
      * @var false|int
      */
     protected $builtInFormatCode = 0;
@@ -219,9 +214,6 @@ class NumberFormat extends Supervisor
         return $this;
     }
 
-    /**
-     * Get Format Code.
-     */
     public function getFormatCode(bool $extended = false): ?string
     {
         if ($this->isSupervisor) {
@@ -259,8 +251,6 @@ class NumberFormat extends Supervisor
     }
 
     /**
-     * Set Format Code.
-     *
      * @param string $formatCode see self::FORMAT_*
      *
      * @return $this
@@ -282,8 +272,6 @@ class NumberFormat extends Supervisor
     }
 
     /**
-     * Get Built-In Format Code.
-     *
      * @return false|int
      */
     public function getBuiltInFormatCode()
@@ -296,8 +284,6 @@ class NumberFormat extends Supervisor
     }
 
     /**
-     * Set Built-In Format Code.
-     *
      * @param int $formatCodeIndex Id of the built-in format code to use
      *
      * @return $this
@@ -315,9 +301,6 @@ class NumberFormat extends Supervisor
         return $this;
     }
 
-    /**
-     * Fill built-in format codes.
-     */
     private static function fillBuiltInFormatCodes(): void
     {
         //  [MS-OI29500: Microsoft Office Implementation Information for ISO/IEC-29500 Standard Compliance]
@@ -456,8 +439,6 @@ class NumberFormat extends Supervisor
     }
 
     /**
-     * Get hash code.
-     *
      * @return string Hash code
      */
     public function getHashCode(): string

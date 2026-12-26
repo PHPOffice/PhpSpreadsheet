@@ -4,19 +4,11 @@ namespace PhpOffice\PhpSpreadsheet\Reader\Xlsx;
 
 class Theme
 {
-    /**
-     * Theme Name.
-     */
     private string $themeName;
 
-    /**
-     * Colour Scheme Name.
-     */
     private string $colourSchemeName;
 
     /**
-     * Colour Map.
-     *
      * @var string[]
      */
     private array $colourMap;

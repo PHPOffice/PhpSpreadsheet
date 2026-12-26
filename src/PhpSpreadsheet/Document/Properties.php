@@ -23,49 +23,22 @@ class Properties
         self::PROPERTY_TYPE_STRING,
     ];
 
-    /**
-     * Creator.
-     */
     private string $creator = 'Unknown Creator';
 
-    /**
-     * LastModifiedBy.
-     */
     private string $lastModifiedBy;
 
-    /**
-     * Created.
-     */
     private float|int $created;
 
-    /**
-     * Modified.
-     */
     private float|int $modified;
 
-    /**
-     * Title.
-     */
     private string $title = 'Untitled Spreadsheet';
 
-    /**
-     * Description.
-     */
     private string $description = '';
 
-    /**
-     * Subject.
-     */
     private string $subject = '';
 
-    /**
-     * Keywords.
-     */
     private string $keywords = '';
 
-    /**
-     * Category.
-     */
     private string $category = '';
 
     /**
@@ -73,19 +46,11 @@ class Properties
      */
     private string $language = '';
 
-    /**
-     * Manager.
-     */
     private string $manager = '';
 
-    /**
-     * Company.
-     */
     private string $company = '';
 
     /**
-     * Custom Properties.
-     *
      * @var array{value: null|bool|float|int|string, type: string}[]
      */
     private array $customProperties = [];
@@ -105,17 +70,12 @@ class Properties
         $this->modified = $this->created;
     }
 
-    /**
-     * Get Creator.
-     */
     public function getCreator(): string
     {
         return $this->creator;
     }
 
     /**
-     * Set Creator.
-     *
      * @return $this
      */
     public function setCreator(string $creator): self
@@ -125,17 +85,12 @@ class Properties
         return $this;
     }
 
-    /**
-     * Get Last Modified By.
-     */
     public function getLastModifiedBy(): string
     {
         return $this->lastModifiedBy;
     }
 
     /**
-     * Set Last Modified By.
-     *
      * @return $this
      */
     public function setLastModifiedBy(string $modifiedBy): self
@@ -163,17 +118,12 @@ class Properties
         return IntOrFloat::evaluate($timestamp);
     }
 
-    /**
-     * Get Created.
-     */
     public function getCreated(): float|int
     {
         return $this->created;
     }
 
     /**
-     * Set Created.
-     *
      * @return $this
      */
     public function setCreated(null|float|int|string $timestamp): self
@@ -183,17 +133,12 @@ class Properties
         return $this;
     }
 
-    /**
-     * Get Modified.
-     */
     public function getModified(): float|int
     {
         return $this->modified;
     }
 
     /**
-     * Set Modified.
-     *
      * @return $this
      */
     public function setModified(null|float|int|string $timestamp): self
@@ -203,17 +148,12 @@ class Properties
         return $this;
     }
 
-    /**
-     * Get Title.
-     */
     public function getTitle(): string
     {
         return $this->title;
     }
 
     /**
-     * Set Title.
-     *
      * @return $this
      */
     public function setTitle(string $title): self
@@ -223,17 +163,12 @@ class Properties
         return $this;
     }
 
-    /**
-     * Get Description.
-     */
     public function getDescription(): string
     {
         return $this->description;
     }
 
     /**
-     * Set Description.
-     *
      * @return $this
      */
     public function setDescription(string $description): self
@@ -243,17 +178,12 @@ class Properties
         return $this;
     }
 
-    /**
-     * Get Subject.
-     */
     public function getSubject(): string
     {
         return $this->subject;
     }
 
     /**
-     * Set Subject.
-     *
      * @return $this
      */
     public function setSubject(string $subject): self
@@ -263,17 +193,12 @@ class Properties
         return $this;
     }
 
-    /**
-     * Get Keywords.
-     */
     public function getKeywords(): string
     {
         return $this->keywords;
     }
 
     /**
-     * Set Keywords.
-     *
      * @return $this
      */
     public function setKeywords(string $keywords): self
@@ -300,17 +225,12 @@ class Properties
         return $this;
     }
 
-    /**
-     * Get Category.
-     */
     public function getCategory(): string
     {
         return $this->category;
     }
 
     /**
-     * Set Category.
-     *
      * @return $this
      */
     public function setCategory(string $category): self
@@ -320,17 +240,12 @@ class Properties
         return $this;
     }
 
-    /**
-     * Get Company.
-     */
     public function getCompany(): string
     {
         return $this->company;
     }
 
     /**
-     * Set Company.
-     *
      * @return $this
      */
     public function setCompany(string $company): self
@@ -340,17 +255,12 @@ class Properties
         return $this;
     }
 
-    /**
-     * Get Manager.
-     */
     public function getManager(): string
     {
         return $this->manager;
     }
 
     /**
-     * Set Manager.
-     *
      * @return $this
      */
     public function setManager(string $manager): self
@@ -378,9 +288,6 @@ class Properties
         return array_key_exists($propertyName, $this->customProperties);
     }
 
-    /**
-     * Get a Custom Property Value.
-     */
     public function getCustomPropertyValue(string $propertyName): bool|int|float|string|null
     {
         if (isset($this->customProperties[$propertyName])) {
@@ -390,9 +297,6 @@ class Properties
         return null;
     }
 
-    /**
-     * Get a Custom Property Type.
-     */
     public function getCustomPropertyType(string $propertyName): ?string
     {
         return $this->customProperties[$propertyName]['type'] ?? null;
@@ -414,8 +318,6 @@ class Properties
     }
 
     /**
-     * Set a Custom Property.
-     *
      * @param ?string $propertyType see `self::VALID_PROPERTY_TYPE_LIST`
      *
      * @return $this

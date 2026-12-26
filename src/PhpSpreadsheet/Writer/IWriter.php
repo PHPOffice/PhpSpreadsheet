@@ -11,8 +11,6 @@ interface IWriter
     public const DISABLE_PRECALCULATE_FORMULAE = 2;
 
     /**
-     * IWriter constructor.
-     *
      * @param Spreadsheet $spreadsheet The spreadsheet that we want to save using this Writer
      */
     public function __construct(Spreadsheet $spreadsheet);
@@ -44,7 +42,6 @@ interface IWriter
     public function getPreCalculateFormulas(): bool;
 
     /**
-     * Set Pre-Calculate Formulas
      *        Set to true (the default) to advise the Writer to calculate all formulae on save
      *        Set to false to prevent precalculation of formulae on save.
      *
@@ -82,8 +79,5 @@ interface IWriter
      */
     public function setUseDiskCaching(bool $useDiskCache, ?string $cacheDirectory = null): self;
 
-    /**
-     * Get disk caching directory.
-     */
     public function getDiskCachingDirectory(): string;
 }

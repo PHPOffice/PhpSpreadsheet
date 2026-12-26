@@ -23,8 +23,6 @@ class Format
     use ArrayEnabled;
 
     /**
-     * DOLLAR.
-     *
      * This function converts a number to text using currency format, with the decimals rounded to the specified place.
      * The format used is $#,##0.00_);($#,##0.00)..
      *
@@ -172,8 +170,6 @@ class Format
     }
 
     /**
-     * VALUE.
-     *
      * @param mixed $value Value to check
      *                         Or can be an array of values
      *
@@ -276,8 +272,6 @@ class Format
     }
 
     /**
-     * VALUETOTEXT.
-     *
      * @param mixed $value The value to format
      *                         Or can be an array of values
      *
@@ -316,8 +310,6 @@ class Format
     }
 
     /**
-     * NUMBERVALUE.
-     *
      * @param mixed $value The value to format
      *                         Or can be an array of values
      * @param mixed $decimalSeparator A string with the decimal separator to use, defaults to locale defined value

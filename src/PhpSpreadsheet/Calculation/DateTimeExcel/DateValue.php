@@ -142,8 +142,6 @@ class DateValue
     }
 
     /**
-     * Final results.
-     *
      * @param mixed[] $PHPDateArray
      *
      * @return DateTime|float|int|string Excel date/time serial value, PHP date/time serial value or PHP date/time object,

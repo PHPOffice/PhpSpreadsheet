@@ -40,8 +40,6 @@ class InterestRate
     }
 
     /**
-     * NOMINAL.
-     *
      * Returns the nominal interest rate given the effective rate and the number of compounding payments per year.
      *
      * @param mixed $effectiveRate Effective interest rate as a float

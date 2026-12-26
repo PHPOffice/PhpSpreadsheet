@@ -11,8 +11,6 @@ class Random
     use ArrayEnabled;
 
     /**
-     * RAND.
-     *
      * @return float|int Random number
      */
     public static function rand(): int|float
@@ -21,8 +19,6 @@ class Random
     }
 
     /**
-     * RANDBETWEEN.
-     *
      * @param mixed $min Minimal value
      *                      Or can be an array of values
      * @param mixed $max Maximal value
@@ -50,8 +46,6 @@ class Random
     }
 
     /**
-     * RANDARRAY.
-     *
      * Generates a list of sequential numbers in an array.
      *
      * Excel Function:

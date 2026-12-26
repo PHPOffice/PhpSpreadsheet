@@ -14,8 +14,6 @@ class Replace
     use ArrayEnabled;
 
     /**
-     * REPLACE.
-     *
      * @param mixed $oldText The text string value to modify
      *                         Or can be an array of values
      * @param mixed $start Integer offset for start character of the replacement
@@ -54,8 +52,6 @@ class Replace
     }
 
     /**
-     * SUBSTITUTE.
-     *
      * @param mixed $text The text string value to modify
      *                         Or can be an array of values
      * @param mixed $fromText The string value that we want to replace in $text

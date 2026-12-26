@@ -91,34 +91,16 @@ class HeaderFooter
     const IMAGE_FOOTER_RIGHT_FIRST = 'RFFIRST';
     const IMAGE_FOOTER_RIGHT_EVEN = 'RFEVEN';
 
-    /**
-     * OddHeader.
-     */
     private string $oddHeader = '';
 
-    /**
-     * OddFooter.
-     */
     private string $oddFooter = '';
 
-    /**
-     * EvenHeader.
-     */
     private string $evenHeader = '';
 
-    /**
-     * EvenFooter.
-     */
     private string $evenFooter = '';
 
-    /**
-     * FirstHeader.
-     */
     private string $firstHeader = '';
 
-    /**
-     * FirstFooter.
-     */
     private string $firstFooter = '';
 
     /**
@@ -155,17 +137,12 @@ class HeaderFooter
     {
     }
 
-    /**
-     * Get OddHeader.
-     */
     public function getOddHeader(): string
     {
         return $this->oddHeader;
     }
 
     /**
-     * Set OddHeader.
-     *
      * @return $this
      */
     public function setOddHeader(string $oddHeader): static
@@ -175,17 +152,12 @@ class HeaderFooter
         return $this;
     }
 
-    /**
-     * Get OddFooter.
-     */
     public function getOddFooter(): string
     {
         return $this->oddFooter;
     }
 
     /**
-     * Set OddFooter.
-     *
      * @return $this
      */
     public function setOddFooter(string $oddFooter): static
@@ -195,17 +167,12 @@ class HeaderFooter
         return $this;
     }
 
-    /**
-     * Get EvenHeader.
-     */
     public function getEvenHeader(): string
     {
         return $this->evenHeader;
     }
 
     /**
-     * Set EvenHeader.
-     *
      * @return $this
      */
     public function setEvenHeader(string $eventHeader): static
@@ -215,17 +182,12 @@ class HeaderFooter
         return $this;
     }
 
-    /**
-     * Get EvenFooter.
-     */
     public function getEvenFooter(): string
     {
         return $this->evenFooter;
     }
 
     /**
-     * Set EvenFooter.
-     *
      * @return $this
      */
     public function setEvenFooter(string $evenFooter): static
@@ -235,17 +197,12 @@ class HeaderFooter
         return $this;
     }
 
-    /**
-     * Get FirstHeader.
-     */
     public function getFirstHeader(): string
     {
         return $this->firstHeader;
     }
 
     /**
-     * Set FirstHeader.
-     *
      * @return $this
      */
     public function setFirstHeader(string $firstHeader): static
@@ -255,17 +212,12 @@ class HeaderFooter
         return $this;
     }
 
-    /**
-     * Get FirstFooter.
-     */
     public function getFirstFooter(): string
     {
         return $this->firstFooter;
     }
 
     /**
-     * Set FirstFooter.
-     *
      * @return $this
      */
     public function setFirstFooter(string $firstFooter): static
@@ -275,17 +227,12 @@ class HeaderFooter
         return $this;
     }
 
-    /**
-     * Get DifferentOddEven.
-     */
     public function getDifferentOddEven(): bool
     {
         return $this->differentOddEven;
     }
 
     /**
-     * Set DifferentOddEven.
-     *
      * @return $this
      */
     public function setDifferentOddEven(bool $differentOddEvent): static
@@ -295,17 +242,12 @@ class HeaderFooter
         return $this;
     }
 
-    /**
-     * Get DifferentFirst.
-     */
     public function getDifferentFirst(): bool
     {
         return $this->differentFirst;
     }
 
     /**
-     * Set DifferentFirst.
-     *
      * @return $this
      */
     public function setDifferentFirst(bool $differentFirst): static
@@ -315,17 +257,12 @@ class HeaderFooter
         return $this;
     }
 
-    /**
-     * Get ScaleWithDocument.
-     */
     public function getScaleWithDocument(): bool
     {
         return $this->scaleWithDocument;
     }
 
     /**
-     * Set ScaleWithDocument.
-     *
      * @return $this
      */
     public function setScaleWithDocument(bool $scaleWithDocument): static
@@ -335,17 +272,12 @@ class HeaderFooter
         return $this;
     }
 
-    /**
-     * Get AlignWithMargins.
-     */
     public function getAlignWithMargins(): bool
     {
         return $this->alignWithMargins;
     }
 
     /**
-     * Set AlignWithMargins.
-     *
      * @return $this
      */
     public function setAlignWithMargins(bool $alignWithMargins): static

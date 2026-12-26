@@ -32,8 +32,6 @@ class Matrix
     }
 
     /**
-     * TRANSPOSE.
-     *
      * @param mixed $matrixData A matrix of values
      *
      * @return mixed[]
@@ -63,9 +61,7 @@ class Matrix
     }
 
     /**
-     * INDEX.
-     *
-     * Uses an index to choose a value from a reference or array
+     * Uses an index to choose a value from a reference or array.
      *
      * Excel Function:
      *        =INDEX(range_array, row_num, [column_num], [area_num])

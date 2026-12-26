@@ -10,8 +10,6 @@ use Stringable;
 class RichText implements IComparable, Stringable
 {
     /**
-     * Rich text elements.
-     *
      * @var ITextElement[]
      */
     private array $richTextElements;
@@ -39,8 +37,6 @@ class RichText implements IComparable, Stringable
     }
 
     /**
-     * Add text.
-     *
      * @param ITextElement $text Rich text element
      *
      * @return $this
@@ -53,8 +49,6 @@ class RichText implements IComparable, Stringable
     }
 
     /**
-     * Create text.
-     *
      * @param string $text Text
      */
     public function createText(string $text): TextElement
@@ -66,8 +60,6 @@ class RichText implements IComparable, Stringable
     }
 
     /**
-     * Create text run.
-     *
      * @param string $text Text
      */
     public function createTextRun(string $text): Run
@@ -78,9 +70,6 @@ class RichText implements IComparable, Stringable
         return $objText;
     }
 
-    /**
-     * Get plain text.
-     */
     public function getPlainText(): string
     {
         // Return value
@@ -103,8 +92,6 @@ class RichText implements IComparable, Stringable
     }
 
     /**
-     * Get Rich Text elements.
-     *
      * @return ITextElement[]
      */
     public function getRichTextElements(): array
@@ -113,8 +100,6 @@ class RichText implements IComparable, Stringable
     }
 
     /**
-     * Set Rich Text elements.
-     *
      * @param ITextElement[] $textElements Array of elements
      *
      * @return $this
@@ -127,8 +112,6 @@ class RichText implements IComparable, Stringable
     }
 
     /**
-     * Get hash code.
-     *
      * @return string Hash code
      */
     public function getHashCode(): string

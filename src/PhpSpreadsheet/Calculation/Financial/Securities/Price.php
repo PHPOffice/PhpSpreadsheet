@@ -14,8 +14,6 @@ use PhpOffice\PhpSpreadsheet\Shared\StringHelper;
 class Price
 {
     /**
-     * PRICE.
-     *
      * Returns the price per $100 face value of a security that pays periodic interest.
      *
      * @param mixed $settlement The security's settlement date.
@@ -218,8 +216,6 @@ class Price
     }
 
     /**
-     * RECEIVED.
-     *
      * Returns the amount received at maturity for a fully invested Security.
      *
      * @param mixed $settlement The security's settlement date.

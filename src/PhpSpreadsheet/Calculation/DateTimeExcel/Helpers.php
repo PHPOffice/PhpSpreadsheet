@@ -81,8 +81,6 @@ class Helpers
     }
 
     /**
-     * getDateValue.
-     *
      * @return float Excel date/time serial value
      */
     public static function getDateValue(mixed $dateValue, bool $allowBool = true, ?int $calendar = null): float
@@ -122,8 +120,6 @@ class Helpers
     }
 
     /**
-     * getTimeValue.
-     *
      * @return float|string Excel date/time serial value, or string if error
      */
     public static function getTimeValue(string $timeValue): string|float

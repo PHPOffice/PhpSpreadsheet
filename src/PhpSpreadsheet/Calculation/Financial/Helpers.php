@@ -10,9 +10,7 @@ use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
 class Helpers
 {
     /**
-     * daysPerYear.
-     *
-     * Returns the number of days in a specified year, as defined by the "basis" value
+     * Returns the number of days in a specified year, as defined by the "basis" value.
      *
      * @param mixed $year The year against which we're testing, expect int|string
      * @param int|string $basis The type of day count:
@@ -48,9 +46,7 @@ class Helpers
     }
 
     /**
-     * isLastDayOfMonth.
-     *
-     * Returns a boolean TRUE/FALSE indicating if this date is the last date of the month
+     * Returns a boolean TRUE/FALSE indicating if this date is the last date of the month.
      *
      * @param DateTimeInterface $date The date for testing
      */

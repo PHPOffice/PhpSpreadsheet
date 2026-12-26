@@ -137,8 +137,6 @@ class Date
     }
 
     /**
-     * Validate a timezone.
-     *
      * @param null|DateTimeZone|string $timeZone The timezone to validate, either as a timezone string or object
      *
      * @return ?DateTimeZone The timezone as a timezone object
@@ -326,8 +324,6 @@ class Date
     }
 
     /**
-     * formattedPHPToExcel.
-     *
      * @return float Excel date/time value
      */
     public static function formattedPHPToExcel(int $year, int $month, int $day, int $hours = 0, int $minutes = 0, float|int $seconds = 0, ?int $calendar = null): float

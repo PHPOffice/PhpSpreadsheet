@@ -30,82 +30,38 @@ class DataValidation
     const OPERATOR_NOTEQUAL = 'notEqual';
     private const DEFAULT_OPERATOR = self::OPERATOR_BETWEEN;
 
-    /**
-     * Formula 1.
-     */
     private string $formula1 = '';
 
-    /**
-     * Formula 2.
-     */
     private string $formula2 = '';
 
-    /**
-     * Type.
-     */
     private string $type = self::TYPE_NONE;
 
-    /**
-     * Error style.
-     */
     private string $errorStyle = self::STYLE_STOP;
 
-    /**
-     * Operator.
-     */
     private string $operator = self::DEFAULT_OPERATOR;
 
-    /**
-     * Allow Blank.
-     */
     private bool $allowBlank = false;
 
-    /**
-     * Show DropDown.
-     */
     private bool $showDropDown = false;
 
-    /**
-     * Show InputMessage.
-     */
     private bool $showInputMessage = false;
 
-    /**
-     * Show ErrorMessage.
-     */
     private bool $showErrorMessage = false;
 
-    /**
-     * Error title.
-     */
     private string $errorTitle = '';
 
-    /**
-     * Error.
-     */
     private string $error = '';
 
-    /**
-     * Prompt title.
-     */
     private string $promptTitle = '';
 
-    /**
-     * Prompt.
-     */
     private string $prompt = '';
 
-    /**
-     * Get Formula 1.
-     */
     public function getFormula1(): string
     {
         return $this->formula1;
     }
 
     /**
-     * Set Formula 1.
-     *
      * @return $this
      */
     public function setFormula1(string $formula): static
@@ -115,17 +71,12 @@ class DataValidation
         return $this;
     }
 
-    /**
-     * Get Formula 2.
-     */
     public function getFormula2(): string
     {
         return $this->formula2;
     }
 
     /**
-     * Set Formula 2.
-     *
      * @return $this
      */
     public function setFormula2(string $formula): static
@@ -135,17 +86,12 @@ class DataValidation
         return $this;
     }
 
-    /**
-     * Get Type.
-     */
     public function getType(): string
     {
         return $this->type;
     }
 
     /**
-     * Set Type.
-     *
      * @return $this
      */
     public function setType(string $type): static
@@ -155,17 +101,12 @@ class DataValidation
         return $this;
     }
 
-    /**
-     * Get Error style.
-     */
     public function getErrorStyle(): string
     {
         return $this->errorStyle;
     }
 
     /**
-     * Set Error style.
-     *
      * @param string $errorStyle see self::STYLE_*
      *
      * @return $this
@@ -177,17 +118,12 @@ class DataValidation
         return $this;
     }
 
-    /**
-     * Get Operator.
-     */
     public function getOperator(): string
     {
         return $this->operator;
     }
 
     /**
-     * Set Operator.
-     *
      * @return $this
      */
     public function setOperator(string $operator): static
@@ -197,17 +133,12 @@ class DataValidation
         return $this;
     }
 
-    /**
-     * Get Allow Blank.
-     */
     public function getAllowBlank(): bool
     {
         return $this->allowBlank;
     }
 
     /**
-     * Set Allow Blank.
-     *
      * @return $this
      */
     public function setAllowBlank(bool $allowBlank): static
@@ -217,17 +148,12 @@ class DataValidation
         return $this;
     }
 
-    /**
-     * Get Show DropDown.
-     */
     public function getShowDropDown(): bool
     {
         return $this->showDropDown;
     }
 
     /**
-     * Set Show DropDown.
-     *
      * @return $this
      */
     public function setShowDropDown(bool $showDropDown): static
@@ -237,17 +163,12 @@ class DataValidation
         return $this;
     }
 
-    /**
-     * Get Show InputMessage.
-     */
     public function getShowInputMessage(): bool
     {
         return $this->showInputMessage;
     }
 
     /**
-     * Set Show InputMessage.
-     *
      * @return $this
      */
     public function setShowInputMessage(bool $showInputMessage): static
@@ -257,17 +178,12 @@ class DataValidation
         return $this;
     }
 
-    /**
-     * Get Show ErrorMessage.
-     */
     public function getShowErrorMessage(): bool
     {
         return $this->showErrorMessage;
     }
 
     /**
-     * Set Show ErrorMessage.
-     *
      * @return $this
      */
     public function setShowErrorMessage(bool $showErrorMessage): static
@@ -277,17 +193,12 @@ class DataValidation
         return $this;
     }
 
-    /**
-     * Get Error title.
-     */
     public function getErrorTitle(): string
     {
         return $this->errorTitle;
     }
 
     /**
-     * Set Error title.
-     *
      * @return $this
      */
     public function setErrorTitle(string $errorTitle): static
@@ -297,17 +208,12 @@ class DataValidation
         return $this;
     }
 
-    /**
-     * Get Error.
-     */
     public function getError(): string
     {
         return $this->error;
     }
 
     /**
-     * Set Error.
-     *
      * @return $this
      */
     public function setError(string $error): static
@@ -317,17 +223,12 @@ class DataValidation
         return $this;
     }
 
-    /**
-     * Get Prompt title.
-     */
     public function getPromptTitle(): string
     {
         return $this->promptTitle;
     }
 
     /**
-     * Set Prompt title.
-     *
      * @return $this
      */
     public function setPromptTitle(string $promptTitle): static
@@ -337,17 +238,12 @@ class DataValidation
         return $this;
     }
 
-    /**
-     * Get Prompt.
-     */
     public function getPrompt(): string
     {
         return $this->prompt;
     }
 
     /**
-     * Set Prompt.
-     *
      * @return $this
      */
     public function setPrompt(string $prompt): static
@@ -358,8 +254,6 @@ class DataValidation
     }
 
     /**
-     * Get hash code.
-     *
      * @return string Hash code
      */
     public function getHashCode(): string

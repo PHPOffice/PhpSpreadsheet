@@ -11,8 +11,6 @@ class Selection
     use ArrayEnabled;
 
     /**
-     * CHOOSE.
-     *
      * Uses lookup_value to return a value from the list of value arguments.
      * Use CHOOSE to select one of up to 254 values based on the lookup_value.
      *

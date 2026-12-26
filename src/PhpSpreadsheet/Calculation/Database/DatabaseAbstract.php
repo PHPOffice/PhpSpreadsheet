@@ -28,8 +28,6 @@ abstract class DatabaseAbstract
     abstract public static function evaluate(array $database, array|null|int|string $field, array $criteria): null|float|int|string;
 
     /**
-     * fieldExtract.
-     *
      * Extracts the column ID to use for the data field.
      *
      * @param mixed[] $database The range of cells that makes up the list or database.
@@ -68,8 +66,6 @@ abstract class DatabaseAbstract
     }
 
     /**
-     * filter.
-     *
      * Parses the selection criteria, extracts the database rows that match those criteria, and
      * returns that subset of rows.
      *

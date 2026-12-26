@@ -8,9 +8,6 @@ class Column
 {
     private Worksheet $worksheet;
 
-    /**
-     * Column index.
-     */
     private string $columnIndex;
 
     /**
@@ -40,8 +37,6 @@ class Column
     }
 
     /**
-     * Get cell iterator.
-     *
      * @param int $startRow The row number at which to start iterating
      * @param ?int $endRow Optionally, the row number at which to stop iterating
      *

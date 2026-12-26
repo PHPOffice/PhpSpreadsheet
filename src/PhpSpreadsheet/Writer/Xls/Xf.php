@@ -73,8 +73,6 @@ class Xf
     private Style $style;
 
     /**
-     * Constructor.
-     *
      * @param Style $style The XF format
      */
     public function __construct(Style $style)
@@ -292,8 +290,6 @@ class Xf
     }
 
     /**
-     * Set the font index.
-     *
      * @param int $value Font index, note that value 4 does not exist
      */
     public function setFontIndex(int $value): void
@@ -336,9 +332,6 @@ class Xf
         Protection::PROTECTION_UNPROTECTED => 0,
     ];
 
-    /**
-     * Map hidden.
-     */
     private static function mapHidden(?string $hidden): int
     {
         return $hidden !== null && array_key_exists($hidden, self::HIDDEN_ARRAY) ? self::HIDDEN_ARRAY[$hidden] : 0;

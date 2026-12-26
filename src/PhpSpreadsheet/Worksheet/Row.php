@@ -8,9 +8,6 @@ class Row
 {
     private Worksheet $worksheet;
 
-    /**
-     * Row index.
-     */
     private int $rowIndex;
 
     /**
@@ -31,17 +28,12 @@ class Row
         unset($this->worksheet);
     }
 
-    /**
-     * Get row index.
-     */
     public function getRowIndex(): int
     {
         return $this->rowIndex;
     }
 
     /**
-     * Get cell iterator.
-     *
      * @param string $startColumn The column address at which to start iterating
      * @param ?string $endColumn Optionally, the column address at which to stop iterating
      *

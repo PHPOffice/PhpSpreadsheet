@@ -137,8 +137,6 @@ class Worksheet extends BIFFwriter
     private ?Workbook $writerWorkbook;
 
     /**
-     * Constructor.
-     *
      * @param int $str_total Total number of strings
      * @param int $str_unique Total number of unique strings
      * @param array<string, int> $str_table String Table
@@ -1498,9 +1496,6 @@ class Worksheet extends BIFFwriter
         return 0;
     }
 
-    /**
-     * Write SHEETPROTECTION.
-     */
     private function writeSheetProtection(): void
     {
         // record identifier
@@ -2084,9 +2079,6 @@ class Worksheet extends BIFFwriter
         $this->append($header . $data);
     }
 
-    /**
-     * Write SCENPROTECT.
-     */
     private function writeScenProtect(): void
     {
         // Exit if sheet protection is not active
@@ -2108,9 +2100,6 @@ class Worksheet extends BIFFwriter
         $this->append($header . $data);
     }
 
-    /**
-     * Write OBJECTPROTECT.
-     */
     private function writeObjectProtect(): void
     {
         // Exit if sheet protection is not active

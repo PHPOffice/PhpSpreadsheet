@@ -51,34 +51,16 @@ class Font extends Supervisor
      */
     protected ?float $size = 11;
 
-    /**
-     * Bold.
-     */
     protected ?bool $bold = false;
 
-    /**
-     * Italic.
-     */
     protected ?bool $italic = false;
 
-    /**
-     * Superscript.
-     */
     protected ?bool $superscript = false;
 
-    /**
-     * Subscript.
-     */
     protected ?bool $subscript = false;
 
-    /**
-     * Underline.
-     */
     protected ?string $underline = self::UNDERLINE_NONE;
 
-    /**
-     * Strikethrough.
-     */
     protected ?bool $strikethrough = false;
 
     /**
@@ -263,9 +245,6 @@ class Font extends Supervisor
         return $this;
     }
 
-    /**
-     * Get Name.
-     */
     public function getName(): ?string
     {
         if ($this->isSupervisor) {
@@ -374,9 +353,6 @@ class Font extends Supervisor
         return $this;
     }
 
-    /**
-     * Get Size.
-     */
     public function getSize(): ?float
     {
         if ($this->isSupervisor) {
@@ -387,8 +363,6 @@ class Font extends Supervisor
     }
 
     /**
-     * Set Size.
-     *
      * @param mixed $sizeInPoints A float representing the value of a positive measurement in points (1/72 of an inch)
      *
      * @return $this
@@ -417,9 +391,6 @@ class Font extends Supervisor
         return $this;
     }
 
-    /**
-     * Get Bold.
-     */
     public function getBold(): ?bool
     {
         if ($this->isSupervisor) {
@@ -430,8 +401,6 @@ class Font extends Supervisor
     }
 
     /**
-     * Set Bold.
-     *
      * @return $this
      */
     public function setBold(bool $bold): static
@@ -446,9 +415,6 @@ class Font extends Supervisor
         return $this;
     }
 
-    /**
-     * Get Italic.
-     */
     public function getItalic(): ?bool
     {
         if ($this->isSupervisor) {
@@ -459,8 +425,6 @@ class Font extends Supervisor
     }
 
     /**
-     * Set Italic.
-     *
      * @return $this
      */
     public function setItalic(bool $italic): static
@@ -475,9 +439,6 @@ class Font extends Supervisor
         return $this;
     }
 
-    /**
-     * Get Superscript.
-     */
     public function getSuperscript(): ?bool
     {
         if ($this->isSupervisor) {
@@ -488,8 +449,6 @@ class Font extends Supervisor
     }
 
     /**
-     * Set Superscript.
-     *
      * @return $this
      */
     public function setSuperscript(bool $superscript): static
@@ -507,9 +466,6 @@ class Font extends Supervisor
         return $this;
     }
 
-    /**
-     * Get Subscript.
-     */
     public function getSubscript(): ?bool
     {
         if ($this->isSupervisor) {
@@ -520,8 +476,6 @@ class Font extends Supervisor
     }
 
     /**
-     * Set Subscript.
-     *
      * @return $this
      */
     public function setSubscript(bool $subscript): static
@@ -644,9 +598,6 @@ class Font extends Supervisor
         return $this;
     }
 
-    /**
-     * Get Underline.
-     */
     public function getUnderline(): ?string
     {
         if ($this->isSupervisor) {
@@ -657,8 +608,6 @@ class Font extends Supervisor
     }
 
     /**
-     * Set Underline.
-     *
      * @param bool|string $underlineStyle \PhpOffice\PhpSpreadsheet\Style\Font underline type
      *                                    If a boolean is passed, then TRUE equates to UNDERLINE_SINGLE,
      *                                        false equates to UNDERLINE_NONE
@@ -682,9 +631,6 @@ class Font extends Supervisor
         return $this;
     }
 
-    /**
-     * Get Strikethrough.
-     */
     public function getStrikethrough(): ?bool
     {
         if ($this->isSupervisor) {
@@ -695,8 +641,6 @@ class Font extends Supervisor
     }
 
     /**
-     * Set Strikethrough.
-     *
      * @return $this
      */
     public function setStrikethrough(bool $strikethru): static
@@ -711,17 +655,12 @@ class Font extends Supervisor
         return $this;
     }
 
-    /**
-     * Get Color.
-     */
     public function getColor(): Color
     {
         return $this->color;
     }
 
     /**
-     * Set Color.
-     *
      * @return $this
      */
     public function setColor(Color $color): static
@@ -752,8 +691,6 @@ class Font extends Supervisor
     }
 
     /**
-     * Get hash code.
-     *
      * @return string Hash code
      */
     public function getHashCode(): string

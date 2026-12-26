@@ -387,8 +387,6 @@ abstract class Coordinate
     }
 
     /**
-     * Column index from string.
-     *
      * @param ?string $columnAddress eg 'A'
      *
      * @return int Column index (A = 1)
@@ -457,8 +455,6 @@ abstract class Coordinate
     private const LOOKUP_CACHE = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
     /**
-     * String from column index.
-     *
      * @param int|numeric-string $columnIndex Column index (A = 1)
      */
     public static function stringFromColumnIndex(int|string $columnIndex, bool $tolerateZero = false): string
