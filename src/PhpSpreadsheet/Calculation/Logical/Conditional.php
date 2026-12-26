@@ -121,7 +121,7 @@ class Conditional
                 }
             }
 
-            if ($switchSatisfied !== true) {
+            if (!$switchSatisfied) {
                 $result = $hasDefaultClause ? $defaultClause : ExcelError::NA();
             }
         }

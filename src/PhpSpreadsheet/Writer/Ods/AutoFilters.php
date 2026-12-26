@@ -68,7 +68,7 @@ class AutoFilters
             }
         }
 
-        if ($wrapperWritten === true) {
+        if ($wrapperWritten) {
             $this->objWriter->endElement();
         }
     }

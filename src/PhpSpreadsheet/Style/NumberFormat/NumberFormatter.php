@@ -228,7 +228,7 @@ class NumberFormatter extends BaseFormatter
             if (preg_match(self::NUMBER_REGEX, $m, $matches)) {
                 // There are placeholders for digits, so inject digits from the value into the mask
                 $value = self::formatStraightNumericValue($value, $format, $matches, $useThousands);
-                if ($paddingPlaceholder === true) {
+                if ($paddingPlaceholder) {
                     $value = self::padValue($value, $baseFormat);
                 }
             } elseif ($format !== NumberFormat::FORMAT_GENERAL) {

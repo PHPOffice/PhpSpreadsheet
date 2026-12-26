@@ -28,7 +28,7 @@ class Unique
         $byColumn = (bool) $byColumn;
         $exactlyOnce = (bool) $exactlyOnce;
 
-        return ($byColumn === true)
+        return $byColumn
             ? self::uniqueByColumn($lookupVector, $exactlyOnce)
             : self::uniqueByRow($lookupVector, $exactlyOnce);
     }
@@ -60,7 +60,7 @@ class Unique
         /** @var string[] $lookupVector */
         $result = self::countValuesCaseInsensitive($lookupVector);
 
-        if ($exactlyOnce === true) {
+        if ($exactlyOnce) {
             $result = self::exactlyOnceFilter($result);
         }
 
@@ -104,7 +104,7 @@ class Unique
 
         $result = self::countValuesCaseInsensitive($flattenedLookupVector);
 
-        if ($exactlyOnce === true) {
+        if ($exactlyOnce) {
             $result = self::exactlyOnceFilter($result);
         }
 

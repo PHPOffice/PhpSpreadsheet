@@ -41,7 +41,7 @@ class CsvNoEscape extends Csv
      */
     public function setTestAutoDetect(bool $value): self
     {
-        if ($value !== false) {
+        if ($value) {
             throw new ReaderException('This class requires that testAutoDetect be false');
         }
         $this->testAutodetect = $value;

@@ -379,7 +379,7 @@ class Coupons
         while ($settlement < Date::PHPToExcel($result)) {
             self::monthsDiff($result, $months, '-', $day, $lastDayFlag);
         }
-        if ($next === true) {
+        if ($next) {
             self::monthsDiff($result, $months, '+', $day, $lastDayFlag);
         }
 

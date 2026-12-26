@@ -274,7 +274,7 @@ class Slk extends BaseReader
                     break;
             }
         }
-        if ($sharedFormula === true && $sharedRow >= 0 && $sharedColumn >= 0) {
+        if ($sharedFormula && $sharedRow >= 0 && $sharedColumn >= 0) {
             $thisCoordinate = Coordinate::stringFromColumnIndex((int) $column) . $row;
             $sharedCoordinate = Coordinate::stringFromColumnIndex($sharedColumn) . $sharedRow;
             /** @var string */

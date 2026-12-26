@@ -128,7 +128,7 @@ class Text
             $rows = [$text];
         }
 
-        if ($ignoreEmpty === true) {
+        if ($ignoreEmpty) {
             $rows = array_values(array_filter(
                 $rows,
                 fn ($row): bool => $row !== ''
@@ -143,7 +143,7 @@ class Text
                     $row = ($delimiter === '()')
                         ? [$row]
                         : Preg::split("/{$delimiter}/{$flags}", StringHelper::convertToString($row));
-                    if ($ignoreEmpty === true) {
+                    if ($ignoreEmpty) {
                         $row = array_values(array_filter(
                             $row,
                             fn ($value): bool => $value !== ''
@@ -151,7 +151,7 @@ class Text
                     }
                 }
             );
-            if ($ignoreEmpty === true) {
+            if ($ignoreEmpty) {
                 $rows = array_values(array_filter(
                     $rows,
                     fn ($row): bool => $row !== [] && $row !== ['']
@@ -207,7 +207,7 @@ class Text
 
     private static function matchFlags(bool $matchMode): string
     {
-        return ($matchMode === true) ? 'miu' : 'mu';
+        return $matchMode ? 'miu' : 'mu';
     }
 
     /** @param mixed[][] $array */

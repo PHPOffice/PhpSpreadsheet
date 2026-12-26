@@ -525,7 +525,7 @@ class Xlsx extends BaseReader
 
             if (!isset($this->sharedFormulae[(string) $attr['si']])) {
                 $this->sharedFormulae[$instance] = new SharedFormula($r, $value);
-            } elseif ($updateSharedCells === true) {
+            } elseif ($updateSharedCells) {
                 // It's only worth the overhead of adjusting the shared formula for this cell if we're actually loading
                 //     the cell, which may not be the case if we're using a read filter.
                 $master = Coordinate::indexesFromString($this->sharedFormulae[$instance]->master());

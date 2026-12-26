@@ -325,7 +325,7 @@ class CalculationLocale extends CalculationBase
                 foreach ($temp as &$value) {
                     //    Only adjust in alternating array entries
                     $notWithinQuotes = $notWithinQuotes === false;
-                    if ($notWithinQuotes === true) {
+                    if ($notWithinQuotes) {
                         $value = self::translateFormulaBlock($from, $to, $value, $inFunctionBracesLevel, $inMatrixBracesLevel, $fromSeparator, $toSeparator);
                     }
                 }

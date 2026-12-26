@@ -547,7 +547,7 @@ class Worksheet extends BIFFwriter
                         if ($cfHeaderWritten === false) {
                             $cfHeaderWritten = $this->writeCFHeader($cellCoordinate, $conditionalStyles);
                         }
-                        if ($cfHeaderWritten === true) {
+                        if ($cfHeaderWritten) {
                             // Write CFRULE record
                             $this->writeCFRule($conditionalFormulaHelper, $conditional, $cellCoordinate);
                         }
@@ -1180,7 +1180,7 @@ class Worksheet extends BIFFwriter
         // collapsed. The zero height flag, 0x20, is used to collapse a row.
 
         $grbit |= $level;
-        if ($hidden === true) {
+        if ($hidden) {
             $grbit |= 0x0030;
         }
         if ($height !== null) {

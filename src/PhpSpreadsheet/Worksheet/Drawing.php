@@ -160,7 +160,7 @@ class Drawing extends BaseDrawing
                 throw new PhpSpreadsheetException('Deliberate exception on local file path');
             }
             $exists = @file_exists($path);
-            if ($exists !== false) {
+            if ($exists) {
                 $contents = $this->getContents($path);
                 if ($contents !== null && $this->isImage($contents, $path)) {
                     $this->path = $path;

@@ -1096,7 +1096,7 @@ class Calculation extends CalculationLocale
                 foreach ($temp as &$value) {
                     //    Only count/replace in alternating array entries
                     $notWithinQuotes = $notWithinQuotes === false;
-                    if ($notWithinQuotes === true) {
+                    if ($notWithinQuotes) {
                         $openCount += substr_count($value, self::FORMULA_OPEN_MATRIX_BRACE);
                         $closeCount += substr_count($value, self::FORMULA_CLOSE_MATRIX_BRACE);
                         $value = str_replace(self::MATRIX_REPLACE_FROM, self::MATRIX_REPLACE_TO, $value);

@@ -66,7 +66,7 @@ class Sort extends LookupRefValidations
         $sortArray = array_values(array_map($temp, $sortArray));
         /** @var int[] $sortIndex */
 
-        return ($byColumn === true)
+        return $byColumn
             ? self::sortByColumn($sortArray, $sortIndex, $sortOrder)
             : self::sortByRow($sortArray, $sortIndex, $sortOrder);
     }

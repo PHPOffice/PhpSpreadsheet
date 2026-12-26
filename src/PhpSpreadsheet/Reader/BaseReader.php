@@ -283,25 +283,25 @@ abstract class BaseReader implements IReader2
 
     protected function processFlags(int $flags): void
     {
-        if (((bool) ($flags & self::LOAD_WITH_CHARTS)) === true) {
+        if ((bool) ($flags & self::LOAD_WITH_CHARTS)) {
             $this->setIncludeCharts(true);
         }
-        if (((bool) ($flags & self::READ_DATA_ONLY)) === true) {
+        if ((bool) ($flags & self::READ_DATA_ONLY)) {
             $this->setReadDataOnly(true);
         }
-        if (((bool) ($flags & self::IGNORE_EMPTY_CELLS)) === true) {
+        if ((bool) ($flags & self::IGNORE_EMPTY_CELLS)) {
             $this->setReadEmptyCells(false);
         }
-        if (((bool) ($flags & self::IGNORE_ROWS_WITH_NO_CELLS)) === true) {
+        if ((bool) ($flags & self::IGNORE_ROWS_WITH_NO_CELLS)) {
             $this->setIgnoreRowsWithNoCells(true);
         }
-        if (((bool) ($flags & self::ALLOW_EXTERNAL_IMAGES)) === true) {
+        if ((bool) ($flags & self::ALLOW_EXTERNAL_IMAGES)) {
             $this->setAllowExternalImages(true);
         }
-        if (((bool) ($flags & self::DONT_ALLOW_EXTERNAL_IMAGES)) === true) {
+        if ((bool) ($flags & self::DONT_ALLOW_EXTERNAL_IMAGES)) {
             $this->setAllowExternalImages(false);
         }
-        if (((bool) ($flags & self::CREATE_BLANK_SHEET_IF_NONE_READ)) === true) {
+        if ((bool) ($flags & self::CREATE_BLANK_SHEET_IF_NONE_READ)) {
             $this->setCreateBlankSheetIfNoneRead(true);
         }
     }

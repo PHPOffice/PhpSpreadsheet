@@ -248,7 +248,7 @@ class Trends
 
         $bestFitLinear = Trend::calculate(Trend::TREND_LINEAR, $yValues, $xValues, $const);
 
-        if ($stats === true) {
+        if ($stats) {
             return [
                 [
                     $bestFitLinear->getSlope(),
@@ -315,7 +315,7 @@ class Trends
 
         $bestFitExponential = Trend::calculate(Trend::TREND_EXPONENTIAL, $yValues, $xValues, $const);
 
-        if ($stats === true) {
+        if ($stats) {
             return [
                 [
                     $bestFitExponential->getSlope(),

@@ -3402,7 +3402,7 @@ class Worksheet
         $keysCount = count($keys);
         // Loop through rows
         for ($row = $minRow; $row <= $maxRow; ++$row) {
-            if (($ignoreHidden === true) && ($this->isRowVisible($row) === false)) {
+            if ($ignoreHidden && ($this->isRowVisible($row) === false)) {
                 continue;
             }
             $rowRef = $returnCellRef ? $row : ($row - $minRow);
@@ -3488,7 +3488,7 @@ class Worksheet
         $nullRow = [];
         $c = -1;
         for ($col = $minCol; $col !== $maxCol; StringHelper::stringIncrement($col)) {
-            if ($ignoreHidden === true && $this->columnDimensionExists($col) && $this->getColumnDimension($col)->getVisible() === false) {
+            if ($ignoreHidden && $this->columnDimensionExists($col) && $this->getColumnDimension($col)->getVisible() === false) {
                 $hiddenColumns[$col] = true;
             } else {
                 $columnRef = $returnCellRef ? $col : ++$c;

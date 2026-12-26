@@ -129,34 +129,34 @@ class ConditionalFormatting extends Xls
 
         $offset = 12;
 
-        if ($hasFontRecord === true) {
+        if ($hasFontRecord) {
             $fontStyle = substr($recordData, $offset, 118);
             $this->getCFFontStyle($fontStyle, $style, $xls);
             $offset += 118;
             $noFormatSet = false;
         }
 
-        if ($hasAlignmentRecord === true) {
+        if ($hasAlignmentRecord) {
             //$alignmentStyle = substr($recordData, $offset, 8);
             //$this->getCFAlignmentStyle($alignmentStyle, $style, $xls);
             $offset += 8;
         }
 
-        if ($hasBorderRecord === true) {
+        if ($hasBorderRecord) {
             $borderStyle = substr($recordData, $offset, 8);
             $this->getCFBorderStyle($borderStyle, $style, $hasBorderLeft, $hasBorderRight, $hasBorderTop, $hasBorderBottom, $xls);
             $offset += 8;
             $noFormatSet = false;
         }
 
-        if ($hasFillRecord === true) {
+        if ($hasFillRecord) {
             $fillStyle = substr($recordData, $offset, 4);
             $this->getCFFillStyle($fillStyle, $style, $xls);
             $offset += 4;
             $noFormatSet = false;
         }
 
-        if ($hasProtectionRecord === true) {
+        if ($hasProtectionRecord) {
             //$protectionStyle = substr($recordData, $offset, 4);
             //$this->getCFProtectionStyle($protectionStyle, $style, $xls);
             $offset += 2;

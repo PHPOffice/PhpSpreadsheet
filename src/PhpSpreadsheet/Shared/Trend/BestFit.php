@@ -396,7 +396,7 @@ abstract class BestFit
         for ($i = 0; $i < $this->valueCount; ++$i) {
             $xy_sum += $xValues[$i] * $yValues[$i];
 
-            if ($const === true) {
+            if ($const) {
                 $mBase += ($xValues[$i] - $meanValueX) * ($yValues[$i] - $meanValueY);
                 $mDivisor += ($xValues[$i] - $meanValueX) * ($xValues[$i] - $meanValueX);
             } else {
@@ -409,7 +409,7 @@ abstract class BestFit
         $this->slope = ($mDivisor == 0.0) ? 0.0 : $mBase / $mDivisor;
 
         // calculate intersect
-        $this->intersect = ($const === true) ? $meanValueY - ($this->slope * $meanValueX) : 0.0;
+        $this->intersect = $const ? $meanValueY - ($this->slope * $meanValueX) : 0.0;
 
         $this->calculateGoodnessOfFit($sumValuesX, $sumValuesY, $sumSquaresX, $sumSquaresY, $xy_sum, $meanValueX, $meanValueY, $const);
     }

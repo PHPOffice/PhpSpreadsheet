@@ -160,7 +160,7 @@ class BesselJ
                 $ans *= 1.0e-10;
                 $sum *= 1.0e-10;
             }
-            if ($jsum === true) {
+            if ($jsum) {
                 $sum += $bj;
             }
             $jsum = $jsum === false;

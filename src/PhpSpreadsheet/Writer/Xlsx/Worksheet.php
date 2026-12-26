@@ -1471,7 +1471,7 @@ class Worksheet extends WriterPart
                     }
 
                     // Row visibility
-                    if (!$rowDimension->getVisible() === true) {
+                    if (!$rowDimension->getVisible()) {
                         $objWriter->writeAttribute('hidden', 'true');
                     }
 

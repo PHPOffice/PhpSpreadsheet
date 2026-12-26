@@ -125,10 +125,10 @@ abstract class BaseWriter implements IWriter
 
     protected function processFlags(int $flags): void
     {
-        if (((bool) ($flags & self::SAVE_WITH_CHARTS)) === true) {
+        if ((bool) ($flags & self::SAVE_WITH_CHARTS)) {
             $this->setIncludeCharts(true);
         }
-        if (((bool) ($flags & self::DISABLE_PRECALCULATE_FORMULAE)) === true) {
+        if ((bool) ($flags & self::DISABLE_PRECALCULATE_FORMULAE)) {
             $this->setPreCalculateFormulas(false);
         }
     }

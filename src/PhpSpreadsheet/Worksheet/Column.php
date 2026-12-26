@@ -91,10 +91,10 @@ class Column
         $cellIterator->setIterateOnlyExistingCells(true);
         foreach ($cellIterator as $cell) {
             $value = $cell->getValue();
-            if ($value === null && $nullValueCellIsEmpty === true) {
+            if ($value === null && $nullValueCellIsEmpty) {
                 continue;
             }
-            if ($value === '' && $emptyStringCellIsEmpty === true) {
+            if ($value === '' && $emptyStringCellIsEmpty) {
                 continue;
             }
 

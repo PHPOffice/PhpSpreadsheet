@@ -64,7 +64,7 @@ class CellReferenceHelper
         $absoluteColumn = $newColumn[0] === '$' ? '$' : '';
         $absoluteRow = $newRow[0] === '$' ? '$' : '';
         // Verify which parts should be updated
-        if ($onlyAbsoluteReferences === true) {
+        if ($onlyAbsoluteReferences) {
             $updateColumn = (($absoluteColumn === '$') && $newColumnIndex >= $this->beforeColumn);
             $updateRow = (($absoluteRow === '$') && $newRowIndex >= $this->beforeRow);
         } elseif ($includeAbsoluteReferences === false) {
