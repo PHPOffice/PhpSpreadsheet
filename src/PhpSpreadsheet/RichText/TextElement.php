@@ -63,7 +63,7 @@ class TextElement implements ITextElement
     {
         return md5(
             $this->text
-            . __CLASS__
+            . self::class
         );
     }
 }

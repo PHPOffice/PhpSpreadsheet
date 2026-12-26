@@ -752,7 +752,7 @@ class Style extends Supervisor
             . $this->protection->getHashCode()
             . ($this->quotePrefix ? 't' : 'f')
             . ($this->checkBox ? 't' : 'f')
-            . __CLASS__
+            . self::class
         );
     }
 

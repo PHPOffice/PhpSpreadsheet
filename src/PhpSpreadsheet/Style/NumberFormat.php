@@ -469,7 +469,7 @@ class NumberFormat extends Supervisor
         return md5(
             $this->formatCode
             . $this->builtInFormatCode
-            . __CLASS__
+            . self::class
         );
     }
 

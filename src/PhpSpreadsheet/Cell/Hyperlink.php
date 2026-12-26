@@ -113,7 +113,7 @@ class Hyperlink
             . ','
             . $this->display
             . ','
-            . __CLASS__
+            . self::class
         );
     }
 }
