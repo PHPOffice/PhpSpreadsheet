@@ -1067,7 +1067,7 @@ class Chart
                 case 'pt':
                     /** @var int */
                     $pointVal = self::getAttributeInteger($seriesValue, 'idx');
-                    if ($dataType == 's') {
+                    if ($dataType === 's') {
                         $seriesVal[$pointVal] = (string) $seriesValue->v;
                     } elseif ((string) $seriesValue->v === ExcelError::NA()) {
                         $seriesVal[$pointVal] = null;
@@ -1108,7 +1108,7 @@ class Chart
                     case 'pt':
                         /** @var int */
                         $pointVal = self::getAttributeInteger($seriesValue, 'idx');
-                        if ($dataType == 's') {
+                        if ($dataType === 's') {
                             $seriesVal[$pointVal][] = (string) $seriesValue->v;
                         } elseif ((string) $seriesValue->v === ExcelError::NA()) {
                             $seriesVal[$pointVal] = null;
@@ -1287,9 +1287,9 @@ class Chart
 
             $underscore = $underscore ?? $defaultUnderscore;
             if ($underscore !== null) {
-                if ($underscore == 'sng') {
+                if ($underscore === 'sng') {
                     $objText->getFont()->setUnderline(Font::UNDERLINE_SINGLE);
-                } elseif ($underscore == 'dbl') {
+                } elseif ($underscore === 'dbl') {
                     $objText->getFont()->setUnderline(Font::UNDERLINE_DOUBLE);
                 } elseif ($underscore !== '') {
                     $objText->getFont()->setUnderline($underscore);
@@ -1305,7 +1305,7 @@ class Chart
             $strikethrough = $strikethrough ?? $defaultStrikethrough;
             if ($strikethrough !== null) {
                 $objText->getFont()->setStrikeType($strikethrough);
-                if ($strikethrough == 'noStrike') {
+                if ($strikethrough === 'noStrike') {
                     $objText->getFont()->setStrikethrough(false);
                 } else {
                     $objText->getFont()->setStrikethrough(true);

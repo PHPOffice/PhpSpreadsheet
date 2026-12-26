@@ -267,7 +267,7 @@ class NumberFormat extends Supervisor
      */
     public function setFormatCode(string $formatCode): static
     {
-        if ($formatCode == '') {
+        if ($formatCode === '') {
             $formatCode = self::FORMAT_GENERAL;
         }
         if ($this->isSupervisor) {

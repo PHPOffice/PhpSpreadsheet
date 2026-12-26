@@ -23,8 +23,8 @@ abstract class GammaBase
             return self::regularizedGammaP($a, $value / $b);
         }
 
-        if ($value == 0.0) {
-            if ($a == 1.0) {
+        if ($value === 0.0) {
+            if ($a === 1.0) {
                 return 1.0 / $b;
             }
 
@@ -68,7 +68,7 @@ abstract class GammaBase
             $result = self::calculateDistribution($x, $alpha, $beta, true);
             $error = $result - $probability;
 
-            if ($error == 0.0) {
+            if ($error === 0.0) {
                 $dx = 0;
             } elseif ($error < 0.0) {
                 $xLo = $x;
@@ -86,7 +86,7 @@ abstract class GammaBase
             // If the NR fails to converge (which for example may be the
             // case if the initial guess is too rough) we apply a bisection
             // step to determine a more narrow interval around the root.
-            if (($xNew < $xLo) || ($xNew > $xHi) || ($pdf == 0.0)) {
+            if (($xNew < $xLo) || ($xNew > $xHi) || ($pdf === 0.0)) {
                 $xNew = ($xLo + $xHi) / 2;
                 $dx = $xNew - $x;
             }
@@ -214,7 +214,7 @@ abstract class GammaBase
     //
     public static function gammaValue(float $value): float
     {
-        if ($value == 0.0) {
+        if ($value === 0.0) {
             return 0;
         }
 

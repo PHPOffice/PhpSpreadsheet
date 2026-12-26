@@ -98,11 +98,11 @@ class StudentT
             $y = 1 + ($i - 1) / $i * $z * $y;
         }
 
-        if ($n % 2 == 0) {
+        if ($n % 2 === 0) {
             $a = sin($w) / 2;
             $b = 0.5;
         } else {
-            $a = ($n == 1) ? 0 : (sin($w) * cos($w) / M_PI);
+            $a = ($n === 1) ? 0 : (sin($w) * cos($w) / M_PI);
             $b = 0.5 + $w / M_PI;
         }
 
@@ -252,7 +252,7 @@ class StudentT
             }
         }
 
-        if ($standardError == 0.0) {
+        if ($standardError === 0.0) {
             return ExcelError::DIV0();
         }
         $t = abs($difference) / $standardError;
@@ -313,7 +313,7 @@ class StudentT
         }
 
         // the inverse of 0 is infinite
-        if ($degrees <= 0 || $probability == 0.0) {
+        if ($degrees <= 0 || $probability === 0.0) {
             return ExcelError::NAN();
         }
 
@@ -351,10 +351,10 @@ class StudentT
         }
 
         // the inverse of 0 and 1 is infinite
-        if ($degrees < 1 || $probability == 0.0 || $probability == 1.0) {
+        if ($degrees < 1 || $probability === 0.0 || $probability === 1.0) {
             return ExcelError::NAN();
         }
-        if ($probability == 0.5) {
+        if ($probability === 0.5) {
             return 0.0;
         }
         if ($probability < 0.5) {

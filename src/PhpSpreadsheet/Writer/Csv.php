@@ -352,7 +352,7 @@ class Csv extends BaseWriter
         $line .= $this->lineEnding;
 
         // Write to file
-        if ($this->outputEncoding != '') {
+        if ($this->outputEncoding !== '') {
             $line = (string) mb_convert_encoding($line, $this->outputEncoding);
         }
         fwrite($fileHandle, $line);

@@ -135,7 +135,7 @@ abstract class BestFit
      */
     public function getSlope(int $dp = 0): float
     {
-        if ($dp != 0) {
+        if ($dp !== 0) {
             return round($this->slope, $dp);
         }
 
@@ -149,7 +149,7 @@ abstract class BestFit
      */
     public function getSlopeSE(int $dp = 0): float
     {
-        if ($dp != 0) {
+        if ($dp !== 0) {
             return round($this->slopeSE, $dp);
         }
 
@@ -163,7 +163,7 @@ abstract class BestFit
      */
     public function getIntersect(int $dp = 0): float
     {
-        if ($dp != 0) {
+        if ($dp !== 0) {
             return round($this->intersect, $dp);
         }
 
@@ -177,7 +177,7 @@ abstract class BestFit
      */
     public function getIntersectSE(int $dp = 0): float
     {
-        if ($dp != 0) {
+        if ($dp !== 0) {
             return round($this->intersectSE, $dp);
         }
 
@@ -191,7 +191,7 @@ abstract class BestFit
      */
     public function getGoodnessOfFit(int $dp = 0): float
     {
-        if ($dp != 0) {
+        if ($dp !== 0) {
             return round($this->goodnessOfFit, $dp);
         }
 
@@ -205,7 +205,7 @@ abstract class BestFit
      */
     public function getGoodnessOfFitPercent(int $dp = 0): float
     {
-        if ($dp != 0) {
+        if ($dp !== 0) {
             return round($this->goodnessOfFit * 100, $dp);
         }
 
@@ -219,7 +219,7 @@ abstract class BestFit
      */
     public function getStdevOfResiduals(int $dp = 0): float
     {
-        if ($dp != 0) {
+        if ($dp !== 0) {
             return round($this->stdevOfResiduals, $dp);
         }
 
@@ -231,7 +231,7 @@ abstract class BestFit
      */
     public function getSSRegression(int $dp = 0): float
     {
-        if ($dp != 0) {
+        if ($dp !== 0) {
             return round($this->SSRegression, $dp);
         }
 
@@ -243,7 +243,7 @@ abstract class BestFit
      */
     public function getSSResiduals(int $dp = 0): float
     {
-        if ($dp != 0) {
+        if ($dp !== 0) {
             return round($this->SSResiduals, $dp);
         }
 
@@ -255,7 +255,7 @@ abstract class BestFit
      */
     public function getDFResiduals(int $dp = 0): float
     {
-        if ($dp != 0) {
+        if ($dp !== 0) {
             return round($this->DFResiduals, $dp);
         }
 
@@ -267,7 +267,7 @@ abstract class BestFit
      */
     public function getF(int $dp = 0): float
     {
-        if ($dp != 0) {
+        if ($dp !== 0) {
             return round($this->f, $dp);
         }
 
@@ -279,7 +279,7 @@ abstract class BestFit
      */
     public function getCovariance(int $dp = 0): float
     {
-        if ($dp != 0) {
+        if ($dp !== 0) {
             return round($this->covariance, $dp);
         }
 
@@ -291,7 +291,7 @@ abstract class BestFit
      */
     public function getCorrelation(int $dp = 0): float
     {
-        if ($dp != 0) {
+        if ($dp !== 0) {
             return round($this->correlation, $dp);
         }
 
@@ -329,7 +329,7 @@ abstract class BestFit
         $this->SSResiduals = $SSres;
         $this->DFResiduals = $this->valueCount - 1 - ($const === true ? 1 : 0);
 
-        if ($this->DFResiduals == 0.0) {
+        if ($this->DFResiduals === 0.0) {
             $this->stdevOfResiduals = 0.0;
         } else {
             $this->stdevOfResiduals = sqrt($SSres / $this->DFResiduals);
@@ -344,18 +344,18 @@ abstract class BestFit
         $this->SSRegression = $this->goodnessOfFit * $SStot;
         $this->covariance = $SScov / $this->valueCount;
         $correlationDivisor = sqrt(($this->valueCount * $sumX2 - $sumX ** 2) * ($this->valueCount * $sumY2 - $sumY ** 2));
-        $this->correlation = ($correlationDivisor == 0.0) ? 0.0 : ($this->valueCount * $sumXY - $sumX * $sumY) / $correlationDivisor;
+        $this->correlation = ($correlationDivisor === 0.0) ? 0.0 : ($this->valueCount * $sumXY - $sumX * $sumY) / $correlationDivisor;
         $this->slopeSE = ($SSsex == 0.0) ? 0.0 : $this->stdevOfResiduals / sqrt($SSsex);
-        $intersectSEDivisor = ($sumX2 == 0.0) ? 0.0 : $this->valueCount - ($sumX * $sumX) / $sumX2;
-        $this->intersectSE = ($intersectSEDivisor == 0.0) ? 0.0 : $this->stdevOfResiduals * sqrt(1 / $intersectSEDivisor);
-        if ($this->SSResiduals != 0.0) {
-            if ($this->DFResiduals == 0.0) {
+        $intersectSEDivisor = ($sumX2 === 0.0) ? 0.0 : $this->valueCount - ($sumX * $sumX) / $sumX2;
+        $this->intersectSE = ($intersectSEDivisor === 0.0) ? 0.0 : $this->stdevOfResiduals * sqrt(1 / $intersectSEDivisor);
+        if ($this->SSResiduals !== 0.0) {
+            if ($this->DFResiduals === 0.0) {
                 $this->f = 0.0;
             } else {
                 $this->f = $this->SSRegression / ($this->SSResiduals / $this->DFResiduals);
             }
         } else {
-            if ($this->DFResiduals == 0.0) {
+            if ($this->DFResiduals === 0.0) {
                 $this->f = 0.0;
             } else {
                 $this->f = $this->SSRegression / $this->DFResiduals;

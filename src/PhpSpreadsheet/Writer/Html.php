@@ -90,7 +90,7 @@ class Html extends BaseWriter
 
     public function setLineEnding(string $lineEnding): self
     {
-        if ($lineEnding != "\n" && $lineEnding !== "\r\n") {
+        if ($lineEnding !== "\n" && $lineEnding !== "\r\n") {
             throw new Exception('Line ending must be \n (Unix) or \r\n (Windows)');
         }
         $this->lineEnding = $lineEnding;
@@ -564,11 +564,11 @@ class Html extends BaseWriter
     private function generateSheetTags(int $row, int $theadStart, int $theadEnd, int $tbodyStart): array
     {
         // <thead> ?
-        $startTag = ($row == $theadStart) ? ('        <thead>' . $this->lineEnding) : '';
+        $startTag = ($row === $theadStart) ? ('        <thead>' . $this->lineEnding) : '';
         if (!$startTag) {
-            $startTag = ($row == $tbodyStart) ? ('        <tbody>' . $this->lineEnding) : '';
+            $startTag = ($row === $tbodyStart) ? ('        <tbody>' . $this->lineEnding) : '';
         }
-        $endTag = ($row == $theadEnd) ? ('        </thead>' . $this->lineEnding) : '';
+        $endTag = ($row === $theadEnd) ? ('        </thead>' . $this->lineEnding) : '';
         $cellType = ($row >= $tbodyStart) ? 'td' : 'th';
 
         return [$cellType, $startTag, $endTag];

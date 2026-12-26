@@ -350,7 +350,7 @@ class AutoFilter implements Stringable
                 //    Just the time part
                 $dtVal = $dateTime->format('His');
                 $dateSet = $dateSet['time'];
-            } elseif ($cellValue == floor($cellValue)) {
+            } elseif ($cellValue === floor($cellValue)) {
                 //    Just the date part
                 $dtVal = $dateTime->format('Ymd');
                 $dateSet = $dateSet['date'];
@@ -811,7 +811,7 @@ class AutoFilter implements Stringable
                     //    Test if we want to include blanks in our filter criteria
                     $blanks = false;
                     $ruleDataSet = array_filter($ruleValues);
-                    if (count($ruleValues) != count($ruleDataSet)) {
+                    if (count($ruleValues) !== count($ruleDataSet)) {
                         $blanks = true;
                     }
                     if ($ruleType == Rule::AUTOFILTER_RULETYPE_FILTER) {
@@ -893,7 +893,7 @@ class AutoFilter implements Stringable
                         if (!is_array($ruleValue) && !is_numeric($ruleValue)) {
                             //    Convert to a regexp allowing for regexp reserved characters, wildcards and escaped wildcards
                             $ruleValue = WildcardMatch::wildcard($ruleValue);
-                            if (trim($ruleValue) == '') {
+                            if (trim($ruleValue) === '') {
                                 $customRuleForBlanks = true; //* @phpstan-ignore assign.redundant (code clarity)
                                 $ruleValue = trim($ruleValue);
                             }

@@ -126,7 +126,7 @@ class Coupons
                 return 365 / $frequency;
             case FinancialConstants::BASIS_DAYS_PER_YEAR_ACTUAL:
                 // Actual/actual
-                if ($frequency == FinancialConstants::FREQUENCY_ANNUAL) {
+                if ($frequency === FinancialConstants::FREQUENCY_ANNUAL) {
                     $daysPerYear = (int) Helpers::daysPerYear(Functions::scalar(DateTimeExcel\DateParts::year($settlement)), $basis);
 
                     return $daysPerYear / $frequency;

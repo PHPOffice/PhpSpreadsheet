@@ -117,7 +117,7 @@ class Interest
             $returnValue = $interestRate * $principleRemaining * -1;
             $principleRemaining -= $principlePayment;
             // principle needs to be 0 after the last payment, don't let floating point screw it up
-            if ($i == $numberOfPeriods) {
+            if ($i === $numberOfPeriods) {
                 $returnValue = 0.0;
             }
         }
@@ -195,7 +195,7 @@ class Interest
 
     private static function rateNextGuess(float $rate, float $numberOfPeriods, float $payment, float $presentValue, float $futureValue, int $type): string|float
     {
-        if ($rate == 0.0) {
+        if ($rate === 0.0) {
             return ExcelError::NAN();
         }
         $tt1 = ($rate + 1) ** $numberOfPeriods;

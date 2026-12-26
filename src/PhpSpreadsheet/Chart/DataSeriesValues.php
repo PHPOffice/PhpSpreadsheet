@@ -409,9 +409,9 @@ class DataSeriesValues extends Properties
             return null;
         }
         $count = count($this->dataValues);
-        if ($count == 0) {
+        if ($count === 0) {
             return null;
-        } elseif ($count == 1) {
+        } elseif ($count === 1) {
             return $this->dataValues[0];
         }
 

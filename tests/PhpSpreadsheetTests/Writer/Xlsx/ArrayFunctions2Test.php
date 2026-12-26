@@ -106,7 +106,7 @@ class ArrayFunctions2Test extends TestCase
                 $s2 = explode(' ', $saring[$j]);
                 $counts2 = count($s2);
                 for ($k = 0; $k < $counts2; ++$k) {//borden
-                    if (trim($s2[$k]) == '') {
+                    if (trim($s2[$k]) === '') {
                         continue;
                     }
                     $s3 = explode('-', $s2[$k]); //wit-zwart

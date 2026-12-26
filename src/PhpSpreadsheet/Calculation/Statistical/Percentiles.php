@@ -50,7 +50,7 @@ class Percentiles
             $index = $entry * ($count - 1);
             $indexFloor = floor($index);
             $iBase = (int) $indexFloor;
-            if ($index == $indexFloor) {
+            if ($index === $indexFloor) {
                 return $mArgs[$iBase];
             }
             $iNext = $iBase + 1;
@@ -91,7 +91,7 @@ class Percentiles
         /** @var array<float|int|numeric-string> */
         $valueSet = self::rankFilterValues($valueSet);
         $valueCount = count($valueSet);
-        if ($valueCount == 0) {
+        if ($valueCount === 0) {
             return ExcelError::NA();
         }
         sort($valueSet, SORT_NUMERIC);

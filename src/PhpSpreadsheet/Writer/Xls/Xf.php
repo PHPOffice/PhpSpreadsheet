@@ -115,33 +115,33 @@ class Xf
         }
 
         // Flags to indicate if attributes have been set.
-        $atr_num = ($this->numberFormatIndex != 0) ? 1 : 0;
-        $atr_fnt = ($this->fontIndex != 0) ? 1 : 0;
+        $atr_num = ($this->numberFormatIndex !== 0) ? 1 : 0;
+        $atr_fnt = ($this->fontIndex !== 0) ? 1 : 0;
         $atr_alc = ((int) $this->style->getAlignment()->getWrapText()) ? 1 : 0;
         $atr_bdr = (CellBorder::style($this->style->getBorders()->getBottom())
             || CellBorder::style($this->style->getBorders()->getTop())
             || CellBorder::style($this->style->getBorders()->getLeft())
             || CellBorder::style($this->style->getBorders()->getRight())) ? 1 : 0;
-        $atr_pat = ($this->foregroundColor != 0x40) ? 1 : 0;
-        $atr_pat = ($this->backgroundColor != 0x41) ? 1 : $atr_pat;
+        $atr_pat = ($this->foregroundColor !== 0x40) ? 1 : 0;
+        $atr_pat = ($this->backgroundColor !== 0x41) ? 1 : $atr_pat;
         $atr_pat = CellFill::style($this->style->getFill()) ? 1 : $atr_pat;
         $atr_prot = self::mapLocked($this->style->getProtection()->getLocked())
             | self::mapHidden($this->style->getProtection()->getHidden());
 
         // Zero the default border colour if the border has not been set.
-        if (CellBorder::style($this->style->getBorders()->getBottom()) == 0) {
+        if (CellBorder::style($this->style->getBorders()->getBottom()) === 0) {
             $this->bottomBorderColor = 0;
         }
-        if (CellBorder::style($this->style->getBorders()->getTop()) == 0) {
+        if (CellBorder::style($this->style->getBorders()->getTop()) === 0) {
             $this->topBorderColor = 0;
         }
-        if (CellBorder::style($this->style->getBorders()->getRight()) == 0) {
+        if (CellBorder::style($this->style->getBorders()->getRight()) === 0) {
             $this->rightBorderColor = 0;
         }
-        if (CellBorder::style($this->style->getBorders()->getLeft()) == 0) {
+        if (CellBorder::style($this->style->getBorders()->getLeft()) === 0) {
             $this->leftBorderColor = 0;
         }
-        if (CellBorder::style($this->style->getBorders()->getDiagonal()) == 0) {
+        if (CellBorder::style($this->style->getBorders()->getDiagonal()) === 0) {
             $this->diagColor = 0;
         }
 
@@ -175,10 +175,10 @@ class Xf
         $border1 |= $this->rightBorderColor << 23;
 
         $diagonalDirection = $this->style->getBorders()->getDiagonalDirection();
-        $diag_tl_to_rb = $diagonalDirection == Borders::DIAGONAL_BOTH
-            || $diagonalDirection == Borders::DIAGONAL_DOWN;
-        $diag_tr_to_lb = $diagonalDirection == Borders::DIAGONAL_BOTH
-            || $diagonalDirection == Borders::DIAGONAL_UP;
+        $diag_tl_to_rb = $diagonalDirection === Borders::DIAGONAL_BOTH
+            || $diagonalDirection === Borders::DIAGONAL_DOWN;
+        $diag_tr_to_lb = $diagonalDirection === Borders::DIAGONAL_BOTH
+            || $diagonalDirection === Borders::DIAGONAL_UP;
         $border1 |= $diag_tl_to_rb << 30;
         $border1 |= $diag_tr_to_lb << 31;
 

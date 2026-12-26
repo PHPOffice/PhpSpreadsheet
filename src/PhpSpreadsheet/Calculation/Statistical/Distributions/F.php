@@ -55,7 +55,7 @@ class F
             return Beta::incompleteBeta($adjustedValue, $u / 2, $v / 2);
         }
 
-        if ($value == 0.0) {
+        if ($value === 0.0) {
             if ($u === 2) {
                 return 1.0;
             }

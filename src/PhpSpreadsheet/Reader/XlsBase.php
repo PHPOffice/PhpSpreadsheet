@@ -294,11 +294,11 @@ class XlsBase extends BaseReader
         $mantissalow2 = ($rknumlow & 0x7FFFFFFF);
         $value = $mantissa / 2 ** (20 - $exp);
 
-        if ($mantissalow1 != 0) {
+        if ($mantissalow1 !== 0) {
             $value += 1 / 2 ** (21 - $exp);
         }
 
-        if ($mantissalow2 != 0) {
+        if ($mantissalow2 !== 0) {
             $value += $mantissalow2 / 2 ** (52 - $exp);
         }
         if ($sign) {
@@ -310,7 +310,7 @@ class XlsBase extends BaseReader
 
     protected static function getIEEE754(int $rknum): float|int
     {
-        if (($rknum & 0x02) != 0) {
+        if (($rknum & 0x02) !== 0) {
             $value = $rknum >> 2;
         } else {
             // changes by mmp, info on IEEE754 encoding from
@@ -327,7 +327,7 @@ class XlsBase extends BaseReader
             }
             //end of changes by mmp
         }
-        if (($rknum & 0x01) != 0) {
+        if (($rknum & 0x01) !== 0) {
             $value /= 100;
         }
 

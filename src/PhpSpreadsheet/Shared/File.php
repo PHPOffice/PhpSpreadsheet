@@ -53,7 +53,7 @@ class File
         // Sick construction, but it seems that
         // file_exists returns strange values when
         // doing the original file_exists on ZIP archives...
-        if (strtolower(substr($filename, 0, 6)) == 'zip://') {
+        if (strtolower(substr($filename, 0, 6)) === 'zip://') {
             // Open ZIP file and verify if the file exists
             $zipFile = substr($filename, 6, strrpos($filename, '#') - 6);
             $archiveFile = substr($filename, strrpos($filename, '#') + 1);

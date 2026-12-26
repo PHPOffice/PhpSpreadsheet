@@ -88,9 +88,9 @@ class Days360
 
     private static function getStartDay(int $startDay, int $startMonth, int $startYear, bool $methodUS): int
     {
-        if ($startDay == 31) {
+        if ($startDay === 31) {
             --$startDay;
-        } elseif ($methodUS && ($startMonth == 2 && ($startDay == 29 || ($startDay == 28 && !Helpers::isLeapYear($startYear))))) {
+        } elseif ($methodUS && ($startMonth === 2 && ($startDay === 29 || ($startDay === 28 && !Helpers::isLeapYear($startYear))))) {
             $startDay = 30;
         }
 
@@ -99,10 +99,10 @@ class Days360
 
     private static function getEndDay(int $endDay, int &$endMonth, int &$endYear, int $startDay, bool $methodUS): int
     {
-        if ($endDay == 31) {
-            if ($methodUS && $startDay != 30) {
+        if ($endDay === 31) {
+            if ($methodUS && $startDay !== 30) {
                 $endDay = 1;
-                if ($endMonth == 12) {
+                if ($endMonth === 12) {
                     ++$endYear;
                     $endMonth = 1;
                 } else {

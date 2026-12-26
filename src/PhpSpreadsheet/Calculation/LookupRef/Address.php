@@ -100,10 +100,10 @@ class Address
     private static function formatAsA1(int $row, int $column, int $relativity, string $sheetName): string
     {
         $rowRelative = $columnRelative = '$';
-        if (($relativity == self::ADDRESS_COLUMN_RELATIVE) || ($relativity == self::ADDRESS_RELATIVE)) {
+        if (($relativity === self::ADDRESS_COLUMN_RELATIVE) || ($relativity === self::ADDRESS_RELATIVE)) {
             $columnRelative = '';
         }
-        if (($relativity == self::ADDRESS_ROW_RELATIVE) || ($relativity == self::ADDRESS_RELATIVE)) {
+        if (($relativity === self::ADDRESS_ROW_RELATIVE) || ($relativity === self::ADDRESS_RELATIVE)) {
             $rowRelative = '';
         }
         $column = Coordinate::stringFromColumnIndex($column);
@@ -113,10 +113,10 @@ class Address
 
     private static function formatAsR1C1(int $row, int $column, int $relativity, string $sheetName): string
     {
-        if (($relativity == self::ADDRESS_COLUMN_RELATIVE) || ($relativity == self::ADDRESS_RELATIVE)) {
+        if (($relativity === self::ADDRESS_COLUMN_RELATIVE) || ($relativity === self::ADDRESS_RELATIVE)) {
             $column = "[{$column}]";
         }
-        if (($relativity == self::ADDRESS_ROW_RELATIVE) || ($relativity == self::ADDRESS_RELATIVE)) {
+        if (($relativity === self::ADDRESS_ROW_RELATIVE) || ($relativity === self::ADDRESS_RELATIVE)) {
             $row = "[{$row}]";
         }
         [$rowChar, $colChar] = AddressHelper::getRowAndColumnChars();

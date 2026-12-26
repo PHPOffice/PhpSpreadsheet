@@ -99,7 +99,7 @@ class ChiSquared
             return 1 - (is_numeric($temp) ? $temp : 0);
         }
 
-        if ($value == 0.0) {
+        if ($value === 0.0) {
             if ($degrees === 2) {
                 return 0.5;
             }

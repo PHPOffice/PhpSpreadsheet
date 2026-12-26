@@ -69,7 +69,7 @@ class Week
 
         // Execute function
         $PHPDateObject = SharedDateHelper::excelToDateTimeObject($dateValue);
-        if ($method == Constants::STARTWEEK_MONDAY_ISO) {
+        if ($method === Constants::STARTWEEK_MONDAY_ISO) {
             Helpers::silly1900($PHPDateObject);
 
             return (int) $PHPDateObject->format('W');

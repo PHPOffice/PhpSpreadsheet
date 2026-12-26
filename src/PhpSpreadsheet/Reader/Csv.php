@@ -176,7 +176,7 @@ class Csv extends BaseReader
             return;
         }
 
-        if ((strlen(trim($line, "\r\n")) == 5) && (stripos($line, 'sep=') === 0)) {
+        if ((strlen(trim($line, "\r\n")) === 5) && (stripos($line, 'sep=') === 0)) {
             $this->delimiter = substr($line, 4, 1);
 
             return;
@@ -536,7 +536,7 @@ class Csv extends BaseReader
 
     public function setEnclosure(string $enclosure): self
     {
-        if ($enclosure == '') {
+        if ($enclosure === '') {
             $enclosure = '"';
         }
         $this->enclosure = $enclosure;

@@ -69,7 +69,7 @@ class Dollar
         if ($fraction < 0) {
             return ExcelError::NAN();
         }
-        if ($fraction == 0) {
+        if ($fraction === 0) {
             return ExcelError::DIV0();
         }
 
@@ -117,7 +117,7 @@ class Dollar
         if ($fraction < 0) {
             return ExcelError::NAN();
         }
-        if ($fraction == 0) {
+        if ($fraction === 0) {
             return ExcelError::DIV0();
         }
 

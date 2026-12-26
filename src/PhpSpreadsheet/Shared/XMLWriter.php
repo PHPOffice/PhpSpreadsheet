@@ -26,7 +26,7 @@ class XMLWriter extends \XMLWriter
     public function __construct(int $temporaryStorage = self::STORAGE_MEMORY, ?string $temporaryStorageFolder = null)
     {
         // Open temporary storage
-        if ($temporaryStorage == self::STORAGE_MEMORY) {
+        if ($temporaryStorage === self::STORAGE_MEMORY) {
             $this->openMemory();
         } else {
             // Create temporary filename
@@ -39,7 +39,7 @@ class XMLWriter extends \XMLWriter
             if (empty($this->tempFileName) || $this->openUri($this->tempFileName) === false) {
                 // Fallback to memory...
                 $this->openMemory();
-                if ($this->tempFileName != '') {
+                if ($this->tempFileName !== '') {
                     @unlink($this->tempFileName);
                 }
                 $this->tempFileName = '';
@@ -59,7 +59,7 @@ class XMLWriter extends \XMLWriter
     {
         // Unlink temporary files
         // There is nothing reasonable to do if unlink fails.
-        if ($this->tempFileName != '') {
+        if ($this->tempFileName !== '') {
             @unlink($this->tempFileName);
         }
     }
@@ -85,7 +85,7 @@ class XMLWriter extends \XMLWriter
      */
     public function getData(): string
     {
-        if ($this->tempFileName == '') {
+        if ($this->tempFileName === '') {
             return $this->outputMemory(true);
         }
         $this->flush();

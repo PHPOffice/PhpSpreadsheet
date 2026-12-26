@@ -1029,7 +1029,7 @@ class Workbook extends BIFFwriter
                     // then we can write the string (or remainder of string) without any problems
                     $recordData .= $string;
 
-                    if (strlen($recordData) + strlen($string) == $continue_limit) {
+                    if (strlen($recordData) + strlen($string) === $continue_limit) {
                         // we close the record data block, and initialize a new one
                         $recordDatas[] = $recordData;
                         $recordData = '';
@@ -1068,7 +1068,7 @@ class Workbook extends BIFFwriter
                         $effective_space_remaining = $space_remaining;
 
                         // for uncompressed strings, sometimes effective space remaining is reduced by 1
-                        if ($encoding == 1 && (strlen($string) - $space_remaining) % 2 == 1) {
+                        if ($encoding == 1 && (strlen($string) - $space_remaining) % 2 === 1) {
                             --$effective_space_remaining;
                         }
 

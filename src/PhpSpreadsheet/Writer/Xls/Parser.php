@@ -529,7 +529,7 @@ class Parser
             return pack('C', $this->ptg[$token]);
         }
         // match error codes
-        if (Preg::isMatch('/^#[A-Z0\/]{3,5}[!?]{1}$/', $token) || $token == '#N/A') {
+        if (Preg::isMatch('/^#[A-Z0\/]{3,5}[!?]{1}$/', $token) || $token === '#N/A') {
             return $this->convertError($token);
         }
         if (Preg::isMatch('/^' . Calculation::CALCULATION_REGEXP_DEFINEDNAME . '$/mui', $token) && $this->spreadsheet->getDefinedName($token) !== null) {
@@ -541,7 +541,7 @@ class Parser
             return($this->convertFunction($token, $this->_func_args));
         }*/
         // if it's an argument, ignore the token (the argument remains)
-        if ($token == 'arg') {
+        if ($token === 'arg') {
             return '';
         }
         if (Preg::isMatch('/^true$/i', $token)) {
@@ -640,9 +640,9 @@ class Parser
         [$row2, $col2] = $this->cellToPackedRowcol($cell2);
 
         // The ptg value depends on the class of the ptg.
-        if ($class == 0) {
+        if ($class === 0) {
             $ptgArea = pack('C', $this->ptg['ptgArea']);
-        } elseif ($class == 1) {
+        } elseif ($class === 1) {
             $ptgArea = pack('C', $this->ptg['ptgAreaV']);
         } elseif ($class == 2) {
             $ptgArea = pack('C', $this->ptg['ptgAreaA']);
@@ -798,11 +798,11 @@ class Parser
             [$sheet_name1, $sheet_name2] = explode(':', $ext_ref);
 
             $sheet1 = $this->getSheetIndex($sheet_name1);
-            if ($sheet1 == -1) {
+            if ($sheet1 === -1) {
                 throw new WriterException("Unknown sheet name $sheet_name1 in formula");
             }
             $sheet2 = $this->getSheetIndex($sheet_name2);
-            if ($sheet2 == -1) {
+            if ($sheet2 === -1) {
                 throw new WriterException("Unknown sheet name $sheet_name2 in formula");
             }
 
@@ -812,7 +812,7 @@ class Parser
             }
         } else { // Single sheet name only.
             $sheet1 = $this->getSheetIndex($ext_ref);
-            if ($sheet1 == -1) {
+            if ($sheet1 === -1) {
                 throw new WriterException("Unknown sheet name $ext_ref in formula");
             }
             $sheet2 = $sheet1;
@@ -831,7 +831,7 @@ class Parser
             }
         }
         // if REF was not found add it to references array
-        if ($index == -1) {
+        if ($index === -1) {
             $this->references[$totalreferences] = $ref;
             $index = $totalreferences;
         }
@@ -1129,13 +1129,13 @@ class Parser
             return $token;
         }
         // If it's a number (check that it's not a sheet name or range)
-        if (is_numeric($token) && (!is_numeric($token . $this->lookAhead) || ($this->lookAhead == '')) && ($this->lookAhead !== '!') && ($this->lookAhead !== ':')) {
+        if (is_numeric($token) && (!is_numeric($token . $this->lookAhead) || ($this->lookAhead === '')) && ($this->lookAhead !== '!') && ($this->lookAhead !== ':')) {
             return $token;
         }
         if (
             Preg::isMatch('/"([^"]|""){0,255}"/', $token)
             && $this->lookAhead !== '"'
-            && (substr_count($token, '"') % 2 == 0)
+            && (substr_count($token, '"') % 2 === 0)
         ) {
             // If it's a string (of maximum 255 characters)
             return $token;
@@ -1214,27 +1214,27 @@ class Parser
     private function condition(): array
     {
         $result = $this->expression();
-        if ($this->currentToken == '<') {
+        if ($this->currentToken === '<') {
             $this->advance();
             $result2 = $this->expression();
             $result = $this->createTree('ptgLT', $result, $result2);
-        } elseif ($this->currentToken == '>') {
+        } elseif ($this->currentToken === '>') {
             $this->advance();
             $result2 = $this->expression();
             $result = $this->createTree('ptgGT', $result, $result2);
-        } elseif ($this->currentToken == '<=') {
+        } elseif ($this->currentToken === '<=') {
             $this->advance();
             $result2 = $this->expression();
             $result = $this->createTree('ptgLE', $result, $result2);
-        } elseif ($this->currentToken == '>=') {
+        } elseif ($this->currentToken === '>=') {
             $this->advance();
             $result2 = $this->expression();
             $result = $this->createTree('ptgGE', $result, $result2);
-        } elseif ($this->currentToken == '=') {
+        } elseif ($this->currentToken === '=') {
             $this->advance();
             $result2 = $this->expression();
             $result = $this->createTree('ptgEQ', $result, $result2);
-        } elseif ($this->currentToken == '<>') {
+        } elseif ($this->currentToken === '<>') {
             $this->advance();
             $result2 = $this->expression();
             $result = $this->createTree('ptgNE', $result, $result2);
@@ -1269,20 +1269,20 @@ class Parser
         }
         if (
             Preg::isMatch('/^#[A-Z0\/]{3,5}[!?]{1}$/', $this->currentToken)
-            || $this->currentToken == '#N/A'
+            || $this->currentToken === '#N/A'
         ) { // error code
             $result = $this->createTree($this->currentToken, 'ptgErr', '');
             $this->advance();
 
             return $result;
         }
-        if ($this->currentToken == '-') { // negative value
+        if ($this->currentToken === '-') { // negative value
             // catch "-" Term
             $this->advance();
             $result2 = $this->expression();
 
             return $this->createTree('ptgUminus', $result2, '');
-        } elseif ($this->currentToken == '+') { // positive value
+        } elseif ($this->currentToken === '+') { // positive value
             // catch "+" Term
             $this->advance();
             $result2 = $this->expression();
@@ -1296,15 +1296,15 @@ class Parser
             $result = $this->createTree('ptgConcat', $result, $result2);
         }
         while (
-            ($this->currentToken == '+')
-            || ($this->currentToken == '-')
-            || ($this->currentToken == '^')
+            ($this->currentToken === '+')
+            || ($this->currentToken === '-')
+            || ($this->currentToken === '^')
         ) {
-            if ($this->currentToken == '+') {
+            if ($this->currentToken === '+') {
                 $this->advance();
                 $result2 = $this->term();
                 $result = $this->createTree('ptgAdd', $result, $result2);
-            } elseif ($this->currentToken == '-') {
+            } elseif ($this->currentToken === '-') {
                 $this->advance();
                 $result2 = $this->term();
                 $result = $this->createTree('ptgSub', $result, $result2);
@@ -1341,10 +1341,10 @@ class Parser
     {
         $result = $this->fact();
         while (
-            ($this->currentToken == '*')
-            || ($this->currentToken == '/')
+            ($this->currentToken === '*')
+            || ($this->currentToken === '/')
         ) {
-            if ($this->currentToken == '*') {
+            if ($this->currentToken === '*') {
                 $this->advance();
                 $result2 = $this->fact();
                 $result = $this->createTree('ptgMul', $result, $result2);

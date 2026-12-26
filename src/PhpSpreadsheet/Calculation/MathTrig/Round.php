@@ -83,7 +83,7 @@ class Round
         } else {
             $result = round($number + 0.5 * 0.1 ** $digits, $digits, PHP_ROUND_HALF_DOWN);
         }
-        if ($result == 0.0) {
+        if ($result === 0.0) {
             // the half-unit offset swallowed a number smaller than one unit
             $result = ($number < 0.0 ? -1.0 : 1.0) * 10.0 ** -$digits;
         }
@@ -169,7 +169,7 @@ class Round
         if ($number == 0 || $multiple == 0) {
             return 0;
         }
-        if ((Helpers::returnSign($number)) == (Helpers::returnSign($multiple))) {
+        if ((Helpers::returnSign($number)) === (Helpers::returnSign($multiple))) {
             $multiplier = 1 / $multiple;
 
             return round($number * $multiplier) / $multiplier;
@@ -235,12 +235,12 @@ class Round
         }
 
         $significance = Helpers::returnSign($number);
-        if ($significance == 0) {
+        if ($significance === 0) {
             return 1;
         }
 
         $result = ceil($number / $significance) * $significance;
-        if ($result == Helpers::getEven($result)) {
+        if ($result === Helpers::getEven($result)) {
             $result += $significance;
         }
 

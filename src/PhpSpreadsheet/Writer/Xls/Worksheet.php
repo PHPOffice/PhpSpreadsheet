@@ -393,7 +393,7 @@ class Worksheet extends BIFFwriter
                     case DataType::TYPE_FORMULA:
                         $calculatedValue = $this->preCalculateFormulas ? $cell->getCalculatedValue() : null;
                         $calculatedValueString = $this->preCalculateFormulas ? StringHelper::convertToString($calculatedValue, false, convertBool: true) : '';
-                        if (self::WRITE_FORMULA_EXCEPTION == $this->writeFormula($row, $column, $cell->getValueString(), $xfIndex, $calculatedValue)) {
+                        if (self::WRITE_FORMULA_EXCEPTION === $this->writeFormula($row, $column, $cell->getValueString(), $xfIndex, $calculatedValue)) {
                             if ($calculatedValue === null) {
                                 $calculatedValue = $cell->getCalculatedValue();
                             }
@@ -579,7 +579,7 @@ class Worksheet extends BIFFwriter
         }
 
         // extract last cell, e.g. 'B6'
-        if (count($explodes) == 1) {
+        if (count($explodes) === 1) {
             $lastCell = $firstCell;
         } else {
             $lastCell = $explodes[1];
@@ -1345,7 +1345,7 @@ class Worksheet extends BIFFwriter
         // look up the selected cell range
         $selectedCells = Coordinate::splitRange($this->phpSheet->getSelectedCells());
         $selectedCells = $selectedCells[0];
-        if (count($selectedCells) == 2) {
+        if (count($selectedCells) === 2) {
             [$first, $last] = $selectedCells;
         } else {
             $first = $selectedCells[0];
@@ -1400,7 +1400,7 @@ class Worksheet extends BIFFwriter
         $mergeCells = $this->phpSheet->getMergeCells();
         $countMergeCells = count($mergeCells);
 
-        if ($countMergeCells == 0) {
+        if ($countMergeCells === 0) {
             return;
         }
 
@@ -1433,7 +1433,7 @@ class Worksheet extends BIFFwriter
             $recordData .= pack('vvvv', $firstRow - 1, $lastRow - 1, $firstColumn - 1, $lastColumn - 1);
 
             // flush record if we have reached limit for number of merged cells, or reached final merged cell
-            if ($j == $maxCountMergeCellsPerRecord || $i == $countMergeCells) {
+            if ($j === $maxCountMergeCellsPerRecord || $i === $countMergeCells) {
                 $recordData = pack('v', $j) . $recordData;
                 $length = strlen($recordData);
                 $header = pack('vv', $record, $length);
@@ -2279,16 +2279,16 @@ class Worksheet extends BIFFwriter
         // Bitmap isn't allowed to start or finish in a hidden cell, i.e. a cell
         // with zero eight or width.
         //
-        if (Xls::sizeCol($this->phpSheet, Coordinate::stringFromColumnIndex($col_start + 1)) == 0) {
+        if (Xls::sizeCol($this->phpSheet, Coordinate::stringFromColumnIndex($col_start + 1)) === 0) {
             return;
         }
-        if (Xls::sizeCol($this->phpSheet, Coordinate::stringFromColumnIndex($col_end + 1)) == 0) {
+        if (Xls::sizeCol($this->phpSheet, Coordinate::stringFromColumnIndex($col_end + 1)) === 0) {
             return;
         }
-        if (Xls::sizeRow($this->phpSheet, $row_start + 1) == 0) {
+        if (Xls::sizeRow($this->phpSheet, $row_start + 1) === 0) {
             return;
         }
-        if (Xls::sizeRow($this->phpSheet, $row_end + 1) == 0) {
+        if (Xls::sizeRow($this->phpSheet, $row_end + 1) === 0) {
             return;
         }
 
@@ -2681,7 +2681,7 @@ class Worksheet extends BIFFwriter
                 $options |= $errorStyle << 4;
 
                 // explicit formula?
-                if ($type == 0x03 && Preg::isMatch('/^\".*\"$/', $dataValidation->getFormula1())) {
+                if ($type === 0x03 && Preg::isMatch('/^\".*\"$/', $dataValidation->getFormula1())) {
                     $options |= 0x01 << 7;
                 }
 
@@ -2727,7 +2727,7 @@ class Worksheet extends BIFFwriter
                 // formula 1
                 try {
                     $formula1 = $dataValidation->getFormula1();
-                    if ($type == 0x03) { // list type
+                    if ($type === 0x03) { // list type
                         $formula1 = str_replace(',', chr(0), $formula1);
                     }
                     $this->parser->parse($formula1);
@@ -2919,7 +2919,7 @@ class Worksheet extends BIFFwriter
         $bFillStyle = $conditional->getStyle()->getFill()->getFillType() ? 1 : 0;
         $bFillColor = $conditional->getStyle()->getFill()->getStartColor()->getARGB() ? 1 : 0;
         $bFillColorBg = $conditional->getStyle()->getFill()->getEndColor()->getARGB() ? 1 : 0;
-        if ($bFillStyle == 1 || $bFillColor == 1 || $bFillColorBg == 1) {
+        if ($bFillStyle === 1 || $bFillColor === 1 || $bFillColorBg === 1) {
             $bFormatFill = 1;
         } else {
             $bFormatFill = 0;
@@ -2956,25 +2956,25 @@ class Worksheet extends BIFFwriter
         //$flags |= (1 == $bProtLocked ? 0x00000100 : 0);
         //$flags |= (1 == $bProtHidden ? 0x00000200 : 0);
         // Border, note that flags are opposite of what you might expect
-        $flags |= (0 == $bBorderLeft ? 0x00000400 : 0);
-        $flags |= (0 == $bBorderRight ? 0x00000800 : 0);
-        $flags |= (0 == $bBorderTop ? 0x00001000 : 0);
-        $flags |= (0 == $bBorderBottom ? 0x00002000 : 0);
+        $flags |= (0 === $bBorderLeft ? 0x00000400 : 0);
+        $flags |= (0 === $bBorderRight ? 0x00000800 : 0);
+        $flags |= (0 === $bBorderTop ? 0x00001000 : 0);
+        $flags |= (0 === $bBorderBottom ? 0x00002000 : 0);
         $flags |= (0 === $bBorderDiagTop ? 0x00004000 : 0); // Top left to Bottom right border
         $flags |= (0 === $bBorderDiagBottom ? 0x00008000 : 0); // Bottom left to Top right border
         // Pattern
-        $flags |= (1 == $bFillStyle ? 0x00010000 : 0);
-        $flags |= (1 == $bFillColor ? 0x00020000 : 0);
-        $flags |= (1 == $bFillColorBg ? 0x00040000 : 0);
+        $flags |= (1 === $bFillStyle ? 0x00010000 : 0);
+        $flags |= (1 === $bFillColor ? 0x00020000 : 0);
+        $flags |= (1 === $bFillColorBg ? 0x00040000 : 0);
         $flags |= (1 == self::$always1 ? 0x00380000 : 0);
         // Font
-        $flags |= (1 == $bFormatFont ? 0x04000000 : 0);
+        $flags |= (1 === $bFormatFont ? 0x04000000 : 0);
         // Alignment:
         //$flags |= (1 == $bFormatAlign ? 0x08000000 : 0);
         // Border
-        $flags |= (1 == $bFormatBorder ? 0x10000000 : 0);
+        $flags |= (1 === $bFormatBorder ? 0x10000000 : 0);
         // Pattern
-        $flags |= (1 == $bFormatFill ? 0x20000000 : 0);
+        $flags |= (1 === $bFormatFill ? 0x20000000 : 0);
         // Protection
         //$flags |= (1 == $bFormatProt ? 0x40000000 : 0);
         // Text direction
@@ -2986,7 +2986,7 @@ class Worksheet extends BIFFwriter
         $dataBlockFill = null;
 
         // Data Blocks
-        if ($bFormatFont == 1) {
+        if ($bFormatFont === 1) {
             // Font Name
             if ($conditional->getStyle()->getFont()->getName() === null) {
                 $dataBlockFont = pack('VVVVVVVV', 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000);

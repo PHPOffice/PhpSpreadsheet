@@ -19,7 +19,7 @@ class Lcm
 
         $factorArray = [];
         for ($i = $startVal; $i > 1; --$i) {
-            if (($value % $i) == 0) {
+            if (($value % $i) === 0) {
                 $factorArray = array_merge($factorArray, self::factors($value / $i));
                 $factorArray = array_merge($factorArray, self::factors($i));
                 if ($i <= sqrt($value)) {

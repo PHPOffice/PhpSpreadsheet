@@ -571,14 +571,14 @@ class Rels extends WriterPart
      */
     private function writeRelationship(XMLWriter $objWriter, $id, string $type, string $target, string $targetMode = ''): void
     {
-        if ($type != '' && $target != '') {
+        if ($type !== '' && $target !== '') {
             // Write relationship
             $objWriter->startElement('Relationship');
             $objWriter->writeAttribute('Id', 'rId' . $id);
             $objWriter->writeAttribute('Type', $type);
             $objWriter->writeAttribute('Target', $target);
 
-            if ($targetMode != '') {
+            if ($targetMode !== '') {
                 $objWriter->writeAttribute('TargetMode', $targetMode);
             }
 

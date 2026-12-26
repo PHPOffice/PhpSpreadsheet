@@ -118,9 +118,9 @@ class Operations
 
         if (is_string($logical)) {
             $logical = mb_strtoupper($logical, 'UTF-8');
-            if (($logical == 'TRUE') || ($logical == Calculation::getTRUE())) {
+            if (($logical === 'TRUE') || ($logical == Calculation::getTRUE())) {
                 return false;
-            } elseif (($logical == 'FALSE') || ($logical == Calculation::getFALSE())) {
+            } elseif (($logical === 'FALSE') || ($logical == Calculation::getFALSE())) {
                 return true;
             }
 
@@ -148,9 +148,9 @@ class Operations
             } elseif (is_string($arg)) {
                 $isLiteral = !Functions::isCellValue($k);
                 $arg = mb_strtoupper($arg, 'UTF-8');
-                if ($isLiteral && ($arg == 'TRUE' || $arg == Calculation::getTRUE())) {
+                if ($isLiteral && ($arg === 'TRUE' || $arg == Calculation::getTRUE())) {
                     ++$trueValueCount;
-                } elseif ($isLiteral && ($arg == 'FALSE' || $arg == Calculation::getFALSE())) {
+                } elseif ($isLiteral && ($arg === 'FALSE' || $arg == Calculation::getFALSE())) {
                     //$trueValueCount += 0;
                 } else {
                     --$count;

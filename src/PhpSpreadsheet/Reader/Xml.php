@@ -540,7 +540,7 @@ class Xml extends BaseReader
                                     case 'Number':
                                         $type = DataType::TYPE_NUMERIC;
                                         $cellValue = (float) $cellValue;
-                                        if (floor($cellValue) == $cellValue) {
+                                        if (floor($cellValue) === $cellValue) {
                                             $cellValue = (int) $cellValue;
                                         }
 

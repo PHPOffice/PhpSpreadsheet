@@ -165,7 +165,7 @@ class Amortization
         $yearFrac = $yearFracx;
 
         if (
-            $basis == FinancialConstants::BASIS_DAYS_PER_YEAR_ACTUAL
+            $basis === FinancialConstants::BASIS_DAYS_PER_YEAR_ACTUAL
             && $yearFrac < 1
         ) {
             $temp = Functions::scalar($purchasedYear);

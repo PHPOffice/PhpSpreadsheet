@@ -61,7 +61,7 @@ class WorkDay
         $startDate = (float) floor($startDate);
         $endDays = (int) floor($endDays);
         //    If endDays is 0, we always return startDate
-        if ($endDays == 0) {
+        if ($endDays === 0) {
             return $startDate;
         }
         if ($endDays < 0) {

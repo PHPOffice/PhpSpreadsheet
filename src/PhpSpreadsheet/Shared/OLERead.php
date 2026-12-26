@@ -139,7 +139,7 @@ class OLERead
         $sbdBlock = $this->sbdStartBlock;
         $this->smallBlockChain = '';
         $this->possibleLoop = [];
-        while ($sbdBlock != -2) {
+        while ($sbdBlock !== -2) {
             $this->catchLoop($sbdBlock);
             $this->smallBlockChain .= $this->readSector($sbdBlock);
 
@@ -230,7 +230,7 @@ class OLERead
         $data = '';
 
         $this->possibleLoop = [];
-        while ($block != -2) {
+        while ($block !== -2) {
             $this->catchLoop($block);
             $data .= $this->readSector($block);
             $block = self::getInt4d($this->bigBlockChain, $block * 4);

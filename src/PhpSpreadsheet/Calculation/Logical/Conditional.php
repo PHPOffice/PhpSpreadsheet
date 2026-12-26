@@ -224,7 +224,7 @@ class Conditional
     {
         $argumentCount = count($arguments);
 
-        if ($argumentCount % 2 != 0) {
+        if ($argumentCount % 2 !== 0) {
             return ExcelError::NA();
         }
         for ($i = 0; $i < $argumentCount; $i += 2) {

@@ -38,7 +38,7 @@ class CsvContiguousFilter implements IReadFilter
     public function filter0(int $row): bool
     {
         //  Only read the heading row, and the rows that are configured in $this->_startRow and $this->_endRow
-        if (($row == 1) || ($row >= $this->startRow && $row < $this->endRow)) {
+        if (($row === 1) || ($row >= $this->startRow && $row < $this->endRow)) {
             return true;
         }
 
@@ -47,7 +47,7 @@ class CsvContiguousFilter implements IReadFilter
 
     public function readCell(string $columnAddress, int $row, string $worksheetName = ''): bool
     {
-        if ($this->filterType == 1) {
+        if ($this->filterType === 1) {
             return $this->filter1($row);
         }
 

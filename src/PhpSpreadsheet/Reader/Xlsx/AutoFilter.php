@@ -43,7 +43,7 @@ class AutoFilter
             if ($filterColumn->filters) {
                 $column->setFilterType(Column::AUTOFILTER_FILTERTYPE_FILTER);
                 $filters = Xlsx::testSimpleXml($filterColumn->filters->attributes());
-                if ((isset($filters['blank'])) && ((int) $filters['blank'] == 1)) {
+                if ((isset($filters['blank'])) && ((int) $filters['blank'] === 1)) {
                     //    Operator is undefined, but always treated as EQUAL
                     $column->createRule()->setRule('', '')->setRuleType(Rule::AUTOFILTER_RULETYPE_FILTER);
                 }

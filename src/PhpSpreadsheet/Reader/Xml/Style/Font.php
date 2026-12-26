@@ -36,10 +36,10 @@ class Font extends StyleBase
      */
     protected function parseVerticalAlign(array $style, string $styleAttributeValue): array
     {
-        if ($styleAttributeValue == 'Superscript') {
+        if ($styleAttributeValue === 'Superscript') {
             $style['font']['superscript'] = true;
         }
-        if ($styleAttributeValue == 'Subscript') {
+        if ($styleAttributeValue === 'Subscript') {
             $style['font']['subscript'] = true;
         }
 

@@ -520,7 +520,7 @@ class Xlsx extends BaseReader
         $calculatedValue = self::$castBaseType($c);
 
         // Shared formula?
-        if (isset($attr['t']) && strtolower((string) $attr['t']) == 'shared') {
+        if (isset($attr['t']) && strtolower((string) $attr['t']) === 'shared') {
             $instance = (string) $attr['si'];
 
             if (!isset($this->sharedFormulae[(string) $attr['si']])) {
@@ -1050,7 +1050,7 @@ class Xlsx extends BaseReader
                             // Shared Formula table is unique to each Worksheet, so we need to reset it here
                             $this->sharedFormulae = [];
 
-                            if (isset($eleSheetAttr['state']) && (string) $eleSheetAttr['state'] != '') {
+                            if (isset($eleSheetAttr['state']) && (string) $eleSheetAttr['state'] !== '') {
                                 $docSheet->setSheetState((string) $eleSheetAttr['state']);
                             }
                             if ($xmlSheetNS) {
@@ -1323,7 +1323,7 @@ class Xlsx extends BaseReader
                                                 /** @var SimpleXMLElement */
                                                 $clientData = $clientData[0];
 
-                                                if (isset($clientData['ObjectType']) && (string) $clientData['ObjectType'] == 'Note') {
+                                                if (isset($clientData['ObjectType']) && (string) $clientData['ObjectType'] === 'Note') {
                                                     $clientData->registerXPathNamespace('x', $vmlNamespaces['x'] ?? Namespaces::URN_EXCEL);
                                                     $temp = $clientData->xpath('.//x:Row');
                                                     if (is_array($temp)) {
@@ -1448,7 +1448,7 @@ class Xlsx extends BaseReader
                                             }
                                         }
 
-                                        if ($vmlRelationship != '') {
+                                        if ($vmlRelationship !== '') {
                                             // Fetch linked images
                                             $relsVML = $this->loadZipNoNamespace(dirname($vmlRelationship) . '/_rels/' . basename($vmlRelationship) . '.rels', Namespaces::RELATIONSHIPS);
                                             $drawings = [];
@@ -1924,7 +1924,7 @@ class Xlsx extends BaseReader
                                     }
 
                                     // Some definedNames are only applicable if we are on the same sheet...
-                                    if ((string) $definedName['localSheetId'] != '' && (string) $definedName['localSheetId'] == $oldSheetId) {
+                                    if ((string) $definedName['localSheetId'] !== '' && (string) $definedName['localSheetId'] == $oldSheetId) {
                                         // Switch on type
                                         switch ((string) $definedName['name']) {
                                             case '_xlnm._FilterDatabase':
@@ -1991,12 +1991,12 @@ class Xlsx extends BaseReader
                                 $extractedRange = (string) $definedName;
 
                                 // Valid range?
-                                if ($extractedRange == '') {
+                                if ($extractedRange === '') {
                                     continue;
                                 }
 
                                 // Some definedNames are only applicable if we are on the same sheet...
-                                if ((string) $definedName['localSheetId'] != '') {
+                                if ((string) $definedName['localSheetId'] !== '') {
                                     // Local defined name
                                     // Switch on type
                                     switch ((string) $definedName['name']) {
@@ -2167,7 +2167,7 @@ class Xlsx extends BaseReader
             foreach ($row->c as $c) {
                 $cAttr = self::getAttributes($c);
                 $r = (string) $cAttr['r'];
-                if ($r == '') {
+                if ($r === '') {
                     $r = Coordinate::stringFromColumnIndex($rowIndex) . $cIndex;
                 }
                 $cellDataType = (string) $cAttr['t'];
@@ -2196,7 +2196,7 @@ class Xlsx extends BaseReader
                     && ((string) $c->f !== '' || (isset($c->f->attributes()['t']) && strtolower((string) $c->f->attributes()['t']) === 'shared'));
                 switch ($cellDataType) {
                     case DataType::TYPE_STRING:
-                        if ((string) $c->v != '') {
+                        if ((string) $c->v !== '') {
                             $value = $sharedStrings[(int) ($c->v)];
 
                             if ($value instanceof RichText) {
@@ -2392,10 +2392,10 @@ class Xlsx extends BaseReader
                             $attr = $run->rPr->vertAlign->attributes();
                             if (isset($attr['val'])) {
                                 $vertAlign = strtolower((string) $attr['val']);
-                                if ($vertAlign == 'superscript') {
+                                if ($vertAlign === 'superscript') {
                                     $objFont->setSuperscript(true);
                                 }
-                                if ($vertAlign == 'subscript') {
+                                if ($vertAlign === 'subscript') {
                                     $objFont->setSubscript(true);
                                 }
                             }

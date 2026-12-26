@@ -140,7 +140,7 @@ class BinaryComparison
         } elseif (($operand1 === null && is_numeric($operand2)) || ($operand2 === null && is_numeric($operand1))) {
             $result = $operand1 == $operand2;
         } else {
-            $result = self::strcmpAllowNull($operand1, $operand2) == 0;
+            $result = self::strcmpAllowNull($operand1, $operand2) === 0;
         }
 
         return $result;

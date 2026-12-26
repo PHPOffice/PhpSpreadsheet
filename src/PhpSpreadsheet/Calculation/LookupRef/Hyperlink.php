@@ -33,7 +33,7 @@ class Hyperlink
         $linkURL = ($linkURL === null) ? '' : StringHelper::convertToString(Functions::flattenSingleValue($linkURL));
         $displayName = ($displayName === null) ? '' : Functions::flattenSingleValue($displayName);
 
-        if ((!is_object($cell)) || (trim($linkURL) == '')) {
+        if ((!is_object($cell)) || (trim($linkURL) === '')) {
             return ExcelError::REF();
         }
 

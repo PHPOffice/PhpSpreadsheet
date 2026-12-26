@@ -64,7 +64,7 @@ class Depreciation
         $previousDepreciation = 0;
         $depreciation = 0;
         for ($per = 1; $per <= $period; ++$per) {
-            if ($per == 1) {
+            if ($per === 1) {
                 $depreciation = $cost * $fixedDepreciationRate * $month / 12;
             } elseif ($per == ($life + 1)) {
                 $depreciation = ($cost - $previousDepreciation) * $fixedDepreciationRate * (12 - $month) / 12;

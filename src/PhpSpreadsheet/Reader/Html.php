@@ -273,7 +273,7 @@ class Html extends BaseReader
 
     protected function setTableStartColumn(string $column): string
     {
-        if ($this->tableLevel == 0) {
+        if ($this->tableLevel === 0) {
             $column = 'A';
         }
         ++$this->tableLevel;

@@ -60,11 +60,11 @@ foreach ($inputFileNames as $inputFileName) {
                         $chartTypes[] = $chart->getPlotAreaOrThrow()->getPlotGroupByIndex($i)->getPlotType();
                     }
                     $chartTypes = array_unique($chartTypes);
-                    if (count($chartTypes) == 1) {
+                    if (count($chartTypes) === 1) {
                         $chartType = 'Multiple Plot ' . array_pop($chartTypes);
                         $helper->log($indentation . '    ' . $chartType);
                         $helper->renderChart($chart, __FILE__);
-                    } elseif (count($chartTypes) == 0) {
+                    } elseif (count($chartTypes) === 0) {
                         $helper->log($indentation . '    *** Type not yet implemented');
                     } else {
                         $helper->log($indentation . '    Combination Chart');

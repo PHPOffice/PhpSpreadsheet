@@ -1102,7 +1102,7 @@ class ReferenceHelper
      */
     public function updateNamedFormulae(Spreadsheet $spreadsheet, string $oldName = '', string $newName = ''): void
     {
-        if ($oldName == '') {
+        if ($oldName === '') {
             return;
         }
 

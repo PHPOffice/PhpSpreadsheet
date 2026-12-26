@@ -282,7 +282,7 @@ class Worksheet extends WriterPart
 
         // Sheet selected?
         $sheetSelected = false;
-        if ($this->getParentWriter()->getSpreadsheet()->getIndex($worksheet) == $this->getParentWriter()->getSpreadsheet()->getActiveSheetIndex()) {
+        if ($this->getParentWriter()->getSpreadsheet()->getIndex($worksheet) === $this->getParentWriter()->getSpreadsheet()->getActiveSheetIndex()) {
             $sheetSelected = true;
         }
 
@@ -519,7 +519,7 @@ class Worksheet extends WriterPart
         if ($dimension->getAutoSize()) {
             $attributes['bestFit'] = 'true';
         }
-        if ($width != $defaultWidth) {
+        if ($width !== $defaultWidth) {
             $attributes['customWidth'] = 'true';
         }
         if ($dimension->getCollapsed()) {
@@ -1816,7 +1816,7 @@ class Worksheet extends WriterPart
         $unparsedLoadedData = $worksheet->getParentOrThrow()->getUnparsedLoadedData();
         $hasUnparsedDrawing = isset($unparsedLoadedData['sheets'][$worksheet->getCodeNameString()]['drawingOriginalIds']);
         $chartCount = ($includeCharts) ? $worksheet->getChartCollection()->count() : 0;
-        if ($chartCount == 0 && $worksheet->getDrawingCollection()->count() == 0 && !$hasUnparsedDrawing) {
+        if ($chartCount === 0 && $worksheet->getDrawingCollection()->count() === 0 && !$hasUnparsedDrawing) {
             return;
         }
 

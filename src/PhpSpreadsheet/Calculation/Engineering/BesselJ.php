@@ -141,7 +141,7 @@ class BesselJ
         }
         $ans = $bj;
 
-        return ($x < 0.0 && ($ord % 2) == 1) ? -$ans : $ans;
+        return ($x < 0.0 && ($ord % 2) === 1) ? -$ans : $ans;
     }
 
     private static function besselj2b(float $ax, int $ord, float $x): float
