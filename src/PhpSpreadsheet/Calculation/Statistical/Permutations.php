@@ -5,7 +5,6 @@ namespace PhpOffice\PhpSpreadsheet\Calculation\Statistical;
 use PhpOffice\PhpSpreadsheet\Calculation\ArrayEnabled;
 use PhpOffice\PhpSpreadsheet\Calculation\Exception;
 use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
-use PhpOffice\PhpSpreadsheet\Calculation\MathTrig;
 use PhpOffice\PhpSpreadsheet\Shared\IntOrFloat;
 
 class Permutations
@@ -43,20 +42,16 @@ class Permutations
             return $e->getMessage();
         }
 
-        if ($numObjs < $numInSet) {
+        if ($numInSet < 0 || $numObjs < $numInSet) {
             return ExcelError::NAN();
         }
-        /** @var float|int|string */
-        $result1 = MathTrig\Factorial::fact($numObjs);
-        if (is_string($result1)) {
-            return $result1;
+        $result = 1.0;
+        for ($i = 0; $i < $numInSet && $result < INF; ++$i) {
+            $result *= $numObjs - $i;
         }
-        /** @var float|int|string */
-        $result2 = MathTrig\Factorial::fact($numObjs - $numInSet);
-        if (is_string($result2)) {
-            return $result2;
+        if ($result === INF) {
+            return ExcelError::NAN();
         }
-        $result = round($result1 / $result2);
 
         return IntOrFloat::evaluate($result);
     }
