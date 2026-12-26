@@ -34,6 +34,8 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Fixed
 
+- `IF()` treats a condition that refers to an empty cell as `FALSE` instead of `TRUE`. [Issue #5293](https://github.com/PHPOffice/PhpSpreadsheet/issues/5293)
+- Xls Reader: keep the drawing data that follows a text box. [Issue #5304](https://github.com/PHPOffice/PhpSpreadsheet/issues/5304) [PR #5305](https://github.com/PHPOffice/PhpSpreadsheet/pull/5305)
 - NETWORKDAYS counted 5 extra days for a range from a Sunday to a Sunday. [Issue #5228](https://github.com/PHPOffice/PhpSpreadsheet/issues/5228) [PR #5229](https://github.com/PHPOffice/PhpSpreadsheet/pull/5229)
 - `ROUNDDOWN()`, `TRUNC()` and `ROUNDUP()` on PHP before 8.4 handle a number smaller than one unit of the requested precision, so `TRUNC(1E-17)` is 0 instead of -1 and `ROUNDUP(1E-17,0)` is 1 instead of 0. [PR #5246](https://github.com/PHPOffice/PhpSpreadsheet/pull/5246)
 - `IF()` and `IFS()` return `0` instead of `false` or an empty string when a branch evaluates to an empty cell after a cell-based condition. [Issue #5254](https://github.com/PHPOffice/PhpSpreadsheet/issues/5254)
@@ -51,6 +53,8 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - `SLOPE()`, `INTERCEPT()`, `FORECAST()`, `STEYX()`, `CORREL()`, `PEARSON()`, `RSQ()` and `COVAR()` no longer throw a `DivisionByZeroError` when all the x values or all the y values are equal. As in Excel, they return #DIV/0! when the x values are all equal (for `CORREL()`, `PEARSON()` and `RSQ()`, also when the y values are), and otherwise return the result, so `SLOPE()` of equal y values is 0.
 - Sheet names that are numerically equal, such as `1.1` and `1.10`, are no longer taken for the same sheet by `setLoadSheetsOnly()` and `Worksheet::setTitle()`. [PR #5260](https://github.com/PHPOffice/PhpSpreadsheet/pull/5260)
 - `CHISQ.INV.RT()`, `CHIINV()`, `T.INV.2T()` and `TINV()` return the result instead of 100 when it is greater than 100, and `CHISQ.INV.RT()` and `CHIINV()` return `#NUM!` for a probability of 0. [PR #5291](https://github.com/PHPOffice/PhpSpreadsheet/pull/5291)
+- A structured reference to a single cell of a table on another sheet, such as `=One[rate]` for a table with one data row, reads the cell from the table's sheet instead of the formula's sheet. [Issue #5296](https://github.com/PHPOffice/PhpSpreadsheet/issues/5296) [PR #5298](https://github.com/PHPOffice/PhpSpreadsheet/pull/5298)
+- Xls Reader opens workbooks with many text boxes again. Drawing data after a text box was skipped, which since 5.13.0 stopped the file from loading with "Invalid Escher record length" and before that lost pictures and comments. [Issue #5304](https://github.com/PHPOffice/PhpSpreadsheet/issues/5304)
 
 ## 2026-12-13 - 5.13.0
 

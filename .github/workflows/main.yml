@@ -296,7 +296,8 @@ jobs:
 
       - name: Coverage
         run: |
-          ./vendor/bin/phpunit --coverage-clover build/clover.xml
+          # The cache saves tests in separate processes from parsing the source files again
+          ./vendor/bin/phpunit --cache-directory build/phpunit --coverage-clover build/clover.xml
 
       - name: Upload coverage results to Coveralls
         uses: coverallsapp/github-action@v2
