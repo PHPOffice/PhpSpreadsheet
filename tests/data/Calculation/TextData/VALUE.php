@@ -64,4 +64,8 @@ return [
     'percentage with thousands separator' => [12.34, '1 234%'],
     'percent sign alone invalid' => ['#VALUE!', '%'],
     'two percent signs invalid' => ['#VALUE!', '50%%'],
+    'mixed fraction' => [1.5, '1 1/2'],
+    'mixed fraction with zero whole part' => [0.5, '0 1/2'],
+    'negative mixed fraction' => [-2.75, ' -2 3/4 '],
+    'mixed fraction with zero denominator' => ['#VALUE!', '1 1/0'],
 ];
