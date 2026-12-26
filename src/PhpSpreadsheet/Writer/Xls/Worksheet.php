@@ -11,6 +11,7 @@ use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\Exception as PhpSpreadsheetException;
 use PhpOffice\PhpSpreadsheet\RichText\RichText;
 use PhpOffice\PhpSpreadsheet\RichText\Run;
+use PhpOffice\PhpSpreadsheet\Shared\Date;
 use PhpOffice\PhpSpreadsheet\Shared\StringHelper;
 use PhpOffice\PhpSpreadsheet\Shared\Xls;
 use PhpOffice\PhpSpreadsheet\Style\Border;
@@ -20,6 +21,7 @@ use PhpOffice\PhpSpreadsheet\Style\Protection;
 use PhpOffice\PhpSpreadsheet\Worksheet\PageSetup;
 use PhpOffice\PhpSpreadsheet\Worksheet\SheetView;
 use PhpOffice\PhpSpreadsheet\Writer\Exception as WriterException;
+use Throwable;
 
 /**
  * Based on PERL Spreadsheet::WriteExcel module (by John McNamara)
@@ -395,7 +397,20 @@ class Worksheet extends BIFFwriter
                         $calculatedValueString = $this->preCalculateFormulas ? $cell->getCalculatedValueString() : '';
                         if (self::WRITE_FORMULA_EXCEPTION == $this->writeFormula($row, $column, $cell->getValueString(), $xfIndex, $calculatedValue)) {
                             if ($calculatedValue === null) {
-                                $calculatedValue = $cell->getCalculatedValue();
+                                $calendar = Date::getExcelCalendar();
+
+                                try {
+                                    $calculatedValue = $cell->getCalculatedValue();
+                                    $calculatedValueString = $cell->getCalculatedValueString();
+                                } catch (Throwable) {
+                                    Date::setExcelCalendar($calendar);
+                                    $calculatedValue = null; // the formula is written as a text below
+                                }
+                            }
+                            if ($calculatedValue === '#NULL!' || (is_string($calculatedValue) && ErrorCode::error($calculatedValue) !== 0)) {
+                                $this->writeBoolErr($row, $column, ErrorCode::error($calculatedValue), 1, $xfIndex);
+
+                                break;
                             }
                             $calctype = gettype($calculatedValue);
                             match ($calctype) {

@@ -1244,17 +1244,13 @@ class Parser
     }
 
     /**
-     * It parses an expression. It assumes the following rule:
-     * Expr -> Term [("+" | "-") Term]
-     *      -> "string"
-     *      -> "-" Term : Negative value
-     *      -> "+" Term : Positive value
-     *      -> Error code.
+     * It parses a text or an error code. Not every operator can follow it.
      *
-     * @return mixed[] The parsed ptg'd tree on success
+     * @return ?mixed[] The parsed ptg'd tree, null if there is something else
      */
-    private function expression(): array
+    private function constant(bool $afterSign = false): ?array
     {
+        $result = null;
         // If it's a string return a string node
         if (Preg::isMatch('/"([^"]|""){0,255}"/', $this->currentToken)) {
             $tmp = str_replace('""', '"', $this->currentToken);
@@ -1264,32 +1260,36 @@ class Parser
             }
             $result = $this->createTree($tmp, '', '');
             $this->advance();
-
-            return $result;
-        }
-        if (
+        } elseif (
             Preg::isMatch('/^#[A-Z0\/]{3,5}[!?]{1}$/', $this->currentToken)
             || $this->currentToken == '#N/A'
         ) { // error code
             $result = $this->createTree($this->currentToken, 'ptgErr', '');
             $this->advance();
-
-            return $result;
         }
-        if ($this->currentToken == '-') { // negative value
-            // catch "-" Term
-            $this->advance();
-            $result2 = $this->expression();
-
-            return $this->createTree('ptgUminus', $result2, '');
-        } elseif ($this->currentToken == '+') { // positive value
-            // catch "+" Term
-            $this->advance();
-            $result2 = $this->expression();
-
-            return $this->createTree('ptgUplus', $result2, '');
+        if ($result !== null && in_array($this->currentToken, $afterSign ? ['+', '-', '*', '/', '^', '&'] : ['^'], true)) {
+            throw new WriterException("Syntax error: {$this->currentToken} after a text or an error code");
         }
-        $result = $this->term();
+
+        return $result;
+    }
+
+    /**
+     * It parses an expression. It assumes the following rule:
+     * Expr -> Term [("+" | "-") Term]
+     *      -> "string"
+     *      -> Error code.
+     * Only the first term can start with a sign.
+     *
+     * @return mixed[] The parsed ptg'd tree on success
+     */
+    private function expression(): array
+    {
+        $constant = $this->constant();
+        if ($constant !== null) {
+            return $constant;
+        }
+        $result = $this->term(true);
         while ($this->currentToken === '&') {
             $this->advance();
             $result2 = $this->expression();
@@ -1298,20 +1298,15 @@ class Parser
         while (
             ($this->currentToken == '+')
             || ($this->currentToken == '-')
-            || ($this->currentToken == '^')
         ) {
             if ($this->currentToken == '+') {
                 $this->advance();
                 $result2 = $this->term();
                 $result = $this->createTree('ptgAdd', $result, $result2);
-            } elseif ($this->currentToken == '-') {
-                $this->advance();
-                $result2 = $this->term();
-                $result = $this->createTree('ptgSub', $result, $result2);
             } else {
                 $this->advance();
                 $result2 = $this->term();
-                $result = $this->createTree('ptgPower', $result, $result2);
+                $result = $this->createTree('ptgSub', $result, $result2);
             }
         }
 
@@ -1333,29 +1328,67 @@ class Parser
 
     /**
      * It parses a term. It assumes the following rule:
-     * Term -> Fact [("*" | "/") Fact].
+     * Term -> Power [("*" | "/") Power].
      *
      * @return mixed[] The parsed ptg'd tree on success
      */
-    private function term(): array
+    private function term(bool $signAllowed = false): array
     {
-        $result = $this->fact();
+        $result = $this->power($signAllowed);
         while (
             ($this->currentToken == '*')
             || ($this->currentToken == '/')
         ) {
             if ($this->currentToken == '*') {
                 $this->advance();
-                $result2 = $this->fact();
+                $result2 = $this->power();
                 $result = $this->createTree('ptgMul', $result, $result2);
             } else {
                 $this->advance();
-                $result2 = $this->fact();
+                $result2 = $this->power();
                 $result = $this->createTree('ptgDiv', $result, $result2);
             }
         }
 
         return $result;
+    }
+
+    /**
+     * It parses a power. It assumes the following rule:
+     * Power -> [Sign] Fact ["^" Fact]*.
+     *
+     * @return mixed[] The parsed ptg'd tree on success
+     */
+    private function power(bool $signAllowed = false): array
+    {
+        $result = $signAllowed ? $this->signed() : $this->fact();
+        while ($this->currentToken === '^') {
+            $this->advance();
+            $result2 = $this->fact();
+            $result = $this->createTree('ptgPower', $result, $result2);
+        }
+
+        return $result;
+    }
+
+    /**
+     * It parses a value with an optional sign, which binds tighter than ^. It assumes the following rule:
+     * Signed -> ("-" | "+") Signed
+     *        -> "string" or error code, only at the end of the expression
+     *        -> Fact.
+     *
+     * @return mixed[] The parsed ptg'd tree on success
+     */
+    private function signed(): array
+    {
+        if ($this->currentToken === '-' || $this->currentToken === '+') {
+            $operator = $this->currentToken === '-' ? 'ptgUminus' : 'ptgUplus';
+            $this->advance();
+
+            return $this->createTree($operator, $this->signed(), '');
+        }
+
+        return $this->constant(true) ?? $this->fact();
     }
 
     /**
