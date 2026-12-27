@@ -153,9 +153,9 @@ class Xls extends XlsBase
     protected array $ref;
 
     /**
-     * External names.
+     * External names, by index of the external book they belong to.
      *
-     * @var array<array<string, mixed>|string>
+     * @var string[][]
      */
     protected array $externalNames;
 
@@ -1820,14 +1820,11 @@ class Xls extends XlsBase
             // offset: 6; size: var
             $nameString = self::readUnicodeStringShort(substr($recordData, 6));
 
-            // offset: var; size: var; formula data
-            $offset = 6 + $nameString['size'];
-            $formula = $this->getFormulaFromStructure(substr($recordData, $offset));
+            // offset: var; size: var; what the name stands for in the other document, not needed here.
+            // It is not always a formula, and in a formula the 3d references have their own layout.
 
-            $this->externalNames[] = [
-                'name' => $nameString['value'],
-                'formula' => $formula,
-            ];
+            // names are numbered from 1 within the EXTERNALBOOK record they follow
+            $this->externalNames[count($this->externalBooks) - 1][] = $nameString['value'];
         }
     }
 
@@ -4789,9 +4786,13 @@ class Xls extends XlsBase
                 $size = 7;
                 // offset: 1; size: 2; index to REF entry in EXTERNSHEET record
                 // offset: 3; size: 2; one-based index to DEFINEDNAME or EXTERNNAME record
-                $index = self::getUInt2d($formulaData, 3);
-                // assume index is to EXTERNNAME record
-                $data = $this->externalNames[$index - 1]['name'] ?? '';
+                $index = self::getUInt2d($formulaData, 3) - 1;
+                $bookIndex = $this->ref[self::getUInt2d($formulaData, 1)]['externalBookIndex'] ?? -1;
+                if (($this->externalBooks[$bookIndex]['type'] ?? '') === 'internal') {
+                    $data = $this->definedname[$index]['name'] ?? '';
+                } else {
+                    $data = $this->externalNames[$bookIndex][$index] ?? '';
+                }
 
                 // offset: 5; size: 2; not used
                 break;
