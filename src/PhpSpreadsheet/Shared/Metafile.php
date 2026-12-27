@@ -183,7 +183,7 @@ class Metafile
             'top' => $origin[1],
             'right' => $origin[0] + $extent[0],
             'bottom' => $origin[1] + $extent[1],
-            'inch' => self::WMF_UNITS_PER_INCH[$mapMode] ?? 1440,
+            'inch' => self::WMF_UNITS_PER_INCH[$mapMode ?? 0] ?? 1440,
         ];
     }
 

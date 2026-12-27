@@ -575,6 +575,19 @@ class Xlsx extends BaseReader
     protected function loadSpreadsheetFromFile(string $filename): Spreadsheet
     {
         File::assertFile($filename, self::INITIAL_FILE);
+        $this->zip = new ZipArchive();
+        $this->zip->open($filename);
+
+        try {
+            return $this->load2($filename);
+        } finally {
+            $this->zip->close();
+            unset($this->zip); //* @phpstan-ignore unset.possiblyHookedProperty (we do not use hooks)
+        }
+    }
+
+    protected function load2(string $filename): Spreadsheet
+    {
         $this->usedHyperlinkRangeCells = 0;
 
         // Initialisations
@@ -588,8 +601,7 @@ class Xlsx extends BaseReader
         /** @var mixed[][][][] */
         $unparsedLoadedData = [];
 
-        $this->zip = $zip = new ZipArchive();
-        $zip->open($filename);
+        $zip = $this->zip;
 
         //    Read the theme first, because we need the colour scheme when reading the styles
         [$workbookBasename, $xmlNamespaceBase] = $this->getWorkbookBaseName();
@@ -2107,9 +2119,6 @@ class Xlsx extends BaseReader
 
         /** @var array<array<array<array<string>|string>>> $unparsedLoadedData */
         $excel->setUnparsedLoadedData($unparsedLoadedData);
-
-        $zip->close();
-        unset($this->zip); //* @phpstan-ignore unset.possiblyHookedProperty (we do not use hooks)
 
         return $excel;
     }
