@@ -1,3 +1,8 @@
+---
+name: Bug report or feature request
+about: Report a problem or suggest a feature
+---
+
 This is:
 
 ```

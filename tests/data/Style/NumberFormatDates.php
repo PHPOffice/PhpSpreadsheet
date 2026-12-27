@@ -184,4 +184,64 @@ return [
         0.00007,
         '[s]',
     ],
+    'minutes right after hours' => [
+        '1305',
+        45292.545243056,
+        'hhmm',
+    ],
+    'minutes in timestamp without separators' => [
+        '20240101130509',
+        45292.545243056,
+        'yyyymmddhhmmss',
+    ],
+    'minutes with separators other than colon' => [
+        '2024-01-01 13-05-09',
+        45292.545243056,
+        'yyyy-mm-dd hh-mm-ss',
+    ],
+    'minutes after hours and quoted literal' => [
+        '13h 05m',
+        45292.545243056,
+        'h"h" mm"m"',
+    ],
+    'minutes after interval hours and quoted literal' => [
+        '27h 36m',
+        1.15,
+        '[h]"h" mm"m"',
+    ],
+    'minutes in East Asian built-in format 32' => [
+        '13時05分',
+        45292.545243056,
+        'h"時"mm"分"',
+    ],
+    'minutes before seconds' => [
+        '05m 09s',
+        45292.545243056,
+        'mm"m" ss"s"',
+    ],
+    'minutes without leading 0' => [
+        '13:5',
+        45292.545243056,
+        'h:m',
+    ],
+    'minutes without leading 0 are rounded along with seconds' => [
+        '13:6',
+        45292.545833,
+        'h:m',
+    ],
+    'month with colons is not minutes' => [
+        '31:01:2024',
+        45322.545243056,
+        'dd:mm:yyyy',
+    ],
+    'month before hours' => [
+        '31/01 13:05',
+        45322.545243056,
+        'dd/mm hh:mm',
+    ],
+    'month after time with AM/PM' => [
+        '1 PM, 01/31',
+        45322.545243056,
+        'h AM/PM, mm/dd',
+    ],
 ];

@@ -1333,7 +1333,7 @@ class Worksheet extends BIFFwriter
         $grbit |= $level << 8;
 
         $header = pack('vv', $record, $length);
-        $data = pack('vvvvvv', $colFirst, $colLast, $coldx, $ixfe, $grbit, $reserved);
+        $data = pack('vvvvvv', $colFirst, $colLast, (int) $coldx, $ixfe, $grbit, $reserved);
         $this->append($header . $data);
     }
 

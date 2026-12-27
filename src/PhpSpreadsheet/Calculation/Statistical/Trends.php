@@ -69,6 +69,16 @@ class Trends
     }
 
     /**
+     * @param mixed[] $values
+     */
+    protected static function validateVariance(array $values): void
+    {
+        if (count(array_unique($values, SORT_REGULAR)) === 1) {
+            throw new Exception(ExcelError::DIV0());
+        }
+    }
+
+    /**
      * CORREL.
      *
      * Returns covariance, the average of the products of deviations for each data point pair.
@@ -85,6 +95,8 @@ class Trends
         try {
             self::checkTrendArrays($yValues, $xValues);
             self::validateTrendArrays($yValues, $xValues);
+            self::validateVariance($yValues);
+            self::validateVariance($xValues);
         } catch (Exception $e) {
             return $e->getMessage();
         }
@@ -140,6 +152,7 @@ class Trends
             $xValue = StatisticalValidations::validateFloat($xValue);
             self::checkTrendArrays($yValues, $xValues);
             self::validateTrendArrays($yValues, $xValues);
+            self::validateVariance($xValues);
         } catch (Exception $e) {
             return $e->getMessage();
         }
@@ -195,6 +208,7 @@ class Trends
         try {
             self::checkTrendArrays($yValues, $xValues);
             self::validateTrendArrays($yValues, $xValues);
+            self::validateVariance($xValues);
         } catch (Exception $e) {
             return $e->getMessage();
         }
@@ -348,6 +362,8 @@ class Trends
         try {
             self::checkTrendArrays($yValues, $xValues);
             self::validateTrendArrays($yValues, $xValues);
+            self::validateVariance($yValues);
+            self::validateVariance($xValues);
         } catch (Exception $e) {
             return $e->getMessage();
         }
@@ -372,6 +388,7 @@ class Trends
         try {
             self::checkTrendArrays($yValues, $xValues);
             self::validateTrendArrays($yValues, $xValues);
+            self::validateVariance($xValues);
         } catch (Exception $e) {
             return $e->getMessage();
         }
@@ -394,6 +411,7 @@ class Trends
         try {
             self::checkTrendArrays($yValues, $xValues);
             self::validateTrendArrays($yValues, $xValues);
+            self::validateVariance($xValues);
         } catch (Exception $e) {
             return $e->getMessage();
         }

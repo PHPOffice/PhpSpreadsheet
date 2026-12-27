@@ -5,29 +5,7 @@ declare(strict_types=1);
 setlocale(LC_ALL, 'en_US.utf8');
 ini_set('error_reporting', (string) E_ALL);
 
-if (!defined('K_PATH_FONTS')) {
-    $path1 = __DIR__ . '/..'
-        . '/vendor/tecnickcom/tc-lib-pdf-font';
-    $realpath1 = realpath($path1);
-    if ($realpath1 !== false) {
-        $expectedDirectory = __DIR__ . '/' . 'tclibpdffonts';
-        if (!file_exists($expectedDirectory)) {
-            $expectedZip = $expectedDirectory . '.zip';
-            $z = new ZipArchive();
-            if ($z->open($expectedZip) === true) {
-                $z->extractTo($expectedDirectory);
-                $z->close();
-            }
-        }
-        $path = realpath("$expectedDirectory/fonts");
-        if ($path !== false) {
-            define(
-                'K_PATH_FONTS',
-                $path
-            );
-        }
-    }
-}
+require_once __DIR__ . '/boottcpdf7.php';
 
 function phpunit10ErrorHandler(int $errno, string $errstr, string $filename, int $lineno): bool
 {
