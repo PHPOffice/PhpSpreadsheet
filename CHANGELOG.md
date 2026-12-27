@@ -33,7 +33,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Fixed
 
-- Nothing yet.
+- Xls Reader opens workbooks with a lot of drawing data that ends with the rules of a connector. Since 5.13.0 they failed with "Invalid Escher record length", and before that lost pictures and comments. [Issue #5341](https://github.com/PHPOffice/PhpSpreadsheet/issues/5341) [PR #5342](https://github.com/PHPOffice/PhpSpreadsheet/pull/5342)
 
 ## 2026-12-27 - 5.14.0
 
