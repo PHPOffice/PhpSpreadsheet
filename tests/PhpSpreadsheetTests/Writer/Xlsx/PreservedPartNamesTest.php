@@ -269,7 +269,7 @@ class PreservedPartNamesTest extends TestCase
     {
         return [
             'ribbon in a folder' => ['/customUI/customUI.xml', ['customUI/customUI.xml', 'customUI/_rels/customUI.xml.rels', 'customUI/images/img1.png']],
-            //'ribbon in the root' => ['/customUI.xml', ['customUI.xml', '_rels/customUI.xml.rels', 'images/img1.png']],
+            'ribbon in the root' => ['/customUI.xml', ['customUI.xml', '_rels/customUI.xml.rels', 'images/img1.png']],
         ];
     }
 

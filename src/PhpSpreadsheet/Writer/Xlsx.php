@@ -424,7 +424,7 @@ class Xlsx extends BaseWriter
             $tmpRibbonData = $this->spreadSheet->getRibbonXMLData('data');
             $preservedParts[$tmpRibbonTarget] = is_string($tmpRibbonData) ? $tmpRibbonData : '';
             if ($this->spreadSheet->hasRibbonBinObjects()) {
-                $tmpRootPath = in_array(dirname($tmpRibbonTarget), ['.', '/'], true) ? '' : (dirname($tmpRibbonTarget) . '/');
+                $tmpRootPath = in_array(dirname($tmpRibbonTarget), ['.', '/', '\\'], true) ? '' : (dirname($tmpRibbonTarget) . '/');
                 $ribbonBinObjects = $this->spreadSheet->getRibbonBinObjects('data'); //the files to write
                 if (is_array($ribbonBinObjects)) {
                     foreach ($ribbonBinObjects as $aPath => $aContent) {
