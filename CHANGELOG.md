@@ -33,7 +33,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Fixed
 
-- Nothing yet.
+- Xls Reader opens workbooks that link to a name in another workbook or to a DDE item, and formulas get the right name when a workbook has names from more than one source, such as an add-in function and another workbook. [Issue #5339](https://github.com/PHPOffice/PhpSpreadsheet/issues/5339) [PR #5340](https://github.com/PHPOffice/PhpSpreadsheet/pull/5340)
 
 ## 2026-12-27 - 5.14.0
 

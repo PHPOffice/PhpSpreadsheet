@@ -53,6 +53,7 @@ class LoadSpreadsheet extends Xls
         $xls->palette = [];
         $xls->sheets = [];
         $xls->externalBooks = [];
+        $xls->externalNames = [];
         $xls->ref = [];
         $xls->definedname = [];
         $xls->sst = [];
