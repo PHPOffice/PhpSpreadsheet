@@ -278,8 +278,13 @@ class Html extends BaseWriter
     {
         $this->checkRtlAndLtr();
         $sheets = $this->generateSheetPrep();
+        $usedCells = 0;
         foreach ($sheets as $sheet) {
             $sheet->calculateArrays($this->preCalculateFormulas);
+            $usedCells += $sheet->getHighestDataRow() * Coordinate::columnIndexFromString($sheet->getHighestDataColumn());
+        }
+        if ($usedCells > $this->maxCells) {
+            throw new Exception("Exceeding cell limit of {$this->maxCells} - used=$usedCells");
         }
         // garbage collect
         $this->spreadsheet->garbageCollect();
@@ -301,7 +306,7 @@ class Html extends BaseWriter
         }
 
         // Write data
-        $html .= $this->generateSheetData();
+        $html .= $this->generateSheetData(false);
 
         // Write footer
         $html .= $this->generateHTMLFooter();
@@ -580,11 +585,22 @@ class Html extends BaseWriter
     /**
      * Generate sheet data.
      */
-    public function generateSheetData(): string
+    public function generateSheetData(bool $capCells = true): string
     {
+
         // Ensure that Spans have been calculated?
         $this->calculateSpans();
         $sheets = $this->generateSheetPrep();
+        if ($capCells) {
+            $usedCells = 0;
+            foreach ($sheets as $sheet) {
+                $sheet->calculateArrays($this->preCalculateFormulas);
+                $usedCells += $sheet->getHighestDataRow() * Coordinate::columnIndexFromString($sheet->getHighestDataColumn());
+            }
+            if ($usedCells > $this->maxCells) {
+                throw new Exception("Exceeding cell limit of {$this->maxCells} - used=$usedCells");
+            }
+        }
 
         // Construct HTML
         $html = '';
@@ -626,6 +642,9 @@ class Html extends BaseWriter
             [$maxCol, $maxRow] = Coordinate::indexesFromString($max);
             $this->extendRowsAndColumns($sheet, $maxCol, $maxRow);
             $this->extendRowsAndColumnsForMerge($sheet, $maxCol, $maxRow);
+            if ($maxRow * $maxCol > $this->maxCells) {
+                throw new Exception("Exceeding cell limit of {$this->maxCells} - rows=$maxRow columns=$maxCol");
+            }
 
             [$theadStart, $theadEnd, $tbodyStart] = $this->generateSheetStarts($sheet, $minRow);
             // Loop through cells
@@ -2211,6 +2230,18 @@ class Html extends BaseWriter
         //   appropriate rowspan / colspan attribute
         $sheetIndexes = $this->sheetIndex !== null
             ? [$this->sheetIndex] : range(0, $this->spreadsheet->getSheetCount() - 1);
+
+        $mergedCells = 0;
+        $maxMergeCells = $this->maxMergeCells;
+        foreach ($sheetIndexes as $sheetIndex) {
+            foreach ($this->spreadsheet->getSheet($sheetIndex)->getMergeCells() as $range) {
+                [$width, $height] = Coordinate::rangeDimension($range);
+                $mergedCells += $width * $height;
+                if ($mergedCells > $maxMergeCells) {
+                    throw new Exception("Exceeding merged cell limit of $maxMergeCells");
+                }
+            }
+        }
 
         foreach ($sheetIndexes as $sheetIndex) {
             $sheet = $this->spreadsheet->getSheet($sheetIndex);

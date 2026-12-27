@@ -385,7 +385,6 @@ class Xlsx extends BaseReader
      */
     private function listWorksheetInfoFromFile2(): array
     {
-        $zip = $this->zip;
         $worksheetInfo = [];
         $rels = $this->loadZip(self::INITIAL_FILE, Namespaces::RELATIONSHIPS);
         foreach ($rels->Relationship as $relx) {
@@ -609,20 +608,6 @@ class Xlsx extends BaseReader
     protected function load2(string $filename): Spreadsheet
     {
         $this->usedHyperlinkRangeCells = 0;
-
-        try {
-            $this->zip = new ZipArchive();
-            $this->zip->open($filename);
-
-            return $this->load2($filename);
-        } finally {
-            $this->zip->close();
-            unset($this->zip); //* @phpstan-ignore unset.possiblyHookedProperty (we do not use hooks)
-        }
-    }
-
-    protected function load2(string $filename): Spreadsheet
-    {
         $zip = $this->zip;
 
         // Initialisations
@@ -784,7 +769,7 @@ class Xlsx extends BaseReader
 
                                 break;
                             case Namespaces::RELATIONSHIPS_PIVOT_CACHE_DEFINITION:
-                                $pivotCacheRels[(string) $ele['Id']] = File::realpath("$dir/" . (string) $ele['Target']);
+                                $pivotCacheRels[(string) $ele['Id']] = self::getTargetPath($dir, (string) $ele['Target']);
 
                                 break;
                                 // a vbaProject ? (: some macros)
@@ -1283,7 +1268,7 @@ class Xlsx extends BaseReader
                                 // Loop through VML comments
                                 foreach ($vmlComments as $relName => $relPath) {
                                     // Load VML comments file
-                                    $relPath = File::realpath(dirname("$dir/$fileWorksheet") . '/' . $relPath);
+                                    $relPath = self::getTargetPath(dirname("$dir/$fileWorksheet"), $relPath);
 
                                     try {
                                         // no namespace okay - processed with Xpath
@@ -2530,6 +2515,15 @@ class Xlsx extends BaseReader
         return Preg::replace('~[^/]+/\.\./~', '', $target);
     }
 
+    /**
+     * Get the path in the zip file for the target of a relationship.
+     * A target which starts with a slash is absolute, others are relative to the folder.
+     */
+    private static function getTargetPath(string $folder, string $target): string
+    {
+        return File::realpath(str_starts_with($target, '/') ? substr($target, 1) : "$folder/$target");
+    }
+
     /** @return mixed[] */
     private static function toCSSArray(string $style): array
     {
@@ -2932,7 +2926,7 @@ class Xlsx extends BaseReader
             }
 
             $relTarget = (string) $relAttributes['Target'];
-            $pivotTablePath = File::realpath(dirname("$dir/$fileWorksheet") . '/' . $relTarget);
+            $pivotTablePath = self::getTargetPath(dirname("$dir/$fileWorksheet"), $relTarget);
             if (!$this->fileExistsInArchive($this->zip, $pivotTablePath)) {
                 continue;
             }
@@ -2988,9 +2982,7 @@ class Xlsx extends BaseReader
         foreach ($rels->Relationship as $relationship) {
             $relAttributes = self::getAttributes($relationship, '');
             if ((string) $relAttributes['Type'] === Namespaces::RELATIONSHIPS_PIVOT_CACHE_DEFINITION) {
-                $cachePath = File::realpath(
-                    dirname($pivotTablePath) . '/' . (string) $relAttributes['Target']
-                );
+                $cachePath = self::getTargetPath(dirname($pivotTablePath), (string) $relAttributes['Target']);
                 if (!$this->fileExistsInArchive($this->zip, $cachePath)) {
                     return null;
                 }
@@ -3033,7 +3025,7 @@ class Xlsx extends BaseReader
                 $rels = $this->loadZip($relsFileName, Namespaces::RELATIONSHIPS);
                 foreach ($rels->Relationship as $relationship) {
                     $relAttributes = self::getAttributes($relationship, '');
-                    $target = File::realpath(dirname($cachePath) . '/' . (string) $relAttributes['Target']);
+                    $target = self::getTargetPath(dirname($cachePath), (string) $relAttributes['Target']);
                     if ($this->fileExistsInArchive($this->zip, $target)) {
                         $this->preserveRawPart($target, $unparsedLoadedData);
                     }
