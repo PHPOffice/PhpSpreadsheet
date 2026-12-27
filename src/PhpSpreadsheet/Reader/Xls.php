@@ -4148,8 +4148,9 @@ class Xls extends XlsBase
         // we know that Escher stream may be split at least at
         //        0xF003 MsofbtSpgrContainer
         //        0xF004 MsofbtSpContainer
+        //        0xF005 MsofbtSolverContainer
         //        0xF00D MsofbtClientTextbox
-        $validSplitPoints = [0xF003, 0xF004, 0xF00D]; // add identifiers if we find more
+        $validSplitPoints = [0xF003, 0xF004, 0xF005, 0xF00D]; // add identifiers if we find more
 
         $splitPoint = self::getUInt2d($recordData, 2);
         if (in_array($splitPoint, $validSplitPoints)) {
