@@ -976,6 +976,11 @@ Search.appendIndex(
             "summary": "Identify\u0020if\u0020a\u0020year\u0020is\u0020a\u0020leap\u0020year\u0020or\u0020not.",
             "url": "classes/PhpOffice-PhpSpreadsheet-Calculation-DateTimeExcel-Helpers.html#method_isLeapYear"
         },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Calculation\\DateTimeExcel\\Helpers\u003A\u003AgetWeekendDays\u0028\u0029",
+            "name": "getWeekendDays",
+            "summary": "The\u0020weekend\u0020days\u0020that\u0020NETWORKDAYS.INTL\u0020and\u0020WORKDAY.INTL\u0020skip,\u0020from\u0020their\u0020weekend\u0020argument.",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Calculation-DateTimeExcel-Helpers.html#method_getWeekendDays"
+        },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Calculation\\DateTimeExcel\\Helpers\u003A\u003AgetDateValue\u0028\u0029",
             "name": "getDateValue",
             "summary": "getDateValue.",
@@ -1076,6 +1081,11 @@ Search.appendIndex(
             "summary": "NETWORKDAYS.",
             "url": "classes/PhpOffice-PhpSpreadsheet-Calculation-DateTimeExcel-NetworkDays.html#method_count"
         },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Calculation\\DateTimeExcel\\NetworkDays\u003A\u003AcountIntl\u0028\u0029",
+            "name": "countIntl",
+            "summary": "NETWORKDAYS.INTL.",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Calculation-DateTimeExcel-NetworkDays.html#method_countIntl"
+        },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Calculation\\DateTimeExcel\\Time",
             "name": "Time",
             "summary": "",
@@ -1145,6 +1155,11 @@ Search.appendIndex(
             "name": "date",
             "summary": "WORKDAY.",
             "url": "classes/PhpOffice-PhpSpreadsheet-Calculation-DateTimeExcel-WorkDay.html#method_date"
+        },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Calculation\\DateTimeExcel\\WorkDay\u003A\u003AdateIntl\u0028\u0029",
+            "name": "dateIntl",
+            "summary": "WORKDAY.INTL.",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Calculation-DateTimeExcel-WorkDay.html#method_dateIntl"
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Calculation\\DateTimeExcel\\YearFrac",
             "name": "YearFrac",
@@ -2973,8 +2988,13 @@ Search.appendIndex(
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Calculation\\Functions\u003A\u003AisCellValue\u0028\u0029",
             "name": "isCellValue",
-            "summary": "",
+            "summary": "Whether\u0020an\u0020index\u0020from\u0020flattenArrayIndexed\u0028\u0029\u0020belongs\u0020to\u0020a\u0020cell.",
             "url": "classes/PhpOffice-PhpSpreadsheet-Calculation-Functions.html#method_isCellValue"
+        },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Calculation\\Functions\u003A\u003AisParamACell\u0028\u0029",
+            "name": "isParamACell",
+            "summary": "Whether\u0020a\u0020funtion\u0020parameter\u0020belongs\u0020to\u0020a\u0020cell.",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Calculation-Functions.html#method_isParamACell"
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Calculation\\Functions\u003A\u003AifCondition\u0028\u0029",
             "name": "ifCondition",
@@ -4866,6 +4886,11 @@ Search.appendIndex(
             "summary": "T.DIST.",
             "url": "classes/PhpOffice-PhpSpreadsheet-Calculation-Statistical-Distributions-StudentT.html#method_tDotDist"
         },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Calculation\\Statistical\\Distributions\\StudentT\u003A\u003Atest\u0028\u0029",
+            "name": "test",
+            "summary": "T.TEST\u0020and\u0020TTEST.",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Calculation-Statistical-Distributions-StudentT.html#method_test"
+        },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Calculation\\Statistical\\Distributions\\StudentT\u003A\u003Ainverse\u0028\u0029",
             "name": "inverse",
             "summary": "TINV\u0020and\u0020T.INV.2T.",
@@ -5075,6 +5100,11 @@ Search.appendIndex(
             "name": "validateTrendArrays",
             "summary": "",
             "url": "classes/PhpOffice-PhpSpreadsheet-Calculation-Statistical-Trends.html#method_validateTrendArrays"
+        },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Calculation\\Statistical\\Trends\u003A\u003AvalidateVariance\u0028\u0029",
+            "name": "validateVariance",
+            "summary": "",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Calculation-Statistical-Trends.html#method_validateVariance"
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Calculation\\Statistical\\Trends\u003A\u003ACORREL\u0028\u0029",
             "name": "CORREL",
@@ -11556,6 +11586,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/PhpOffice-PhpSpreadsheet-Reader-BaseReader.html#method_setMaxLength"
         },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Reader\\BaseReader\u003A\u003AcheckZipMemberSize\u0028\u0029",
+            "name": "checkZipMemberSize",
+            "summary": "Throw\u0020an\u0020exception\u0020if\u0020a\u0020zip\u0020member\u0020\u0028for\u0020example\u0020a\u0020picture\u0029\u0020is\u0020larger\u0020than\u0020the\u0020maximum\u0020length.",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Reader-BaseReader.html#method_checkZipMemberSize"
+        },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Reader\\BaseReader\u003A\u003AgetReadDataOnly\u0028\u0029",
             "name": "getReadDataOnly",
             "summary": "Read\u0020data\u0020only\u003F\n\u0020\u0020\u0020\u0020\u0020\u0020\u0020If\u0020this\u0020is\u0020true,\u0020then\u0020the\u0020Reader\u0020will\u0020only\u0020read\u0020data\u0020values\u0020for\u0020cells,\u0020it\u0020will\u0020not\u0020read\u0020any\u0020formatting\n\u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020or\u0020structural\u0020information\u0020\u0028like\u0020merges\u0029.",
@@ -12415,6 +12450,16 @@ Search.appendIndex(
             "name": "GNM_SHEET_VISIBILITY_HIDDEN",
             "summary": "",
             "url": "classes/PhpOffice-PhpSpreadsheet-Reader-Gnumeric.html#constant_GNM_SHEET_VISIBILITY_HIDDEN"
+        },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Reader\\Gnumeric\u003A\u003A\u0024maxStyleRegionCells",
+            "name": "maxStyleRegionCells",
+            "summary": "Maximum\u0020number\u0020of\u0020cells,\u0020counted\u0020over\u0020all\u0020style\u0020regions\u0020in\u0020one\u0020load,\nto\u0020which\u0020style\u0020regions\u0020are\u0020applied\u0020cell\u0020by\u0020cell.",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Reader-Gnumeric.html#property_maxStyleRegionCells"
+        },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Reader\\Gnumeric\u003A\u003A\u0024maxStyleRegionVisits",
+            "name": "maxStyleRegionVisits",
+            "summary": "Maximum\u0020number\u0020of\u0020cells,\u0020counted\u0020over\u0020all\u0020style\u0020regions\u0020in\u0020one\u0020load,\nvisited\u0020to\u0020apply\u0020style\u0020regions\u0020to\u0020cells\u0020which\u0020exist.",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Reader-Gnumeric.html#property_maxStyleRegionVisits"
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Reader\\Gnumeric\u003A\u003A\u0024mappings",
             "name": "mappings",
@@ -15516,6 +15561,11 @@ Search.appendIndex(
             "summary": "Loads\u0020Spreadsheet\u0020from\u0020file.",
             "url": "classes/PhpOffice-PhpSpreadsheet-Reader-Xlsx.html#method_loadSpreadsheetFromFile"
         },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Reader\\Xlsx\u003A\u003Aload2\u0028\u0029",
+            "name": "load2",
+            "summary": "",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Reader-Xlsx.html#method_load2"
+        },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Reader\\Xlsx\u003A\u003AloadSheetData\u0028\u0029",
             "name": "loadSheetData",
             "summary": "",
@@ -15835,6 +15885,11 @@ Search.appendIndex(
             "name": "styles",
             "summary": "Formats.",
             "url": "classes/PhpOffice-PhpSpreadsheet-Reader-Xml.html#property_styles"
+        },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Reader\\Xml\u003A\u003A\u0024maxMergedStyleCells",
+            "name": "maxMergedStyleCells",
+            "summary": "",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Reader-Xml.html#property_maxMergedStyleCells"
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\ReferenceHelper",
             "name": "ReferenceHelper",
@@ -17360,6 +17415,11 @@ Search.appendIndex(
             "name": "getMimeType",
             "summary": "Get\u0020the\u0020mime\u0020type\u0020for\u0020a\u0020metafile\u0020type.",
             "url": "classes/PhpOffice-PhpSpreadsheet-Shared-Metafile.html#method_getMimeType"
+        },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Shared\\Metafile\u003A\u003AgetSize\u0028\u0029",
+            "name": "getSize",
+            "summary": "Get\u0020the\u0020size\u0020in\u0020pixels\u0020of\u0020the\u0020image\u0020which\u0020toGdImage\u0028\u0029\u0020makes,\u0020from\u0020the\u0020header\u0020of\u0020the\u0020metafile.",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Shared-Metafile.html#method_getSize"
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Shared\\Metafile\u003A\u003AtoGdImage\u0028\u0029",
             "name": "toGdImage",
@@ -25693,7 +25753,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Worksheet\\Drawing\u003A\u003AtryMeta\u0028\u0029",
             "name": "tryMeta",
-            "summary": "Rendering\u0020Windows\u0020Metafiles\u0020\u0028WMF,\u0020EMF,\u0020EMF\u002B\u0029\u0020to\u0020know\u0020their\u0020sizes.",
+            "summary": "Set\u0020Fact\u0020Sizes\u0020and\u0020Type\u0020of\u0020Image.\u0020The\u0020sizes\u0020of\u0020a\u0020Windows\u0020Metafile\u0020\u0028WMF,\u0020EMF,\u0020EMF\u002B\u0029\u0020come\u0020from\u0020its\u0020header.",
             "url": "classes/PhpOffice-PhpSpreadsheet-Worksheet-Drawing.html#method_tryMeta"
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Worksheet\\Drawing\u003A\u003AisMetafile\u0028\u0029",
@@ -30106,6 +30166,11 @@ Search.appendIndex(
             "summary": "Return\u0020the\u0020code\u0020name\u0020of\u0020the\u0020sheet.",
             "url": "classes/PhpOffice-PhpSpreadsheet-Worksheet-Worksheet.html#method_getCodeName"
         },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Worksheet\\Worksheet\u003A\u003AgetCodeNameString\u0028\u0029",
+            "name": "getCodeNameString",
+            "summary": "Return\u0020the\u0020code\u0020name\u0020of\u0020the\u0020sheet,\u0020substituting\u0020null\u0020string\u0020for\u0020null.",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Worksheet-Worksheet.html#method_getCodeNameString"
+        },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Worksheet\\Worksheet\u003A\u003AhasCodeName\u0028\u0029",
             "name": "hasCodeName",
             "summary": "Sheet\u0020has\u0020a\u0020code\u0020name\u0020\u003F",
@@ -30325,6 +30390,26 @@ Search.appendIndex(
             "name": "maybeCloseFileHandle",
             "summary": "Close\u0020file\u0020handle\u0020only\u0020if\u0020we\u0020opened\u0020it\u0020ourselves.",
             "url": "classes/PhpOffice-PhpSpreadsheet-Writer-BaseWriter.html#method_maybeCloseFileHandle"
+        },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Writer\\BaseWriter\u003A\u003AsetMaxCells\u0028\u0029",
+            "name": "setMaxCells",
+            "summary": "",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Writer-BaseWriter.html#method_setMaxCells"
+        },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Writer\\BaseWriter\u003A\u003AsetMaxMergeCells\u0028\u0029",
+            "name": "setMaxMergeCells",
+            "summary": "",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Writer-BaseWriter.html#method_setMaxMergeCells"
+        },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Writer\\BaseWriter\u003A\u003A\u0024maxCells",
+            "name": "maxCells",
+            "summary": "",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Writer-BaseWriter.html#property_maxCells"
+        },                {
+            "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Writer\\BaseWriter\u003A\u003A\u0024maxMergeCells",
+            "name": "maxMergeCells",
+            "summary": "",
+            "url": "classes/PhpOffice-PhpSpreadsheet-Writer-BaseWriter.html#property_maxMergeCells"
         },                {
             "fqsen": "\\PhpOffice\\PhpSpreadsheet\\Writer\\BaseWriter\u003A\u003A\u0024includeCharts",
             "name": "includeCharts",

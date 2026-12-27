@@ -220,6 +220,13 @@
 <dd>Get the mime type for a metafile type.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/PhpOffice-PhpSpreadsheet-Shared-Metafile.html#method_getSize">getSize()</a>
+    <span>
+                                &nbsp;: null|array{: int, : int}    </span>
+</dt>
+<dd>Get the size in pixels of the image which toGdImage() makes, from the header of the metafile.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/PhpOffice-PhpSpreadsheet-Shared-Metafile.html#method_toGdImage">toGdImage()</a>
     <span>
                                 &nbsp;: <abbr title="\GdImage">GdImage</abbr>    </span>
@@ -437,7 +444,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Shared/Metafile.php"><a href="files/src-phpspreadsheet-shared-metafile.html"><abbr title="src/PhpSpreadsheet/Shared/Metafile.php">Metafile.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">32</span>
+    <span class="phpdocumentor-element-found-in__line">46</span>
 
     </aside>
 
@@ -486,7 +493,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Shared/Metafile.php"><a href="files/src-phpspreadsheet-shared-metafile.html"><abbr title="src/PhpSpreadsheet/Shared/Metafile.php">Metafile.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">44</span>
+    <span class="phpdocumentor-element-found-in__line">58</span>
 
     </aside>
 
@@ -537,7 +544,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Shared/Metafile.php"><a href="files/src-phpspreadsheet-shared-metafile.html"><abbr title="src/PhpSpreadsheet/Shared/Metafile.php">Metafile.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">59</span>
+    <span class="phpdocumentor-element-found-in__line">73</span>
 
     </aside>
 
@@ -586,7 +593,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Shared/Metafile.php"><a href="files/src-phpspreadsheet-shared-metafile.html"><abbr title="src/PhpSpreadsheet/Shared/Metafile.php">Metafile.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">67</span>
+    <span class="phpdocumentor-element-found-in__line">81</span>
 
     </aside>
 
@@ -627,6 +634,61 @@
             -public
                                     -static                    "
 >
+    <h4 class="phpdocumentor-element__name" id="method_getSize">
+        getSize()
+        <a href="classes/PhpOffice-PhpSpreadsheet-Shared-Metafile.html#method_getSize" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Shared/Metafile.php"><a href="files/src-phpspreadsheet-shared-metafile.html"><abbr title="src/PhpSpreadsheet/Shared/Metafile.php">Metafile.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">93</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Get the size in pixels of the image which toGdImage() makes, from the header of the metafile.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">getSize</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__return-type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$content</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|array{: int, : int}</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>The records are not drawn, so this is fast and needs little memory, also for a hostile file.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-signature__argument__name">$content</span>
+                : <span class="phpdocumentor-signature__argument__return-type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+    
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">null|array{: int, : int}</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>width and height, or null if the header does not give them</p>
+</section>
+
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                    -static                    "
+>
     <h4 class="phpdocumentor-element__name" id="method_toGdImage">
         toGdImage()
         <a href="classes/PhpOffice-PhpSpreadsheet-Shared-Metafile.html#method_toGdImage" class="headerlink"><i class="fas fa-link"></i></a>
@@ -635,7 +697,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Shared/Metafile.php"><a href="files/src-phpspreadsheet-shared-metafile.html"><abbr title="src/PhpSpreadsheet/Shared/Metafile.php">Metafile.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">77</span>
+    <span class="phpdocumentor-element-found-in__line">222</span>
 
     </aside>
 
@@ -699,7 +761,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Shared/Metafile.php"><a href="files/src-phpspreadsheet-shared-metafile.html"><abbr title="src/PhpSpreadsheet/Shared/Metafile.php">Metafile.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">100</span>
+    <span class="phpdocumentor-element-found-in__line">245</span>
 
     </aside>
 
@@ -763,7 +825,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Shared/Metafile.php"><a href="files/src-phpspreadsheet-shared-metafile.html"><abbr title="src/PhpSpreadsheet/Shared/Metafile.php">Metafile.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">108</span>
+    <span class="phpdocumentor-element-found-in__line">253</span>
 
     </aside>
 
@@ -812,7 +874,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Shared/Metafile.php"><a href="files/src-phpspreadsheet-shared-metafile.html"><abbr title="src/PhpSpreadsheet/Shared/Metafile.php">Metafile.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">124</span>
+    <span class="phpdocumentor-element-found-in__line">269</span>
 
     </aside>
 
@@ -977,6 +1039,7 @@
                                             <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Shared-Metafile.html#method_detectFile">detectFile()</a></li>
                                             <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Shared-Metafile.html#method_getExtension">getExtension()</a></li>
                                             <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Shared-Metafile.html#method_getMimeType">getMimeType()</a></li>
+                                            <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Shared-Metafile.html#method_getSize">getSize()</a></li>
                                             <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Shared-Metafile.html#method_toGdImage">toGdImage()</a></li>
                                             <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Shared-Metafile.html#method_toPng">toPng()</a></li>
                                             <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Shared-Metafile.html#method_tryToGdImage">tryToGdImage()</a></li>

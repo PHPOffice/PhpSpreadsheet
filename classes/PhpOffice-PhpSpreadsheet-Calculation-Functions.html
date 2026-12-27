@@ -322,12 +322,20 @@
     <span>
                                 &nbsp;: bool    </span>
 </dt>
+<dd>Whether an index from flattenArrayIndexed() belongs to a cell.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/PhpOffice-PhpSpreadsheet-Calculation-Functions.html#method_isMatrixValue">isMatrixValue()</a>
     <span>
                                 &nbsp;: bool    </span>
 </dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/PhpOffice-PhpSpreadsheet-Calculation-Functions.html#method_isParamACell">isParamACell()</a>
+    <span>
+                                &nbsp;: bool    </span>
+</dt>
+<dd>Whether a funtion parameter belongs to a cell.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/PhpOffice-PhpSpreadsheet-Calculation-Functions.html#method_isValue">isValue()</a>
@@ -831,7 +839,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Functions.php"><a href="files/src-phpspreadsheet-calculation-functions.html"><abbr title="src/PhpSpreadsheet/Calculation/Functions.php">Functions.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">370</span>
+    <span class="phpdocumentor-element-found-in__line">391</span>
 
     </aside>
 
@@ -922,7 +930,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Functions.php"><a href="files/src-phpspreadsheet-calculation-functions.html"><abbr title="src/PhpSpreadsheet/Calculation/Functions.php">Functions.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">335</span>
+    <span class="phpdocumentor-element-found-in__line">356</span>
 
     </aside>
 
@@ -977,7 +985,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Functions.php"><a href="files/src-phpspreadsheet-calculation-functions.html"><abbr title="src/PhpSpreadsheet/Calculation/Functions.php">Functions.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">227</span>
+    <span class="phpdocumentor-element-found-in__line">248</span>
 
     </aside>
 
@@ -1032,7 +1040,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Functions.php"><a href="files/src-phpspreadsheet-calculation-functions.html"><abbr title="src/PhpSpreadsheet/Calculation/Functions.php">Functions.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">257</span>
+    <span class="phpdocumentor-element-found-in__line">278</span>
 
     </aside>
 
@@ -1089,7 +1097,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Functions.php"><a href="files/src-phpspreadsheet-calculation-functions.html"><abbr title="src/PhpSpreadsheet/Calculation/Functions.php">Functions.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">295</span>
+    <span class="phpdocumentor-element-found-in__line">316</span>
 
     </aside>
 
@@ -1144,7 +1152,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Functions.php"><a href="files/src-phpspreadsheet-calculation-functions.html"><abbr title="src/PhpSpreadsheet/Calculation/Functions.php">Functions.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">326</span>
+    <span class="phpdocumentor-element-found-in__line">347</span>
 
     </aside>
 
@@ -1285,7 +1293,7 @@ Functions::RETURNDATE_EXCEL            '     'E'</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Functions.php"><a href="files/src-phpspreadsheet-calculation-functions.html"><abbr title="src/PhpSpreadsheet/Calculation/Functions.php">Functions.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">154</span>
+    <span class="phpdocumentor-element-found-in__line">175</span>
 
     </aside>
 
@@ -1333,11 +1341,12 @@ Functions::RETURNDATE_EXCEL            '     'E'</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Functions.php"><a href="files/src-phpspreadsheet-calculation-functions.html"><abbr title="src/PhpSpreadsheet/Calculation/Functions.php">Functions.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">147</span>
+    <span class="phpdocumentor-element-found-in__line">152</span>
 
     </aside>
 
-    
+        <p class="phpdocumentor-summary">Whether an index from flattenArrayIndexed() belongs to a cell.</p>
+
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
             <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">isCellValue</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__return-type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$idx</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
@@ -1345,7 +1354,10 @@ Functions::RETURNDATE_EXCEL            '     'E'</p>
     <div class="phpdocumentor-label-line">
         </div>
     
-    
+        <section class="phpdocumentor-description"><p>This is best used after flattening ...$args.
+For &quot;regular&quot; parameters, isParamACell is better.</p>
+</section>
+
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
@@ -1398,6 +1410,58 @@ Functions::RETURNDATE_EXCEL            '     'E'</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-signature__argument__name">$idx</span>
+                : <span class="phpdocumentor-signature__argument__return-type">mixed</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+    
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">bool</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                    -static                    "
+>
+    <h4 class="phpdocumentor-element__name" id="method_isParamACell">
+        isParamACell()
+        <a href="classes/PhpOffice-PhpSpreadsheet-Calculation-Functions.html#method_isParamACell" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Functions.php"><a href="files/src-phpspreadsheet-calculation-functions.html"><abbr title="src/PhpSpreadsheet/Calculation/Functions.php">Functions.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">164</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Whether a funtion parameter belongs to a cell.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">isParamACell</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__return-type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$array</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>This is a good alternative to isCellValue
+when evaluating a single parameter.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-signature__argument__name">$array</span>
                 : <span class="phpdocumentor-signature__argument__return-type">mixed</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
@@ -1477,7 +1541,7 @@ Functions::RETURNDATE_EXCEL            '     'E'</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Functions.php"><a href="files/src-phpspreadsheet-calculation-functions.html"><abbr title="src/PhpSpreadsheet/Calculation/Functions.php">Functions.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">275</span>
+    <span class="phpdocumentor-element-found-in__line">296</span>
 
     </aside>
 
@@ -1639,7 +1703,7 @@ Functions::RETURNDATE_EXCEL                'E'</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Functions.php"><a href="files/src-phpspreadsheet-calculation-functions.html"><abbr title="src/PhpSpreadsheet/Calculation/Functions.php">Functions.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">360</span>
+    <span class="phpdocumentor-element-found-in__line">381</span>
 
     </aside>
 
@@ -1687,7 +1751,7 @@ Functions::RETURNDATE_EXCEL                'E'</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/Functions.php"><a href="files/src-phpspreadsheet-calculation-functions.html"><abbr title="src/PhpSpreadsheet/Calculation/Functions.php">Functions.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">355</span>
+    <span class="phpdocumentor-element-found-in__line">376</span>
 
     </aside>
 
@@ -1873,6 +1937,7 @@ Functions::RETURNDATE_EXCEL                'E'</p>
                                             <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Calculation-Functions.html#method_ifCondition">ifCondition()</a></li>
                                             <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Calculation-Functions.html#method_isCellValue">isCellValue()</a></li>
                                             <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Calculation-Functions.html#method_isMatrixValue">isMatrixValue()</a></li>
+                                            <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Calculation-Functions.html#method_isParamACell">isParamACell()</a></li>
                                             <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Calculation-Functions.html#method_isValue">isValue()</a></li>
                                             <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Calculation-Functions.html#method_scalar">scalar()</a></li>
                                             <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Calculation-Functions.html#method_setCompatibilityMode">setCompatibilityMode()</a></li>

@@ -123,7 +123,7 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/DateTimeExcel/WorkDay.php"><a href="files/src-phpspreadsheet-calculation-datetimeexcel-workday.html"><abbr title="src/PhpSpreadsheet/Calculation/DateTimeExcel/WorkDay.php">WorkDay.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">10</span>
+    <span class="phpdocumentor-element-found-in__line">11</span>
 
     </aside>
 
@@ -163,6 +163,13 @@
                                 &nbsp;: array&lt;string|int, mixed&gt;|<abbr title="\DateTime">DateTime</abbr>|float|int|string    </span>
 </dt>
 <dd>WORKDAY.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/PhpOffice-PhpSpreadsheet-Calculation-DateTimeExcel-WorkDay.html#method_dateIntl">dateIntl()</a>
+    <span>
+                                &nbsp;: array&lt;string|int, mixed&gt;|<abbr title="\DateTime">DateTime</abbr>|float|int|string    </span>
+</dt>
+<dd>WORKDAY.INTL.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/PhpOffice-PhpSpreadsheet-Calculation-ArrayEnabled.html#method_evaluateArrayArguments">evaluateArrayArguments()</a>
@@ -231,7 +238,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/DateTimeExcel/WorkDay.php"><a href="files/src-phpspreadsheet-calculation-datetimeexcel-workday.html"><abbr title="src/PhpSpreadsheet/Calculation/DateTimeExcel/WorkDay.php">WorkDay.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">39</span>
+    <span class="phpdocumentor-element-found-in__line">40</span>
 
     </aside>
 
@@ -299,6 +306,102 @@ Or can be an array of int values</p>
                 <section class="phpdocumentor-description"><p>Excel date/time serial value, PHP date/time serial value or PHP date/time object,
 depending on the value of the ReturnDateType flag
 If an array of values is passed for the $startDate or $endDays,arguments, then the returned result
+will also be an array with matching dimensions</p>
+</section>
+
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                    -static                    "
+>
+    <h4 class="phpdocumentor-element__name" id="method_dateIntl">
+        dateIntl()
+        <a href="classes/PhpOffice-PhpSpreadsheet-Calculation-DateTimeExcel-WorkDay.html#method_dateIntl" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/DateTimeExcel/WorkDay.php"><a href="files/src-phpspreadsheet-calculation-datetimeexcel-workday.html"><abbr title="src/PhpSpreadsheet/Calculation/DateTimeExcel/WorkDay.php">WorkDay.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">99</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">WORKDAY.INTL.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">dateIntl</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__return-type">array&lt;string|int, mixed&gt;|mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$startDate</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__return-type">array&lt;string|int, mixed&gt;|mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$days</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__return-type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$weekend</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">1</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__return-type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$holidays</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;|<abbr title="\DateTime">DateTime</abbr>|float|int|string</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>Returns the date that is the indicated number of working days before or after a date (the
+starting date), like WORKDAY, with the weekend days given by the weekend argument instead of
+always Saturday and Sunday.</p>
+<p>Excel Function:
+WORKDAY.INTL(startDate,days[,weekend[,holidays]])</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-signature__argument__name">$startDate</span>
+                : <span class="phpdocumentor-signature__argument__return-type">array&lt;string|int, mixed&gt;|mixed</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Excel date serial value (float), PHP date timestamp (integer),
+PHP DateTime object, or a standard date string
+Or can be an array of date values</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-signature__argument__name">$days</span>
+                : <span class="phpdocumentor-signature__argument__return-type">array&lt;string|int, mixed&gt;|mixed</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The number of workdays before or after startDate, truncated to an integer.
+A positive value yields a future date; a negative value yields a past date.
+Or can be an array of numbers</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-signature__argument__name">$weekend</span>
+                : <span class="phpdocumentor-signature__argument__return-type">mixed</span>
+                 = <span class="phpdocumentor-signature__argument__default-value">1</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>A weekend number (1 to 7 or 11 to 17), or a string of 7 characters, starting with
+Monday, where 1 is a weekend day and 0 a workday</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-signature__argument__name">$holidays</span>
+                : <span class="phpdocumentor-signature__argument__return-type">mixed</span>
+                 = <span class="phpdocumentor-signature__argument__default-value">[]</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>A date or an array of dates to exclude from the calculation</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+
+    
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;|<abbr title="\DateTime">DateTime</abbr>|float|int|string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Excel date/time serial value, PHP date/time serial value or PHP date/time object,
+depending on the value of the ReturnDateType flag
+If an array of values is passed for the $startDate or $days arguments, then the returned result
 will also be an array with matching dimensions</p>
 </section>
 
@@ -744,6 +847,7 @@ DAYOFMONTH() or FACT().</p>
             <li>
                 <ul class="phpdocumentor-list -clean">
                                             <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Calculation-DateTimeExcel-WorkDay.html#method_date">date()</a></li>
+                                            <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Calculation-DateTimeExcel-WorkDay.html#method_dateIntl">dateIntl()</a></li>
                                             <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Calculation-ArrayEnabled.html#method_evaluateArrayArguments">evaluateArrayArguments()</a></li>
                                             <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Calculation-ArrayEnabled.html#method_evaluateArrayArgumentsIgnore">evaluateArrayArgumentsIgnore()</a></li>
                                             <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Calculation-ArrayEnabled.html#method_evaluateArrayArgumentsSubset">evaluateArrayArgumentsSubset()</a></li>

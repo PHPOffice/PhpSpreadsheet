@@ -123,7 +123,7 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/DateTimeExcel/NetworkDays.php"><a href="files/src-phpspreadsheet-calculation-datetimeexcel-networkdays.html"><abbr title="src/PhpSpreadsheet/Calculation/DateTimeExcel/NetworkDays.php">NetworkDays.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">9</span>
+    <span class="phpdocumentor-element-found-in__line">10</span>
 
     </aside>
 
@@ -163,6 +163,13 @@
                                 &nbsp;: array&lt;string|int, mixed&gt;|int|string    </span>
 </dt>
 <dd>NETWORKDAYS.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/PhpOffice-PhpSpreadsheet-Calculation-DateTimeExcel-NetworkDays.html#method_countIntl">countIntl()</a>
+    <span>
+                                &nbsp;: array&lt;string|int, mixed&gt;|int|string    </span>
+</dt>
+<dd>NETWORKDAYS.INTL.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/PhpOffice-PhpSpreadsheet-Calculation-ArrayEnabled.html#method_evaluateArrayArguments">evaluateArrayArguments()</a>
@@ -231,7 +238,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/DateTimeExcel/NetworkDays.php"><a href="files/src-phpspreadsheet-calculation-datetimeexcel-networkdays.html"><abbr title="src/PhpSpreadsheet/Calculation/DateTimeExcel/NetworkDays.php">NetworkDays.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">36</span>
+    <span class="phpdocumentor-element-found-in__line">37</span>
 
     </aside>
 
@@ -296,6 +303,100 @@ Or can be an array of date values</p>
         <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;|int|string</span>
                     &mdash;
                 <section class="phpdocumentor-description"><p>Interval between the dates
+If an array of values is passed for the $startDate or $endDate arguments, then the returned result
+will also be an array with matching dimensions</p>
+</section>
+
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                    -static                    "
+>
+    <h4 class="phpdocumentor-element__name" id="method_countIntl">
+        countIntl()
+        <a href="classes/PhpOffice-PhpSpreadsheet-Calculation-DateTimeExcel-NetworkDays.html#method_countIntl" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/PhpSpreadsheet/Calculation/DateTimeExcel/NetworkDays.php"><a href="files/src-phpspreadsheet-calculation-datetimeexcel-networkdays.html"><abbr title="src/PhpSpreadsheet/Calculation/DateTimeExcel/NetworkDays.php">NetworkDays.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">117</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">NETWORKDAYS.INTL.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">countIntl</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__return-type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$startDate</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__return-type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$endDate</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__return-type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$weekend</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">1</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__return-type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$holidays</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;|int|string</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>Returns the number of whole working days between start_date and end_date, like NETWORKDAYS,
+with the weekend days given by the weekend argument instead of always Saturday and Sunday.</p>
+<p>Excel Function:
+NETWORKDAYS.INTL(startDate,endDate[,weekend[,holidays]])</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-signature__argument__name">$startDate</span>
+                : <span class="phpdocumentor-signature__argument__return-type">mixed</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Excel date serial value (float), PHP date timestamp (integer),
+PHP DateTime object, or a standard date string
+Or can be an array of date values</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-signature__argument__name">$endDate</span>
+                : <span class="phpdocumentor-signature__argument__return-type">mixed</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Excel date serial value (float), PHP date timestamp (integer),
+PHP DateTime object, or a standard date string
+Or can be an array of date values</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-signature__argument__name">$weekend</span>
+                : <span class="phpdocumentor-signature__argument__return-type">mixed</span>
+                 = <span class="phpdocumentor-signature__argument__default-value">1</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>A weekend number (1 to 7 or 11 to 17), or a string of 7 characters, starting with
+Monday, where 1 is a weekend day and 0 a workday</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-signature__argument__name">$holidays</span>
+                : <span class="phpdocumentor-signature__argument__return-type">mixed</span>
+                 = <span class="phpdocumentor-signature__argument__default-value">[]</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>A date or an array of dates to exclude from the calculation</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+
+    
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;|int|string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Number of working days between the dates
 If an array of values is passed for the $startDate or $endDate arguments, then the returned result
 will also be an array with matching dimensions</p>
 </section>
@@ -742,6 +843,7 @@ DAYOFMONTH() or FACT().</p>
             <li>
                 <ul class="phpdocumentor-list -clean">
                                             <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Calculation-DateTimeExcel-NetworkDays.html#method_count">count()</a></li>
+                                            <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Calculation-DateTimeExcel-NetworkDays.html#method_countIntl">countIntl()</a></li>
                                             <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Calculation-ArrayEnabled.html#method_evaluateArrayArguments">evaluateArrayArguments()</a></li>
                                             <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Calculation-ArrayEnabled.html#method_evaluateArrayArgumentsIgnore">evaluateArrayArgumentsIgnore()</a></li>
                                             <li class=""><a href="classes/PhpOffice-PhpSpreadsheet-Calculation-ArrayEnabled.html#method_evaluateArrayArgumentsSubset">evaluateArrayArgumentsSubset()</a></li>
