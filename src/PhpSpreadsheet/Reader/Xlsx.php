@@ -385,7 +385,6 @@ class Xlsx extends BaseReader
      */
     private function listWorksheetInfoFromFile2(): array
     {
-        $zip = $this->zip;
         $worksheetInfo = [];
         $rels = $this->loadZip(self::INITIAL_FILE, Namespaces::RELATIONSHIPS);
         foreach ($rels->Relationship as $relx) {
@@ -609,20 +608,6 @@ class Xlsx extends BaseReader
     protected function load2(string $filename): Spreadsheet
     {
         $this->usedHyperlinkRangeCells = 0;
-
-        try {
-            $this->zip = new ZipArchive();
-            $this->zip->open($filename);
-
-            return $this->load2($filename);
-        } finally {
-            $this->zip->close();
-            unset($this->zip); //* @phpstan-ignore unset.possiblyHookedProperty (we do not use hooks)
-        }
-    }
-
-    protected function load2(string $filename): Spreadsheet
-    {
         $zip = $this->zip;
 
         // Initialisations
