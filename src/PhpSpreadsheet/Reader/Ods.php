@@ -128,7 +128,10 @@ class Ods extends BaseReader
         $zip->open($filename);
         $this->loadZipXml($xml, $zip, self::INITIAL_FILE);
         $zip->close();
-        $xml->setParserProperty(2, true);
+        $xml->setParserProperty(XMLReader::LOADDTD, false);
+        $xml->setParserProperty(XMLReader::DEFAULTATTRS, false);
+        $xml->setParserProperty(XMLReader::VALIDATE, false);
+        $xml->setParserProperty(XMLReader::SUBST_ENTITIES, false);
 
         // Step into the first level of content of the XML
         $xml->read();
@@ -183,7 +186,10 @@ class Ods extends BaseReader
         $zip->open($filename);
         $this->loadZipXml($xml, $zip, self::INITIAL_FILE);
         $zip->close();
-        $xml->setParserProperty(2, true);
+        $xml->setParserProperty(XMLReader::LOADDTD, false);
+        $xml->setParserProperty(XMLReader::DEFAULTATTRS, false);
+        $xml->setParserProperty(XMLReader::VALIDATE, false);
+        $xml->setParserProperty(XMLReader::SUBST_ENTITIES, false);
 
         // Step into the first level of content of the XML
         $xml->read();

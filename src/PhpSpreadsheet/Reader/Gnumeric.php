@@ -133,7 +133,10 @@ class Gnumeric extends BaseReader
         $xml = new XMLReader();
         $contents = $this->gzfileGetContents($filename);
         $xml->xml($contents);
-        $xml->setParserProperty(2, true);
+        $xml->setParserProperty(XMLReader::LOADDTD, false);
+        $xml->setParserProperty(XMLReader::DEFAULTATTRS, false);
+        $xml->setParserProperty(XMLReader::VALIDATE, false);
+        $xml->setParserProperty(XMLReader::SUBST_ENTITIES, false);
 
         $worksheetNames = [];
         while ($xml->read()) {
@@ -164,7 +167,10 @@ class Gnumeric extends BaseReader
         $xml = new XMLReader();
         $contents = $this->gzfileGetContents($filename);
         $xml->xml($contents);
-        $xml->setParserProperty(2, true);
+        $xml->setParserProperty(XMLReader::LOADDTD, false);
+        $xml->setParserProperty(XMLReader::DEFAULTATTRS, false);
+        $xml->setParserProperty(XMLReader::VALIDATE, false);
+        $xml->setParserProperty(XMLReader::SUBST_ENTITIES, false);
 
         $worksheetInfo = [];
         while ($xml->read()) {

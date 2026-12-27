@@ -307,11 +307,21 @@ class Xlsx extends BaseReader
     {
         File::assertFile($filename, self::INITIAL_FILE);
 
+        try {
+            $this->zip = new ZipArchive();
+            $this->zip->open($filename);
+
+            return $this->listWorksheetNamesFromFile2();
+        } finally {
+            $this->zip->close();
+            unset($this->zip); //* @phpstan-ignore unset.possiblyHookedProperty (we do not use hooks)
+        }
+    }
+
+    /** @return string[] */
+    private function listWorksheetNamesFromFile2(): array
+    {
         $worksheetNames = [];
-
-        $this->zip = $zip = new ZipArchive();
-        $zip->open($filename);
-
         //    The files we're looking at here are small enough that simpleXML is more efficient than XMLReader
         $rels = $this->loadZip(self::INITIAL_FILE, Namespaces::RELATIONSHIPS);
         foreach ($rels->Relationship as $relx) {
@@ -329,9 +339,6 @@ class Xlsx extends BaseReader
                 }
             }
         }
-
-        $zip->close();
-        unset($this->zip); //* @phpstan-ignore unset.possiblyHookedProperty (we do not use hooks)
 
         return $worksheetNames;
     }
@@ -361,12 +368,25 @@ class Xlsx extends BaseReader
     private function listWorksheetInfoFromFile(string $filename): array
     {
         File::assertFile($filename, self::INITIAL_FILE);
+        $this->zip = new ZipArchive();
 
+        try {
+            $this->zip->open($filename);
+
+            return $this->listWorksheetInfoFromFile2();
+        } finally {
+            $this->zip->close();
+            unset($this->zip); //* @phpstan-ignore unset.possiblyHookedProperty (we do not use hooks)
+        }
+    }
+
+    /**
+     * @return array<int, array{worksheetName: string, lastColumnLetter: string, lastColumnIndex: int, totalRows: int, totalColumns: int, sheetState: string}>
+     */
+    private function listWorksheetInfoFromFile2(): array
+    {
+        $zip = $this->zip;
         $worksheetInfo = [];
-
-        $this->zip = $zip = new ZipArchive();
-        $zip->open($filename);
-
         $rels = $this->loadZip(self::INITIAL_FILE, Namespaces::RELATIONSHIPS);
         foreach ($rels->Relationship as $relx) {
             $rel = self::getAttributes($relx);
@@ -419,7 +439,10 @@ class Xlsx extends BaseReader
                             null,
                             $this->parseHuge ? LIBXML_PARSEHUGE : 0
                         );
-                        $xml->setParserProperty(2, true);
+                        $xml->setParserProperty(XMLReader::LOADDTD, false);
+                        $xml->setParserProperty(XMLReader::DEFAULTATTRS, false);
+                        $xml->setParserProperty(XMLReader::VALIDATE, false);
+                        $xml->setParserProperty(XMLReader::SUBST_ENTITIES, false);
 
                         $currCells = 0;
                         $currRow = 0;
@@ -455,9 +478,6 @@ class Xlsx extends BaseReader
                 }
             }
         }
-
-        $zip->close();
-        unset($this->zip); //* @phpstan-ignore unset.possiblyHookedProperty (we do not use hooks)
 
         return $worksheetInfo;
     }
@@ -590,6 +610,21 @@ class Xlsx extends BaseReader
     {
         $this->usedHyperlinkRangeCells = 0;
 
+        try {
+            $this->zip = new ZipArchive();
+            $this->zip->open($filename);
+
+            return $this->load2($filename);
+        } finally {
+            $this->zip->close();
+            unset($this->zip); //* @phpstan-ignore unset.possiblyHookedProperty (we do not use hooks)
+        }
+    }
+
+    protected function load2(string $filename): Spreadsheet
+    {
+        $zip = $this->zip;
+
         // Initialisations
         $excel = $this->newSpreadsheet();
         $excel->setValueBinder($this->valueBinder);
@@ -600,9 +635,6 @@ class Xlsx extends BaseReader
 
         /** @var mixed[][][][] */
         $unparsedLoadedData = [];
-
-        $zip = $this->zip;
-
         //    Read the theme first, because we need the colour scheme when reading the styles
         [$workbookBasename, $xmlNamespaceBase] = $this->getWorkbookBaseName();
         $drawingNS = self::REL_TO_DRAWING[$xmlNamespaceBase] ?? Namespaces::DRAWINGML;
