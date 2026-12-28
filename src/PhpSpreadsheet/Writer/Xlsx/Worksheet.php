@@ -1502,24 +1502,26 @@ class Worksheet extends WriterPart
                             // Write cell
                             $coord = "$column$currentRow";
                             $pCell = $worksheet->getCell($coord);
-                            $ignoredErrors = $pCell->getIgnoredErrors();
-                            if ($ignoredErrors->getNumberStoredAsText()) {
-                                $this->numberStoredAsText .= " $coord";
-                            }
-                            if ($ignoredErrors->getFormula()) {
-                                $this->formula .= " $coord";
-                            }
-                            if ($ignoredErrors->getFormulaRange()) {
-                                $this->formulaRange .= " $coord";
-                            }
-                            if ($ignoredErrors->getTwoDigitTextYear()) {
-                                $this->twoDigitTextYear .= " $coord";
-                            }
-                            if ($ignoredErrors->getEvalError()) {
-                                $this->evalError .= " $coord";
-                            }
-                            if ($ignoredErrors->getMisleadingFormat()) {
-                                $this->misleadingFormat .= " $coord";
+                            if ($pCell->hasIgnoredErrors()) {
+                                $ignoredErrors = $pCell->getIgnoredErrors();
+                                if ($ignoredErrors->getNumberStoredAsText()) {
+                                    $this->numberStoredAsText .= " $coord";
+                                }
+                                if ($ignoredErrors->getFormula()) {
+                                    $this->formula .= " $coord";
+                                }
+                                if ($ignoredErrors->getFormulaRange()) {
+                                    $this->formulaRange .= " $coord";
+                                }
+                                if ($ignoredErrors->getTwoDigitTextYear()) {
+                                    $this->twoDigitTextYear .= " $coord";
+                                }
+                                if ($ignoredErrors->getEvalError()) {
+                                    $this->evalError .= " $coord";
+                                }
+                                if ($ignoredErrors->getMisleadingFormat()) {
+                                    $this->misleadingFormat .= " $coord";
+                                }
                             }
                             $this->writeCell($objWriter, $pCell, $coord, $aFlippedStringTable);
                         }

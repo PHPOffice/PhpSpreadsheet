@@ -524,9 +524,12 @@ class ReferenceHelper
             $startRow = $beforeRow;
         }
         $highColumn = Coordinate::columnIndexFromString($highestDataColumn);
+        $cells = $worksheet->getCellCollection();
         for ($row = $startRow; $row <= $highestDataRow; ++$row) {
             for ($col = $startCol, $colString = $startColString; $col <= $highColumn; ++$col, StringHelper::stringIncrement($colString)) {
-                $worksheet->getCell("$colString$row"); // create cell if it doesn't exist
+                if (!$cells->has2("$colString$row")) {
+                    $worksheet->getCell("$colString$row"); // create cell if it doesn't exist
+                }
             }
         }
 
@@ -536,10 +539,17 @@ class ReferenceHelper
             $allCoordinates = array_reverse($allCoordinates);
         }
 
+        // Setting a value can change the header of a table, so cells can't just be moved if there are any tables
+        $spreadsheet = (count($worksheet->getTableCollection()) === 0) ? $worksheet->getParent() : null;
+        /** @var bool[] whether each style has quotePrefix */
+        $quotePrefix = [];
+
         // Loop through cells, bottom-up, and change cell coordinate
         while ($coordinate = array_pop($allCoordinates)) {
-            $cell = $worksheet->getCell($coordinate);
-            $cellIndex = Coordinate::columnIndexFromString($cell->getColumn());
+            $cell = $cells->get($coordinate) ?? $worksheet->getCell($coordinate);
+            $columnString = rtrim($coordinate, '0123456789');
+            $cellIndex = Coordinate::columnIndexFromString($columnString);
+            $cellRow = (int) substr($coordinate, strlen($columnString));
 
             // Don't update cells that are being removed
             if ($numberOfColumns < 0 && $cellIndex >= $beforeColumn + $numberOfColumns && $cellIndex < $beforeColumn) {
@@ -547,12 +557,21 @@ class ReferenceHelper
             }
 
             // Should the cell be updated? Move value and cellXf index from one cell to another.
-            if (($cellIndex >= $beforeColumn) && ($cell->getRow() >= $beforeRow)) {
+            if (($cellIndex >= $beforeColumn) && ($cellRow >= $beforeRow)) {
                 // New coordinate
                 $newColumn = $cellIndex + $numberOfColumns;
-                $newRow = $cell->getRow() + $numberOfRows;
+                $newRow = $cellRow + $numberOfRows;
                 if ($newColumn > 0 && $newRow > 0 && $newColumn <= AddressRange::MAX_COLUMN_INT && $newRow <= AddressRange::MAX_ROW) {
                     $newCoordinate = Coordinate::stringFromColumnIndex($newColumn) . $newRow;
+                    if ($spreadsheet !== null && $cell->canBeMoved() && !$cells->has2($newCoordinate)) {
+                        $xfIndex = $cell->getXfIndex();
+                        $quotePrefix[$xfIndex] ??= $spreadsheet->getCellXfByIndex($xfIndex)->getQuotePrefix();
+                        if (!$quotePrefix[$xfIndex]) {
+                            $worksheet->moveCell($coordinate, $newCoordinate, $newColumn, $newRow);
+
+                            continue;
+                        }
+                    }
                     // Update cell styles
                     $worksheet->getCell($newCoordinate)
                         ->setXfIndex($cell->getXfIndex());

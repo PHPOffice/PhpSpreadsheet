@@ -66,7 +66,10 @@ class Cell implements Stringable
      */
     private ?array $formulaAttributes = null;
 
-    private IgnoredErrors $ignoredErrors;
+    /**
+     * Created only when requested, because very few cells need it.
+     */
+    private ?IgnoredErrors $ignoredErrors = null;
 
     /**
      * Update the cell into the cell collection.
@@ -95,6 +98,37 @@ class Cell implements Stringable
     }
 
     /**
+     * Whether setting the same value and type in a new cell would store exactly
+     * the same value and type, without the need to change the style of that cell.
+     * This is not so for formulas, nor for text which needs quotePrefix.
+     *
+     * @internal
+     */
+    public function canBeMoved(): bool
+    {
+        return match ($this->dataType) {
+            DataType::TYPE_NULL => $this->value === null,
+            DataType::TYPE_NUMERIC => is_int($this->value) || is_float($this->value),
+            DataType::TYPE_BOOL => is_bool($this->value),
+            DataType::TYPE_STRING => is_string($this->value) && !str_starts_with($this->value, '=') && !str_contains($this->value, "\r"),
+            default => false,
+        };
+    }
+
+    /**
+     * Discard everything except the value, type, and style, as if they had been set in a new cell.
+     *
+     * @internal
+     */
+    public function resetForMove(): void
+    {
+        $this->calculatedValue = null;
+        $this->formulaAttributes = null;
+        $this->ignoredErrors = null;
+        $this->hadHyperlink = false;
+    }
+
+    /**
      * Create a new Cell.
      *
      * @throws SpreadsheetException
@@ -119,7 +153,6 @@ class Cell implements Stringable
                 throw new SpreadsheetException('Value could not be bound to cell.');
             }
         }
-        $this->ignoredErrors = new IgnoredErrors();
     }
 
     /**
@@ -220,9 +253,12 @@ class Cell implements Stringable
 
     protected static function updateIfCellIsTableHeader(?Worksheet $workSheet, self $cell, mixed $oldValue, mixed $newValue): void
     {
+        if ($workSheet === null || count($workSheet->getTableCollection()) === 0) {
+            return;
+        }
         $oldValue = StringHelper::convertToString($oldValue, false);
         $newValue = StringHelper::convertToString($newValue, false);
-        if (StringHelper::strToLower($oldValue) === StringHelper::strToLower($newValue) || $workSheet === null) {
+        if (StringHelper::strToLower($oldValue) === StringHelper::strToLower($newValue)) {
             return;
         }
 
@@ -1079,7 +1115,16 @@ class Cell implements Stringable
 
     public function getIgnoredErrors(): IgnoredErrors
     {
-        return $this->ignoredErrors;
+        return $this->ignoredErrors ??= new IgnoredErrors();
+    }
+
+    /**
+     * Whether getIgnoredErrors() has been called for this cell.
+     * Lets callers avoid creating the object just to find that nothing is set.
+     */
+    public function hasIgnoredErrors(): bool
+    {
+        return $this->ignoredErrors !== null;
     }
 
     public function isLocked(): bool
