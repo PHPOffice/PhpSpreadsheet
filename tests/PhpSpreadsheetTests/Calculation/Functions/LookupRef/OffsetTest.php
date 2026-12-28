@@ -115,4 +115,47 @@ class OffsetTest extends AllSetupTeardown
         $calc->getCell('A1')->setValue($formula);
         self::assertSame($expected, $calc->getCell('A1')->getCalculatedValue());
     }
+
+    public function testOffsetIndirectNamedRange(): void
+    {
+        $sheet = $this->getSheet();
+        $sheet->setCellValue('D13', 'Hello');
+        $this->getSpreadsheet()
+            ->addNamedRange(new NamedRange('CELLAREA', $sheet, '$B$6:$F$22'));
+        $sheet->setCellValue('A6', 'CELLAREA');
+        $sheet->setCellValue('D1', '=OFFSET(INDIRECT(A6),7,2,1,1)');
+        self::assertSame('Hello', $sheet->getCell('D1')->getCalculatedValue());
+    }
+
+    public function testOffsetIndirectNamedRangeOmittingHeightWidth(): void
+    {
+        $sheet = $this->getSheet();
+        $sheet->setCellValue('D13', 'Hello');
+        $this->getSpreadsheet()
+            ->addNamedRange(new NamedRange('CELLAREA', $sheet, '$B$6:$F$22'));
+        $sheet->setCellValue('A6', 'CELLAREA');
+        $sheet->setCellValue('D1', '=OFFSET(INDIRECT(A6),7,2)');
+        self::assertSame('Hello', $sheet->getCell('D1')->getCalculatedValue());
+    }
+
+    public function testOffsetIndirectSingleCell(): void
+    {
+        $sheet = $this->getSheet();
+        $sheet->setCellValue('A1', 'B2');
+        $sheet->setCellValue('B2', 9);
+        $sheet->setCellValue('C3', 11);
+        $sheet->setCellValue('D1', '=OFFSET(INDIRECT(A1),1,1)');
+        self::assertSame(11, $sheet->getCell('D1')->getCalculatedValue());
+    }
+
+    public function testOffsetIndirectRangeSum(): void
+    {
+        $sheet = $this->getSheet();
+        $sheet->setCellValue('A1', 'B2:B4');
+        $sheet->setCellValue('B2', 1);
+        $sheet->setCellValue('B3', 2);
+        $sheet->setCellValue('B4', 3);
+        $sheet->setCellValue('C1', '=SUM(OFFSET(INDIRECT(A1),1,0,2,1))');
+        self::assertSame(5, $sheet->getCell('C1')->getCalculatedValue());
+    }
 }
