@@ -58,4 +58,4 @@ The report then shows the difference from the stored run for each benchmark. If 
 - 1.30.x (no further updates including security patches)
 - 2.1.x (no further updates including security patches)
 - 2.4.x (no further updates including security patches)
-- 3.10.x (no further updates except security patches for a very limited time)
+- 3.10.x (no further updates including security patches)
