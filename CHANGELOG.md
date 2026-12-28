@@ -34,7 +34,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 ### Fixed
 
 - Date formats use the 12-hour clock wherever AM/PM is, for example in `h:mm" "AM/PM` or `AM/PM h:mm`, and support `A/P`. [PR #5218](https://github.com/PHPOffice/PhpSpreadsheet/pull/5218)
-- `T.DIST()` calculates the density (third argument `FALSE`) for more than 341 degrees of freedom instead of returning 0 or `#NUM!`.
+- `T.DIST()` calculates the density (third argument `FALSE`) for more than 341 degrees of freedom instead of returning 0 or `#NUM!`. [PR #5345](https://github.com/PHPOffice/PhpSpreadsheet/pull/5345)
 
 ## 2026-12-27 - 5.14.0
 
