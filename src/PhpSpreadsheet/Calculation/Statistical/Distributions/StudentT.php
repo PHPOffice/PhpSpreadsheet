@@ -159,23 +159,17 @@ class StudentT
         return $result;
     }
 
-    private static function tDotDistFalse(float $value, int $degrees): float|string
+    private static function tDotDistFalse(float $value, int $degrees): float
     {
-        $result = $k15 = Gamma::gamma(($degrees + 1) / 2);
-        if (is_numeric($k15)) {
-            $result = $k16 = Gamma::gamma($degrees / 2);
-            if (is_numeric($k16)) {
-                $k17 = sqrt(M_PI * $degrees);
-                $k18 = $k15 / ($k16 * $k17);
-                $k19 = $value * $value / $degrees + 1;
-                $k20 = -($degrees + 1) / 2;
-                $k21 = $k19 ** $k20;
-                $result = $k18 * $k21;
-            }
-        }
+        // Log domain, so that many degrees of freedom cannot overflow the gamma function.
+        $halfDegrees = $degrees / 2;
 
-        /** @var float|string $result */
-        return $result;
+        return exp(
+            Gamma::logGamma($halfDegrees + 0.5)
+            - Gamma::logGamma($halfDegrees)
+            - 0.5 * log(M_PI * $degrees)
+            - ($halfDegrees + 0.5) * log1p($value * $value / $degrees)
+        );
     }
 
     /**
