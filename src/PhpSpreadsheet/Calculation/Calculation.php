@@ -2619,12 +2619,12 @@ class Calculation extends CalculationLocale
             //    Ensure that both operands are arrays/matrices
             if (is_array($operand1)) {
                 foreach ($operand1 as $key => $value) {
-                    $operand1[$key] = Functions::flattenArray($value);
+                    $operand1[$key] = is_array($value) ? Functions::flattenArray($value) : [$value];
                 }
             }
             if (is_array($operand2)) {
                 foreach ($operand2 as $key => $value) {
-                    $operand2[$key] = Functions::flattenArray($value);
+                    $operand2[$key] = is_array($value) ? Functions::flattenArray($value) : [$value];
                 }
             }
             [$rows, $columns] = self::checkMatrixOperands($operand1, $operand2, 3);
