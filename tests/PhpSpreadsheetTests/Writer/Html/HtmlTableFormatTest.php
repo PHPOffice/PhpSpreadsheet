@@ -7,9 +7,11 @@ namespace PhpOffice\PhpSpreadsheetTests\Writer\Html;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx as XlsxReader;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Style\Conditional;
 use PhpOffice\PhpSpreadsheet\Worksheet\Table;
 use PhpOffice\PhpSpreadsheet\Worksheet\Table\TableStyle;
 use PhpOffice\PhpSpreadsheet\Writer\Html as HtmlWriter;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class HtmlTableFormatTest extends TestCase
@@ -63,8 +65,26 @@ class HtmlTableFormatTest extends TestCase
         $spreadsheet->disconnectWorksheets();
     }
 
-    public function testDisabledFormatsSkipStyleExport(): void
+    /** @return array<string, array{bool, bool, bool, ?bool, bool}> */
+    public static function providerSkipStyleExport(): array
     {
+        return [
+            'all formats disabled' => [true, true, false, null, false],
+            'formats enabled without tables or rules' => [false, false, true, null, true],
+            'builtin styles enabled without tables' => [false, false, false, true, false],
+            'only conditional formatting enabled on a sheet with just a table' => [true, false, false, null, true],
+            'only table formatting enabled on a sheet with just a rule' => [false, true, true, null, false],
+        ];
+    }
+
+    #[DataProvider('providerSkipStyleExport')]
+    public function testSkipStyleExport(
+        bool $hasTable,
+        bool $hasRule,
+        bool $tableFormats,
+        ?bool $tableFormatsBuiltin,
+        bool $conditionalFormatting
+    ): void {
         $spreadsheet = $this->getMockBuilder(Spreadsheet::class)
             ->onlyMethods(['getCellXfSupervisor'])
             ->getMock();
@@ -77,11 +97,23 @@ class HtmlTableFormatTest extends TestCase
 
         $sheet = $spreadsheet->getActiveSheet();
         $sheet->fromArray([['Year', 'Sales'], [2025, 125]]);
-        $sheet->addTable(new Table('A1:B2', 'Sales_Data'));
+        if ($hasTable) {
+            $sheet->addTable(new Table('A1:B2', 'Sales_Data'));
+        }
+        if ($hasRule) {
+            $rule = new Conditional();
+            $rule->setConditionType(Conditional::CONDITION_CELLIS)
+                ->setOperatorType(Conditional::OPERATOR_GREATERTHAN)
+                ->addCondition('100');
+            $rule->getStyle()->getFont()->setItalic(true);
+            $sheet->setConditionalStyles('B2', [$rule]);
+        }
         $sheet->getStyle('B2')->getFont()->setBold(true);
         $sheet->setSelectedCells('A1');
         $writer = new HtmlWriter($spreadsheet);
         $writer->setUseInlineCss(true);
+        $writer->setTableFormats($tableFormats, $tableFormatsBuiltin);
+        $writer->setConditionalFormatting($conditionalFormatting);
 
         $supervisor->expects(self::never())->method('exportArray1');
         $html = $writer->generateHtmlAll();
@@ -99,7 +131,7 @@ class HtmlTableFormatTest extends TestCase
         ];
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('providerBuiltinApplied')]
+    #[DataProvider('providerBuiltinApplied')]
     public function testBuiltinApplied(bool $tableFormats, ?bool $tableFormatsBuiltin): void
     {
         $spreadsheet = new Spreadsheet();

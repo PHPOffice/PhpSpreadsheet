@@ -15,7 +15,7 @@ class HtmlWriterBench
     private Html $writer;
 
     /**
-     * @param array{table: bool} $params
+     * @param array{table: bool, tableFormats: bool, conditionalFormatting: bool} $params
      */
     public function setUp(array $params): void
     {
@@ -28,21 +28,26 @@ class HtmlWriterBench
         }
 
         $this->writer = new Html($spreadsheet);
+        $this->writer->setTableFormats($params['tableFormats']);
+        $this->writer->setConditionalFormatting($params['conditionalFormatting']);
     }
 
     /**
-     * @return array<string, array{table: bool}>
+     * @return array<string, array{table: bool, tableFormats: bool, conditionalFormatting: bool}>
      */
     public function provideSheets(): array
     {
         return [
-            'no table' => ['table' => false],
-            'table with formatting disabled' => ['table' => true],
+            'no table' => ['table' => false, 'tableFormats' => false, 'conditionalFormatting' => false],
+            'table with formatting disabled' => ['table' => true, 'tableFormats' => false, 'conditionalFormatting' => false],
+            'formats enabled without tables or rules' => ['table' => false, 'tableFormats' => true, 'conditionalFormatting' => true],
+            'table with only conditional formatting enabled' => ['table' => true, 'tableFormats' => false, 'conditionalFormatting' => true],
+            'table with formatting enabled' => ['table' => true, 'tableFormats' => true, 'conditionalFormatting' => false],
         ];
     }
 
     /**
-     * @param array{table: bool} $params
+     * @param array{table: bool, tableFormats: bool, conditionalFormatting: bool} $params
      */
     public function benchGenerateHtml(array $params): void
     {

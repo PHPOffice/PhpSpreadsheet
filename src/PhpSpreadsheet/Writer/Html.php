@@ -1927,7 +1927,10 @@ class Html extends BaseWriter
 
         $html = $this->generateRowSpans($html, $rowSpan, $colSpan);
 
-        if ($this->tableFormats || $this->tableFormatsBuiltin || $this->conditionalFormatting) {
+        if (
+            (($this->tableFormats || $this->tableFormatsBuiltin) && $worksheet->getTableCollection()->count() > 0)
+            || ($this->conditionalFormatting && $worksheet->getConditionalStylesCollection() !== [])
+        ) {
             $mergedCellStyle = new MergedCellStyle();
             $mergedStyle = $mergedCellStyle->getMergedStyle(
                 $worksheet,
