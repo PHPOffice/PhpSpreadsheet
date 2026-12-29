@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gnm:Workbook xmlns:gnm="http://www.gnumeric.org/v10.dtd">
+ <gnm:SheetNameIndex>
+  <gnm:SheetName>Sheet1</gnm:SheetName>
+ </gnm:SheetNameIndex>
+ <gnm:Sheets>
+  <gnm:Sheet>
+   <gnm:Name>Sheet1</gnm:Name>
+   <gnm:MaxCol>16383</gnm:MaxCol>
+   <gnm:MaxRow>1048575</gnm:MaxRow>
+   <gnm:Styles>
+    <gnm:StyleRegion startCol="0" startRow="0" endCol="1" endRow="2">
+     <gnm:Style HAlign="1" VAlign="2" WrapText="0" ShrinkToFit="0" Rotation="0" Shade="1" Indent="0" Locked="1" Hidden="0" Fore="0:0:0" Back="FFFF:0:0" PatternColor="0:0:0" Format="General"/>
+    </gnm:StyleRegion>
+    <gnm:StyleRegion startCol="3" startRow="0" endCol="4" endRow="2">
+     <gnm:Style HAlign="1" VAlign="2" WrapText="0" ShrinkToFit="0" Rotation="0" Shade="1" Indent="0" Locked="1" Hidden="0" Fore="0:0:0" Back="0:0:FFFF" PatternColor="0:0:0" Format="General"/>
+    </gnm:StyleRegion>
+    <gnm:StyleRegion startCol="2" startRow="3" endCol="16383" endRow="1048575">
+     <gnm:Style HAlign="1" VAlign="2" WrapText="0" ShrinkToFit="0" Rotation="0" Shade="1" Indent="0" Locked="1" Hidden="0" Fore="0:0:0" Back="0:FFFF:0" PatternColor="0:0:0" Format="yyyy-mm-dd"/>
+    </gnm:StyleRegion>
+   </gnm:Styles>
+   <gnm:Cells>
+    <gnm:Cell Row="0" Col="0" ValueType="60">a1</gnm:Cell>
+    <gnm:Cell Row="0" Col="3" ValueType="60">d1</gnm:Cell>
+    <gnm:Cell Row="4" Col="2" ValueType="40">45000</gnm:Cell>
+    <gnm:Cell Row="1048575" Col="16383" ValueType="60">far</gnm:Cell>
+   </gnm:Cells>
+  </gnm:Sheet>
+ </gnm:Sheets>
+</gnm:Workbook>

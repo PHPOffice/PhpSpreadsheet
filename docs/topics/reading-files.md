@@ -782,6 +782,10 @@ The reader also validates array-formula matrix spans against the remaining works
 
 A hyperlink in an Xlsx or Xls file may cover a range of cells, and the reader stores it as a separate hyperlink for each cell in the range. The Xlsx and Xls readers do this for at most 2,500 cells per load, counted over all worksheets. A range which does not fit in what is left of this budget is linked on its first cell only; a later, smaller range may still fit. Hyperlinks on single cells are not limited. `readDataOnly=true` skips hyperlinks.
 
+### Gnumeric and Xml Style Ranges
+
+A Gnumeric file gives a style to a region of cells, and a SpreadsheetML (Xml) file may give a style to a merged range; either can cover almost the whole worksheet. The Gnumeric reader applies style regions to every cell of the region for at most 50,000 cells per load, counted over all worksheets. A region which does not fit in what is left of this budget is applied only to the cells which already exist in the worksheet, and the reader visits at most 1,000,000 cells per load to find them; when that is used up as well, the region is not applied. The Xml reader styles every cell of a merged range for at most 2,500 cells per load, counted over all worksheets. A merged range which does not fit in what is left of this budget is styled on its first cell only; the cells are still merged. No exception is thrown by either reader.
+
 ## A Brief Word about the Advanced Value Binder
 
 When loading data from a file that contains no formatting information,
