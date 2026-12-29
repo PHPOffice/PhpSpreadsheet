@@ -224,7 +224,7 @@ class Formatter extends BaseFormatter
         } else {
             if (str_starts_with($format, '"') && str_ends_with($format, '"') && substr_count($format, '"') === 2) {
                 $value = substr($format, 1, -1);
-            } elseif (preg_match('/[0#, ]%/', $format)) {
+            } elseif (preg_match('/[0#, ?]%/', $format)) {
                 // % number format - avoid weird '-0' problem
                 $temp = $value;
                 $value = PercentageFormatter::format(0 + (float) $temp, $format);

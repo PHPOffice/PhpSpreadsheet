@@ -29,11 +29,21 @@ class PercentageFormatter extends BaseFormatter
         $decimalPartSize = 0;
         $placeHolders = '';
         // Number of decimals
-        if (preg_match('/\.([?0]+)/u', $format, $matches)) {
+        if (preg_match('/\.([?#0]+)/u', $format, $matches)) {
             $decimalPartSize = strlen($matches[1]);
-            $vMinDecimalCount = strlen(rtrim($matches[1], '?'));
+            // Trailing '#' and '?' placeholders are optional; only a trimmed
+            // '?' leaves a space behind, a trimmed '#' leaves nothing.
+            $vMinDecimalCount = strlen(rtrim($matches[1], '?#'));
             $decimalPartSize = min(max($vMinDecimalCount, $vDecimalCount), $decimalPartSize);
-            $placeHolders = str_repeat(' ', strlen($matches[1]) - $decimalPartSize);
+            // Rounding to the available placeholders can leave a trailing
+            // zero in an optional position, e.g. 12.4999 with '0.##%'.
+            while (
+                $decimalPartSize > $vMinDecimalCount
+                && str_ends_with(number_format(round((float) $value, $decimalPartSize), $decimalPartSize, '.', ''), '0')
+            ) {
+                --$decimalPartSize;
+            }
+            $placeHolders = str_repeat(' ', substr_count(substr($matches[1], $decimalPartSize), '?'));
         }
         // Number of digits to display before the decimal
         if (preg_match('/([#0,]+)\.?/u', $format, $matches)) {
