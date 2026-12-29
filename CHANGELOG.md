@@ -35,6 +35,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 - Date formats use the 12-hour clock wherever AM/PM is, for example in `h:mm" "AM/PM` or `AM/PM h:mm`, and support `A/P`. [PR #5218](https://github.com/PHPOffice/PhpSpreadsheet/pull/5218)
 - Arithmetic on an empty cell returned by `CHOOSE()` treats the cell as 0 again, instead of returning an empty array that made functions such as `ROUND()` run out of memory. [Issue #5348](https://github.com/PHPOffice/PhpSpreadsheet/issues/5348)
+- An AutoFilter value filter on `0` shows the rows holding 0 instead of the blank rows. [Issue #5271](https://github.com/PHPOffice/PhpSpreadsheet/issues/5271) [PR #5272](https://github.com/PHPOffice/PhpSpreadsheet/pull/5272)
 
 ## 2026-12-27 - 5.14.0
 
