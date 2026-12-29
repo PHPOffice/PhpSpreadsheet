@@ -21,7 +21,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Changed
 
-- Nothing yet.
+- Skip merging cell styles in the HTML writer when no enabled table or conditional formatting applies to the worksheet. [Issue #4807](https://github.com/PHPOffice/PhpSpreadsheet/issues/4807) [PR #5344](https://github.com/PHPOffice/PhpSpreadsheet/pull/5344)
 
 ### Moved
 
