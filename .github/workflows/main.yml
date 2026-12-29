@@ -26,11 +26,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Install locales
-        run: sudo apt-get update && sudo apt-get install -y language-pack-fr language-pack-de
-
-      - name: Install single-byte locale
-        run: sudo sed -i -e 's/# de_DE@euro/de_DE@euro/g' /etc/locale.gen && sudo locale-gen de_DE@euro
+      - name: Generate locales used in tests
+        run: |
+          sudo localedef -i fr_FR -f UTF-8 fr_FR.UTF-8
+          sudo localedef -i de_DE -f UTF-8 de_DE.UTF-8
+          sudo localedef -i de_DE@euro -f ISO-8859-15 de_DE@euro
 
       - name: Setup PHP, with composer and extensions
         uses: shivammathur/setup-php@v2
@@ -267,11 +267,11 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Install locales
-        run: sudo apt-get update && sudo apt-get install -y language-pack-fr language-pack-de
-
-      - name: Install single-byte locale
-        run: sudo sed -i -e 's/# de_DE@euro/de_DE@euro/g' /etc/locale.gen && sudo locale-gen de_DE@euro
+      - name: Generate locales used in tests
+        run: |
+          sudo localedef -i fr_FR -f UTF-8 fr_FR.UTF-8
+          sudo localedef -i de_DE -f UTF-8 de_DE.UTF-8
+          sudo localedef -i de_DE@euro -f ISO-8859-15 de_DE@euro
 
       - name: Setup PHP, with composer and extensions
         uses: shivammathur/setup-php@v2
