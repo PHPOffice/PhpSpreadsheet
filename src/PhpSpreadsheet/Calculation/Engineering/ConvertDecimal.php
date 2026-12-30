@@ -2,6 +2,7 @@
 
 namespace PhpOffice\PhpSpreadsheet\Calculation\Engineering;
 
+use Composer\Pcre\Preg;
 use PhpOffice\PhpSpreadsheet\Calculation\Exception;
 use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
 
@@ -207,10 +208,10 @@ class ConvertDecimal extends ConvertBase
 
     protected static function validateDecimal(string $value): string
     {
-        if (strlen($value) > preg_match_all('/[-0123456789.]/', $value)) {
+        if (!Preg::isMatch('/^\s*([-+]?)\s*(\d+)(?:[.]\d*)?\s*$/', $value, $matches)) {
             throw new Exception(ExcelError::VALUE());
         }
 
-        return $value;
+        return $matches[1] . $matches[2];
     }
 }

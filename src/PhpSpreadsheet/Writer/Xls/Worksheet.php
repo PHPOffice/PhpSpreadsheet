@@ -392,7 +392,7 @@ class Worksheet extends BIFFwriter
                         break;
                     case DataType::TYPE_FORMULA:
                         $calculatedValue = $this->preCalculateFormulas ? $cell->getCalculatedValue() : null;
-                        $calculatedValueString = $this->preCalculateFormulas ? $cell->getCalculatedValueString() : '';
+                        $calculatedValueString = $this->preCalculateFormulas ? StringHelper::convertToString($calculatedValue, false, convertBool: true) : '';
                         if (self::WRITE_FORMULA_EXCEPTION == $this->writeFormula($row, $column, $cell->getValueString(), $xfIndex, $calculatedValue)) {
                             if ($calculatedValue === null) {
                                 $calculatedValue = $cell->getCalculatedValue();
@@ -1333,7 +1333,7 @@ class Worksheet extends BIFFwriter
         $grbit |= $level << 8;
 
         $header = pack('vv', $record, $length);
-        $data = pack('vvvvvv', $colFirst, $colLast, $coldx, $ixfe, $grbit, $reserved);
+        $data = pack('vvvvvv', $colFirst, $colLast, (int) $coldx, $ixfe, $grbit, $reserved);
         $this->append($header . $data);
     }
 

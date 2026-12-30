@@ -9,7 +9,7 @@ a breaking change.
 
 Some earlier branches remain supported and security fixes are applied to them; if the security fix represents a breaking change, it may have to be applied as a minor or patch version.
 
-## TBD - 5.14.0
+## TBD - 5.15.0
 
 ### Added
 
@@ -21,7 +21,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Changed
 
-- Nothing yet.
+- Skip merging cell styles in the HTML writer when no enabled table or conditional formatting applies to the worksheet. [Issue #4807](https://github.com/PHPOffice/PhpSpreadsheet/issues/4807) [PR #5344](https://github.com/PHPOffice/PhpSpreadsheet/pull/5344)
 
 ### Moved
 
@@ -34,10 +34,38 @@ Some earlier branches remain supported and security fixes are applied to them; i
 ### Fixed
 
 - Opt-in parallel worksheet generation for the Xlsx Writer (CLI only, requires pcntl and the suggested fidry/cpu-core-counter package). [PR #4834](https://github.com/PHPOffice/PhpSpreadsheet/pull/4834)
+- Date formats use the 12-hour clock wherever AM/PM is, for example in `h:mm" "AM/PM` or `AM/PM h:mm`, and support `A/P`. [PR #5218](https://github.com/PHPOffice/PhpSpreadsheet/pull/5218)
+- Arithmetic on an empty cell returned by `CHOOSE()` treats the cell as 0 again, instead of returning an empty array that made functions such as `ROUND()` run out of memory. [Issue #5348](https://github.com/PHPOffice/PhpSpreadsheet/issues/5348)
+
+## 2026-12-27 - 5.14.0
+
+### Added
+
+- `T.TEST()` and `TTEST()`, which returned nothing, now perform paired, equal-variance and unequal-variance (Welch) Student's t-tests. [PR #5210](https://github.com/PHPOffice/PhpSpreadsheet/pull/5210)
+- `NETWORKDAYS.INTL()` and `WORKDAY.INTL()`, which returned `#Not Yet Implemented`, now count working days with the weekend given by a weekend number or a string such as `0000011`. [PR #5250](https://github.com/PHPOffice/PhpSpreadsheet/pull/5250)
+
+### Fixed
+
+- `IF()` treats a condition that refers to an empty cell as `FALSE` instead of `TRUE`. [Issue #5293](https://github.com/PHPOffice/PhpSpreadsheet/issues/5293)
+- Xls Reader: keep the drawing data that follows a text box. [Issue #5304](https://github.com/PHPOffice/PhpSpreadsheet/issues/5304) [PR #5305](https://github.com/PHPOffice/PhpSpreadsheet/pull/5305)
+- NETWORKDAYS counted 5 extra days for a range from a Sunday to a Sunday. [Issue #5228](https://github.com/PHPOffice/PhpSpreadsheet/issues/5228) [PR #5229](https://github.com/PHPOffice/PhpSpreadsheet/pull/5229)
+- `ROUNDDOWN()`, `TRUNC()` and `ROUNDUP()` on PHP before 8.4 handle a number smaller than one unit of the requested precision, so `TRUNC(1E-17)` is 0 instead of -1 and `ROUNDUP(1E-17,0)` is 1 instead of 0. [PR #5246](https://github.com/PHPOffice/PhpSpreadsheet/pull/5246)
+- `IF()` and `IFS()` return `0` instead of `false` or an empty string when a branch evaluates to an empty cell after a cell-based condition. [Issue #5254](https://github.com/PHPOffice/PhpSpreadsheet/issues/5254)
+- `SWITCH()` only matches values of the same type, as Excel does, so `1` no longer matches `TRUE` or `"1"`; text is compared without regard to case, and an error in the expression or in a value that is reached is returned. [PR #5216](https://github.com/PHPOffice/PhpSpreadsheet/pull/5216)
+- `WORKDAY()` ignores a holiday that falls on the start date instead of moving the result one more working day. [Issue #5234](https://github.com/PHPOffice/PhpSpreadsheet/issues/5234) [PR #5235](https://github.com/PHPOffice/PhpSpreadsheet/pull/5235)
+- Minor changes for hex and decimal conversions. [PR #5237](https://github.com/PHPOffice/PhpSpreadsheet/pull/5237)
+- `T.INV()` returns `#NUM!` for a probability of 0 or 1 instead of throwing a `DivisionByZeroError`, and `T.INV.2T()` and `TINV()` return `#NUM!` for a probability of 0 instead of 100. [PR #5208](https://github.com/PHPOffice/PhpSpreadsheet/pull/5208)
 - `EDATE()` and `EOMONTH()` truncate a negative fraction of months towards 0, as Excel does, so `EDATE(DATE(2024,1,15),-1.9)` moves back one month instead of two. [PR #5204](https://github.com/PHPOffice/PhpSpreadsheet/pull/5204)
 - `WEEKDAY()` accepts return types 11 to 17, which number the days from 1 starting on Monday to Sunday respectively, instead of returning `#NUM!`. [PR #5203](https://github.com/PHPOffice/PhpSpreadsheet/pull/5203)
 - `UNICHAR()` of a surrogate code point (55296 to 57343) returns `#N/A`, as in Excel, instead of an empty string. [PR #5202](https://github.com/PHPOffice/PhpSpreadsheet/pull/5202)
 - `PROPER()` starts a new word after any character that is not a letter, as Excel does, so `HELLO.THERE` becomes `Hello.There` and `don't` becomes `Don'T`. [PR #5197](https://github.com/PHPOffice/PhpSpreadsheet/pull/5197)
+- `NUMBERVALUE()` of a text without a decimal separator, such as `"1,234"` or `"50%"`, returns the number instead of #VALUE!. [PR #5212](https://github.com/PHPOffice/PhpSpreadsheet/pull/5212)
+- `m` and `mm` in a date format are minutes next to hours or seconds whatever separates them, as in Excel, so `hhmm`, `hh-mm-ss` or `h"h" mm"m"` no longer show the month. [PR #5217](https://github.com/PHPOffice/PhpSpreadsheet/pull/5217)
+- Xlsx Writer keeps plot groups of the same type separate so that a chart with multiple bar groups no longer has duplicate settings in a single bar chart element. [Issue #3994](https://github.com/PHPOffice/PhpSpreadsheet/issues/3994) [PR #5248](https://github.com/PHPOffice/PhpSpreadsheet/pull/5248)
+- `SLOPE()`, `INTERCEPT()`, `FORECAST()`, `STEYX()`, `CORREL()`, `PEARSON()`, `RSQ()` and `COVAR()` no longer throw a `DivisionByZeroError` when all the x values or all the y values are equal. As in Excel, they return #DIV/0! when the x values are all equal (for `CORREL()`, `PEARSON()` and `RSQ()`, also when the y values are), and otherwise return the result, so `SLOPE()` of equal y values is 0.
+- Sheet names that are numerically equal, such as `1.1` and `1.10`, are no longer taken for the same sheet by `setLoadSheetsOnly()` and `Worksheet::setTitle()`. [PR #5260](https://github.com/PHPOffice/PhpSpreadsheet/pull/5260)
+- A structured reference to a single cell of a table on another sheet, such as `=One[rate]` for a table with one data row, reads the cell from the table's sheet instead of the formula's sheet. [Issue #5296](https://github.com/PHPOffice/PhpSpreadsheet/issues/5296) [PR #5298](https://github.com/PHPOffice/PhpSpreadsheet/pull/5298)
+- Xls Reader opens workbooks with many text boxes again. Drawing data after a text box was skipped, which since 5.13.0 stopped the file from loading with "Invalid Escher record length" and before that lost pictures and comments. [Issue #5304](https://github.com/PHPOffice/PhpSpreadsheet/issues/5304)
 
 ## 2026-12-13 - 5.13.0
 

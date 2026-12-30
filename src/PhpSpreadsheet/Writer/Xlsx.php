@@ -383,6 +383,9 @@ class Xlsx extends BaseWriter
 
         /** @var array<string, string> */
         $zipContent = [];
+        // Parts which the reader preserved, by their names in the loaded file.
+        /** @var array<string, string> */
+        $preservedParts = [];
         $richDataCount = 0;
 
         if ($this->spreadSheet->hasInCellDrawings()) {
@@ -425,17 +428,18 @@ class Xlsx extends BaseWriter
         if ($this->spreadSheet->hasRibbon()) {
             $tmpRibbonTarget = $this->spreadSheet->getRibbonXMLData('target');
             $tmpRibbonTarget = is_string($tmpRibbonTarget) ? $tmpRibbonTarget : '';
-            $zipContent[$tmpRibbonTarget] = $this->spreadSheet->getRibbonXMLData('data');
+            $tmpRibbonData = $this->spreadSheet->getRibbonXMLData('data');
+            $preservedParts[$tmpRibbonTarget] = is_string($tmpRibbonData) ? $tmpRibbonData : '';
             if ($this->spreadSheet->hasRibbonBinObjects()) {
-                $tmpRootPath = dirname($tmpRibbonTarget) . '/';
+                $tmpRootPath = in_array(dirname($tmpRibbonTarget), ['.', '/', '\\'], true) ? '' : (dirname($tmpRibbonTarget) . '/');
                 $ribbonBinObjects = $this->spreadSheet->getRibbonBinObjects('data'); //the files to write
                 if (is_array($ribbonBinObjects)) {
                     foreach ($ribbonBinObjects as $aPath => $aContent) {
-                        $zipContent[$tmpRootPath . $aPath] = $aContent;
+                        $preservedParts[$tmpRootPath . $aPath] = is_string($aContent) ? $aContent : '';
                     }
                 }
                 //the rels for files
-                $zipContent[$tmpRootPath . '_rels/' . basename($tmpRibbonTarget) . '.rels'] = $this->getWriterPartRelsRibbon()->writeRibbonRelationships($this->spreadSheet);
+                $preservedParts[$tmpRootPath . '_rels/' . basename($tmpRibbonTarget) . '.rels'] = $this->getWriterPartRelsRibbon()->writeRibbonRelationships($this->spreadSheet);
             }
         }
 
@@ -531,11 +535,11 @@ class Xlsx extends BaseWriter
             $unparsedSheet = $unparsedLoadedData['sheets'][$sheetCodeName] ?? [];
             foreach (($unparsedSheet['ctrlProps'] ?? []) as $ctrlProp) {
                 /** @var string[] $ctrlProp */
-                $zipContent[$ctrlProp['filePath']] = $ctrlProp['content'];
+                $preservedParts[$ctrlProp['filePath']] = $ctrlProp['content'];
             }
             foreach (($unparsedSheet['printerSettings'] ?? []) as $ctrlProp) {
                 /** @var string[] $ctrlProp */
-                $zipContent[$ctrlProp['filePath']] = $ctrlProp['content'];
+                $preservedParts[$ctrlProp['filePath']] = $ctrlProp['content'];
             }
 
             $drawings = $this->spreadSheet->getSheet($i)->getDrawingCollection();
@@ -603,9 +607,7 @@ class Xlsx extends BaseWriter
             if (isset($unparsedSheet['vmlDrawings'])) {
                 foreach ($unparsedSheet['vmlDrawings'] as $vmlDrawing) {
                     /** @var string[] $vmlDrawing */
-                    if (!isset($zipContent[$vmlDrawing['filePath']])) {
-                        $zipContent[$vmlDrawing['filePath']] = $vmlDrawing['content'];
-                    }
+                    $preservedParts[$vmlDrawing['filePath']] ??= $vmlDrawing['content'];
                 }
             }
 
@@ -669,6 +671,10 @@ class Xlsx extends BaseWriter
                 $zipContent['xl/media/' . $drawing->getIndexedFilename()] = $imageContents;
             }
         }
+
+        // Add the preserved parts after all the parts which the writer makes
+        /** @var array<string, string> $zipContent */
+        self::addPreservedParts($zipContent, $preservedParts);
 
         // Add pass-through media files (original media that may not be in the drawing collection)
         /** @var array<string, string> $zipContent */
@@ -1168,11 +1174,58 @@ class Xlsx extends BaseWriter
     }
 
     /**
+     * Is this a plain name for a part inside the package?
+     * The name of a preserved part comes from the loaded file,
+     * so it can have segments like '..' which point outside the package.
+     */
+    private static function isPlainPartName(string $path): bool
+    {
+        if (preg_match('/[\x00-\x1F\x7F\\\:]/', $path) === 1) {
+            return false;
+        }
+        foreach (explode('/', $path) as $segment) {
+            if ($segment === '' || $segment === '.' || $segment === '..') {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Add a part which the reader preserved from the loaded file.
+     * Its name must stay inside the package, and it never replaces a part which is already there.
+     * Some packages give the name with a leading slash (/xl/...), which the name of a zip entry does not have.
+     *
+     * @param array<string, string> $zipContent
+     */
+    private static function addPreservedPart(array &$zipContent, string $path, string $content): void
+    {
+        if (str_starts_with($path, '/')) {
+            $path = substr($path, 1);
+        }
+        if (!isset($zipContent[$path]) && self::isPlainPartName($path)) {
+            $zipContent[$path] = $content;
+        }
+    }
+
+    /**
+     * @param array<string, string> $zipContent
+     * @param array<string, string> $preservedParts
+     */
+    private static function addPreservedParts(array &$zipContent, array $preservedParts): void
+    {
+        foreach ($preservedParts as $path => $content) {
+            self::addPreservedPart($zipContent, $path, $content);
+        }
+    }
+
+    /**
      * Add pass-through media files from original spreadsheet.
      * This copies media files that are referenced in pass-through drawing XML
      * but may not be in the drawing collection (e.g., unsupported formats like SVG).
      *
-     * @param string[] $zipContent
+     * @param array<string, string> $zipContent
      */
     private function addPassThroughMediaFiles(array &$zipContent): void
     {
@@ -1197,7 +1250,7 @@ class Xlsx extends BaseWriter
                 if (!isset($zipContent[$zipPath])) {
                     $mediaContent = $sourceZip->getFromName($mediaPath);
                     if ($mediaContent !== false) {
-                        $zipContent[$zipPath] = $mediaContent;
+                        self::addPreservedPart($zipContent, $zipPath, $mediaContent);
                     }
                 }
             }
@@ -1225,7 +1278,7 @@ class Xlsx extends BaseWriter
             /** @var array<array<string, string>> $pivotTables */
             $pivotTables = $sheetData['pivotTables'] ?? [];
             foreach ($pivotTables as $pivotTable) {
-                $zipContent[$pivotTable['path']] = $pivotTable['content'];
+                self::addPreservedPart($zipContent, $pivotTable['path'], $pivotTable['content']);
             }
         }
 
@@ -1233,7 +1286,7 @@ class Xlsx extends BaseWriter
         /** @var array<string, array<string, string>> $cacheDefinitions */
         $cacheDefinitions = $unparsedLoadedData['pivotCacheDefinitions'] ?? [];
         foreach ($cacheDefinitions as $cacheDefinition) {
-            $zipContent[$cacheDefinition['path']] = $cacheDefinition['content'];
+            self::addPreservedPart($zipContent, $cacheDefinition['path'], $cacheDefinition['content']);
         }
 
         // Remaining pivot parts (cache records, and the rels for the pivot
@@ -1241,7 +1294,7 @@ class Xlsx extends BaseWriter
         /** @var array<string, string> $pivotParts */
         $pivotParts = $unparsedLoadedData['pivotCacheParts'] ?? [];
         foreach ($pivotParts as $path => $content) {
-            $zipContent[$path] = $content;
+            self::addPreservedPart($zipContent, $path, $content);
         }
 
         // Parts for pivot tables that were generated in memory.

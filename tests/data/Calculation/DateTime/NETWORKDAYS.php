@@ -34,4 +34,11 @@ return [
     [9, '2021-02-13', '2021-02-25'],
     [10, '2021-02-12', '2021-02-25'],
     [ExcelError::VALUE(), '10-Jan-1961', '19-Dec-1960', ['25-Dec-1960', 'ABQZ', '01-Jan-1961']],
+    'Sunday to the same Sunday' => [0, '2026-12-13', '2026-12-13'],
+    'Sunday to the next Sunday' => [5, '2026-12-13', '2026-12-20'],
+    'Sunday to Sunday two weeks later' => [10, '2026-12-13', '2026-12-27'],
+    'Sunday to Sunday reversed' => [-5, '2026-12-20', '2026-12-13'],
+    'Sunday to Sunday with a holiday' => [4, '2026-12-13', '2026-12-20', ['2026-12-16']],
+    'Saturday to Sunday' => [0, '2026-12-12', '2026-12-13'],
+    'Sunday to Monday' => [1, '2026-12-13', '2026-12-14'],
 ];

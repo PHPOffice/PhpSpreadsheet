@@ -49,6 +49,22 @@ class HtmlConditionalFormattingTest extends TestCase
         return $matches[0];
     }
 
+    public function testNoRulesSkipFormulaEvaluation(): void
+    {
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+        $sheet->setCellValue('A1', '=HYPERLINK("https://example.com", "Link")');
+        $writer = new HtmlWriter($spreadsheet);
+        $writer->setPreCalculateFormulas(false);
+        $writer->setConditionalFormatting(true);
+
+        // Evaluating HYPERLINK would add a link to the cell on the next export.
+        $writer->generateHtmlAll();
+        self::assertFalse($sheet->hyperlinkExists('A1'));
+        self::assertStringNotContainsString('href="https://example.com"', $writer->generateHtmlAll());
+        $spreadsheet->disconnectWorksheets();
+    }
+
     public function testConditionalFormattingHtmLOutput(): void
     {
         $this->populateData();

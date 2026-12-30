@@ -400,7 +400,7 @@ NA                       | INFORMATION           | Information\ExcelError::NA
 NEGBINOM.DIST            | STATISTICAL           | **Not yet Implemented**
 NEGBINOMDIST             | STATISTICAL           | Statistical\Distributions\Binomial::negative
 NETWORKDAYS              | DATE_AND_TIME         | DateTimeExcel\NetworkDays::count
-NETWORKDAYS.INTL         | DATE_AND_TIME         | **Not yet Implemented**
+NETWORKDAYS.INTL         | DATE_AND_TIME         | DateTimeExcel\NetworkDays::countIntl
 NOMINAL                  | FINANCIAL             | Financial\InterestRate::nominal
 NORM.DIST                | STATISTICAL           | Statistical\Distributions\Normal::distribution
 NORM.INV                 | STATISTICAL           | Statistical\Distributions\Normal::inverse
@@ -560,7 +560,7 @@ T.DIST.2T                | STATISTICAL           | Statistical\Distributions\Stu
 T.DIST.RT                | STATISTICAL           | Statistical\Distributions\StudentT::tDotDistDotRT
 T.INV                    | STATISTICAL           | Statistical\Distributions\StudentT::tDotInv
 T.INV.2T                 | STATISTICAL           | Statistical\Distributions\StudentT::inverse
-T.TEST                   | STATISTICAL           | **Not yet Implemented**
+T.TEST                   | STATISTICAL           | Statistical\Distributions\StudentT::test
 TAKE                     | LOOKUP_AND_REFERENCE  | LookupRef\ChooseRowsEtc::take
 TAN                      | MATH_AND_TRIG         | MathTrig\Trig\Tangent::tan
 TANH                     | MATH_AND_TRIG         | MathTrig\Trig\Tangent::tanh
@@ -592,7 +592,7 @@ TRIM                     | TEXT_AND_DATA         | TextData\Trim::spaces
 TRIMMEAN                 | STATISTICAL           | Statistical\Averages\Mean::trim
 TRUE                     | LOGICAL               | Logical\Boolean::TRUE
 TRUNC                    | MATH_AND_TRIG         | MathTrig\Trunc::evaluate
-TTEST                    | STATISTICAL           | **Not yet Implemented**
+TTEST                    | STATISTICAL           | Statistical\Distributions\StudentT::test
 TYPE                     | INFORMATION           | Information\Value::type
 
 ## U
@@ -631,7 +631,7 @@ WEEKNUM                  | DATE_AND_TIME         | DateTimeExcel\Week::number
 WEIBULL                  | STATISTICAL           | Statistical\Distributions\Weibull::distribution
 WEIBULL.DIST             | STATISTICAL           | Statistical\Distributions\Weibull::distribution
 WORKDAY                  | DATE_AND_TIME         | DateTimeExcel\WorkDay::date
-WORKDAY.INTL             | DATE_AND_TIME         | **Not yet Implemented**
+WORKDAY.INTL             | DATE_AND_TIME         | DateTimeExcel\WorkDay::dateIntl
 WRAPCOLS                 | MATH_AND_TRIG         | **Not yet Implemented**
 WRAPROWS                 | MATH_AND_TRIG         | **Not yet Implemented**
 
