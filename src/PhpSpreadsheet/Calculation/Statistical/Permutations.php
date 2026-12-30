@@ -6,7 +6,6 @@ use PhpOffice\PhpSpreadsheet\Calculation\ArrayEnabled;
 use PhpOffice\PhpSpreadsheet\Calculation\Exception;
 use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
 use PhpOffice\PhpSpreadsheet\Calculation\MathTrig;
-use PhpOffice\PhpSpreadsheet\Shared\IntOrFloat;
 
 class Permutations
 {
@@ -43,22 +42,29 @@ class Permutations
             return $e->getMessage();
         }
 
-        if ($numObjs < $numInSet) {
+        if ($numObjs < 0 || $numObjs < $numInSet) {
             return ExcelError::NAN();
         }
-        /** @var float|int|string */
-        $result1 = MathTrig\Factorial::fact($numObjs);
-        if (is_string($result1)) {
-            return $result1;
-        }
-        /** @var float|int|string */
-        $result2 = MathTrig\Factorial::fact($numObjs - $numInSet);
-        if (is_string($result2)) {
-            return $result2;
-        }
-        $result = round($result1 / $result2);
 
-        return IntOrFloat::evaluate($result);
+        if ($numInSet < 0) {
+            /** @var float|int */
+            $dividend = MathTrig\Factorial::fact($numObjs);
+            /** @var float|int */
+            $divisor = MathTrig\Factorial::fact($numObjs - $numInSet);
+
+            return is_infinite($dividend) ? ExcelError::NAN() : (int) round($dividend / $divisor);
+        }
+
+        /** @var float|int Integer overflow produces a float */
+        $result = 1;
+        for ($factor = $numObjs; $factor > $numObjs - $numInSet; --$factor) {
+            $result *= $factor;
+            if (is_infinite($result)) {
+                return ExcelError::NAN();
+            }
+        }
+
+        return $result;
     }
 
     /**
@@ -93,8 +99,6 @@ class Permutations
             return ExcelError::NAN();
         }
 
-        $result = $numObjs ** $numInSet;
-
-        return IntOrFloat::evaluate($result);
+        return $numObjs ** $numInSet;
     }
 }
