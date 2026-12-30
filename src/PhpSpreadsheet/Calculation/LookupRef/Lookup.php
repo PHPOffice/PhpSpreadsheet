@@ -29,23 +29,27 @@ class Lookup
             return ExcelError::NA();
         }
         /** @var mixed[][] $lookupVector */
-        $hasResultVector = isset($resultVector);
         $lookupRows = self::rowCount($lookupVector);
         $lookupColumns = self::columnCount($lookupVector);
+
+        if (!isset($resultVector)) {
+            // array form searches the first row if the array is wider than tall, otherwise the first column
+            if ($lookupColumns > $lookupRows) {
+                $lookupVector = Matrix::transpose($lookupVector);
+                $lookupColumns = $lookupRows;
+            }
+
+            return VLookup::lookup($lookupValue, $lookupVector, $lookupColumns);
+        }
+
         // we correctly orient our results
-        if (($lookupRows === 1 && $lookupColumns > 1) || (!$hasResultVector && $lookupRows === 2 && $lookupColumns !== 2)) {
+        if ($lookupRows === 1 && $lookupColumns > 1) {
             $lookupVector = Matrix::transpose($lookupVector);
-            $lookupRows = self::rowCount($lookupVector);
             /** @var mixed[][] $lookupVector */
             $lookupColumns = self::columnCount($lookupVector);
         }
 
-        $resultVector = self::verifyResultVector($resultVector ?? $lookupVector); //* @phpstan-ignore argument.type (resultVector can be mixed not array<array<mixed>>)
-
-        if ($lookupRows === 2 && !$hasResultVector) {
-            $resultVector = array_pop($lookupVector);
-            $lookupVector = array_shift($lookupVector);
-        }
+        $resultVector = self::verifyResultVector($resultVector); //* @phpstan-ignore argument.type (resultVector can be mixed not array<array<mixed>>)
 
         /** @var array<int, mixed> $lookupVector */
         /** @var array<int, mixed> $resultVector */

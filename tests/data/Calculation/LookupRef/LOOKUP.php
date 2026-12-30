@@ -86,6 +86,14 @@ return [
             [6, 39, 'blue'],
         ],
     ],
+    'square array searches first column and returns from last' => [
+        'orange',
+        4.2,
+        [
+            [4.14, 'red'],
+            [4.19, 'orange'],
+        ],
+    ],
     [
         5,
         'x',
