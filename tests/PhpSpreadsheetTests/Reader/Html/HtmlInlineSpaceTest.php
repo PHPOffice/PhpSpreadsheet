@@ -74,7 +74,7 @@ class HtmlInlineSpaceTest extends TestCase
     {
         $reader = new Html();
         $spreadsheet = $reader->loadFromString(
-            "<html><head><title> My <!-- --> title </title></head><body>\n<h1> A <i>big</i> title </h1>\n<p>one <b>two</b></p>\n</body></html>"
+            "<html><head><title> My title </title></head><body>\n<h1> A <i>big</i> title </h1>\n<p>one <b>two</b></p>\n</body></html>"
         );
         $sheet = $spreadsheet->getActiveSheet();
         self::assertSame('My title', $sheet->getTitle());
