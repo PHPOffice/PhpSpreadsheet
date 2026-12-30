@@ -13,10 +13,10 @@ class LinEstTest extends TestCase
 {
     /**
      * @param mixed[] $yValues
-     * @param mixed[] $xValues
+     * @param null|mixed[] $xValues
      */
     #[DataProvider('providerLINEST')]
-    public function testLINEST(array $expectedResult, array $yValues, array $xValues, mixed $const, mixed $stats): void
+    public function testLINEST(array $expectedResult, array $yValues, ?array $xValues, mixed $const, mixed $stats): void
     {
         $result = Statistical\Trends::LINEST($yValues, $xValues, $const, $stats);
         self::assertIsArray($result);

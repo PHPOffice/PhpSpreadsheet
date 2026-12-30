@@ -125,6 +125,8 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - Csv Writer: a text cell is written as it is, and only a value that is entirely a number is limited to 15 digits, so text that begins with a long number is no longer cut down to that number. [Issue #5092](https://github.com/PHPOffice/PhpSpreadsheet/issues/5092) [PR #5094](https://github.com/PHPOffice/PhpSpreadsheet/pull/5094)
 - Removing a sheet drops the defined names local to it, and turns the named ranges which refer to it into `#REF!`, as Excel does. [Issue #792](https://github.com/PHPOffice/PhpSpreadsheet/issues/792) [PR #5077](https://github.com/PHPOffice/PhpSpreadsheet/pull/5077)
 - `SEARCH()` treats `?` and `*` in the text to find as wildcards, and `~` as escaping them, as Excel does; they were matched literally. [Issue #5075](https://github.com/PHPOffice/PhpSpreadsheet/issues/5075) [PR #5076](https://github.com/PHPOffice/PhpSpreadsheet/pull/5076)
+- `LINEST()` and `LOGEST()` use 1, 2, 3, ... as the x values when they are omitted, as Excel does; the y values were used. [PR #5354](https://github.com/PHPOffice/PhpSpreadsheet/pull/5354)
+- `LOGEST()` calculates its additional statistics from the fit to `ln(y)`, as Excel does. [PR #5354](https://github.com/PHPOffice/PhpSpreadsheet/pull/5354)
 
 ## 2026-11-07 - 5.11.0
 

@@ -13,10 +13,10 @@ class LogEstTest extends TestCase
 {
     /**
      * @param mixed[] $yValues
-     * @param mixed[] $xValues
+     * @param null|mixed[] $xValues
      */
     #[DataProvider('providerLOGEST')]
-    public function testLOGEST(array $expectedResult, array $yValues, array $xValues, mixed $const, mixed $stats): void
+    public function testLOGEST(array $expectedResult, array $yValues, ?array $xValues, mixed $const, mixed $stats): void
     {
         $result = Statistical\Trends::LOGEST($yValues, $xValues, $const, $stats);
         self::assertIsArray($result);
