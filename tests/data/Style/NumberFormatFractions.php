@@ -36,6 +36,31 @@ return [
         5.2999999999999998,
         '# ???/???',
     ],
+    'one-digit denominator uses closest fit' => [
+        '4 1/3',
+        4.34,
+        '# ?/?',
+    ],
+    'three-digit denominator uses closest fit' => [
+        '3 16/113',
+        3.14159,
+        '# ??/???',
+    ],
+    'one-digit denominator uses closest semiconvergent' => [
+        '4 1/9',
+        4.056,
+        '# ?/?',
+    ],
+    'fixed denominator rounds numerator' => [
+        '4/8',
+        0.5,
+        '# ?/8',
+    ],
+    'fixed denominator accepts more than two decimals' => [
+        '5 1/8',
+        5.125,
+        '# ???/8',
+    ],
     // Vulgar Fraction
     [
         '21/4',

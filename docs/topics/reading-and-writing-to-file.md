@@ -124,7 +124,11 @@ the Excel file:
 ```php
 class MyReadFilter implements \PhpOffice\PhpSpreadsheet\Reader\IReadFilter {
 
-    public function readCell($columnAddress, $row, $worksheetName = '') {
+    public function readCell(
+        string $columnAddress,
+        int $row,
+        string $worksheetName = ''
+    ): bool {
         // Read title row and rows 20 - 30
         if ($row == 1 || ($row >= 20 && $row <= 30)) {
             return true;
@@ -284,7 +288,11 @@ in the Excel file:
 ```php
 class MyReadFilter implements \PhpOffice\PhpSpreadsheet\Reader\IReadFilter {
 
-    public function readCell($columnAddress, $row, $worksheetName = '') {
+    public function readCell(
+        string $columnAddress,
+        int $row,
+        string $worksheetName = ''
+    ): bool {
         // Read title row and rows 20 - 30
         if ($row == 1 || ($row >= 20 && $row <= 30)) {
             return true;
@@ -343,7 +351,11 @@ in the Excel file:
 ```php
 class MyReadFilter implements \PhpOffice\PhpSpreadsheet\Reader\IReadFilter {
 
-    public function readCell($columnAddress, $row, $worksheetName = '') {
+    public function readCell(
+        string $columnAddress,
+        int $row,
+        string $worksheetName = ''
+    ): bool {
         // Read title row and rows 20 - 30
         if ($row == 1 || ($row >= 20 && $row <= 30)) {
             return true;
@@ -380,34 +392,8 @@ $reader = new \PhpOffice\PhpSpreadsheet\Reader\Slk();
 $spreadsheet = $reader->load("05featuredemo.slk");
 ```
 
-#### Read specific cells only
-
-You can set the option setReadFilter on the reader, to instruct the
-reader to only load the cells which match a given rule. A read filter
-can be any class which implements
-`\PhpOffice\PhpSpreadsheet\Reader\IReadFilter`. By default, all cells are
-read using the `\PhpOffice\PhpSpreadsheet\Reader\DefaultReadFilter`.
-
-The following code will only read row 1 and rows 20 to 30 of any sheet
-in the SYLK file:
-
-```php
-class MyReadFilter implements \PhpOffice\PhpSpreadsheet\Reader\IReadFilter {
-
-    public function readCell($columnAddress, $row, $worksheetName = '') {
-        // Read title row and rows 20 - 30
-        if ($row == 1 || ($row >= 20 && $row <= 30)) {
-            return true;
-        }
-        return false;
-    }
-
-}
-
-$reader = new \PhpOffice\PhpSpreadsheet\Reader\Slk();
-$reader->setReadFilter( new MyReadFilter() );
-$spreadsheet = $reader->load("06largescale.slk");
-```
+The SYLK reader does not apply read filters. Calling `setReadFilter()`
+does not limit the cells loaded from an `.slk` file.
 
 ## Open/Libre Office (.ods)
 
@@ -439,7 +425,11 @@ in the Calc file:
 ```php
 class MyReadFilter implements \PhpOffice\PhpSpreadsheet\Reader\IReadFilter {
 
-    public function readCell($columnAddress, $row, $worksheetName = '') {
+    public function readCell(
+        string $columnAddress,
+        int $row,
+        string $worksheetName = ''
+    ): bool {
         // Read title row and rows 20 - 30
         if ($row == 1 || ($row >= 20 && $row <= 30)) {
             return true;
@@ -564,22 +554,28 @@ function constructorCallback(\PhpOffice\PhpSpreadsheet\Reader\Csv $reader): void
 }
 
 \PhpOffice\PhpSpreadsheet\Reader\Csv::setConstructorCallback('constructorCallback');
-$spreadsheet = \PhpSpreadsheet\IOFactory::load('sample.csv');
+$spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load('sample.csv');
 ```
 
 As a (probably better) alternative, you can extend the `Reader\Csv` class to have whatever default properties you want, and use the extended class with `new`.
 For use with `IOFactory`, you can register the extended class as the Csv Reader:
 
 ```php
+use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Reader;
+
 IOFactory::registerReader(IOFactory::READER_CSV, Reader\CsvNoEscape::class);
 ```
 Starting with release 5.6, the `IOFactory` methods `createReader`, `load`, `identify`, and `createReaderForFile` also allow you to specify the appropriate reader for a file type, without having to register the class or affecting the ability of IOFactory to find classes suitable for files in other formats.
 
 ```php
+use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Reader;
+
 $spreadsheet = IOFactory::load(
-    $inputFileName,
+    'sample.csv',
     mergeArray: [IOFactory::READER_CSV => Reader\CsvNoEscape::class]
-    /* or mergeArray: IOFactory::USE_CSV_NO_EXCAPE */
+    /* or mergeArray: IOFactory::USE_CSV_NO_ESCAPE */
 );
 ```
 

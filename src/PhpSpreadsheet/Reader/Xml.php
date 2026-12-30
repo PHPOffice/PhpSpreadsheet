@@ -43,6 +43,10 @@ class Xml extends BaseReader
     /** @var string[] */
     private array $numberFormatMappings = Style\NumberFormat::FORMAT_MAPPINGS;
 
+    protected int $maxMergedStyleCells = 2500;
+
+    private int $usedMergedStyleCells = 0;
+
     /**
      * Create a new Excel2003XML Reader instance.
      */
@@ -287,6 +291,7 @@ class Xml extends BaseReader
      */
     public function loadIntoExisting(string $filename, Spreadsheet $spreadsheet, bool $useContents = false): Spreadsheet
     {
+        $this->usedMergedStyleCells = 0;
         if ($useContents) {
             $this->fileContents = $filename;
             $fileOrString = 'string';
@@ -323,7 +328,7 @@ class Xml extends BaseReader
 
             if (
                 isset($this->loadSheetsOnly, $worksheet_ss['Name'])
-                && (!in_array($worksheet_ss['Name'], $this->loadSheetsOnly))
+                && (!in_array((string) $worksheet_ss['Name'], $this->loadSheetsOnly, true))
             ) {
                 continue;
             }
@@ -475,16 +480,21 @@ class Xml extends BaseReader
                             $spreadsheet->getActiveSheet()->getCell($cellRange)->getHyperlink()->setUrl((string) $cell_ss['HRef']);
                         }
 
+                        $mergedCells = 1;
                         if ((isset($cell_ss['MergeAcross'])) || (isset($cell_ss['MergeDown']))) {
                             $columnTo = $columnID;
+                            $mergeAcross = $mergeDown = 0;
                             if (isset($cell_ss['MergeAcross'])) {
-                                $additionalMergedCells += (int) $cell_ss['MergeAcross'];
-                                $columnTo = Coordinate::stringFromColumnIndex($columnIndex + (int) $cell_ss['MergeAcross']);
+                                $mergeAcross = (int) $cell_ss['MergeAcross'];
+                                $additionalMergedCells += $mergeAcross;
+                                $columnTo = Coordinate::stringFromColumnIndex($columnIndex + $mergeAcross);
                             }
                             $rowTo = $rowID;
                             if (isset($cell_ss['MergeDown'])) {
-                                $rowTo = $rowTo + $cell_ss['MergeDown'];
+                                $mergeDown = (int) $cell_ss['MergeDown'];
+                                $rowTo = $rowTo + $mergeDown;
                             }
+                            $mergedCells = (abs($mergeAcross) + 1) * (abs($mergeDown) + 1);
                             $cellRange .= ':' . $columnTo . $rowTo;
                             $spreadsheet->getActiveSheet()->mergeCells($cellRange, Worksheet::MERGE_CELL_CONTENT_HIDE);
                         }
@@ -590,7 +600,17 @@ class Xml extends BaseReader
                         if (isset($cell_ss['StyleID'])) {
                             $style = (string) $cell_ss['StyleID'];
                             if ((isset($this->styles[$style])) && is_array($this->styles[$style]) && (!empty($this->styles[$style]))) {
-                                $spreadsheet->getActiveSheet()->getStyle($cellRange)
+                                $styleRange = $cellRange;
+                                if ($mergedCells > 1) {
+                                    $newStyledCells = $this->usedMergedStyleCells + $mergedCells;
+                                    if ($this->maxMergedStyleCells >= $newStyledCells) {
+                                        $this->usedMergedStyleCells = $newStyledCells;
+                                    } else {
+                                        // merge range too large - style only its first cell
+                                        $styleRange = $columnID . $rowID;
+                                    }
+                                }
+                                $spreadsheet->getActiveSheet()->getStyle($styleRange)
                                     ->applyFromArray($this->styles[$style]);
                             }
                         }

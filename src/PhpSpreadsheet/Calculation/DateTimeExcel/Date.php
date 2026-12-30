@@ -109,7 +109,7 @@ class Date
             throw new Exception(ExcelError::NAN());
         }
 
-        if (($year < $baseYear) && ($year >= ($baseYear - 1900))) {
+        if ($year < $baseYear) { // we already know that year < baseYear - 1900 because we would have thrown earlier
             $year += 1900;
         }
 

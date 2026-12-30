@@ -6,6 +6,8 @@ namespace PhpOffice\PhpSpreadsheetTests\Reader\Html;
 
 use PhpOffice\PhpSpreadsheet\Reader\Exception as ReaderException;
 use PhpOffice\PhpSpreadsheet\Reader\Html;
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 
 class Issue2942Test extends TestCase
@@ -70,5 +72,35 @@ class Issue2942Test extends TestCase
         $sheet = $spreadsheet->getActiveSheet();
         self::assertSame('✀✐✠', $sheet->getCell('D3')->getValue());
         $spreadsheet->disconnectWorksheets();
+    }
+
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function testLoadFromStringWithFrenchLocale(): void
+    {
+        $originalLocale = setlocale(LC_ALL, '0');
+
+        if (!setlocale(LC_ALL, 'fr_FR.UTF-8', 'fra_fra.utf8')) {
+            self::markTestSkipped('Unable to set locale for testing.');
+        }
+
+        try {
+            $content = '<table><tr><td>éàâèî  voilà&nbsp;fin</td></tr></table>';
+
+            $reader = new Html();
+            $spreadsheet = $reader->loadFromString($content);
+            $sheet = $spreadsheet->getActiveSheet();
+
+            self::assertSame(
+                "éàâèî voilà\u{00A0}fin",
+                $sheet->getCell('A1')->getValue()
+            );
+
+            $spreadsheet->disconnectWorksheets();
+        } finally {
+            if (is_string($originalLocale)) {
+                setlocale(LC_ALL, $originalLocale);
+            }
+        }
     }
 }

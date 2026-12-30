@@ -5,9 +5,12 @@ declare(strict_types=1);
 namespace PhpOffice\PhpSpreadsheetTests\Reader\Xlsx;
 
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
+use PhpOffice\PhpSpreadsheet\Shared\File;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Worksheet\PivotTable\PivotField;
 use PhpOffice\PhpSpreadsheet\Worksheet\PivotTable\PivotTable;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx as XlsxWriter;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ZipArchive;
 
@@ -206,6 +209,110 @@ class PivotTableReaderTest extends TestCase
     }
 
     /**
+     * Some applications write absolute targets (/xl/pivotTables/...) in the relationships.
+     *
+     * @param array<string, array{string, string}> $targets
+     */
+    #[DataProvider('providerAbsoluteTargets')]
+    public function testAbsoluteTargets(array $targets): void
+    {
+        $inputFile = $this->copyWithTargets($targets);
+        $spreadsheet = (new Xlsx())->load($inputFile);
+        self::assertPivotTableIsComplete($spreadsheet);
+        $outputFile = $this->save($spreadsheet);
+        $spreadsheet->disconnectWorksheets();
+
+        $parts = $this->zipEntryNames($outputFile);
+        self::assertContains('xl/pivotTables/pivotTable1.xml', $parts);
+        self::assertContains('xl/pivotCache/pivotCacheDefinition1.xml', $parts);
+        self::assertContains('xl/pivotCache/pivotCacheRecords1.xml', $parts);
+        self::assertSame([], $this->brokenRelationships($outputFile));
+
+        $zip = new ZipArchive();
+        self::assertTrue($zip->open($outputFile));
+        $workbookRels = (string) $zip->getFromName('xl/_rels/workbook.xml.rels');
+        $zip->close();
+        self::assertStringContainsString('Target="pivotCache/pivotCacheDefinition1.xml"', $workbookRels);
+
+        $reloaded = (new Xlsx())->load($outputFile);
+        self::assertPivotTableIsComplete($reloaded);
+        $reloaded->disconnectWorksheets();
+    }
+
+    /** @return array<string, array{array<string, array{string, string}>}> */
+    public static function providerAbsoluteTargets(): array
+    {
+        $workbook = ['xl/_rels/workbook.xml.rels' => ['pivotCache/', '/xl/pivotCache/']];
+        $sheet = ['xl/worksheets/_rels/sheet2.xml.rels' => ['../pivotTables/', '/xl/pivotTables/']];
+        $pivotTable = ['xl/pivotTables/_rels/pivotTable1.xml.rels' => ['../pivotCache/', '/xl/pivotCache/']];
+        $cache = ['xl/pivotCache/_rels/pivotCacheDefinition1.xml.rels' => ['pivotCacheRecords1', '/xl/pivotCache/pivotCacheRecords1']];
+
+        return [
+            'workbook to cache' => [$workbook],
+            'sheet to pivot table' => [$sheet],
+            'pivot table to cache' => [$pivotTable],
+            'cache to records' => [$cache],
+            'all' => [$workbook + $sheet + $pivotTable + $cache],
+        ];
+    }
+
+    private static function assertPivotTableIsComplete(Spreadsheet $spreadsheet): void
+    {
+        $pivotTable = $spreadsheet->getSheetByNameOrThrow('Pivot')->getPivotTableByName('PivotTable1');
+        self::assertNotNull($pivotTable);
+        self::assertSame(['Region'], self::fieldNames($pivotTable->getRowFields()));
+        self::assertSame('Data', $pivotTable->getCacheDefinition()?->getSourceWorksheet());
+    }
+
+    /**
+     * Copy the test file and change the start of the targets in some relationship parts.
+     *
+     * @param array<string, array{string, string}> $targets
+     */
+    private function copyWithTargets(array $targets): string
+    {
+        $file = File::temporaryFilename();
+        $this->tempFiles[] = $file;
+        copy(self::FILENAME, $file);
+        $zip = new ZipArchive();
+        self::assertTrue($zip->open($file));
+        foreach ($targets as $name => [$from, $to]) {
+            $contents = str_replace("Target=\"$from", "Target=\"$to", (string) $zip->getFromName($name), $count);
+            self::assertSame(1, $count, $name);
+            $zip->addFromString($name, $contents);
+        }
+        $zip->close();
+
+        return $file;
+    }
+
+    /** @return string[] relationships to parts which are not in the file */
+    private function brokenRelationships(string $file): array
+    {
+        $names = $this->zipEntryNames($file);
+        $zip = new ZipArchive();
+        self::assertTrue($zip->open($file));
+        $broken = [];
+        foreach ($names as $name) {
+            if (!str_ends_with($name, '.rels')) {
+                continue;
+            }
+            $folder = dirname($name, 2);
+            $folder = ($folder === '.') ? '' : "$folder/";
+            preg_match_all('/ Target="([^"]+)"/', (string) $zip->getFromName($name), $matches);
+            foreach ($matches[1] as $target) {
+                $path = str_starts_with($target, '/') ? substr($target, 1) : File::realpath($folder . $target);
+                if (!in_array($path, $names, true)) {
+                    $broken[] = "$name: $target";
+                }
+            }
+        }
+        $zip->close();
+
+        return $broken;
+    }
+
+    /**
      * @param PivotField[] $fields
      *
      * @return string[]
@@ -220,7 +327,7 @@ class PivotTableReaderTest extends TestCase
         return $names;
     }
 
-    private function save(\PhpOffice\PhpSpreadsheet\Spreadsheet $spreadsheet): string
+    private function save(Spreadsheet $spreadsheet): string
     {
         $outputFile = tempnam(sys_get_temp_dir(), 'pivot') . '.xlsx';
         $this->tempFiles[] = $outputFile;

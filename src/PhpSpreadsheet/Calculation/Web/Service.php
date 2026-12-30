@@ -5,6 +5,7 @@ namespace PhpOffice\PhpSpreadsheet\Calculation\Web;
 use PhpOffice\PhpSpreadsheet\Calculation\Functions;
 use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
 use PhpOffice\PhpSpreadsheet\Cell\Cell;
+use PhpOffice\PhpSpreadsheet\Shared\File;
 use PhpOffice\PhpSpreadsheet\Shared\StringHelper;
 
 class Service
@@ -40,17 +41,7 @@ class Service
         }
 
         // Get results from the webservice
-        $ctxArray = [
-            'http' => [
-                'follow_location' => 0,
-                'user_agent' => 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-            ],
-        ];
-        if ($scheme === 'https') {
-            $ctxArray['ssl'] = ['crypto_method' => STREAM_CRYPTO_METHOD_TLSv1_3_CLIENT];
-        }
-        $ctx = stream_context_create($ctxArray);
-        $output = @file_get_contents($url, false, $ctx);
+        $output = @file_get_contents($url, context: File::getContext($url));
         if ($output === false || mb_strlen($output) > 32767) {
             return ExcelError::VALUE(); // Output not a string or too long
         }

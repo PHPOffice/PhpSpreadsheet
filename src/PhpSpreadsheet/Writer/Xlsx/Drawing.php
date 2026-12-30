@@ -68,8 +68,8 @@ class Drawing extends WriterPart
         // unparsed AlternateContent
         /** @var string[][][][] */
         $unparsedLoadedData = $worksheet->getParentOrThrow()->getUnparsedLoadedData();
-        if (isset($unparsedLoadedData['sheets'][$worksheet->getCodeName()]['drawingAlternateContents'])) {
-            foreach ($unparsedLoadedData['sheets'][$worksheet->getCodeName()]['drawingAlternateContents'] as $drawingAlternateContent) {
+        if (isset($unparsedLoadedData['sheets'][$worksheet->getCodeNameString()]['drawingAlternateContents'])) {
+            foreach ($unparsedLoadedData['sheets'][$worksheet->getCodeNameString()]['drawingAlternateContents'] as $drawingAlternateContent) {
                 $objWriter->writeRaw($drawingAlternateContent);
             }
         }
@@ -637,7 +637,7 @@ class Drawing extends WriterPart
     {
         /** @var array<string, array<string, mixed>> $sheets */
         $sheets = $worksheet->getParentOrThrow()->getUnparsedLoadedData()['sheets'] ?? [];
-        $sheetData = $sheets[$worksheet->getCodeName()] ?? [];
+        $sheetData = $sheets[$worksheet->getCodeNameString()] ?? [];
         // Only use pass-through XML if the Reader flag was explicitly enabled
         /** @var string[] $drawings */
         $drawings = $sheetData['Drawings'] ?? [];

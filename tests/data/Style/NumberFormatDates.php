@@ -68,6 +68,51 @@ return [
         43270.603472222,
         'hh:mm:ss\ AM/PM',
     ],
+    '12-hour clock with quoted literal before AM/PM' => [
+        '2:29 PM',
+        43270.603472222,
+        'h:mm" "AM/PM',
+    ],
+    '12-hour clock with quoted literal in front' => [
+        'at 2:29 PM',
+        43270.603472222,
+        '"at "h:mm AM/PM',
+    ],
+    '12-hour clock with AM/PM in front' => [
+        'PM 2:29',
+        43270.603472222,
+        'AM/PM h:mm',
+    ],
+    '24-hour clock with AM/PM only in quoted literal' => [
+        '14:29 (not AM/PM)',
+        43270.603472222,
+        'h:mm "(not AM/PM)"',
+    ],
+    'A/P in the morning' => [
+        '7:35 A',
+        43270.315972222,
+        'h:mm A/P',
+    ],
+    'A/P in the afternoon' => [
+        '02:29:00 P',
+        43270.603472222,
+        'hh:mm:ss\ A/P',
+    ],
+    'A/P when time is rounded up to noon' => [
+        '12:00 P',
+        43270.499999,
+        'h:mm A/P',
+    ],
+    '12-hour clock with minutes after hours without colon' => [
+        '0229 PM',
+        43270.603472222,
+        'hhmm" "AM/PM',
+    ],
+    'A/P with minutes between quoted literals' => [
+        '2h 29m P',
+        43270.603472222,
+        'h"h" mm"m" A/P',
+    ],
     [
         '8/20/2018',
         43332,
@@ -183,5 +228,65 @@ return [
         '6',
         0.00007,
         '[s]',
+    ],
+    'minutes right after hours' => [
+        '1305',
+        45292.545243056,
+        'hhmm',
+    ],
+    'minutes in timestamp without separators' => [
+        '20240101130509',
+        45292.545243056,
+        'yyyymmddhhmmss',
+    ],
+    'minutes with separators other than colon' => [
+        '2024-01-01 13-05-09',
+        45292.545243056,
+        'yyyy-mm-dd hh-mm-ss',
+    ],
+    'minutes after hours and quoted literal' => [
+        '13h 05m',
+        45292.545243056,
+        'h"h" mm"m"',
+    ],
+    'minutes after interval hours and quoted literal' => [
+        '27h 36m',
+        1.15,
+        '[h]"h" mm"m"',
+    ],
+    'minutes in East Asian built-in format 32' => [
+        '13時05分',
+        45292.545243056,
+        'h"時"mm"分"',
+    ],
+    'minutes before seconds' => [
+        '05m 09s',
+        45292.545243056,
+        'mm"m" ss"s"',
+    ],
+    'minutes without leading 0' => [
+        '13:5',
+        45292.545243056,
+        'h:m',
+    ],
+    'minutes without leading 0 are rounded along with seconds' => [
+        '13:6',
+        45292.545833,
+        'h:m',
+    ],
+    'month with colons is not minutes' => [
+        '31:01:2024',
+        45322.545243056,
+        'dd:mm:yyyy',
+    ],
+    'month before hours' => [
+        '31/01 13:05',
+        45322.545243056,
+        'dd/mm hh:mm',
+    ],
+    'month after time with AM/PM' => [
+        '1 PM, 01/31',
+        45322.545243056,
+        'h AM/PM, mm/dd',
     ],
 ];

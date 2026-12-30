@@ -39,19 +39,19 @@ class Calculation extends CalculationLocale
     //    Function (allow for the old @ symbol that could be used to prefix a function, but we'll ignore it)
     const CALCULATION_REGEXP_FUNCTION = '@?(?:_xlfn\.)?(?:_xlws\.)?((?:__xludf\.)?[\p{L}][\p{L}\p{N}\.]*)[\s]*\(';
     //    Cell reference, with or without a sheet reference)
-    const CALCULATION_REGEXP_CELLREF = '((([^\s,!&%^\/\*\+<>=:`-]*)|(\'(?:[^\']|\'[^!])+?\')|(\"(?:[^\"]|\"[^!])+?\"))!)?\$?\b([a-z]{1,3})\$?(\d{1,7})(?![\w.])';
+    const CALCULATION_REGEXP_CELLREF = '((([^\s,!&%^\/\*\+<>=:`-]{0,255})|(\'(?:[^\']|\'[^!])+?\')|(\"(?:[^\"]|\"[^!])+?\"))!)?\$?\b([a-z]{1,3})\$?(\d{1,7})(?![\w.])';
     // Used only to detect spill operator #
     const CALCULATION_REGEXP_CELLREF_SPILL = '/' . self::CALCULATION_REGEXP_CELLREF . '#/i';
     //    Cell reference (with or without a sheet reference) ensuring absolute/relative
-    const CALCULATION_REGEXP_CELLREF_RELATIVE = '((([^\s\(,!&%^\/\*\+<>=:`-]*)|(\'(?:[^\']|\'[^!])+?\')|(\"(?:[^\"]|\"[^!])+?\"))!)?(\$?\b[a-z]{1,3})(\$?\d{1,7})(?![\w.(])';
-    const CALCULATION_REGEXP_COLUMN_RANGE = '(((([^\s\(,!&%^\/\*\+<>=:`-]*)|(\'(?:[^\']|\'[^!])+?\')|(\".(?:[^\"]|\"[^!])?\"))!)?(\$?[a-z]{1,3})):(?![.*])';
-    const CALCULATION_REGEXP_ROW_RANGE = '(((([^\s\(,!&%^\/\*\+<>=:`-]*)|(\'(?:[^\']|\'[^!])+?\')|(\"(?:[^\"]|\"[^!])+?\"))!)?(\$?[1-9][0-9]{0,6})):(?![.*])';
+    const CALCULATION_REGEXP_CELLREF_RELATIVE = '((([^\s\(,!&%^\/\*\+<>=:`-]{0,255})|(\'(?:[^\']|\'[^!])+?\')|(\"(?:[^\"]|\"[^!])+?\"))!)?(\$?\b[a-z]{1,3})(\$?\d{1,7})(?![\w.(])';
+    const CALCULATION_REGEXP_COLUMN_RANGE = '(((([^\s\(,!&%^\/\*\+<>=:`-]{0,255})|(\'(?:[^\']|\'[^!])+?\')|(\".(?:[^\"]|\"[^!])?\"))!)?(\$?[a-z]{1,3})):(?![.*])';
+    const CALCULATION_REGEXP_ROW_RANGE = '(((([^\s\(,!&%^\/\*\+<>=:`-]{0,255})|(\'(?:[^\']|\'[^!])+?\')|(\"(?:[^\"]|\"[^!])+?\"))!)?(\$?[1-9][0-9]{0,6})):(?![.*])';
     //    Cell reference (with or without a sheet reference) ensuring absolute/relative
     //    Cell ranges ensuring absolute/relative
     const CALCULATION_REGEXP_COLUMNRANGE_RELATIVE = '(\$?[a-z]{1,3}):(\$?[a-z]{1,3})';
     const CALCULATION_REGEXP_ROWRANGE_RELATIVE = '(\$?\d{1,7}):(\$?\d{1,7})';
     //    Defined Names: Named Range of cells, or Named Formulae
-    const CALCULATION_REGEXP_DEFINEDNAME = '((([^\s,!&%^\/\*\+<>=-]*)|(\'(?:[^\']|\'[^!])+?\')|(\"(?:[^\"]|\"[^!])+?\"))!)?([_\p{L}][_\p{L}\p{N}\.]*)';
+    const CALCULATION_REGEXP_DEFINEDNAME = '((([^\s,!&%^\/\*\+<>=-]{0,255})|(\'(?:[^\']|\'[^!])+?\')|(\"(?:[^\"]|\"[^!])+?\"))!)?([_\p{L}][_\p{L}\p{N}\.]*)';
     // Structured Reference (Fully Qualified and Unqualified)
     const CALCULATION_REGEXP_STRUCTURED_REFERENCE = '([\p{L}_\\\][\p{L}\p{N}\._]+)?(\[(?:[^\d\]+-])?)';
     //    Error
@@ -61,6 +61,10 @@ class Calculation extends CalculationLocale
     const RETURN_ARRAY_AS_ERROR = 'error';
     const RETURN_ARRAY_AS_VALUE = 'value';
     const RETURN_ARRAY_AS_ARRAY = 'array';
+
+    // https://support.microsoft.com/en-us/excel/excel-specifications-and-limits
+    // specifies maximum length of formula (8192)
+    const MAX_FORMULA_LENGTH = 8192;
 
     /** Preferable to use instance variable instanceArrayReturnType rather than this static property. */
     private static string $returnArrayAsType = self::RETURN_ARRAY_AS_VALUE;
@@ -485,6 +489,29 @@ class Calculation extends CalculationLocale
     }
 
     /**
+     * In array mode a single-cell reference reaches the function as a plain value.
+     * Functions that ignore text from cells but reject typed text need it back as [row][column].
+     *
+     * @param mixed[] $arg
+     */
+    private function restoreCellReferenceShape(string $functionName, array $arg, mixed $value): mixed
+    {
+        if (
+            $arg['type'] !== 'Cell Value'
+            || is_array($value)
+            || !is_string($arg['reference'])
+            || $this->getInstanceArrayReturnType() !== self::RETURN_ARRAY_AS_ARRAY
+            || !in_array($functionName, ['MAX', 'MIN', 'SUM'], true)
+        ) {
+            return $value;
+        }
+        [, $coordinate] = Worksheet::extractSheetTitle($arg['reference'], true, true);
+        [$column, $row] = Coordinate::coordinateFromString(str_replace('$', '', (string) $coordinate));
+
+        return [(int) $row => [$column => $value]];
+    }
+
+    /**
      * Remove quotes used as a wrapper to identify string values.
      */
     public static function unwrapResult(mixed $value): mixed
@@ -547,13 +574,6 @@ class Calculation extends CalculationLocale
 
         try {
             $value = $cell->getValue();
-            if (is_string($value) && $cell->getDataType() === DataType::TYPE_FORMULA) {
-                $value = Preg::replaceCallback(
-                    self::CALCULATION_REGEXP_CELLREF_SPILL,
-                    fn (array $matches) => 'ANCHORARRAY(' . substr($matches[0], 0, -1) . ')',
-                    $value
-                );
-            }
             $result = self::unwrapResult($this->calculateFormulaValue($value, $cell->getCoordinate(), $cell)); //* @phpstan-ignore argument.type ($value can be mixed not string)
             if ($this->spreadsheet === null) {
                 throw new Exception('null spreadsheet in calculateCellValue');
@@ -617,11 +637,6 @@ class Calculation extends CalculationLocale
         }
 
         $originalFormula = $formula;
-        $formula = Preg::replaceCallback(
-            self::CALCULATION_REGEXP_CELLREF_SPILL,
-            fn (array $matches) => 'ANCHORARRAY(' . substr($matches[0], 0, -1) . ')',
-            $formula
-        );
         //    Basic validation that this is indeed a formula
         //    We return an empty array if not
         $formula = trim($formula);
@@ -1188,11 +1203,23 @@ class Calculation extends CalculationLocale
      */
     private function internalParseFormula(string $formula, ?Cell $cell = null): bool|array
     {
-        if (($formula = $this->convertMatrixReferences(trim($formula))) === false) {
+        if (preg_match('//u', $formula) !== 1 || mb_strlen($formula) > self::MAX_FORMULA_LENGTH) {
+            $formula = false;
+        } else {
+            $formula = $this->convertMatrixReferences(trim($formula));
+        }
+        if ($formula === false) {
+            $this->debugLog->writeDebugLog('Parse failure');
+
             return false;
         }
 
         $oldFormula = $formula;
+        $formula = Preg::replaceCallback(
+            self::CALCULATION_REGEXP_CELLREF_SPILL,
+            fn (array $matches) => 'ANCHORARRAY(' . substr($matches[0], 0, -1) . ')',
+            $formula
+        );
         $formula = Preg::replaceCallback(self::UNIONABLE_COMMAS, $this->unionForComma(...), $formula);
         if ($oldFormula !== $formula) {
             $this->debugLog->writeDebugLog('Reformulated as %s', $formula);
@@ -1203,7 +1230,7 @@ class Calculation extends CalculationLocale
         //        so we store the parent worksheet so that we can re-attach it when necessary
         $pCellParent = ($cell !== null) ? $cell->getWorksheet() : null;
 
-        $regexpMatchString = '/^((?<string>' . self::CALCULATION_REGEXP_STRING
+        $regexpMatchString = '/((?<string>' . self::CALCULATION_REGEXP_STRING
                                 . ')|(?<function>' . self::CALCULATION_REGEXP_FUNCTION
                                 . ')|(?<cellRef>' . self::CALCULATION_REGEXP_CELLREF
                                 . ')|(?<colRange>' . self::CALCULATION_REGEXP_COLUMN_RANGE
@@ -1213,7 +1240,7 @@ class Calculation extends CalculationLocale
                                 . ')|(?<structuredReference>' . self::CALCULATION_REGEXP_STRUCTURED_REFERENCE
                                 . ')|(?<definedName>' . self::CALCULATION_REGEXP_DEFINEDNAME
                                 . ')|(?<error>' . self::CALCULATION_REGEXP_ERROR
-                                . '))/sui';
+                                . '))/suiA';
 
         //    Start with initialisation
         $index = 0;
@@ -1243,7 +1270,7 @@ class Calculation extends CalculationLocale
             }
             //    Find out if we're currently at the beginning of a number, variable, cell/row/column reference,
             //         function, defined name, structured reference, parenthesis, error or operand
-            $isOperandOrFunction = (bool) preg_match($regexpMatchString, substr($formula, $index), $match);
+            $isOperandOrFunction = (bool) preg_match($regexpMatchString, $formula, $match, offset: $index);
 
             $expectingOperatorCopy = $expectingOperator;
             if ($opCharacter === '-' && !$expectingOperator) {                //    Is it a negation instead of a minus?
@@ -1420,7 +1447,7 @@ class Calculation extends CalculationLocale
 
                     $stack->push('Function', $valToUpper);
                     // tests if the function is closed right after opening
-                    $ax = preg_match('/^\s*\)/u', substr($formula, $index + $length));
+                    $ax = preg_match('/\s*\)/uA', $formula, offset: $index + $length);
                     if ($ax) {
                         $stack->push('Operand Count for Function ' . $valToUpper . ')', 0);
                         $expectingOperator = true; //* @phpstan-ignore assign.redundant (code clarity)
@@ -1548,7 +1575,7 @@ class Calculation extends CalculationLocale
                                 $returnRef = $refSheet === null;
                             }
 
-                            if (ctype_digit($val) && $val <= AddressRange::MAX_ROW) {
+                            if (ctype_digit($val) && $val <= AddressRange::MAX_ROW && $val > 0) {
                                 //    Row range
                                 $stackItemType = 'Row Reference';
                                 $valx = $val;
@@ -1578,7 +1605,7 @@ class Calculation extends CalculationLocale
                         $val = self::EXCEL_CONSTANTS[$localeConstant];
                         $stackItemReference = $localeConstant;
                     } elseif (
-                        preg_match('/^' . self::CALCULATION_REGEXP_ROW_RANGE . '/miu', substr($formula, $index), $rowRangeReference)
+                        preg_match('/' . self::CALCULATION_REGEXP_ROW_RANGE . '/miuA', $formula, $rowRangeReference, offset: $index)
                     ) {
                         $val = $rowRangeReference[1];
                         $length = strlen($rowRangeReference[1]);
@@ -1592,7 +1619,7 @@ class Calculation extends CalculationLocale
                         $val = "{$rowRangeReference[2]}{$column}{$rowRangeReference[7]}";
                         $stackItemReference = $val;
                     } elseif (
-                        preg_match('/^' . self::CALCULATION_REGEXP_COLUMN_RANGE . '/miu', substr($formula, $index), $columnRangeReference)
+                        preg_match('/' . self::CALCULATION_REGEXP_COLUMN_RANGE . '/miuA', $formula, $columnRangeReference, offset: $index)
                     ) {
                         $val = $columnRangeReference[1];
                         $length = strlen($val);
@@ -1667,12 +1694,12 @@ class Calculation extends CalculationLocale
                     && is_array($output[$countOutputMinus1])
                     && array_key_exists('type', $output[$countOutputMinus1])
                     && (
-                        (preg_match('/^' . self::CALCULATION_REGEXP_CELLREF . '.*/miu', substr($formula, $index), $match))
-                            && ($output[$countOutputMinus1]['type'] === 'Cell Reference')
-                        || (preg_match('/^' . self::CALCULATION_REGEXP_DEFINEDNAME . '.*/miu', substr($formula, $index), $match))
-                            && ($output[$countOutputMinus1]['type'] === 'Defined Name' || $output[$countOutputMinus1]['type'] === 'Value')
-                        || (preg_match('/^' . self::CALCULATION_REGEXP_STRUCTURED_REFERENCE . '.*/miu', substr($formula, $index), $match))
-                            && ($output[$countOutputMinus1]['type'] === Operands\StructuredReference::NAME || $output[$countOutputMinus1]['type'] === 'Value')
+                        (preg_match('/' . self::CALCULATION_REGEXP_CELLREF . '.*/miuA', $formula, $match, offset: $index)
+                            && ($output[$countOutputMinus1]['type'] === 'Cell Reference'))
+                        || (preg_match('/' . self::CALCULATION_REGEXP_DEFINEDNAME . '.*/miuA', $formula, $match, offset: $index)
+                            && ($output[$countOutputMinus1]['type'] === 'Defined Name' || $output[$countOutputMinus1]['type'] === 'Value'))
+                        || (preg_match('/' . self::CALCULATION_REGEXP_STRUCTURED_REFERENCE . '.*/miuA', $formula, $match, offset: $index)
+                            && ($output[$countOutputMinus1]['type'] === Operands\StructuredReference::NAME || $output[$countOutputMinus1]['type'] === 'Value'))
                     )
                 ) {
                     while (self::swapOperands($stack, $opCharacter)) {
@@ -1701,6 +1728,7 @@ class Calculation extends CalculationLocale
         $operand = $operandData['value'];
         if (($operandData['reference'] === null) && (is_array($operand))) {
             $rKeys = array_keys($operand);
+            /** @var int|string */
             $rowKey = array_shift($rKeys);
             if (is_array($operand[$rowKey]) === false) {
                 $operandData['value'] = $operand[$rowKey];
@@ -1773,7 +1801,7 @@ class Calculation extends CalculationLocale
 
                 if (
                     !$storeValueIsArray
-                    && (isset($storeValue) || $tokenData['reference'] === 'NULL')
+                    && isset($storeValue)
                     && (!$storeValueAsBool || Information\ErrorValue::isError($storeValue) || ($storeValue === 'Pruned branch'))
                 ) {
                     // If branching value is not true, we don't need to compute
@@ -1811,7 +1839,7 @@ class Calculation extends CalculationLocale
 
                 if (
                     !$storeValueIsArray
-                    && (isset($storeValue) || $tokenData['reference'] === 'NULL')
+                    && isset($storeValue)
                     && ($storeValueAsBool || Information\ErrorValue::isError($storeValue) || ($storeValue === 'Pruned branch'))
                 ) {
                     // If branching value is true, we don't need to compute
@@ -1847,7 +1875,16 @@ class Calculation extends CalculationLocale
                         $this->debugLog->writeDebugLog('Evaluated Structured Reference %s as value %s', $token->value(), $this->showValue($rangeValue));
                     } else {
                         $this->debugLog->writeDebugLog('Evaluating Structured Reference %s as Cell %s', $token->value(), $cellRange);
-                        $cellValue = $cell->getWorksheet()->getCell($cellRange)->getCalculatedValue(false);
+                        $cellSheet = $cell->getWorksheet();
+                        $cellAddress = $cellRange;
+                        if (str_contains($cellRange, '!')) {
+                            [$sheetName, $cellAddress] = Worksheet::extractSheetTitle($cellRange, true, true);
+                            $cellSheet = $cellSheet->getParentOrThrow()->getSheetByNameOrThrow($sheetName);
+                        }
+                        $cellValue = $cellSheet->getCell($cellAddress)->getCalculatedValue(false);
+                        if ($pCellParent !== null) {
+                            $cell->attach($pCellParent);
+                        }
                         $stack->push('Cell Reference', $cellValue, $cellRange);
                         $this->debugLog->writeDebugLog('Evaluated Structured Reference %s as value %s', $token->value(), $this->showValue($cellValue));
                     }
@@ -2276,9 +2313,11 @@ class Calculation extends CalculationLocale
                     // get the arguments for this function
                     $args = $argArrayVals = [];
                     $emptyArguments = [];
+                    $argReferences = [];
                     for ($i = 0; $i < $argCount; ++$i) {
                         $arg = $stack->pop();
                         $a = $argCount - $i - 1;
+                        $argReferences[$a] = is_array($arg) && is_string($arg['reference'] ?? null) ? $arg['reference'] : null;
                         if (
                             ($passByReference)
                             && (isset($phpSpreadsheetFunctions[$functionName]['passByReference'][$a])) //* @phpstan-ignore offsetAccess.nonOffsetAccessible (possibly need to pass 2 arguments to isset)
@@ -2322,7 +2361,7 @@ class Calculation extends CalculationLocale
                                 $this->debugLog->writeDebugLog('Empty Argument reevaluated as 0');
                             } else {
                                 $emptyArguments[] = $arg['type'] === 'Empty Argument';
-                                $args[] = self::unwrapResult($arg['value']);
+                                $args[] = $this->restoreCellReferenceShape($functionName, $arg, self::unwrapResult($arg['value']));
                             }
                             if ($functionName !== 'MKMATRIX') {
                                 $argArrayVals[] = $this->showValue($arg['value']);
@@ -2378,7 +2417,7 @@ class Calculation extends CalculationLocale
                     if ($functionName !== 'MKMATRIX') {
                         $this->debugLog->writeDebugLog('Evaluation Result for %s() function call is %s', self::localeFunc($functionName), $this->showTypeDetails($result));
                     }
-                    $stack->push('Value', self::wrapResult($result));
+                    $stack->push('Value', self::wrapResult($result), self::referenceReturnedByFunction($functionName, $args, $argReferences));
                     if (isset($storeKey)) {
                         $branchStore[$storeKey] = $result;
                     }
@@ -2580,12 +2619,12 @@ class Calculation extends CalculationLocale
             //    Ensure that both operands are arrays/matrices
             if (is_array($operand1)) {
                 foreach ($operand1 as $key => $value) {
-                    $operand1[$key] = Functions::flattenArray($value);
+                    $operand1[$key] = is_array($value) ? Functions::flattenArray($value) : [$value];
                 }
             }
             if (is_array($operand2)) {
                 foreach ($operand2 as $key => $value) {
-                    $operand2[$key] = Functions::flattenArray($value);
+                    $operand2[$key] = is_array($value) ? Functions::flattenArray($value) : [$value];
                 }
             }
             [$rows, $columns] = self::checkMatrixOperands($operand1, $operand2, 3);
@@ -2938,6 +2977,71 @@ class Calculation extends CalculationLocale
         }
 
         return $defaultValue;
+    }
+
+    /**
+     * INDEX, CHOOSE and IF can return a reference rather than a value,
+     * which functions like OFFSET need in order to anchor on the right cell.
+     *
+     * @param mixed[] $args Evaluated arguments, in order
+     * @param array<int, ?string> $argReferences Reference (if any) of each argument, keyed by position
+     */
+    private static function referenceReturnedByFunction(string $functionName, array $args, array $argReferences): ?string
+    {
+        $args = array_values($args);
+        if ($functionName === 'CHOOSE') {
+            $index = $args[0] ?? null;
+            if (is_numeric($index) && (int) $index >= 1) {
+                return $argReferences[(int) $index] ?? null;
+            }
+        } elseif ($functionName === 'IF') {
+            $condition = $args[0] ?? null;
+            if (is_bool($condition) || is_int($condition) || is_float($condition)) {
+                return $argReferences[$condition ? 1 : 2] ?? null;
+            }
+        } elseif ($functionName === 'INDEX') {
+            return self::indexReference($args, $argReferences[0] ?? null);
+        }
+
+        return null;
+    }
+
+    /** @param mixed[] $args */
+    private static function indexReference(array $args, ?string $reference): ?string
+    {
+        if ($reference === null || !preg_match('/^(.*!)?\$?([A-Z]{1,3})\$?(\d+)(?::\$?([A-Z]{1,3})\$?(\d+))?$/i', $reference, $m)) {
+            return null;
+        }
+        $row = $args[1] ?? 0;
+        $column = $args[2] ?? null;
+        if (!is_int($row) || ($column !== null && !is_int($column)) || $row < 0 || $column < 0) {
+            return null;
+        }
+        $firstColumn = Coordinate::columnIndexFromString($m[2]);
+        $firstRow = (int) $m[3];
+        $lastColumn = ($m[4] ?? '') === '' ? $firstColumn : Coordinate::columnIndexFromString($m[4]);
+        $lastRow = ($m[5] ?? '') === '' ? $firstRow : (int) $m[5];
+        $rows = $lastRow - $firstRow + 1;
+        $columns = $lastColumn - $firstColumn + 1;
+        if ($column === null) {
+            // A single row or column of data is indexed by the one argument
+            if ($rows === 1 && $columns > 1) {
+                [$row, $column] = [0, $row];
+            } else {
+                $column = $columns === 1 ? 1 : 0;
+            }
+        }
+        if ($row > $rows || $column > $columns) {
+            return null;
+        }
+        $startRow = $row === 0 ? $firstRow : $firstRow + $row - 1;
+        $endRow = $row === 0 ? $lastRow : $startRow;
+        $startColumn = $column === 0 ? $firstColumn : $firstColumn + $column - 1;
+        $endColumn = $column === 0 ? $lastColumn : $startColumn;
+        $start = Coordinate::stringFromColumnIndex($startColumn) . $startRow;
+        $end = Coordinate::stringFromColumnIndex($endColumn) . $endRow;
+
+        return $m[1] . ($start === $end ? $start : "$start:$end");
     }
 
     /**

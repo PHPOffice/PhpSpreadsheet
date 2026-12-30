@@ -132,6 +132,38 @@ PhpSpreadsheet provides a number of methods to identify whether a Number Format 
 
 These functions allow you to identify whether a cell value should be converted to a Unix Timestamp or PHP DateTime object (using one of the conversion functions provided in `Shared\Date`) for processing in your script, or for formatting as a Date/Time value.
 
+### Reading XLSX files with different date systems
+
+When converting dates from several workbooks in the same process, pass the calendar of the workbook that owns the cell to `Shared\Date::excelToDateTimeObject()`. When the `calendar` argument is omitted, the method uses the current shared calendar, which an XLSX reader can change when it loads another workbook.
+
+To try this locally, download two small sample files using the [1900 date system](https://spreadsheettoapp.ai/examples/delivery-dates-1900.xlsx) and the [1904 date system](https://spreadsheettoapp.ai/examples/delivery-dates-1904.xlsx). Both files contain the same delivery date in `C2` and a blank date in `C4`.
+
+```php
+use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Shared\Date as SharedDate;
+
+$workbook1900 = IOFactory::load('delivery-dates-1900.xlsx');
+$workbook1904 = IOFactory::load('delivery-dates-1904.xlsx');
+
+foreach ([$workbook1900, $workbook1904] as $workbook) {
+    $sheet = $workbook->getActiveSheet();
+    foreach (['C2', 'C4'] as $address) {
+        $cell = $sheet->getCell($address);
+        if (!SharedDate::isDateTime($cell)) {
+            continue;
+        }
+
+        $date = SharedDate::excelToDateTimeObject(
+            $cell->getValue(),
+            calendar: $workbook->getExcelCalendar()
+        );
+        echo $date->format('Y-m-d'), PHP_EOL;
+    }
+}
+```
+
+The example prints `2027-02-01` twice and skips both blank cells. The two `C2` serials differ (`46419` and `44957`), so using the shared 1904 calendar for both would instead convert the first serial to `2031-02-02`.
+
 ## Date Arithmetic
 
 Because dates and times are just numeric values in MS Excel, this makes date/time arithmetic very easy to calculate: to count the number of days (or a duration) between two dates, we can use a simple subtraction.
