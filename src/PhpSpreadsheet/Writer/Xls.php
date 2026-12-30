@@ -66,8 +66,9 @@ class Xls extends BaseWriter
 
     /**
      * Identifier clusters for drawings. Used in MSODRAWINGGROUP record.
+     * Number of shapes (minus group shape) of each sheet that has any, by 1-based sheet index.
      *
-     * @var mixed[]
+     * @var array<int, int>
      */
     private array $IDCLs;
 
@@ -243,6 +244,8 @@ class Xls extends BaseWriter
      */
     private function buildWorksheetEschers(): void
     {
+        $this->IDCLs = [];
+
         // 1-based index to BstoreContainer
         $blipIndex = 0;
         $lastReducedSpId = 0;
@@ -343,12 +346,8 @@ class Xls extends BaseWriter
                 while ($iInc <= $iNumColEnd) {
                     ++$countShapes[$sheetIndex];
 
-                    // create a Drawing Object for the dropdown
-                    $oDrawing = new BaseDrawing();
-                    // get the coordinates of drawing
+                    // get the coordinates of the dropdown
                     $cDrawing = Coordinate::stringFromColumnIndex($iInc) . $rangeBounds[0][1];
-                    $oDrawing->setCoordinates($cDrawing);
-                    $oDrawing->setWorksheet($sheet);
 
                     // add the shape
                     $spContainer = new SpContainer();
@@ -495,32 +494,17 @@ class Xls extends BaseWriter
         }
     }
 
-    private function checkForDrawings(): bool
-    {
-        // any drawings in this workbook?
-        $found = false;
-        foreach ($this->spreadsheet->getAllSheets() as $sheet) {
-            if (count($sheet->getDrawingCollection()) > 0) {
-                $found = true;
-
-                break;
-            }
-        }
-
-        return $found;
-    }
-
     /**
      * Build the Escher object corresponding to the MSODRAWINGGROUP record.
      */
     private function buildWorkbookEscher(): void
     {
-        // nothing to do if there are no drawings
-        if (!$this->checkForDrawings()) {
+        // nothing to do if there are no drawings or AutoFilter dropdowns
+        if ($this->IDCLs === []) {
             return;
         }
 
-        // if we reach here, then there are drawings in the workbook
+        // if we reach here, then there are shapes in the workbook
         $escher = new Escher();
 
         // dggContainer
@@ -533,21 +517,11 @@ class Xls extends BaseWriter
         // this loop is for determining maximum shape identifier of all drawing
         $spIdMax = 0;
         $totalCountShapes = 0;
-        $countDrawings = 0;
+        $countDrawings = count($this->IDCLs);
 
-        foreach ($this->spreadsheet->getAllsheets() as $sheet) {
-            $sheetCountShapes = 0; // count number of shapes (minus group shape), in sheet
-
-            $addCount = 0;
-            foreach ($sheet->getDrawingCollection() as $drawing) {
-                $addCount = 1;
-                ++$sheetCountShapes;
-                ++$totalCountShapes;
-
-                $spId = $sheetCountShapes | ($this->spreadsheet->getIndex($sheet) + 1) << 10;
-                $spIdMax = max($spId, $spIdMax);
-            }
-            $countDrawings += $addCount;
+        foreach ($this->IDCLs as $dgId => $sheetCountShapes) {
+            $totalCountShapes += $sheetCountShapes;
+            $spIdMax = max($sheetCountShapes | $dgId << 10, $spIdMax);
         }
 
         $dggContainer->setSpIdMax($spIdMax + 1);
