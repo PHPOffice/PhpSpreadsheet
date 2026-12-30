@@ -544,7 +544,7 @@ class Font
             throw new PhpSpreadsheetException('Valid directory to TrueType Font files not specified');
         }
 
-        $name = $font->getName();
+        $name = $font->getName() ?? '';
         $fontArray = array_merge(self::FONT_FILE_NAMES, self::$extraFontArray);
         if (!isset($fontArray[$name])) {
             throw new PhpSpreadsheetException('Unknown font name "' . $name . '". Cannot map to TrueType font file');
@@ -633,11 +633,12 @@ class Font
     {
         $size = $font->getSize();
         $sizex = ($size !== null && $size == (int) $size) ? ((int) $size) : "$size";
-        if (isset(self::DEFAULT_COLUMN_WIDTHS[$font->getName()][$sizex])) {
+        $name = $font->getName() ?? '';
+        if (isset(self::DEFAULT_COLUMN_WIDTHS[$name][$sizex])) {
             // Exact width can be determined
             $columnWidth = $returnAsPixels
-                ? self::DEFAULT_COLUMN_WIDTHS[$font->getName()][$sizex]['px']
-                    : self::DEFAULT_COLUMN_WIDTHS[$font->getName()][$sizex]['width'];
+                ? self::DEFAULT_COLUMN_WIDTHS[$name][$sizex]['px']
+                    : self::DEFAULT_COLUMN_WIDTHS[$name][$sizex]['width'];
         } else {
             // We don't have data for this particular font and size, use approximation by
             // extrapolating from Calibri 11
@@ -665,7 +666,7 @@ class Font
      */
     public static function getDefaultRowHeightByFont(FontStyle $font): float
     {
-        $name = $font->getName();
+        $name = $font->getName() ?? '';
         $size = $font->getSize();
         $sizex = ($size !== null && $size == (int) $size) ? ((int) $size) : "$size";
         if (isset(self::DEFAULT_COLUMN_WIDTHS[$name][$sizex])) {

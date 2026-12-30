@@ -36,4 +36,7 @@ return [
     'negative number and precision ROUNDDOWN' => [-31400, '-31415.92654, -2'],
     'issue 4213 #1' => [249.0, '249.9975, 0'],
     'issue 4213 #2' => [-249.0, '-249.9975, 0'],
+    'smaller than one unit' => [0.0, '1E-17, 0'],
+    'smaller than one unit negative' => [0.0, '-1E-20, 2'],
+    'smaller than one unit negative digits' => [0.0, '1E-300, -2'],
 ];

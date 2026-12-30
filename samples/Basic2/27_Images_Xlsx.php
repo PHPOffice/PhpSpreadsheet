@@ -2,6 +2,7 @@
 
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
+use PhpOffice\PhpSpreadsheet\Worksheet\PageSetup;
 
 require __DIR__ . '/../Header.php';
 /** @var PhpOffice\PhpSpreadsheet\Helper\Sample $helper */
@@ -25,3 +26,11 @@ $sheet->getStyle('G16')->getFont()->setName('Arial Black')->setBold(true);
 
 // Save
 $helper->write($spreadsheet, __FILE__, ['Xlsx', 'Xls', 'Ods']);
+
+$helper->log('Hide grid lines');
+$spreadsheet->getActiveSheet()->setShowGridLines(false);
+
+$helper->log('Set orientation to landscape');
+$spreadsheet->getActiveSheet()->getPageSetup()->setOrientation(PageSetup::ORIENTATION_LANDSCAPE);
+
+$helper->write($spreadsheet, __FILE__, ['Html', 'Mpdf']);

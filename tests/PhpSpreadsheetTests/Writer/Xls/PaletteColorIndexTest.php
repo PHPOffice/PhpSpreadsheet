@@ -10,6 +10,7 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Style\Fill;
 use PhpOffice\PhpSpreadsheet\Writer\Xls\Parser;
 use PhpOffice\PhpSpreadsheet\Writer\Xls\Workbook;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
@@ -130,6 +131,33 @@ class PaletteColorIndexTest extends TestCase
         $palette = $this->palette();
         self::assertSame([0x33, 0x33, 0x33, 0x00], $palette[$darkGrayIndex]);
         self::assertSame([0x72, 0xB0, 0x54, 0x00], $palette[$greenIndex]);
+    }
+
+    #[DataProvider('tabColorCaseProvider')]
+    public function testTabColorKeepsItsColorOnReload(string $rgb): void
+    {
+        $this->spreadsheet = $spreadsheet = new Spreadsheet();
+        $spreadsheet->getActiveSheet()->getTabColor()->setRGB($rgb);
+
+        $filename = File::temporaryFilename();
+        IOFactory::createWriter($spreadsheet, 'Xls')->save($filename);
+        $reloaded = IOFactory::load($filename);
+        unlink($filename);
+
+        self::assertSame('C0C0C0', $reloaded->getActiveSheet()->getTabColor()->getRGB());
+        $reloaded->disconnectWorksheets();
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function tabColorCaseProvider(): array
+    {
+        return [
+            'lowercase' => ['c0c0c0'],
+            'uppercase' => ['C0C0C0'],
+            'mixed case' => ['c0C0c0'],
+        ];
     }
 
     public function testFillAfterBuiltInFontColorKeepsItsColorOnReload(): void

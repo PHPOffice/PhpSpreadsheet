@@ -98,7 +98,7 @@ class Styles extends BaseParserClass
                 $charsetAttr = $this->getStyleAttributes($fontStyleXml->charset);
                 if (isset($charsetAttr['val'])) {
                     $charsetVal = (int) $charsetAttr['val'];
-                    $this->fontCharsets[$fontStyle->getName()] = $charsetVal;
+                    $this->fontCharsets[$fontStyle->getName() ?? ''] = $charsetVal;
                 }
             }
         }

@@ -2,22 +2,7 @@
 
 // Bootstrap for PhpSpreadsheet samples.
 
-if (!defined('K_PATH_FONTS')) {
-    $path1 = __DIR__ . '/..'
-        . '/vendor/tecnickcom/tc-lib-pdf-font';
-    $realpath1 = realpath($path1);
-    if ($realpath1 !== false) {
-        $path = __DIR__ . '/..'
-            . '/tclibpdffonts/fonts/';
-        $path = realpath($path);
-        if ($path !== false) {
-            define(
-                'K_PATH_FONTS',
-                $path
-            );
-        }
-    }
-}
+require_once __DIR__ . '/../tests' . '/boottcpdf7.php';
 
 // This is a pain, but we have to try to find the composer autoloader
 

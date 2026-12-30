@@ -214,8 +214,12 @@ class Concatenate
             $returnValue = ExcelError::VALUE();
         } elseif (ErrorValue::isError($stringValue, true)) {
             $returnValue = $stringValue;
+        } elseif ($stringValue === '') {
+            $returnValue = '';
         } else {
-            $returnValue = str_repeat($stringValue, (int) $repeatCount);
+            $maxTimes = 1 + (int) floor(DataType::MAX_STRING_LENGTH / StringHelper::countCharacters($stringValue));
+            $safeTimes = min($maxTimes, (int) $repeatCount);
+            $returnValue = str_repeat($stringValue, $safeTimes);
             if (StringHelper::countCharacters($returnValue) > DataType::MAX_STRING_LENGTH) {
                 $returnValue = ExcelError::VALUE(); // note VALUE not CALC
             }
