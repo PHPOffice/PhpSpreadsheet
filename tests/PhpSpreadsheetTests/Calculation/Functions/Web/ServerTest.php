@@ -12,7 +12,9 @@ class ServerTest extends TestCase
 {
     private static Process $httpServer;
 
-    private const SERVER = 'localhost:8080';
+    private const HOST = 'localhost';
+    private const PORT = 8080;
+    private const SERVER = self::HOST . ':' . self::PORT;
     private const DIRECT = 'http://' . self::SERVER . '/direct.php';
     private const REDIRECT = 'http://' . self::SERVER . '/redirect.php';
     private const OLDVALUE = 'LOCAL_REDIRECT_SECRET2';
@@ -23,12 +25,23 @@ class ServerTest extends TestCase
 
     public static function setUpBeforeClass(): void
     {
-        $commandLine = 'php -S ' . self::SERVER . ' -t ' . __DIR__;
-
-        self::$httpServer = Process::fromShellCommandline($commandLine);
+        self::$httpServer = new Process([
+            PHP_BINARY,
+            '-S',
+            self::SERVER,
+            '-t',
+            __DIR__,
+        ]);
         self::$httpServer->start();
-        while (!self::$httpServer->isRunning()) {
-            usleep(1000);
+        $deadline = microtime(true) + 5.0; // wait up to 5 seconds
+        while (microtime(true) < $deadline) {
+            $fp = @fsockopen(self::HOST, self::PORT, $errno, $errstr, 0.1);
+            if ($fp !== false) {
+                fclose($fp);
+
+                return;
+            }
+            usleep(50_000); // 50ms
         }
     }
 
@@ -44,7 +57,7 @@ class ServerTest extends TestCase
             self::assertSame(self::NEWVALUE, file_get_contents(self::REDIRECT));
         } catch (Exception $e) {
             $message = $e->getMessage();
-            if (str_contains($message, 'Connection refused')) {
+            if (str_contains($message, 'refused')) {
                 self::markTestSkipped('Unable to use web server');
             }
 

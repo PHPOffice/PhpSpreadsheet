@@ -27,7 +27,7 @@ class GrowthTest extends TestCase
             $result = Statistical\Trends::GROWTH($yValues, $xValues, $newValues, $const);
         }
 
-        self::assertEqualsWithDelta($expectedResult, $result[0], 1E-12);
+        self::assertEqualsWithDelta($expectedResult, $result, 1E-12);
     }
 
     public static function providerGROWTH(): array

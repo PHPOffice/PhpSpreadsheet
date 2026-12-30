@@ -50,6 +50,10 @@ class Factorial
         $factorial = 1;
         while ($factLoop > 1) {
             $factorial *= $factLoop--;
+            if (is_infinite($factorial)) {
+                // Overflow; also ends the loop when $factLoop is too big to change.
+                break;
+            }
         }
 
         return $factorial;
@@ -86,6 +90,10 @@ class Factorial
         $factorial = 1;
         while ($factLoop > 1) {
             $factorial *= $factLoop;
+            if (is_infinite($factorial)) {
+                // Overflow; also ends the loop when $factLoop is too big to change.
+                break;
+            }
             $factLoop -= 2;
         }
 

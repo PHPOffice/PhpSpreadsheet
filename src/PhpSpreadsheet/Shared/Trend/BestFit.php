@@ -343,9 +343,11 @@ abstract class BestFit
 
         $this->SSRegression = $this->goodnessOfFit * $SStot;
         $this->covariance = $SScov / $this->valueCount;
-        $this->correlation = ($this->valueCount * $sumXY - $sumX * $sumY) / sqrt(($this->valueCount * $sumX2 - $sumX ** 2) * ($this->valueCount * $sumY2 - $sumY ** 2));
-        $this->slopeSE = $this->stdevOfResiduals / sqrt($SSsex);
-        $this->intersectSE = $this->stdevOfResiduals * sqrt(1 / ($this->valueCount - ($sumX * $sumX) / $sumX2));
+        $correlationDivisor = sqrt(($this->valueCount * $sumX2 - $sumX ** 2) * ($this->valueCount * $sumY2 - $sumY ** 2));
+        $this->correlation = ($correlationDivisor == 0.0) ? 0.0 : ($this->valueCount * $sumXY - $sumX * $sumY) / $correlationDivisor;
+        $this->slopeSE = ($SSsex == 0.0) ? 0.0 : $this->stdevOfResiduals / sqrt($SSsex);
+        $intersectSEDivisor = ($sumX2 == 0.0) ? 0.0 : $this->valueCount - ($sumX * $sumX) / $sumX2;
+        $this->intersectSE = ($intersectSEDivisor == 0.0) ? 0.0 : $this->stdevOfResiduals * sqrt(1 / $intersectSEDivisor);
         if ($this->SSResiduals != 0.0) {
             if ($this->DFResiduals == 0.0) {
                 $this->f = 0.0;
@@ -404,7 +406,7 @@ abstract class BestFit
         }
 
         // calculate slope
-        $this->slope = $mBase / $mDivisor;
+        $this->slope = ($mDivisor == 0.0) ? 0.0 : $mBase / $mDivisor;
 
         // calculate intersect
         $this->intersect = ($const === true) ? $meanValueY - ($this->slope * $meanValueX) : 0.0;

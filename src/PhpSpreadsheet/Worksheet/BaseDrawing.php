@@ -496,12 +496,12 @@ class BaseDrawing implements IComparable
     }
 
     /**
-     * Set Fact Sizes and Type of Image.
+     * Set Fact Sizes and Type of Image passed as string rather than path.
      */
-    protected function setSizesAndType(string $path): void
+    protected function setSizesAndTypeFromString(string $imageString): void
     {
         if ($this->imageWidth === 0 && $this->imageHeight === 0 && $this->type === IMAGETYPE_UNKNOWN) {
-            $imageData = getimagesize($path);
+            $imageData = getimagesizefromstring($imageString);
 
             if (!empty($imageData)) {
                 $this->imageWidth = $imageData[0];

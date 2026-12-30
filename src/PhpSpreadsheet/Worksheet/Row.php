@@ -2,6 +2,8 @@
 
 namespace PhpOffice\PhpSpreadsheet\Worksheet;
 
+use PhpOffice\PhpSpreadsheet\Cell\Cell;
+
 class Row
 {
     private Worksheet $worksheet;
@@ -42,6 +44,8 @@ class Row
      *
      * @param string $startColumn The column address at which to start iterating
      * @param ?string $endColumn Optionally, the column address at which to stop iterating
+     *
+     * @return RowCellIterator<Cell>
      */
     public function getCellIterator(string $startColumn = 'A', ?string $endColumn = null, bool $iterateOnlyExistingCells = false): RowCellIterator
     {
