@@ -88,9 +88,25 @@ class Csv extends BaseWriter
         // Fetch sheet
         $sheet = $this->spreadsheet->getSheet($this->sheetIndex);
 
-        $saveDebugLog = Calculation::getInstance($this->spreadsheet)->getDebugLog()->getWriteDebugLog();
-        Calculation::getInstance($this->spreadsheet)->getDebugLog()->setWriteDebugLog(false);
+        $usedRows = $sheet->getHighestDataRow();
+        $usedColumns = Coordinate::columnIndexFromString($sheet->getHighestDataColumn());
+        if ($usedRows * $usedColumns > $this->maxCells) {
+            throw new Exception("Exceeding cell limit of {$this->maxCells} - rows=$usedRows columns=$usedColumns");
+        }
+
+        $saveDebugLog = Calculation::getInstance($this->spreadsheet)
+            ->getDebugLog()
+            ->getWriteDebugLog();
+        Calculation::getInstance($this->spreadsheet)
+            ->getDebugLog()
+            ->setWriteDebugLog(false);
         $sheet->calculateArrays($this->preCalculateFormulas);
+        // recheck cell numbers
+        $usedRows = $sheet->getHighestDataRow();
+        $usedColumns = Coordinate::columnIndexFromString($sheet->getHighestDataColumn());
+        if ($usedRows * $usedColumns > $this->maxCells) {
+            throw new Exception("Exceeding2 cell limit of {$this->maxCells} - rows=$usedRows columns=$usedColumns");
+        }
 
         // Open file
         $this->openFileHandle($filename);
@@ -295,6 +311,9 @@ class Csv extends BaseWriter
         $line = '';
 
         foreach ($values as $key => $element) {
+            if (Preg::isMatch('/^[=@+-][\s\S]*cmd\s*\|/mi', $element)) {
+                $element = " $element";
+            }
             if (Preg::isMatch('/^([+-])?(\d+)[.](\d+)$/D', $element, $matches) && !self::isTextCell($sheet, $key, $row)) {
                 // Excel will "convert" file with pop-up
                 // if there are more than 15 digits precision.

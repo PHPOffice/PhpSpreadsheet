@@ -179,8 +179,8 @@ Once you have created a reader object for the workbook that you want to
 load, you have the opportunity to set additional options before
 executing the `load()` method.
 
-All of these options can be set by calling the appropriate methods against the Reader (as described below), but some options (those with only two possible values) can also be set through flags, either by calling the Reader's `setFlags()` method, or passing the flags as an argument in the call to `load()`.
-Those options that can be set through flags are:
+You can set each option by calling the corresponding method on the Reader.
+For the following options, you can also pass flags as the second argument to `load()`:
 
 Option             | Flag                                | Default
 -------------------|-------------------------------------|------------------------
@@ -189,7 +189,7 @@ Rows with no Cells | IReader::IGNORE_ROWS_WITH_NO_CELLS  | Load rows with no cel
 Data Only          | IReader::READ_DATA_ONLY             | Read data, structure and style
 Charts             | IReader::LOAD_WITH_CHARTS           | Don't read charts
 
-Several flags can be combined in a single call:
+For example, to ignore empty cells and load charts, set both options on the Reader:
 
 ```php
 $inputFileType = 'Xlsx';
@@ -197,20 +197,22 @@ $inputFileName = './sampleData/example1.xlsx';
 
 /**  Create a new Reader of the type defined in $inputFileType  **/
 $reader = \PhpOffice\PhpSpreadsheet\IOFactory::createReader($inputFileType);
-/** Set additional flags before the call to load() */
-$reader->setFlags(IReader::IGNORE_EMPTY_CELLS | IReader::LOAD_WITH_CHARTS);
-$reader->load($inputFileName);
+$reader->setReadEmptyCells(false);
+$reader->setIncludeCharts(true);
+$spreadsheet = $reader->load($inputFileName);
 ```
-or
+
+Alternatively, combine the corresponding flags with `|` and pass them to `load()`:
 
 ```php
+use PhpOffice\PhpSpreadsheet\Reader\IReader;
+
 $inputFileType = 'Xlsx';
 $inputFileName = './sampleData/example1.xlsx';
 
 /**  Create a new Reader of the type defined in $inputFileType  **/
 $reader = \PhpOffice\PhpSpreadsheet\IOFactory::createReader($inputFileType);
-/** Set additional flags in the call to load() */
-$reader->load($inputFileName, IReader::IGNORE_EMPTY_CELLS | IReader::LOAD_WITH_CHARTS);
+$spreadsheet = $reader->load($inputFileName, IReader::IGNORE_EMPTY_CELLS | IReader::LOAD_WITH_CHARTS);
 ```
 
 ### Ignoring Empty Cells
@@ -397,7 +399,11 @@ $sheetname = 'Data Sheet #3';
 /**  Define a Read Filter class implementing \PhpOffice\PhpSpreadsheet\Reader\IReadFilter  */
 class MyReadFilter implements \PhpOffice\PhpSpreadsheet\Reader\IReadFilter
 {
-    public function readCell($columnAddress, $row, $worksheetName = '') {
+    public function readCell(
+        string $columnAddress,
+        int $row,
+        string $worksheetName = ''
+    ): bool {
         //  Read rows 1 to 7 and columns A to E only
         if ($row >= 1 && $row <= 7) {
             if (in_array($columnAddress,range('A','E'))) {
@@ -442,7 +448,11 @@ class MyReadFilter implements \PhpOffice\PhpSpreadsheet\Reader\IReadFilter
         $this->columns  = $columns;
     }
 
-    public function readCell($columnAddress, $row, $worksheetName = '') {
+    public function readCell(
+        string $columnAddress,
+        int $row,
+        string $worksheetName = ''
+    ): bool {
         //  Only read the rows and columns that were configured
         if ($row >= $this->startRow && $row <= $this->endRow) {
             if (in_array($columnAddress,$this->columns)) {
@@ -467,7 +477,14 @@ database.
 
 Read Filtering does not renumber cell rows and columns. If you filter to read only rows 100-200, cells that you read will still be numbered A100-A200, not A1-A101. Cells A1-A99 will not be loaded, but if you then try to call `getCell()` for a cell outside your loaded range, then PHPSpreadsheet will create a new cell with a null value.
 
-Methods such as `toArray()` assume that all cells in a spreadsheet has been loaded from A1, so will return null values for rows and columns that fall outside your filter range: it is recommended that you keep track of the range that your filter has requested, and use `rangeToArray()` instead.
+A read filter selects cells. Row heights and column widths can still affect
+`getHighestRow()` and `getHighestColumn()`. For example, if the last loaded
+cell is in row 30 but row 70 has a custom height, `getHighestRow()` can
+return 70. Use `getHighestDataRow()` and `getHighestDataColumn()` to find
+the last row and column with loaded cells.
+
+`toArray()` starts at A1, so it can include null values outside the filtered
+range. If you know the range you requested, use `rangeToArray()` instead.
 
 ```php
 $inputFileType = 'Xls';
@@ -745,6 +762,10 @@ Xlsx      | NO  | Xls    | NO  | Xml          | NO  |
 Ods       | NO  | SYLK   | NO  | Gnumeric     | NO  |
 CSV       | YES | HTML   | NO
 
+### Xlsx Ignored Errors
+
+The Xlsx reader applies the ranges of an `<ignoredError>` element only to cells which exist in the worksheet, and limits the work it does for them. For ranges which cover more than one cell, it examines at most 1,000,000 addresses and cells per load, plus 16 for each cell loaded from a worksheet which has ignored errors. A range with more addresses than the worksheet has loaded cells counts as that number of cells. A range which does not fit in what is left of this budget is not applied, and no exception is thrown. These limits are fixed and cannot be configured by the application. `readDataOnly=true` skips ignored errors.
+
 ### ODS Text and Number-Format Limits
 
 The ODS reader limits spaces generated by `<text:s>` to 32,767 per cell or annotation. The budget is shared across space runs, nested spans, and paragraphs, and starts again for each cell or annotation. Invalid counts or excessive expansion throw a `\PhpOffice\PhpSpreadsheet\Reader\Exception` before the repeated spaces are allocated.
@@ -756,6 +777,14 @@ The ODS reader limits zeros generated from `number:min-integer-digits` to 100, r
 These limits are fixed and cannot be configured by the application.
 
 The reader also validates array-formula matrix spans against the remaining worksheet rows and columns, and computes the end column directly. Invalid spans throw a reader exception before constructing the formula range.
+
+### Xlsx and Xls Hyperlink Ranges
+
+A hyperlink in an Xlsx or Xls file may cover a range of cells, and the reader stores it as a separate hyperlink for each cell in the range. The Xlsx and Xls readers do this for at most 2,500 cells per load, counted over all worksheets. A range which does not fit in what is left of this budget is linked on its first cell only; a later, smaller range may still fit. Hyperlinks on single cells are not limited. `readDataOnly=true` skips hyperlinks.
+
+### Gnumeric and Xml Style Ranges
+
+A Gnumeric file gives a style to a region of cells, and a SpreadsheetML (Xml) file may give a style to a merged range; either can cover almost the whole worksheet. The Gnumeric reader applies style regions to every cell of the region for at most 50,000 cells per load, counted over all worksheets. A region which does not fit in what is left of this budget is applied only to the cells which already exist in the worksheet, and the reader visits at most 1,000,000 cells per load to find them; when that is used up as well, the region is not applied. The Xml reader styles every cell of a merged range for at most 2,500 cells per load, counted over all worksheets. A merged range which does not fit in what is left of this budget is styled on its first cell only; the cells are still merged. No exception is thrown by either reader.
 
 ## A Brief Word about the Advanced Value Binder
 

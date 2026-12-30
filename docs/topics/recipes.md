@@ -2021,6 +2021,39 @@ $drawing->setWorksheet($spreadsheet->getActiveSheet());
 
 Note that GD images are memory-intensive.
 
+### Positioning an image with one or two cell anchors
+
+When writing an Xlsx file, `setCoordinates()` sets the cell for the
+upper-left corner of a drawing. `setOffsetX()` and `setOffsetY()` shift that
+corner right and down from the cell's upper-left corner, in pixels. With
+one anchor, the writer uses the drawing's width and height to set its size.
+
+Calling `setCoordinates2()` adds a second anchor for the lower-right corner.
+`setOffsetX2()` and `setOffsetY2()` are pixel offsets from the upper-left
+corner of that second cell. Excel can move and resize the drawing with its
+anchored cells. Use `setEditAs(Drawing::EDIT_AS_ONECELL)` for move-only behavior
+or `Drawing::EDIT_AS_ABSOLUTE` to keep the position and size fixed.
+
+Both anchors can be in the same cell. For example, the following positions
+the image relative to C2, with each corner at a different offset:
+
+```php
+$drawing->setWidth(48);
+$drawing->setCoordinates('C2');
+$drawing->setOffsetX(4);
+$drawing->setOffsetY(2);
+$drawing->setCoordinates2('C2');
+$drawing->setOffsetX2($drawing->getOffsetX() + $drawing->getWidth());
+$drawing->setOffsetY2($drawing->getOffsetY() + $drawing->getHeight());
+```
+
+`getImageWidth()` and `getImageHeight()` return the original image dimensions.
+`getWidth()` and `getHeight()` return the drawing dimensions after any
+scaling you applied. In a two-cell anchor, the two corners determine the
+size written to the worksheet. The sample
+[`48_Image_move_size_with_cells.php`](https://github.com/PHPOffice/PhpSpreadsheet/blob/master/samples/Basic4/48_Image_move_size_with_cells.php)
+shows how different anchor settings affect an image.
+
 ### Creating a Drawing from string or stream data
 
 If you want to create a drawing from a string containing the binary image data, or from an external datasource such as an S3 bucket, then you can create a new MemoryDrawing from these sources using the `fromString()` or `fromStream()` static methods.

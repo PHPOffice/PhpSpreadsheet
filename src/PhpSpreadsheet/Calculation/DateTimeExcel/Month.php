@@ -47,7 +47,8 @@ class Month
             return $e->getMessage();
         }
         $dateValue = floor($dateValue);
-        $adjustmentMonths = floor($adjustmentMonths);
+        // Excel truncates the months towards 0
+        $adjustmentMonths = $adjustmentMonths < 0 ? ceil($adjustmentMonths) : floor($adjustmentMonths);
 
         // Execute function
         $PHPDateObject = Helpers::adjustDateByMonths($dateValue, $adjustmentMonths);
@@ -91,7 +92,8 @@ class Month
             return $e->getMessage();
         }
         $dateValue = floor($dateValue);
-        $adjustmentMonths = floor($adjustmentMonths);
+        // Excel truncates the months towards 0
+        $adjustmentMonths = $adjustmentMonths < 0 ? ceil($adjustmentMonths) : floor($adjustmentMonths);
 
         // Execute function
         $PHPDateObject = Helpers::adjustDateByMonths($dateValue, $adjustmentMonths + 1);

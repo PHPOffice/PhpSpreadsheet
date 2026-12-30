@@ -7,9 +7,11 @@ namespace PhpOffice\PhpSpreadsheetTests\Writer\Html;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx as XlsxReader;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Style\Conditional;
 use PhpOffice\PhpSpreadsheet\Worksheet\Table;
 use PhpOffice\PhpSpreadsheet\Worksheet\Table\TableStyle;
 use PhpOffice\PhpSpreadsheet\Writer\Html as HtmlWriter;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class HtmlTableFormatTest extends TestCase
@@ -63,7 +65,74 @@ class HtmlTableFormatTest extends TestCase
         $spreadsheet->disconnectWorksheets();
     }
 
-    public function testBuiltinApplied(): void
+    /** @return array<string, array{bool, bool, bool, ?bool, bool}> */
+    public static function providerSkipStyleExport(): array
+    {
+        return [
+            'all formats disabled' => [true, true, false, null, false],
+            'formats enabled without tables or rules' => [false, false, true, null, true],
+            'builtin styles enabled without tables' => [false, false, false, true, false],
+            'only conditional formatting enabled on a sheet with just a table' => [true, false, false, null, true],
+            'only table formatting enabled on a sheet with just a rule' => [false, true, true, null, false],
+        ];
+    }
+
+    #[DataProvider('providerSkipStyleExport')]
+    public function testSkipStyleExport(
+        bool $hasTable,
+        bool $hasRule,
+        bool $tableFormats,
+        ?bool $tableFormatsBuiltin,
+        bool $conditionalFormatting
+    ): void {
+        $spreadsheet = $this->getMockBuilder(Spreadsheet::class)
+            ->onlyMethods(['getCellXfSupervisor'])
+            ->getMock();
+        $supervisor = $this->getMockBuilder(\PhpOffice\PhpSpreadsheet\Style\Style::class)
+            ->setConstructorArgs([true])
+            ->onlyMethods(['exportArray1'])
+            ->getMock();
+        $supervisor->bindParent($spreadsheet);
+        $spreadsheet->method('getCellXfSupervisor')->willReturn($supervisor);
+
+        $sheet = $spreadsheet->getActiveSheet();
+        $sheet->fromArray([['Year', 'Sales'], [2025, 125]]);
+        if ($hasTable) {
+            $sheet->addTable(new Table('A1:B2', 'Sales_Data'));
+        }
+        if ($hasRule) {
+            $rule = new Conditional();
+            $rule->setConditionType(Conditional::CONDITION_CELLIS)
+                ->setOperatorType(Conditional::OPERATOR_GREATERTHAN)
+                ->addCondition('100');
+            $rule->getStyle()->getFont()->setItalic(true);
+            $sheet->setConditionalStyles('B2', [$rule]);
+        }
+        $sheet->getStyle('B2')->getFont()->setBold(true);
+        $sheet->setSelectedCells('A1');
+        $writer = new HtmlWriter($spreadsheet);
+        $writer->setUseInlineCss(true);
+        $writer->setTableFormats($tableFormats, $tableFormatsBuiltin);
+        $writer->setConditionalFormatting($conditionalFormatting);
+
+        $supervisor->expects(self::never())->method('exportArray1');
+        $html = $writer->generateHtmlAll();
+        self::assertSame('A1', $sheet->getSelectedCells());
+        self::assertMatchesRegularExpression('/<td [^>]*font-weight:bold[^>]*>125<\/td>/', $html);
+        $spreadsheet->disconnectWorksheets();
+    }
+
+    /** @return array<string, array{bool, ?bool}> */
+    public static function providerBuiltinApplied(): array
+    {
+        return [
+            'default for unstyled tables' => [true, null],
+            'only builtin styles' => [false, true],
+        ];
+    }
+
+    #[DataProvider('providerBuiltinApplied')]
+    public function testBuiltinApplied(bool $tableFormats, ?bool $tableFormatsBuiltin): void
     {
         $spreadsheet = new Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
@@ -85,7 +154,7 @@ class HtmlTableFormatTest extends TestCase
         $table->setStyle($tableStyle);
         $sheet->addTable($table);
         $writer = new HtmlWriter($spreadsheet);
-        $writer->setTableFormats(true); // format all tables using a default style for unstyled
+        $writer->setTableFormats($tableFormats, $tableFormatsBuiltin);
         $this->data = $writer->generateHtmlAll();
         $expectedMatches = [
             ['A1', '<td class="column0 style0 s" style="color:#FFFFFF;background-color:#000000;">Year</td>', 'table style for header row cell A1'],
