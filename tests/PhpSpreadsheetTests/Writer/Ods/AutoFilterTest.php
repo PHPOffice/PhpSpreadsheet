@@ -57,4 +57,25 @@ class AutoFilterTest extends AbstractFunctional
 
         self::assertSame('A1:C9', $reloaded->getActiveSheet()->getAutoFilter()->getRange());
     }
+
+    public function testApostropheInSheetName(): void
+    {
+        $spreadsheet = new Spreadsheet();
+        $worksheet = $spreadsheet->getActiveSheet();
+        $worksheet->setTitle("Bob's sales");
+        $worksheet->fromArray([
+            ['Year', 'Sales'],
+            [2020, 100],
+            [2021, 120],
+        ]);
+        $worksheet->setAutoFilter('A1:B3');
+
+        $reloaded = $this->writeAndReload($spreadsheet, 'Ods');
+        $spreadsheet->disconnectWorksheets();
+
+        $rsheet = $reloaded->getActiveSheet();
+        self::assertSame("Bob's sales", $rsheet->getTitle());
+        self::assertSame('A1:B3', $rsheet->getAutoFilter()->getRange());
+        $reloaded->disconnectWorksheets();
+    }
 }
