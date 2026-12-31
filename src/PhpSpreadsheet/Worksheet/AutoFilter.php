@@ -810,7 +810,8 @@ class AutoFilter implements Stringable
                     }
                     //    Test if we want to include blanks in our filter criteria
                     $blanks = false;
-                    $ruleDataSet = array_filter($ruleValues);
+                    //    Only '' or null selects blanks; 0 and '0' are ordinary values
+                    $ruleDataSet = array_filter($ruleValues, fn ($value): bool => $value !== '' && $value !== null);
                     if (count($ruleValues) != count($ruleDataSet)) {
                         $blanks = true;
                     }
