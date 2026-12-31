@@ -115,4 +115,33 @@ class MemoryDrawingTest extends TestCase
         self::assertSame(MemoryDrawing::MIMETYPE_DEFAULT, $drawing->getMimeType(), 'bmp not supporteed - use default');
         self::assertSame(MemoryDrawing::RENDERING_DEFAULT, $drawing->getRenderingFunction(), 'bmp not supported - use default');
     }
+
+    public function testClonePaletteImageKeepsTransparency(): void
+    {
+        $gdImage = imagecreate(4, 4);
+        self::assertNotFalse($gdImage);
+        $transparent = (int) imagecolorallocate($gdImage, 255, 0, 255);
+        $red = (int) imagecolorallocate($gdImage, 255, 0, 0);
+        imagecolortransparent($gdImage, $transparent);
+        imagesetpixel($gdImage, 1, 1, $red);
+
+        $drawing = new MemoryDrawing();
+        $drawing->setImageResource($gdImage);
+        $clone = clone $drawing;
+
+        $clonedImage = $clone->getImageResource();
+        self::assertNotNull($clonedImage);
+        self::assertNotSame($gdImage, $clonedImage);
+        self::assertSame(127, imagecolorsforindex($clonedImage, (int) imagecolorat($clonedImage, 0, 0))['alpha']);
+        self::assertSame(
+            ['red' => 255, 'green' => 0, 'blue' => 0, 'alpha' => 0],
+            imagecolorsforindex($clonedImage, (int) imagecolorat($clonedImage, 1, 1))
+        );
+    }
+
+    public function testCloneWithoutImage(): void
+    {
+        $clone = clone new MemoryDrawing();
+        self::assertNull($clone->getImageResource());
+    }
 }
