@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PhpOffice\PhpSpreadsheetTests\Calculation\Functions\LookupRef;
 
 use PhpOffice\PhpSpreadsheet\Calculation\Calculation;
+use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
 use PhpOffice\PhpSpreadsheet\Calculation\LookupRef;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -44,6 +45,53 @@ class LookupTest extends TestCase
                 '{"Red"; "Orange"; "Yellow"; "Green"; "Blue"}',
             ],
         ];
+    }
+
+    #[DataProvider('providerLookupArrayForm')]
+    public function testLookupArrayForm(mixed $expectedResult, string $arguments): void
+    {
+        $result = Calculation::getInstance()->calculateFormula("=LOOKUP({$arguments})");
+        self::assertSame($expectedResult, $result);
+    }
+
+    public static function providerLookupArrayForm(): array
+    {
+        return [
+            '2x2, first row' => [2, '1, {1,2;3,4}'],
+            '2x2, last row' => [4, '3, {1,2;3,4}'],
+            '2x2, between rows' => [2, '2, {1,2;3,4}'],
+            '2x2, below smallest value' => [ExcelError::NA(), '0, {1,2;3,4}'],
+            '1x2, first value' => [1, '1, {1,2}'],
+            '1x2, last value' => [2, '2, {1,2}'],
+            '2x3 searches first row' => [5, '2, {1,2,3;4,5,6}'],
+            '3x2 searches first column' => [4, '3, {1,2;3,4;5,6}'],
+            '2x1, first value' => [1, '1, {1;2}'],
+            '2x1, last value' => [2, '2, {1;2}'],
+            '1x1' => [1, '1, {1}'],
+            '1x3' => [2, '2, {1,2,3}'],
+            '3x1' => [2, '2, {1;2;3}'],
+            '3x3 returns from last column' => [6, '4, {1,2,3;4,5,6;7,8,9}'],
+            '4x3 returns from last column' => [6, '4, {1,2,3;4,5,6;7,8,9;10,11,12}'],
+            '3x4 searches first row and returns from last' => [10, '2, {1,2,3,4;5,6,7,8;9,10,11,12}'],
+            'array of lookup values' => [[[3, 6]], '{1,4}, {1,2,3;4,5,6;7,8,9}'],
+            '1x2 with result vector' => [8, '1, {1,2}, {8,9}'],
+            '2x1 with result vector' => [8, '1, {1;2}, {8;9}'],
+        ];
+    }
+
+    public function testLookupArrayFormWithCellRange(): void
+    {
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+        $sheet->fromArray([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]], null, 'B2');
+        $sheet->getCell('G1')->setValue('=LOOKUP(5,B2:D4)');
+        $sheet->getCell('G2')->setValue('=LOOKUP(2,B2:E4)');
+        $sheet->getCell('G3')->setValue('=LOOKUP(1,B2:B3)');
+
+        self::assertSame(7, $sheet->getCell('G1')->getCalculatedValue());
+        self::assertSame(10, $sheet->getCell('G2')->getCalculatedValue());
+        self::assertSame(1, $sheet->getCell('G3')->getCalculatedValue());
+        $spreadsheet->disconnectWorksheets();
     }
 
     public function testBoolsAsInt(): void
