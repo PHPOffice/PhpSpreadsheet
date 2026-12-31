@@ -76,6 +76,7 @@ class OdsInfoTest extends TestCase
     public function testReadBadFileInfo(): void
     {
         $this->expectException(ReaderException::class);
+        $this->expectExceptionMessage('Could not find zip member');
         $filename = __FILE__;
         $reader = new Ods();
         $reader->listWorkSheetInfo($filename);
@@ -113,5 +114,32 @@ class OdsInfoTest extends TestCase
                 'sheetState' => 'visible',
             ],
         ], $wsinfo);
+    }
+
+    public function testEmptyTableRow(): void
+    {
+        $this->expectException(ReaderException::class);
+        $this->expectExceptionMessage('Empty table:table-row element');
+        $reader = new Ods();
+        $filename = 'tests/data/Reader/Ods/selfrow.ods';
+        $reader->listWorkSheetInfo($filename);
+    }
+
+    public function testEmptyTableTable(): void
+    {
+        $this->expectException(ReaderException::class);
+        $this->expectExceptionMessage('Empty table:table element');
+        $reader = new Ods();
+        $filename = 'tests/data/Reader/Ods/selftable.ods';
+        $reader->listWorkSheetInfo($filename);
+    }
+
+    public function testNoBody(): void
+    {
+        $this->expectException(ReaderException::class);
+        $this->expectExceptionMessage('office:body tag');
+        $reader = new Ods();
+        $filename = 'tests/data/Reader/Ods/nobody.ods';
+        $reader->listWorkSheetNames($filename);
     }
 }
