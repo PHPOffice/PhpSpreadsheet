@@ -17,8 +17,8 @@ Please do not report security vulnerabilities through public GitHub issues.
 
 | Version              | Supported |
 | -------------------- | --------- |
-| >= 5.13.0            | ✅ |
-| < 5.13.0             | ❌ |
+| >= 5.14.0            | ✅ |
+| < 5.14.0             | ❌ |
 
 ## Disclosure Policy
 

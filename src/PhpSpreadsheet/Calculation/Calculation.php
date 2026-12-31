@@ -1830,7 +1830,7 @@ class Calculation extends CalculationLocale
 
                 if (
                     !$storeValueIsArray
-                    && (isset($storeValue) || $tokenData['reference'] === 'NULL')
+                    && isset($storeValue)
                     && (!$storeValueAsBool || Information\ErrorValue::isError($storeValue) || ($storeValue === 'Pruned branch'))
                 ) {
                     // If branching value is not true, we don't need to compute
@@ -1868,7 +1868,7 @@ class Calculation extends CalculationLocale
 
                 if (
                     !$storeValueIsArray
-                    && (isset($storeValue) || $tokenData['reference'] === 'NULL')
+                    && isset($storeValue)
                     && ($storeValueAsBool || Information\ErrorValue::isError($storeValue) || ($storeValue === 'Pruned branch'))
                 ) {
                     // If branching value is true, we don't need to compute
@@ -1904,7 +1904,16 @@ class Calculation extends CalculationLocale
                         $this->debugLog->writeDebugLog('Evaluated Structured Reference %s as value %s', $token->value(), $this->showValue($rangeValue));
                     } else {
                         $this->debugLog->writeDebugLog('Evaluating Structured Reference %s as Cell %s', $token->value(), $cellRange);
-                        $cellValue = $cell->getWorksheet()->getCell($cellRange)->getCalculatedValue(false);
+                        $cellSheet = $cell->getWorksheet();
+                        $cellAddress = $cellRange;
+                        if (str_contains($cellRange, '!')) {
+                            [$sheetName, $cellAddress] = Worksheet::extractSheetTitle($cellRange, true, true);
+                            $cellSheet = $cellSheet->getParentOrThrow()->getSheetByNameOrThrow($sheetName);
+                        }
+                        $cellValue = $cellSheet->getCell($cellAddress)->getCalculatedValue(false);
+                        if ($pCellParent !== null) {
+                            $cell->attach($pCellParent);
+                        }
                         $stack->push('Cell Reference', $cellValue, $cellRange);
                         $this->debugLog->writeDebugLog('Evaluated Structured Reference %s as value %s', $token->value(), $this->showValue($cellValue));
                     }
@@ -2641,12 +2650,12 @@ class Calculation extends CalculationLocale
             //    Ensure that both operands are arrays/matrices
             if (is_array($operand1)) {
                 foreach ($operand1 as $key => $value) {
-                    $operand1[$key] = Functions::flattenArray($value);
+                    $operand1[$key] = is_array($value) ? Functions::flattenArray($value) : [$value];
                 }
             }
             if (is_array($operand2)) {
                 foreach ($operand2 as $key => $value) {
-                    $operand2[$key] = Functions::flattenArray($value);
+                    $operand2[$key] = is_array($value) ? Functions::flattenArray($value) : [$value];
                 }
             }
             [$rows, $columns] = self::checkMatrixOperands($operand1, $operand2, 3);
