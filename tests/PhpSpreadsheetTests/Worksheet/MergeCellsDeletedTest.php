@@ -9,6 +9,7 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use PhpOffice\PhpSpreadsheet\Style\Fill;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class MergeCellsDeletedTest extends TestCase
@@ -165,5 +166,53 @@ class MergeCellsDeletedTest extends TestCase
         self::assertSame($expected, array_keys($sheet->getMergeCells()));
 
         $spreadsheet->disconnectWorksheets();
+    }
+
+    /** @param string[] $expected */
+    #[DataProvider('providerTruncatedByRemoveRow')]
+    public function testTruncatedByRemoveRow(array $expected, string $range, int $row, int $numberOfRows): void
+    {
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+        $sheet->getCell('E12')->setValue('last');
+        $sheet->mergeCells($range);
+        $sheet->removeRow($row, $numberOfRows);
+        self::assertSame($expected, array_values($sheet->getMergeCells()));
+        $spreadsheet->disconnectWorksheets();
+    }
+
+    public static function providerTruncatedByRemoveRow(): array
+    {
+        return [
+            'last row' => [['B3:B7'], 'B3:B8', 8, 1],
+            'last 2 rows' => [['B3:B6'], 'B3:B8', 7, 2],
+            'last 4 rows and 2 rows below' => [['B3:B4'], 'B3:B8', 5, 6],
+            'only 1 row left, 2 columns' => [['B3:C3'], 'B3:C8', 4, 5],
+            'only 1 row left, 1 column' => [[], 'B3:B8', 4, 5],
+        ];
+    }
+
+    /** @param string[] $expected */
+    #[DataProvider('providerTruncatedByRemoveColumn')]
+    public function testTruncatedByRemoveColumn(array $expected, string $range, string $column, int $numberOfColumns): void
+    {
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+        $sheet->getCell('L5')->setValue('last');
+        $sheet->mergeCells($range);
+        $sheet->removeColumn($column, $numberOfColumns);
+        self::assertSame($expected, array_values($sheet->getMergeCells()));
+        $spreadsheet->disconnectWorksheets();
+    }
+
+    public static function providerTruncatedByRemoveColumn(): array
+    {
+        return [
+            'last column' => [['C2:G2'], 'C2:H2', 'H', 1],
+            'last 2 columns' => [['C2:F2'], 'C2:H2', 'G', 2],
+            'last 4 columns and 2 columns to the right' => [['C2:D2'], 'C2:H2', 'E', 6],
+            'only 1 column left, 2 rows' => [['C2:C3'], 'C2:H3', 'D', 5],
+            'only 1 column left, 1 row' => [[], 'C2:H2', 'D', 5],
+        ];
     }
 }
