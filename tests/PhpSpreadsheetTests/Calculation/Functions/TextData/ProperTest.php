@@ -72,8 +72,8 @@ class ProperTest extends AllSetupTeardown
     public static function providerProperArray(): array
     {
         return [
-            'row vector' => [[["Let's", 'All Change', 'Case']], '{"lEt\'S", "aLl chAngE", "cAsE"}'],
-            'column vector' => [[["Let's"], ['All Change'], ['Case']], '{"lEt\'S"; "aLl chAngE"; "cAsE"}'],
+            'row vector' => [[["Let'S", 'All Change', 'Case']], '{"lEt\'S", "aLl chAngE", "cAsE"}'],
+            'column vector' => [[["Let'S"], ['All Change'], ['Case']], '{"lEt\'S"; "aLl chAngE"; "cAsE"}'],
             'matrix' => [[['Build All', 'Your Workbooks'], ['With', 'Phpspreadsheet']], '{"bUIld aLL", "yOUr WOrkBOOks"; "wiTH", "PhpSpreadsheet"}'],
         ];
     }

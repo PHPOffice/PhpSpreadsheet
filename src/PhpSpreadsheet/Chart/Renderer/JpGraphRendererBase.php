@@ -139,6 +139,22 @@ abstract class JpGraphRendererBase implements IRenderer
         return $datasetLabels;
     }
 
+    /**
+     * JpGraph uses each legend of a pie plot as a sprintf() format for the value of its slice.
+     * A percent sign in a label must be doubled, so that the label is shown as it is.
+     *
+     * @param mixed[] $labels
+     *
+     * @return string[]
+     */
+    private static function escapeLegendFormats(array $labels): array
+    {
+        return array_map(
+            static fn (mixed $label): string => str_replace('%', '%%', is_scalar($label) ? (string) $label : ''),
+            $labels
+        );
+    }
+
     private function percentageSumCalculation(int $groupID, $seriesCount)
     {
         $sumValues = [];
@@ -707,7 +723,7 @@ abstract class JpGraphRendererBase implements IRenderer
                     if ($exploded) {
                         $seriesPlot->ExplodeAll();
                     }
-                    $seriesPlot->SetLegends($datasetLabels);
+                    $seriesPlot->SetLegends(self::escapeLegendFormats($datasetLabels));
                 }
 
                 $this->graph->Add($seriesPlot);

@@ -3,6 +3,7 @@
 namespace PhpOffice\PhpSpreadsheet\Reader\Xls;
 
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
+use PhpOffice\PhpSpreadsheet\Reader\Exception as ReaderException;
 use PhpOffice\PhpSpreadsheet\Reader\Xls;
 use PhpOffice\PhpSpreadsheet\Shared\Escher\DgContainer;
 use PhpOffice\PhpSpreadsheet\Shared\Escher\DgContainer\SpgrContainer;
@@ -17,6 +18,12 @@ use PhpOffice\PhpSpreadsheet\Shared\Escher\DggContainer\BstoreContainer\BSE\Blip
  */
 class Escher
 {
+    private const MAX_NESTING_DEPTH = 256;
+    /** @var int Maximum decompressed bytes per metafile (reader limit). */
+    protected const MAX_DECOMPRESSED_METAFILE_SIZE = 4 * 1024 * 1024;
+    /** @var int Maximum decompressed metafile bytes per Escher stream (reader limit). */
+    protected const MAX_TOTAL_DECOMPRESSED_METAFILE_SIZE = 16 * 1024 * 1024;
+
     const DGGCONTAINER = 0xF000;
     const BSTORECONTAINER = 0xF001;
     const DGCONTAINER = 0xF002;
@@ -52,6 +59,13 @@ class Escher
      * Current position of stream pointer in Escher stream data.
      */
     private int $pos;
+
+    private int $depth = 0;
+
+    /** @var self<*>|null Root reader that owns the stream's metafile byte count. */
+    private ?self $root = null;
+
+    private int $metafileBytes = 0;
 
     /**
      * The object to be returned by the reader. Modified during load.
@@ -106,9 +120,41 @@ class Escher
         $this->dataSize = strlen($this->data);
 
         $this->pos = 0;
+        $this->parse();
 
+        return $this->object;
+    }
+
+    /** @param self<*> $reader */
+    private function readChild(self $reader, int $length): void
+    {
+        if ($this->depth >= self::MAX_NESTING_DEPTH) {
+            throw new ReaderException('Escher container nesting is too deep.');
+        }
+
+        // The parent has advanced to the validated end of this record.
+        $reader->data = $this->data;
+        $reader->dataSize = $this->pos;
+        $reader->pos = $this->pos - $length;
+        $reader->depth = $this->depth + 1;
+        $reader->root = $this->root ?? $this;
+        $reader->parse();
+    }
+
+    private function parse(): void
+    {
         // Parse Escher stream
         while ($this->pos < $this->dataSize) {
+            $remaining = $this->dataSize - $this->pos;
+            if ($remaining < 8) {
+                throw new ReaderException('Truncated Escher record header.');
+            }
+
+            $length = Xls::getInt4d($this->data, $this->pos + 4);
+            if ($length < 0 || $length > $remaining - 8) {
+                throw new ReaderException('Invalid Escher record length.');
+            }
+
             // offset: 2; size: 2: Record Type
             $fbt = Xls::getUInt2d($this->data, $this->pos + 2);
             $routine = self::WHICH_ROUTINE[$fbt] ?? 'readDefault';
@@ -116,8 +162,6 @@ class Escher
                 $this->$routine();
             }
         }
-
-        return $this->object;
     }
 
     /**
@@ -147,7 +191,6 @@ class Escher
     private function readDggContainer(): void
     {
         $length = Xls::getInt4d($this->data, $this->pos + 4);
-        $recordData = substr($this->data, $this->pos + 8, $length);
 
         // move stream pointer to next record
         $this->pos += 8 + $length;
@@ -156,7 +199,7 @@ class Escher
         $dggContainer = new DggContainer();
         $this->applyAttribute('setDggContainer', $dggContainer);
         $reader = new self($dggContainer);
-        $reader->load($recordData);
+        $this->readChild($reader, $length);
     }
 
     /**
@@ -177,7 +220,6 @@ class Escher
     private function readBstoreContainer(): void
     {
         $length = Xls::getInt4d($this->data, $this->pos + 4);
-        $recordData = substr($this->data, $this->pos + 8, $length);
 
         // move stream pointer to next record
         $this->pos += 8 + $length;
@@ -186,7 +228,7 @@ class Escher
         $bstoreContainer = new BstoreContainer();
         $this->applyAttribute('setBstoreContainer', $bstoreContainer);
         $reader = new self($bstoreContainer);
-        $reader->load($recordData);
+        $this->readChild($reader, $length);
     }
 
     /**
@@ -200,10 +242,14 @@ class Escher
         $recInstance = (0xFFF0 & Xls::getUInt2d($this->data, $this->pos)) >> 4;
 
         $length = Xls::getInt4d($this->data, $this->pos + 4);
-        $recordData = substr($this->data, $this->pos + 8, $length);
+        $recordOffset = $this->pos + 8;
 
         // move stream pointer to next record
         $this->pos += 8 + $length;
+
+        if ($length < 36) {
+            throw new ReaderException('Truncated Escher BSE record.');
+        }
 
         // add BSE to BstoreContainer
         $BSE = new BSE();
@@ -236,7 +282,10 @@ class Escher
         //$unused1 = ord($recordData[32]);
 
         // offset: 33; size: 1; size of nameData in bytes (including null terminator)
-        $cbName = ord($recordData[33]);
+        $cbName = ord($this->data[$recordOffset + 33]);
+        if (($cbName % 2) !== 0 || $cbName > $length - 36) {
+            throw new ReaderException('Invalid Escher BSE name length.');
+        }
 
         // offset: 34; size: 1; unused2
         //$unused2 = ord($recordData[34]);
@@ -248,11 +297,11 @@ class Escher
         //$nameData = substr($recordData, 36, $cbName);
 
         // offset: 36 + $cbName, size: var; the BLIP data
-        $blipData = substr($recordData, 36 + $cbName);
+        $blipLength = $length - 36 - $cbName;
 
         // record is a container, read contents
         $reader = new self($BSE);
-        $reader->load($blipData);
+        $this->readChild($reader, $blipLength);
     }
 
     /**
@@ -348,12 +397,10 @@ class Escher
         $recInstance = (0xFFF0 & Xls::getUInt2d($this->data, $this->pos)) >> 4;
 
         $length = Xls::getInt4d($this->data, $this->pos + 4);
-        $recordData = substr($this->data, $this->pos + 8, $length);
+        $pos = $this->pos + 8;
 
         // move stream pointer to next record
         $this->pos += 8 + $length;
-
-        $pos = 0;
 
         // offset: 0; size: 16; rgbUid1 (MD4 digest of)
         $pos += 16;
@@ -363,22 +410,50 @@ class Escher
             $pos += 16;
         }
 
+        if ($this->pos - $pos < 34) {
+            throw new ReaderException('Truncated Escher metafile header.');
+        }
+
         // offset: var; size: 34; metafileHeader
         // size: 4; cbSize, uncompressed size of the metafile
         // size: 16; rcBounds
         // size: 8; ptSize
         // size: 4; cbSave, size of the metafile data
-        $cbSave = Xls::getInt4d($recordData, $pos + 28);
+        $cbSize = Xls::getInt4d($this->data, $pos);
+        $root = $this->root ?? $this;
+        if ($cbSize < 0 || $cbSize > $root::MAX_DECOMPRESSED_METAFILE_SIZE) {
+            throw new ReaderException('Invalid Escher metafile size.');
+        }
+        $remainingBudget = $root::MAX_TOTAL_DECOMPRESSED_METAFILE_SIZE - $root->metafileBytes;
+        if ($remainingBudget <= 0 || $cbSize > $remainingBudget) {
+            throw new ReaderException('Escher metafile budget exceeded.');
+        }
+        $cbSave = Xls::getInt4d($this->data, $pos + 28);
         // size: 1; compression (0x00: DEFLATE, 0xFE: none)
-        $compression = ord($recordData[$pos + 32] ?? "\xFE");
+        $compression = ord($this->data[$pos + 32]);
+        if (!in_array($compression, [0x00, 0xFE], true)) {
+            throw new ReaderException('Unsupported Escher metafile compression.');
+        }
         // size: 1; filter
+        $filter = ord($this->data[$pos + 33]);
+        if ($filter !== 0xFE) {
+            throw new ReaderException('Invalid Escher metafile filter.');
+        }
         $pos += 34;
 
+        if ($cbSave < 0 || $cbSave > $this->pos - $pos) {
+            throw new ReaderException('Invalid Escher metafile payload size.');
+        }
+
         // offset: var; size: var; the metafile data
-        $data = substr($recordData, $pos, $cbSave);
+        if ($compression === 0xFE && $cbSave !== $cbSize) {
+            throw new ReaderException('Invalid Escher metafile data.');
+        }
+        $root->metafileBytes += $cbSize;
+        $data = substr($this->data, $pos, $cbSave);
         if ($compression === 0x00) {
-            $data = @gzuncompress($data);
-            if ($data === false) {
+            $data = $this->decompressMetafile($data, $cbSize);
+            if ($data === null) {
                 return;
             }
         }
@@ -387,6 +462,37 @@ class Escher
         $blip->setData($data);
 
         $this->applyAttribute('setBlip', $blip);
+    }
+
+    private function decompressMetafile(string $data, int $cbSize): ?string
+    {
+        $context = inflate_init(ZLIB_ENCODING_DEFLATE);
+        if ($context === false || $data === '') {
+            return null;
+        }
+        $chunkSize = max(1, min(4096, intdiv(max(1032, $cbSize), 1032)));
+        $output = '';
+        for ($offset = 0, $length = strlen($data); $offset < $length; $offset += $chunkSize) {
+            $chunk = @inflate_add($context, substr($data, $offset, $chunkSize));
+            if ($chunk === false) {
+                return null;
+            }
+            $output .= $chunk;
+            if (strlen($output) > $cbSize) {
+                throw new ReaderException('Invalid Escher metafile data.');
+            }
+            if (inflate_get_status($context) === ZLIB_STREAM_END) {
+                break;
+            }
+        }
+        if (inflate_get_status($context) !== ZLIB_STREAM_END) {
+            return null;
+        }
+        if (strlen($output) !== $cbSize) {
+            throw new ReaderException('Invalid Escher metafile data.');
+        }
+
+        return $output;
     }
 
     /**
@@ -443,7 +549,6 @@ class Escher
     private function readDgContainer(): void
     {
         $length = Xls::getInt4d($this->data, $this->pos + 4);
-        $recordData = substr($this->data, $this->pos + 8, $length);
 
         // move stream pointer to next record
         $this->pos += 8 + $length;
@@ -452,7 +557,7 @@ class Escher
         $dgContainer = new DgContainer();
         $this->applyAttribute('setDgContainer', $dgContainer);
         $reader = new self($dgContainer);
-        $reader->load($recordData);
+        $this->readChild($reader, $length);
     }
 
     /**
@@ -475,7 +580,6 @@ class Escher
         // context is either context DgContainer or SpgrContainer
 
         $length = Xls::getInt4d($this->data, $this->pos + 4);
-        $recordData = substr($this->data, $this->pos + 8, $length);
 
         // move stream pointer to next record
         $this->pos += 8 + $length;
@@ -492,7 +596,7 @@ class Escher
         }
 
         $reader = new self($spgrContainer);
-        $reader->load($recordData);
+        $this->readChild($reader, $length);
     }
 
     /**
@@ -501,7 +605,6 @@ class Escher
     private function readSpContainer(): void
     {
         $length = Xls::getInt4d($this->data, $this->pos + 4);
-        $recordData = substr($this->data, $this->pos + 8, $length);
 
         // add spContainer to spgrContainer
         $spContainer = new SpContainer();
@@ -512,7 +615,7 @@ class Escher
 
         // record is a container, read contents
         $reader = new self($spContainer);
-        $reader->load($recordData);
+        $this->readChild($reader, $length);
     }
 
     /**
@@ -631,7 +734,11 @@ class Escher
      */
     private function readOfficeArtRGFOPTE(string $data, int $n): void
     {
-        $splicedComplexData = substr($data, 6 * $n);
+        $dataLength = strlen($data);
+        $complexOffset = 6 * $n;
+        if ($complexOffset > $dataLength) {
+            throw new ReaderException('Truncated Escher property table.');
+        }
 
         // loop through property-value pairs
         for ($i = 0; $i < $n; ++$i) {
@@ -654,11 +761,12 @@ class Escher
             $op = Xls::getInt4d($fopte, 2);
 
             if ($opidFComplex) {
-                $complexData = substr($splicedComplexData, 0, $op);
-                $splicedComplexData = substr($splicedComplexData, $op);
-
-                // we store string value with complex data
-                $value = $complexData;
+                if ($op < 0 || $op > $dataLength - $complexOffset) {
+                    throw new ReaderException('Invalid Escher complex property length.');
+                }
+                // Copy only this property's value, never the remaining suffix.
+                $value = substr($data, $complexOffset, $op);
+                $complexOffset += $op;
             } else {
                 // we store integer value
                 $value = $op;

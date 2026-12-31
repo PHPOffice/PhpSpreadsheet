@@ -62,6 +62,10 @@ class CharacterConvert
         if ($character > 0x10FFFD) { // last assigned
             return ExcelError::NA();
         }
+        if (!$ansi && $character >= 0xD800 && $character <= 0xDFFF) {
+            // a surrogate is half of a character, as Excel's UNICHAR says
+            return ExcelError::NA();
+        }
         if ($ansi) {
             $result = chr($character);
 

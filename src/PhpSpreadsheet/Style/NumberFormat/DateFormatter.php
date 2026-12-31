@@ -10,6 +10,11 @@ use Throwable;
 class DateFormatter
 {
     /**
+     * Stands for A or P, which have no PHP equivalent.
+     */
+    private const ONE_LETTER_SUFFIX = "\x02";
+
+    /**
      * Search/replace values to convert Excel date/time format masks to PHP format masks.
      */
     private const DATE_FORMAT_REPLACEMENTS = [
@@ -17,6 +22,8 @@ class DateFormatter
         '\\' => '',
         //    12-hour suffix
         'am/pm' => 'A',
+        //    12-hour suffix with one letter
+        'a/p' => self::ONE_LETTER_SUFFIX,
         //    4-digit year
         'e' => 'Y',
         'yyyy' => 'Y',
@@ -28,11 +35,6 @@ class DateFormatter
         'mmmm' => 'F',
         //    short month name
         'mmm' => 'M',
-        //    mm is minutes if time, but can also be month w/leading zero
-        //    so we try to identify times be the inclusion of a : separator in the mask
-        //    It isn't perfect, but the best way I know how
-        ':mm' => ':i',
-        'mm:' => 'i:',
         //    full day of week name
         'dddd' => 'l',
         //    short day of week name
@@ -72,6 +74,16 @@ class DateFormatter
         //    seconds
         'ss' => 's',
     ];
+
+    /**
+     * Finds quoted literals, which are not captured, and date/time codes.
+     */
+    private const CODES_REGEX = '/"[^"]*"|(am\/pm|a\/p|\[(?:h+|m+|s+)\]|h+|m+|s+|d+|y+|e+)/';
+
+    /**
+     * Stands for minutes without a leading zero, which have no PHP equivalent.
+     */
+    private const MINUTES_NO_LEADING_ZERO = "\x01";
 
     private const HOURS_IN_DAY = 24;
     private const MINUTES_IN_DAY = 60 * self::HOURS_IN_DAY;
@@ -119,6 +131,52 @@ class DateFormatter
         }
     }
 
+    /**
+     * m and mm are minutes if the code before them is an hour, or if the code after them is a second.
+     * Otherwise, they are the month. Any literals between the codes are ignored.
+     */
+    private static function replaceMinutes(string $format): string
+    {
+        Preg::matchAllWithOffsets(self::CODES_REGEX, $format, $matches);
+        $codes = [];
+        foreach ($matches[1] ?? [] as [$code, $offset]) {
+            if ($code !== null) {
+                $codes[] = [$code, $offset];
+            }
+        }
+
+        // Start at the end so that the offsets remain valid
+        for ($i = count($codes) - 1; $i >= 0; --$i) {
+            [$code, $offset] = $codes[$i];
+            if ($code !== 'm' && $code !== 'mm') {
+                continue;
+            }
+            $previous = ltrim($codes[$i - 1][0] ?? '', '[');
+            $next = ltrim($codes[$i + 1][0] ?? '', '[');
+            if (str_starts_with($previous, 'h') || str_starts_with($next, 's')) {
+                $format = substr_replace($format, ($code === 'm') ? self::MINUTES_NO_LEADING_ZERO : 'i', $offset, strlen($code));
+            }
+        }
+
+        return $format;
+    }
+
+    /**
+     * AM/PM or A/P sets the 12-hour clock for the whole format, not only for the block it is in.
+     *
+     * @param string[] $blocks Non-quoted blocks have an even key
+     */
+    private static function is12Hour(array $blocks): bool
+    {
+        foreach ($blocks as $key => $block) {
+            if ($key % 2 === 0 && (str_contains($block, 'am/pm') || str_contains($block, 'a/p'))) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     /** @param float|int $value value to be formatted */
     public static function format(mixed $value, string $format): string
     {
@@ -135,13 +193,16 @@ class DateFormatter
         //    but we don't want to change any quoted strings
         $format = Preg::replaceCallback('/(?:^|")([^"]*)(?:$|")/', self::setLowerCaseCallback(...), $format);
 
+        $format = self::replaceMinutes($format);
+
         // Only process the non-quoted blocks for date format characters
 
         $blocks = explode('"', $format);
+        $is12Hour = self::is12Hour($blocks);
         foreach ($blocks as $key => &$block) {
             if ($key % 2 == 0) {
                 $block = strtr($block, self::DATE_FORMAT_REPLACEMENTS);
-                if (!strpos($block, 'A')) {
+                if (!$is12Hour) {
                     // 24-hour time format
                     // when [h]:mm format, the [h] should replace to the hours of the value * 24
                     $seekingBracket = true;
@@ -168,10 +229,6 @@ class DateFormatter
         } catch (Throwable) {
             return StringHelper::convertToString($value);
         }
-        // If the colon preceding minute had been quoted, as happens in
-        // Excel 2003 XML formats, m will not have been changed to i above.
-        // Change it now.
-        $format = Preg::replace('/\\\:m/', ':i', $format);
         $microseconds = (int) $dateObj->format('u');
         if (str_contains($format, ':s.000')) {
             $milliseconds = (int) round($microseconds / 1000.0);
@@ -203,6 +260,9 @@ class DateFormatter
             }
             $dateObj->modify("-$microseconds microseconds");
         }
+
+        $format = str_replace(self::MINUTES_NO_LEADING_ZERO, (string) (int) $dateObj->format('i'), $format);
+        $format = str_replace(self::ONE_LETTER_SUFFIX, '\\' . $dateObj->format('A')[0], $format);
 
         return $dateObj->format($format);
     }

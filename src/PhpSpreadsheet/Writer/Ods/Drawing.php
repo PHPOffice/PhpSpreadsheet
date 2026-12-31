@@ -60,10 +60,8 @@ class Drawing extends WriterPart
             ++$this->imageCounter;
 
             if ($drawing instanceof WorksheetDrawing) {
-                $filename = $drawing->getPath();
-                $filename = str_replace('\\', '/', $filename);
-                $imageContents = @file_get_contents($filename);
-                if ($imageContents !== false) {
+                $imageContents = $drawing->getContents();
+                if ($imageContents !== null) {
                     $extension = $drawing->getExtension();
                     if ($drawing->isMetafile() && $this->getParentWriter()->getConvertMetafilesToPng()) {
                         // Windows Metafiles are written as PNG, unless they can not be rendered
