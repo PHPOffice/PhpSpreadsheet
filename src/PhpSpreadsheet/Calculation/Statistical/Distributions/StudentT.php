@@ -18,6 +18,11 @@ class StudentT
 {
     use ArrayEnabled;
 
+    private const MAX_NEWTON_STEPS = 100;
+
+    // With more degrees of freedom, the approximation is more precise than the distribution function
+    private const MAX_DEGREES_NEWTON = 1000000;
+
     /**
      * TDIST.
      *
@@ -357,14 +362,27 @@ class StudentT
         if ($probability == 0.5) {
             return 0.0;
         }
-        if ($probability < 0.5) {
-            $result = self::tDotInv(1.0 - $probability, $degrees);
 
-            return is_numeric($result) ? -$result : $result;
+        // Work with the smaller tail, which keeps the precision of small probabilities
+        $tail = min($probability, 1.0 - $probability);
+        $result = self::inverseRightTail($tail, $degrees);
+
+        return ($probability < 0.5) ? -$result : $result;
+    }
+
+    /**
+     * The value which a Student-T variable exceeds with probability $p, for 0 < $p < 0.5.
+     */
+    private static function inverseRightTail(float $p, int $n): float
+    {
+        if ($n === 1) {
+            return 1 / tan(M_PI * $p);
         }
-        $p = $probability;
-        $n = $degrees;
-        $u = self::subU($p);
+        if ($n === 2) {
+            return (1 - 2 * $p) / sqrt(2 * $p * (1 - $p));
+        }
+
+        $u = -(float) StandardNormal::inverse($p);
         $u2 = $u ** 2;
 
         $a = ($u2 + 1) / 4;
@@ -375,43 +393,35 @@ class StudentT
 
         $x = $u * (1 + ($a + ($b + ($c + ($d + $e / $n) / $n) / $n) / $n) / $n);
 
-        if ($n <= log10($p) ** 2 + 3) {
-            do {
-                $p1 = self::subTProb($x, $n, 1);
-                $n1 = $n + 1;
-                $delta = ($p1 - $p)
-                    / exp(($n1 * log($n1 / ($n + $x * $x))
-                    + log($n / $n1 / 2 / M_PI) - 1
-                        + (1 / $n1 - 1 / $n) / 6) / 2);
-                $x += $delta;
-                $round = sprintf('%.' . abs((int) (log10(abs($x)) - 4)) . 'F', $delta);
-            } while (($x) && ($round != 0));
+        if ($n > self::MAX_DEGREES_NEWTON) {
+            return $x;
         }
 
-        return -$x;
-    }
-
-    /**
-     * Based on code from Perl CPAN Statistical::Distributions.
-     */
-    private static function subU(float $p): float
-    {
-        $y = -log(4 * $p * (1 - $p));
-        $x = sqrt(
-            $y * (1.570796288
-              + $y * (.03706987906
-                + $y * (-.8364353589E-3
-                  + $y * (-.2250947176E-3
-                    + $y * (.6841218299E-5
-                      + $y * (0.5824238515E-5
-                        + $y * (-.104527497E-5
-                          + $y * (.8360937017E-7
-                            + $y * (-.3231081277E-8
-                              + $y * (.3657763036E-10
-                                + $y * .6936233982E-12))))))))))
-        );
-        if ($p > 0.5) {
-            $x = -$x;
+        // The approximation is poor for few degrees of freedom, so refine it with Newton's method
+        $logDensity0 = Gamma::logGamma(($n + 1) / 2) - Gamma::logGamma($n / 2) - log(M_PI * $n) / 2;
+        // Leaving out the 1 in the density, (1 + x^2 / n) ^ (-(n + 1) / 2), gives an upper bound
+        $max = exp(($logDensity0 + ($n - 1) / 2 * log($n) - log($p)) / $n);
+        $x = min($x, $max);
+        for ($i = 0; $i < self::MAX_NEWTON_STEPS; ++$i) {
+            $square = $x * $x;
+            $density = exp($logDensity0 - ($n + 1) / 2 * log(1 + $square / $n));
+            if ($density == 0.0) {
+                break;
+            }
+            if ($p > 0.25) {
+                // Near the center, the area between 0 and $x is more precise than the tail
+                $center = 0.5 * Beta::incompleteBeta($square / ($n + $square), 0.5, $n / 2);
+                $new = $x + (0.5 - $p - $center) / $density;
+            } else {
+                // On a logarithmic scale, the tail is almost a straight line
+                $tail = 0.5 * Beta::incompleteBeta($n / ($n + $square), $n / 2, 0.5);
+                $new = min($max, $x * exp(log($tail / $p) * $tail / ($x * $density)));
+            }
+            $delta = $new - $x;
+            $x = $new;
+            if (abs($delta) <= 1.0e-14 * $x) {
+                break;
+            }
         }
 
         return $x;

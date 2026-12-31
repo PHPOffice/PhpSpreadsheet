@@ -43,6 +43,12 @@ class TDotInvTest extends AllSetupTeardown
         $this->runTestCaseReference('T.INV', $expectedResult, $probability, $degrees);
     }
 
+    public function testManyDegreesOfFreedom(): void
+    {
+        $result = Calculation::getInstance()->calculateFormula('=T.INV(0.975,100000000)');
+        self::assertEqualsWithDelta(1.95996400826, $result, 1.0e-8);
+    }
+
     public static function providerTdotINV(): array
     {
         return require 'tests/data/Calculation/Statistical/TdotINV.php';
