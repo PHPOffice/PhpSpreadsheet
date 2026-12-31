@@ -37,6 +37,8 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - Date formats use the 12-hour clock wherever AM/PM is, for example in `h:mm" "AM/PM` or `AM/PM h:mm`, and support `A/P`. [PR #5218](https://github.com/PHPOffice/PhpSpreadsheet/pull/5218)
 - Arithmetic on an empty cell returned by `CHOOSE()` treats the cell as 0 again, instead of returning an empty array that made functions such as `ROUND()` run out of memory. [Issue #5348](https://github.com/PHPOffice/PhpSpreadsheet/issues/5348)
 - Xls Writer keeps non-ASCII characters in document properties, such as the title and the creator. [PR #5347](https://github.com/PHPOffice/PhpSpreadsheet/pull/5347)
+- Ods Writer and Reader keep durations of a day or more. The Writer turned 36:00 into `PT60H00M00S` and wrote an invalid value from 100 hours on, and the Reader lost a day from 48 hours up to 61 days. [Issue #5286](https://github.com/PHPOffice/PhpSpreadsheet/issues/5286) [PR #5287](https://github.com/PHPOffice/PhpSpreadsheet/pull/5287)
+
 
 ## 2026-12-27 - 5.14.0
 
@@ -63,7 +65,6 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - `NUMBERVALUE()` of a text without a decimal separator, such as `"1,234"` or `"50%"`, returns the number instead of #VALUE!. [PR #5212](https://github.com/PHPOffice/PhpSpreadsheet/pull/5212)
 - `m` and `mm` in a date format are minutes next to hours or seconds whatever separates them, as in Excel, so `hhmm`, `hh-mm-ss` or `h"h" mm"m"` no longer show the month. [PR #5217](https://github.com/PHPOffice/PhpSpreadsheet/pull/5217)
 - Xlsx Writer keeps plot groups of the same type separate so that a chart with multiple bar groups no longer has duplicate settings in a single bar chart element. [Issue #3994](https://github.com/PHPOffice/PhpSpreadsheet/issues/3994) [PR #5248](https://github.com/PHPOffice/PhpSpreadsheet/pull/5248)
-- Ods Writer and Reader keep durations of a day or more. The Writer turned 36:00 into `PT60H00M00S` and wrote an invalid value from 100 hours on, and the Reader lost a day from 48 hours up to 61 days. [Issue #5286](https://github.com/PHPOffice/PhpSpreadsheet/issues/5286) [PR #5287](https://github.com/PHPOffice/PhpSpreadsheet/pull/5287)
 - `SLOPE()`, `INTERCEPT()`, `FORECAST()`, `STEYX()`, `CORREL()`, `PEARSON()`, `RSQ()` and `COVAR()` no longer throw a `DivisionByZeroError` when all the x values or all the y values are equal. As in Excel, they return #DIV/0! when the x values are all equal (for `CORREL()`, `PEARSON()` and `RSQ()`, also when the y values are), and otherwise return the result, so `SLOPE()` of equal y values is 0.
 - Sheet names that are numerically equal, such as `1.1` and `1.10`, are no longer taken for the same sheet by `setLoadSheetsOnly()` and `Worksheet::setTitle()`. [PR #5260](https://github.com/PHPOffice/PhpSpreadsheet/pull/5260)
 - A structured reference to a single cell of a table on another sheet, such as `=One[rate]` for a table with one data row, reads the cell from the table's sheet instead of the formula's sheet. [Issue #5296](https://github.com/PHPOffice/PhpSpreadsheet/issues/5296) [PR #5298](https://github.com/PHPOffice/PhpSpreadsheet/pull/5298)
