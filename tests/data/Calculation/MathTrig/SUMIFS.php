@@ -62,4 +62,20 @@ return [
         ['Jeff', 'Chris', 'Carol', 'Jeff', 'Chris', 'Carol', 'Jeff', 'Chris', 'Carol', 'Jeff', 'Chris', 'Carol'],
         'Jeff',
     ],
+    'criterion 0 does not match an empty cell' => [
+        10,
+        [10, 20, 40, 80],
+        [0, null, 5, 0],
+        0,
+        ['A', 'A', 'A', 'B'],
+        'A',
+    ],
+    'criterion <>0 matches an empty cell' => [
+        60,
+        [10, 20, 40, 80],
+        [0, null, 5, 0],
+        '<>0',
+        ['A', 'A', 'A', 'B'],
+        'A',
+    ],
 ];

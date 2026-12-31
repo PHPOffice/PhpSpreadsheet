@@ -196,4 +196,22 @@ return [
             [100],
         ],
     ],
+    'criterion 0 does not match an empty cell' => [
+        10,
+        [[0], [null], [5]],
+        0,
+        [[10], [20], [40]],
+    ],
+    'criterion =0 does not match an empty cell' => [
+        10,
+        [[0], [null], [5]],
+        '=0',
+        [[10], [20], [40]],
+    ],
+    'criterion <>0 matches an empty cell' => [
+        60,
+        [[0], [null], [5]],
+        '<>0',
+        [[10], [20], [40]],
+    ],
 ];

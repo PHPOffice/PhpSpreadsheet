@@ -260,6 +260,11 @@ abstract class DatabaseAbstract
             }
         }
 
+        if ($value === null) {
+            // In a formula, an empty cell is equal to 0 and FALSE, but it does not match the criterion "=0" or "=FALSE"
+            $conditions = (string) preg_replace('/' . preg_quote("[:{$criterion}]", '/') . '(?=<>|=)/', '""', $conditions);
+        }
+
         return str_replace('[:' . $criterion . ']', $dataValue, $conditions);
     }
 }
