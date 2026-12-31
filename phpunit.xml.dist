@@ -1,13 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd" bootstrap="./tests/bootstrap.php" backupGlobals="true" colors="true" defaultTestSuite="PhpSpreadsheet Unit Test Suite">
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd" bootstrap="./tests/bootstrap.php" backupGlobals="true" colors="true" defaultTestSuite="Samples,PhpSpreadsheet Unit Test Suite">
   <coverage/>
   <php>
     <ini name="memory_limit" value="2048M"/>
     <ini name="error_reporting" value="E_ALL"/>
   </php>
   <testsuites>
+    <!-- Goes first, as merging coverage of separate processes gets slower with every test already run -->
+    <testsuite name="Samples">
+      <file>./tests/PhpSpreadsheetTests/Helper/SampleTest.php</file>
+    </testsuite>
     <testsuite name="PhpSpreadsheet Unit Test Suite">
       <directory>./tests/PhpSpreadsheetTests</directory>
+      <exclude>./tests/PhpSpreadsheetTests/Helper/SampleTest.php</exclude>
     </testsuite>
     <testsuite name="Benchmark">
       <directory>./tests/Benchmark</directory>
