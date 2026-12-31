@@ -21,6 +21,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Changed
 
+- Skip merging cell styles in the HTML writer when no enabled table or conditional formatting applies to the worksheet. [Issue #4807](https://github.com/PHPOffice/PhpSpreadsheet/issues/4807) [PR #5344](https://github.com/PHPOffice/PhpSpreadsheet/pull/5344)
 - Styling whole rows or columns no longer restyles each existing cell in them one by one. Each cell's style is mapped once alongside the row or column style, about 5 times faster on a sheet of 128,000 cells. [PR #5214](https://github.com/PHPOffice/PhpSpreadsheet/pull/5214)
 
 ### Moved
@@ -33,7 +34,13 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Fixed
 
+- Formula calculation now parses the spill operator (`#`) during tokenization rather than via a pre-parse regex, preserving string literals like `="A1#"` and sheet-qualified calls like `=SUM(Sheet1!A1#)`, keeping literal quotes and apostrophes intact in worksheet names across cell references, row/column ranges, defined names, and `FORMULATEXT()`, comparing same-sheet range prefixes case-insensitively, and returning `#REF!` for missing sheets or non-formula spill anchors. [PR #5226](https://github.com/PHPOffice/PhpSpreadsheet/pull/5226)
+- `Functions::flattenArray()` and `flattenArray2()` are linear instead of quadratic, speeding up MAX, MATCH, COUNTIF and other functions on large ranges. [PR #5101](https://github.com/PHPOffice/PhpSpreadsheet/pull/5101)
 - Date formats use the 12-hour clock wherever AM/PM is, for example in `h:mm" "AM/PM` or `AM/PM h:mm`, and support `A/P`. [PR #5218](https://github.com/PHPOffice/PhpSpreadsheet/pull/5218)
+- Arithmetic on an empty cell returned by `CHOOSE()` treats the cell as 0 again, instead of returning an empty array that made functions such as `ROUND()` run out of memory. [Issue #5348](https://github.com/PHPOffice/PhpSpreadsheet/issues/5348)
+- Xls Writer keeps non-ASCII characters in document properties, such as the title and the creator. [PR #5347](https://github.com/PHPOffice/PhpSpreadsheet/pull/5347)
+- Ods Writer and Reader keep durations of a day or more. The Writer turned 36:00 into `PT60H00M00S` and wrote an invalid value from 100 hours on, and the Reader lost a day from 48 hours up to 61 days. [Issue #5286](https://github.com/PHPOffice/PhpSpreadsheet/issues/5286) [PR #5287](https://github.com/PHPOffice/PhpSpreadsheet/pull/5287)
+- Digits, percent signs and other format characters in the literal text of a number format are shown as they are: `0.00" per 100"` no longer puts the number into the text, and `0.00" (incl. 20% VAT)"` no longer multiplies it by 100. [PR #5220](https://github.com/PHPOffice/PhpSpreadsheet/pull/5220)
 
 ## 2026-12-27 - 5.14.0
 
