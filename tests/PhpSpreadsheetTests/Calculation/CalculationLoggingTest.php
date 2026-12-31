@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace PhpOffice\PhpSpreadsheetTests\Calculation;
 
 use PhpOffice\PhpSpreadsheet\Calculation\Calculation;
+use PhpOffice\PhpSpreadsheet\Calculation\Engine\CyclicReferenceStack;
+use PhpOffice\PhpSpreadsheet\Calculation\Engine\Logger;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PHPUnit\Framework\TestCase;
 
@@ -119,5 +121,32 @@ class CalculationLoggingTest extends TestCase
 
         $log = $debugLog->getLog();
         self::assertSame([], $log);
+    }
+
+    public function testEchoLog(): void
+    {
+        $stack = new CyclicReferenceStack();
+        $debugLog = new Logger($stack);
+        $debugLog->setWriteDebugLog(true);
+        $debugLog->setEchoDebugLog(true);
+
+        $this->expectOutputString('Value is 3' . PHP_EOL . 'A1 -> B2 => Done' . PHP_EOL);
+        $debugLog->writeDebugLog('Value is %d', 3);
+        $stack->push('A1');
+        $stack->push('B2');
+        $debugLog->writeDebugLog('Done');
+
+        self::assertSame(['Value is 3', 'A1 -> B2 => Done'], $debugLog->getLog());
+    }
+
+    public function testMergeLog(): void
+    {
+        $debugLog = new Logger(new CyclicReferenceStack());
+        $debugLog->mergeDebugLog(['ignored']);
+        self::assertSame([], $debugLog->getLog());
+
+        $debugLog->setWriteDebugLog(true);
+        $debugLog->mergeDebugLog(['first', 'second']);
+        self::assertSame(['first', 'second'], $debugLog->getLog());
     }
 }

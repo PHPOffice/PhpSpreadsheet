@@ -17,6 +17,7 @@ $inputFileNames = __DIR__ . '/../templates/32readwrite*[0-9].xlsx';
 if ((isset($argc)) && ($argc > 1)) {
     $inputFileNames = [];
     for ($i = 1; $i < $argc; ++$i) {
+        /** @var string[] $argv */
         $inputFileNames[] = __DIR__ . '/../templates/' . $argv[$i];
     }
 } else {

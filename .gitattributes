@@ -1,4 +1,8 @@
+# Auto-detect text files and force LF line endings on checkout and commit
+* text=auto eol=lf
+
 *.min.js binary
+
 /.editorconfig export-ignore
 /.gitattributes export-ignore
 /.github export-ignore

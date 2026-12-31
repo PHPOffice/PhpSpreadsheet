@@ -6,6 +6,9 @@ namespace PhpOffice\PhpSpreadsheetTests\Calculation;
 
 use PhpOffice\PhpSpreadsheet\Calculation\Exception as CalcException;
 use PhpOffice\PhpSpreadsheet\Calculation\FormulaParser;
+use PhpOffice\PhpSpreadsheet\Cell\DataType;
+use PhpOffice\PhpSpreadsheet\Reader\Xlsx as XlsxReader;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -84,6 +87,77 @@ class FormulaParserTest extends TestCase
                     ['1.23E5', 'Operand', 'Number'],
                 ],
             ],
+            ['-5-3',
+                [
+                    ['-', 'OperatorPrefix', 'Nothing'],
+                    ['5', 'Operand', 'Number'],
+                    ['-', 'OperatorInfix', 'Math'],
+                    ['3', 'Operand', 'Number'],
+                ],
+            ],
+            ['TRUE',
+                [
+                    ['TRUE', 'Operand', 'Logical'],
+                ],
+            ],
+            ['A1="x"',
+                [
+                    ['A1', 'Operand', 'Range'],
+                    ['=', 'OperatorInfix', 'Logical'],
+                    ['x', 'Operand', 'Text'],
+                ],
+            ],
+            ['@ABS(1)',
+                [
+                    ['ABS', 'Function', 'Start'],
+                    ['1', 'Operand', 'Number'],
+                    ['', 'Function', 'Stop'],
+                ],
+            ],
+            ['(A1 )',
+                [
+                    ['', 'Subexpression', 'Start'],
+                    ['A1', 'Operand', 'Range'],
+                    ['', 'Subexpression', 'Stop'],
+                ],
+            ],
+            ['(A1,B1)',
+                [
+                    ['', 'Subexpression', 'Start'],
+                    ['A1', 'Operand', 'Range'],
+                    [',', 'Argument', 'Nothing'],
+                    ['B1', 'Operand', 'Range'],
+                    ['', 'Subexpression', 'Stop'],
+                ],
+            ],
+            ['ab"x"',
+                [
+                    ['ab', 'Unknown', 'Nothing'],
+                    ['x', 'Operand', 'Text'],
+                ],
+            ],
+            ["ab'x'!A1",
+                [
+                    ['ab', 'Unknown', 'Nothing'],
+                    ['x!A1', 'Operand', 'Range'],
+                ],
+            ],
+            ['ab#REF!',
+                [
+                    ['ab', 'Unknown', 'Nothing'],
+                    ['#REF!', 'Operand', 'Error'],
+                ],
+            ],
+            ['ab{1}',
+                [
+                    ['ab', 'Unknown', 'Nothing'],
+                    ['ARRAY', 'Function', 'Start'],
+                    ['ARRAYROW', 'Function', 'Start'],
+                    ['1', 'Operand', 'Number'],
+                    ['', 'Function', 'Stop'],
+                    ['', 'Function', 'Stop'],
+                ],
+            ],
             ['#DIV/0!',
                 [
                     ['#DIV/0!', 'Operand', 'Error'],
@@ -149,5 +223,60 @@ class FormulaParserTest extends TestCase
                 ],
             ],
         ];
+    }
+
+    public function testLongFormulaAssigned(): void
+    {
+        $spreadsheet = new Spreadsheet();
+        $spreadsheet->returnArrayAsValue();
+        $sheet = $spreadsheet->getActiveSheet();
+        $numParens = 4000;
+        $formula = '=' . str_repeat('(', $numParens) . '1' . str_repeat(')', $numParens);
+        $sheet->getCell('A1')->setValue($formula);
+        self::assertSame(DataType::TYPE_FORMULA, $sheet->getCell('A1')->getDataType());
+        self::assertSame(1, $sheet->getCell('A1')->getCalculatedValue());
+
+        $numParens = 4096;
+        $formula = '=' . str_repeat('(', $numParens) . '1' . str_repeat(')', $numParens);
+        $sheet->getCell('A2')->setValue($formula);
+        self::assertSame(DataType::TYPE_STRING, $sheet->getCell('A2')->getDataType());
+        self::assertSame($formula, $sheet->getCell('A2')->getCalculatedValue());
+
+        $formula = '={' . implode(';', array_fill(0, 1000, '1')) . '}';
+        $sheet->getCell('A3')->setValue($formula);
+        self::assertSame(DataType::TYPE_FORMULA, $sheet->getCell('A3')->getDataType());
+        self::assertSame(1, $sheet->getCell('A3')->getCalculatedValue());
+        $spreadsheet->disconnectWorksheets();
+    }
+
+    public function testLongFormulaRead(): void
+    {
+        $reader = new XlsxReader();
+        $infile = 'tests/data/Reader/XLSX/poc_8000.xlsx';
+        $spreadsheet = $reader->load($infile);
+        $sheet = $spreadsheet->getActiveSheet();
+        self::assertSame(DataType::TYPE_FORMULA, $sheet->getCell('A1')->getDataType());
+        self::assertSame(16002, strlen($sheet->getCell('A1')->getValue()));
+        self::assertFalse(
+            $sheet->getCell('A1')->getCalculatedValue(),
+            'formula longer than Excel will accept so calculated value is FALSE'
+        );
+        $spreadsheet->disconnectWorksheets();
+    }
+
+    public function testLongWithAnchors(): void
+    {
+        $spreadsheet = new Spreadsheet();
+        $calculation = $spreadsheet->getCalculationEngine();
+
+        $parts = array_merge(
+            array_fill(0, 16, str_repeat('x', 255)),
+            array_fill(0, 16, str_repeat('x', 250)),
+        );
+        $formula = '=SUM(A1#)+LEN("' . implode('"&"', $parts) . '")';
+
+        self::assertSame(8190, strlen($formula));
+        self::assertIsArray($calculation->parseFormula($formula));
+        $spreadsheet->disconnectWorksheets();
     }
 }

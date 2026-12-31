@@ -69,6 +69,16 @@ class Trends
     }
 
     /**
+     * @param mixed[] $values
+     */
+    protected static function validateVariance(array $values): void
+    {
+        if (count(array_unique($values, SORT_REGULAR)) === 1) {
+            throw new Exception(ExcelError::DIV0());
+        }
+    }
+
+    /**
      * CORREL.
      *
      * Returns covariance, the average of the products of deviations for each data point pair.
@@ -85,6 +95,8 @@ class Trends
         try {
             self::checkTrendArrays($yValues, $xValues);
             self::validateTrendArrays($yValues, $xValues);
+            self::validateVariance($yValues);
+            self::validateVariance($xValues);
         } catch (Exception $e) {
             return $e->getMessage();
         }
@@ -140,6 +152,7 @@ class Trends
             $xValue = StatisticalValidations::validateFloat($xValue);
             self::checkTrendArrays($yValues, $xValues);
             self::validateTrendArrays($yValues, $xValues);
+            self::validateVariance($xValues);
         } catch (Exception $e) {
             return $e->getMessage();
         }
@@ -156,12 +169,12 @@ class Trends
      *
      * @param mixed[] $yValues Data Series Y
      * @param mixed[] $xValues Data Series X
-     * @param mixed[] $newValues Values of X for which we want to find Y
+     * @param mixed $newValues Values of X for which we want to find Y
      * @param mixed $const A logical (boolean) value specifying whether to force the intersect to equal 0 or not
      *
-     * @return array<int, array<int, array<int, float>>>
+     * @return array<int, array<int, float>>
      */
-    public static function GROWTH(array $yValues, array $xValues = [], array $newValues = [], mixed $const = true): array
+    public static function GROWTH(array $yValues, array $xValues = [], mixed $newValues = [], mixed $const = true): array
     {
         $yValues = Functions::flattenArray($yValues);
         $xValues = Functions::flattenArray($xValues);
@@ -176,7 +189,7 @@ class Trends
         $returnArray = [];
         foreach ($newValues as $xValue) {
             /** @var float $xValue */
-            $returnArray[0][] = [$bestFitExponential->getValueOfYForX($xValue)];
+            $returnArray[] = [$bestFitExponential->getValueOfYForX($xValue)];
         }
 
         return $returnArray;
@@ -195,6 +208,7 @@ class Trends
         try {
             self::checkTrendArrays($yValues, $xValues);
             self::validateTrendArrays($yValues, $xValues);
+            self::validateVariance($xValues);
         } catch (Exception $e) {
             return $e->getMessage();
         }
@@ -348,6 +362,8 @@ class Trends
         try {
             self::checkTrendArrays($yValues, $xValues);
             self::validateTrendArrays($yValues, $xValues);
+            self::validateVariance($yValues);
+            self::validateVariance($xValues);
         } catch (Exception $e) {
             return $e->getMessage();
         }
@@ -372,6 +388,7 @@ class Trends
         try {
             self::checkTrendArrays($yValues, $xValues);
             self::validateTrendArrays($yValues, $xValues);
+            self::validateVariance($xValues);
         } catch (Exception $e) {
             return $e->getMessage();
         }
@@ -394,6 +411,7 @@ class Trends
         try {
             self::checkTrendArrays($yValues, $xValues);
             self::validateTrendArrays($yValues, $xValues);
+            self::validateVariance($xValues);
         } catch (Exception $e) {
             return $e->getMessage();
         }
@@ -410,12 +428,12 @@ class Trends
      *
      * @param mixed[] $yValues Data Series Y
      * @param mixed[] $xValues Data Series X
-     * @param mixed[] $newValues Values of X for which we want to find Y
+     * @param mixed $newValues Values of X for which we want to find Y
      * @param mixed $const A logical (boolean) value specifying whether to force the intersect to equal 0 or not
      *
-     * @return array<int, array<int, array<int, float>>>
+     * @return array<int, array<int, float>>
      */
-    public static function TREND(array $yValues, array $xValues = [], array $newValues = [], mixed $const = true): array
+    public static function TREND(array $yValues, array $xValues = [], mixed $newValues = [], mixed $const = true): array
     {
         $yValues = Functions::flattenArray($yValues);
         $xValues = Functions::flattenArray($xValues);
@@ -430,7 +448,7 @@ class Trends
         $returnArray = [];
         foreach ($newValues as $xValue) {
             /** @var float $xValue */
-            $returnArray[0][] = [$bestFitLinear->getValueOfYForX($xValue)];
+            $returnArray[] = [$bestFitLinear->getValueOfYForX($xValue)];
         }
 
         return $returnArray;

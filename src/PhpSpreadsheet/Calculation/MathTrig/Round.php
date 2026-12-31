@@ -79,10 +79,16 @@ class Round
 
         // @codeCoverageIgnoreStart
         if ($number < 0.0) {
-            return round($number - 0.5 * 0.1 ** $digits, $digits, PHP_ROUND_HALF_DOWN);
+            $result = round($number - 0.5 * 0.1 ** $digits, $digits, PHP_ROUND_HALF_DOWN);
+        } else {
+            $result = round($number + 0.5 * 0.1 ** $digits, $digits, PHP_ROUND_HALF_DOWN);
+        }
+        if ($result == 0.0) {
+            // the half-unit offset swallowed a number smaller than one unit
+            $result = ($number < 0.0 ? -1.0 : 1.0) * 10.0 ** -$digits;
         }
 
-        return round($number + 0.5 * 0.1 ** $digits, $digits, PHP_ROUND_HALF_DOWN);
+        return $result;
         // @codeCoverageIgnoreEnd
     }
 
@@ -125,10 +131,13 @@ class Round
 
         // @codeCoverageIgnoreStart
         if ($number < 0.0) {
-            return round($number + 0.5 * 0.1 ** $digits, $digits, PHP_ROUND_HALF_UP);
+            $result = round($number + 0.5 * 0.1 ** $digits, $digits, PHP_ROUND_HALF_UP);
+        } else {
+            $result = round($number - 0.5 * 0.1 ** $digits, $digits, PHP_ROUND_HALF_UP);
         }
 
-        return round($number - 0.5 * 0.1 ** $digits, $digits, PHP_ROUND_HALF_UP);
+        // the half-unit offset pushes a number smaller than one unit past 0
+        return ($result * $number > 0.0) ? $result : 0.0;
         // @codeCoverageIgnoreEnd
     }
 

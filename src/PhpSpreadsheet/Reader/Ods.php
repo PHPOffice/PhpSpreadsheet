@@ -128,17 +128,23 @@ class Ods extends BaseReader
         $zip->open($filename);
         $this->loadZipXml($xml, $zip, self::INITIAL_FILE);
         $zip->close();
-        $xml->setParserProperty(2, true);
+        $xml->setParserProperty(XMLReader::LOADDTD, false);
+        $xml->setParserProperty(XMLReader::DEFAULTATTRS, false);
+        $xml->setParserProperty(XMLReader::VALIDATE, false);
+        $xml->setParserProperty(XMLReader::SUBST_ENTITIES, false);
 
         // Step into the first level of content of the XML
         $xml->read();
         while ($xml->read()) {
             // Quickly jump through to the office:body node
             while ($xml->name !== 'office:body') {
-                if ($xml->isEmptyElement) {
-                    $xml->read();
+                if ($xml->name === '' || $xml->nodeType === XMLReader::NONE) {
+                    $advanced = false;
                 } else {
-                    $xml->next();
+                    $advanced = $xml->isEmptyElement ? $xml->read() : $xml->next();
+                }
+                if ($advanced === false) {
+                    throw new Exception('office:body tag is missing or empty');
                 }
             }
             // Now read each node until we find our first table:table node
@@ -183,7 +189,10 @@ class Ods extends BaseReader
         $zip->open($filename);
         $this->loadZipXml($xml, $zip, self::INITIAL_FILE);
         $zip->close();
-        $xml->setParserProperty(2, true);
+        $xml->setParserProperty(XMLReader::LOADDTD, false);
+        $xml->setParserProperty(XMLReader::DEFAULTATTRS, false);
+        $xml->setParserProperty(XMLReader::VALIDATE, false);
+        $xml->setParserProperty(XMLReader::SUBST_ENTITIES, false);
 
         // Step into the first level of content of the XML
         $xml->read();
@@ -194,7 +203,7 @@ class Ods extends BaseReader
             if ($xml->name === 'style:style') {
                 $styleType = $xml->getAttribute('style:family');
                 if ($styleType === 'table') {
-                    $lastTableStyle = $xml->getAttribute('style:name');
+                    $lastTableStyle = $xml->getAttribute('style:name') ?? '';
                 }
             } elseif ($xml->name === 'style:table-properties') {
                 $visibility = $xml->getAttribute('table:display');
@@ -211,18 +220,30 @@ class Ods extends BaseReader
                     'sheetState' => $visibility,
                 ];
 
-                // Loop through each child node of the table:table element reading
+                // Self-closing <table:table/> / <table:table-row/> have
+                // no children. XMLReader::read() then returns false at EOF while
+                // name stays '', and the unchecked do/while conditions never end.
                 $currRow = 0;
+                if ($xml->isEmptyElement) {
+                    throw new Exception('Empty table:table element');
+                }
                 do {
-                    $xml->read();
+                    if ($xml->read() === false) {
+                        break;
+                    }
                     if ($xml->name == 'table:table-row' && $xml->nodeType == XMLReader::ELEMENT) {
                         $rowspan = $xml->getAttribute('table:number-rows-repeated');
                         $rowspan = empty($rowspan) ? 1 : (int) $rowspan;
                         self::checkRowsRepeated($currRow, $rowspan);
                         $currRow += $rowspan;
                         $currCol = 0;
+                        if ($xml->isEmptyElement) {
+                            throw new Exception('Empty table:table-row element');
+                        }
                         // Step into the row
-                        $xml->read();
+                        if ($xml->read() === false) {
+                            break;
+                        }
                         do {
                             $doread = true;
                             if ($xml->name == 'table:table-cell' && $xml->nodeType == XMLReader::ELEMENT) {
@@ -236,7 +257,9 @@ class Ods extends BaseReader
                                 if (!$xml->isEmptyElement) {
                                     $tmpInfo['totalColumns'] = max($tmpInfo['totalColumns'], $currCol);
                                     $tmpInfo['totalRows'] = $currRow;
-                                    $xml->next();
+                                    if ($xml->next() === false) {
+                                        break 2;
+                                    }
                                     $doread = false;
                                 }
                             } elseif ($xml->name == 'table:covered-table-cell' && $xml->nodeType == XMLReader::ELEMENT) {
@@ -249,7 +272,9 @@ class Ods extends BaseReader
                                 $currCol += (int) $mergeSize;
                             }
                             if ($doread) {
-                                $xml->read();
+                                if ($xml->read() === false) {
+                                    break 2;
+                                }
                             }
                         } while ($xml->name != 'table:table-row');
                     }
@@ -556,8 +581,8 @@ class Ods extends BaseReader
                 // Check loadSheetsOnly
                 if (
                     $this->loadSheetsOnly !== null
-                    && $worksheetName
-                    && !in_array($worksheetName, $this->loadSheetsOnly)
+                    && $worksheetName !== ''
+                    && !in_array($worksheetName, $this->loadSheetsOnly, true)
                 ) {
                     continue;
                 }
@@ -703,8 +728,8 @@ class Ods extends BaseReader
                 // Check loadSheetsOnly
                 if (
                     $this->loadSheetsOnly !== null
-                    && $worksheetName
-                    && !in_array($worksheetName, $this->loadSheetsOnly)
+                    && $worksheetName !== ''
+                    && !in_array($worksheetName, $this->loadSheetsOnly, true)
                 ) {
                     continue;
                 }
@@ -1341,6 +1366,7 @@ class Ods extends BaseReader
             && $xlinkType === 'simple'
             && $xlinkShow === 'embed'
         ) {
+            $this->checkZipMemberSize($this->zip, $xlinkHref);
             $drawing = new Drawing();
             $drawing->setPath(
                 "zip://{$this->filename}#$xlinkHref",

@@ -49,4 +49,12 @@ class RowTest extends TestCase
         self::assertSame(1, $cellIterator->getCurrentColumnIndex());
         $spreadsheet->disconnectWorksheets();
     }
+
+    public function testGetWorksheet(): void
+    {
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+        self::assertSame($sheet, (new Row($sheet))->getWorksheet());
+        $spreadsheet->disconnectWorksheets();
+    }
 }

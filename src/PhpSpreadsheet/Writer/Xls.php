@@ -445,14 +445,15 @@ class Xls extends BaseWriter
             $blipType = BSE::BLIPTYPE_PNG;
             $blipData = Metafile::tryToPng($drawing->getContents());
         } else {
-            $imageSize = getimagesize($filename);
+            $imageSize = getimagesizefromstring($drawing->getContents() ?? '');
             $imageFormat = empty($imageSize) ? 0 : ($imageSize[self::$two] ?? 0);
         }
 
         switch ($imageFormat) {
             case 1: // GIF, not supported by BIFF8, we convert to PNG
+            case 6: // Windows DIB (BMP), we convert to PNG
                 $blipType = BSE::BLIPTYPE_PNG;
-                $newImage = @imagecreatefromgif($filename);
+                $newImage = @imagecreatefromstring($drawing->getContents() ?? '');
                 if ($newImage === false) {
                     throw new Exception("Unable to create image from $filename");
                 }
@@ -464,24 +465,12 @@ class Xls extends BaseWriter
                 break;
             case 2: // JPEG
                 $blipType = BSE::BLIPTYPE_JPEG;
-                $blipData = file_get_contents($filename);
+                $blipData = $drawing->getContents();
 
                 break;
             case 3: // PNG
                 $blipType = BSE::BLIPTYPE_PNG;
-                $blipData = file_get_contents($filename);
-
-                break;
-            case 6: // Windows DIB (BMP), we convert to PNG
-                $blipType = BSE::BLIPTYPE_PNG;
-                $newImage = @imagecreatefrombmp($filename);
-                if ($newImage === false) {
-                    throw new Exception("Unable to create image from $filename");
-                }
-                ob_start();
-                imagepng($newImage);
-                $blipData = ob_get_contents();
-                ob_end_clean();
+                $blipData = $drawing->getContents();
 
                 break;
         }
@@ -609,12 +598,12 @@ class Xls extends BaseWriter
         $dataSection_Summary = '';
         $dataSection_Content = '';
 
-        // GKPIDDSI_CODEPAGE: CodePage
+        // GKPIDDSI_CODEPAGE: CodePage (UTF-8)
         $dataSection[] = [
             'summary' => ['pack' => 'V', 'data' => 0x01],
             'offset' => ['pack' => 'V'],
             'type' => ['pack' => 'V', 'data' => 0x02], // 2 byte signed integer
-            'data' => ['data' => 1252],
+            'data' => ['data' => 65001],
         ];
         ++$dataSection_NumProps;
 
@@ -841,12 +830,12 @@ class Xls extends BaseWriter
         $dataSection_Summary = '';
         $dataSection_Content = '';
 
-        // CodePage : CP-1252
+        // CodePage : UTF-8
         $dataSection[] = [
             'summary' => ['pack' => 'V', 'data' => 0x01],
             'offset' => ['pack' => 'V'],
             'type' => ['pack' => 'V', 'data' => 0x02], // 2 byte signed integer
-            'data' => ['data' => 1252],
+            'data' => ['data' => 65001],
         ];
         ++$dataSection_NumProps;
 

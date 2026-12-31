@@ -92,7 +92,7 @@ class Trend
                 if (!isset(self::$trendCache[$key])) {
                     $order = (int) substr($trendType, -1);
                     /** @var float[] $yValues */
-                    self::$trendCache[$key] = new PolynomialBestFit($order, $yValues, $xValues);
+                    self::$trendCache[$key] = new PolynomialBestFit($order, $yValues, $xValues); //* @phpstan-ignore argument.type (Polynomial is currently unusable)
                 }
 
                 return self::$trendCache[$key];

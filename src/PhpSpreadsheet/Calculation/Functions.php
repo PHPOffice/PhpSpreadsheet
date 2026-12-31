@@ -144,11 +144,32 @@ class Functions
         return substr_count($idx, '.') === 0;
     }
 
+    /**
+     * Whether an index from flattenArrayIndexed() belongs to a cell.
+     * This is best used after flattening ...$args.
+     * For "regular" parameters, isParamACell is better.
+     */
     public static function isCellValue(mixed $idx): bool
     {
         $idx = StringHelper::convertToString($idx);
 
         return substr_count($idx, '.') > 1;
+    }
+
+    /**
+     * Whether a funtion parameter belongs to a cell.
+     * This is a good alternative to isCellValue
+     * when evaluating a single parameter.
+     */
+    public static function isParamACell(mixed $array): bool
+    {
+        if (!is_array($array)) {
+            return false;
+        }
+        $indexed = self::flattenArrayIndexed($array);
+        $first = (string) array_key_first($indexed);
+
+        return preg_match('/^[1-9][0-9]{0,6}[.][A-Za-z]{1,3}$/', $first) === 1;
     }
 
     public static function ifCondition(mixed $condition): string
