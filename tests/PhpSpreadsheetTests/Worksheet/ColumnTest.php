@@ -49,4 +49,12 @@ class ColumnTest extends TestCase
         self::assertSame(1, $cellIterator->key());
         $spreadsheet->disconnectWorksheets();
     }
+
+    public function testGetWorksheet(): void
+    {
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+        self::assertSame($sheet, (new Column($sheet))->getWorksheet());
+        $spreadsheet->disconnectWorksheets();
+    }
 }
