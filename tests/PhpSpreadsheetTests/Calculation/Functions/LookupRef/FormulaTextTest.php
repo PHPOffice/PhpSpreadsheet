@@ -33,4 +33,38 @@ class FormulaTextTest extends AllSetupTeardown
     {
         self::assertSame('#REF!', Formula::text('B5'));
     }
+
+    public function testSheetNamesWithApostrophesQuotesAndSpaces(): void
+    {
+        $spreadsheet = $this->getSpreadsheet();
+        $apostropheSheet = $this->getSheet()->setTitle("O'Brien");
+        $apostropheSheet->setCellValue('A1', 1);
+        $apostropheSheet->setCellValue('B1', 2);
+        $apostropheSheet->setCellValue('C1', '=A1+B1');
+        $apostropheSheet->setCellValue('D1', '=FORMULATEXT(C1)');
+        $apostropheSheet->setCellValue('D2', "=FORMULATEXT('O''Brien'!C1)");
+
+        self::assertSame('=A1+B1', $apostropheSheet->getCell('D1')->getCalculatedValue());
+        self::assertSame('=A1+B1', $apostropheSheet->getCell('D2')->getCalculatedValue());
+
+        $doubleApostropheSheet = $spreadsheet->createSheet()->setTitle("O''Brien");
+        $doubleApostropheSheet->setCellValue('C1', '=A1*B1');
+
+        $quotedSheet = $spreadsheet->createSheet()->setTitle('"North"');
+        $quotedSheet->setCellValue('C1', '=A1-B1');
+
+        $spacedSheet = $spreadsheet->createSheet()->setTitle('Sheet 1');
+        $spacedSheet->setCellValue('C1', '=A1/B1');
+
+        $results = $spreadsheet->createSheet()->setTitle('Results');
+        $results->setCellValue('A1', "=FORMULATEXT('O''Brien'!C1)");
+        $results->setCellValue('A2', "=FORMULATEXT('O''''Brien'!C1)");
+        $results->setCellValue('A3', "=FORMULATEXT('\"North\"'!C1)");
+        $results->setCellValue('A4', "=FORMULATEXT('Sheet 1'!C1)");
+
+        self::assertSame('=A1+B1', $results->getCell('A1')->getCalculatedValue());
+        self::assertSame('=A1*B1', $results->getCell('A2')->getCalculatedValue());
+        self::assertSame('=A1-B1', $results->getCell('A3')->getCalculatedValue());
+        self::assertSame('=A1/B1', $results->getCell('A4')->getCalculatedValue());
+    }
 }

@@ -598,12 +598,12 @@ class Xls extends BaseWriter
         $dataSection_Summary = '';
         $dataSection_Content = '';
 
-        // GKPIDDSI_CODEPAGE: CodePage
+        // GKPIDDSI_CODEPAGE: CodePage (UTF-8)
         $dataSection[] = [
             'summary' => ['pack' => 'V', 'data' => 0x01],
             'offset' => ['pack' => 'V'],
             'type' => ['pack' => 'V', 'data' => 0x02], // 2 byte signed integer
-            'data' => ['data' => 1252],
+            'data' => ['data' => 65001],
         ];
         ++$dataSection_NumProps;
 
@@ -830,12 +830,12 @@ class Xls extends BaseWriter
         $dataSection_Summary = '';
         $dataSection_Content = '';
 
-        // CodePage : CP-1252
+        // CodePage : UTF-8
         $dataSection[] = [
             'summary' => ['pack' => 'V', 'data' => 0x01],
             'offset' => ['pack' => 'V'],
             'type' => ['pack' => 'V', 'data' => 0x02], // 2 byte signed integer
-            'data' => ['data' => 1252],
+            'data' => ['data' => 65001],
         ];
         ++$dataSection_NumProps;
 
