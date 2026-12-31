@@ -4,6 +4,7 @@ namespace PhpOffice\PhpSpreadsheet\Calculation\MathTrig;
 
 use PhpOffice\PhpSpreadsheet\Calculation\Exception;
 use PhpOffice\PhpSpreadsheet\Calculation\Functions;
+use PhpOffice\PhpSpreadsheet\Calculation\Information\ErrorValue;
 use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
 
 class SumSquares
@@ -20,16 +21,16 @@ class SumSquares
      */
     public static function sumSquare(mixed ...$args): string|int|float
     {
-        try {
-            $returnValue = 0;
+        $returnValue = 0;
 
-            // Loop through arguments
-            foreach (Functions::flattenArray($args) as $arg) {
-                $arg1 = Helpers::validateNumericNullSubstitution($arg, 0);
-                $returnValue += ($arg1 * $arg1);
+        // Loop through arguments
+        foreach (Functions::flattenArrayIndexed($args) as $key => $arg) {
+            if (is_numeric($arg)) {
+                $returnValue += ($arg * $arg);
+            } elseif ($arg !== null && (!Functions::isCellValue($key) || ErrorValue::isError($arg, true))) {
+                // ignore text and booleans from cells, but fail as literals
+                return ExcelError::throwError($arg);
             }
-        } catch (Exception $e) {
-            return $e->getMessage();
         }
 
         return $returnValue;
