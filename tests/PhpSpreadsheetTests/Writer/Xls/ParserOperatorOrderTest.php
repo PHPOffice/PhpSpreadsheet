@@ -32,9 +32,6 @@ class ParserOperatorOrderTest extends AbstractFunctional
         $this->reloadedSpreadsheet = null;
     }
 
-    /**
-     * 03 is +, 04 is -, 05 is *, 06 is /, 07 is ^, 08 is &, 12 is the sign +, 13 is the sign -.
-     */
     #[DataProvider('operatorOrderProvider')]
     public function testOperatorOrder(string $expected, string $formula): void
     {
@@ -46,25 +43,30 @@ class ParserOperatorOrderTest extends AbstractFunctional
 
     public static function operatorOrderProvider(): array
     {
+        // The keys show the order in which the formula is stored: the values first, then the operator that uses them.
+        // 1e means that an integer follows in 2 bytes, low byte first, so 1e0200 is 2.
+        // 17 means that a text follows (length, encoding, characters), so 1701013500 is "5".
+        // 03 is +, 04 is -, 05 is *, 06 is /, 07 is ^, 08 is &, 0b is =, 0c is >=,
+        // 12 is the sign + (pos), 13 is the sign - (neg), 15 is a pair of parentheses.
         return [
-            ['1e02001e03001e04000705', '2*3^4'],
-            ['1e02001e03001e04000706', '2/3^4'],
-            ['1e02001e0300071e04001e05000703', '2^3+4^5'],
-            ['1e02001e0300071e040005', '2^3*4'],
-            ['1e02001e0300071e040007', '2^3^4'],
-            ['1e0200131e030003', '-2+3'],
-            ['1e0200131e030004', '-2-3'],
-            ['1e0200131e030005', '-2*3'],
-            ['1e0200131e030007', '-2^3'],
-            ['1e020013131e030003', '--2+3'],
-            ['1e0200121e030004', '+2-3'],
-            ['1e0200131e030008', '-2&3'],
-            ['1e02001e0300131e04000308', '2&-3+4'],
-            ['1e02001e0300131e0400030b', '2=-3+4'],
-            ['1e0200131e03000315', '(-2+3)'],
-            ['1e02001e0300041e040003', '2-3+4'],
-            ['170101350013', '-"5"'],
-            ['1e0200170101350013130c', '2>=--"5"'],
+            '2;3;4;^;*' => ['1e02001e03001e04000705', '2*3^4'],
+            '2;3;4;^;/' => ['1e02001e03001e04000706', '2/3^4'],
+            '2;3;^;4;5;^;+' => ['1e02001e0300071e04001e05000703', '2^3+4^5'],
+            '2;3;^;4;*' => ['1e02001e0300071e040005', '2^3*4'],
+            '2;3;^;4;^' => ['1e02001e0300071e040007', '2^3^4'],
+            '2;neg;3;+' => ['1e0200131e030003', '-2+3'],
+            '2;neg;3;-' => ['1e0200131e030004', '-2-3'],
+            '2;neg;3;*' => ['1e0200131e030005', '-2*3'],
+            '2;neg;3;^' => ['1e0200131e030007', '-2^3'],
+            '2;neg;neg;3;+' => ['1e020013131e030003', '--2+3'],
+            '2;pos;3;-' => ['1e0200121e030004', '+2-3'],
+            '2;neg;3;&' => ['1e0200131e030008', '-2&3'],
+            '2;3;neg;4;+;&' => ['1e02001e0300131e04000308', '2&-3+4'],
+            '2;3;neg;4;+;=' => ['1e02001e0300131e0400030b', '2=-3+4'],
+            '2;neg;3;+;()' => ['1e0200131e03000315', '(-2+3)'],
+            '2;3;-;4;+' => ['1e02001e0300041e040003', '2-3+4'],
+            '"5";neg' => ['170101350013', '-"5"'],
+            '2;"5";neg;neg;>=' => ['1e0200170101350013130c', '2>=--"5"'],
         ];
     }
 
