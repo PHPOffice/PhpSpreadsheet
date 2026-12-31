@@ -35,7 +35,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 - `Functions::flattenArray()` and `flattenArray2()` are linear instead of quadratic, speeding up MAX, MATCH, COUNTIF and other functions on large ranges. [PR #5101](https://github.com/PHPOffice/PhpSpreadsheet/pull/5101)
 - Date formats use the 12-hour clock wherever AM/PM is, for example in `h:mm" "AM/PM` or `AM/PM h:mm`, and support `A/P`. [PR #5218](https://github.com/PHPOffice/PhpSpreadsheet/pull/5218)
-- `PRODUCT()`, `SUMSQ()` and `SUBTOTAL(6)` ignore text and booleans in cells, as Excel does, instead of returning `#VALUE!`.
+- `PRODUCT()`, `SUMSQ()` and `SUBTOTAL(6)` ignore text and booleans in cells, as Excel does, instead of returning `#VALUE!`. [Issue #5368](https://github.com/PHPOffice/PhpSpreadsheet/issues/5368) [PR #5374](https://github.com/PHPOffice/PhpSpreadsheet/pull/5374)
 - Arithmetic on an empty cell returned by `CHOOSE()` treats the cell as 0 again, instead of returning an empty array that made functions such as `ROUND()` run out of memory. [Issue #5348](https://github.com/PHPOffice/PhpSpreadsheet/issues/5348)
 - Xls Writer keeps non-ASCII characters in document properties, such as the title and the creator. [PR #5347](https://github.com/PHPOffice/PhpSpreadsheet/pull/5347)
 - Ods Writer and Reader keep durations of a day or more. The Writer turned 36:00 into `PT60H00M00S` and wrote an invalid value from 100 hours on, and the Reader lost a day from 48 hours up to 61 days. [Issue #5286](https://github.com/PHPOffice/PhpSpreadsheet/issues/5286) [PR #5287](https://github.com/PHPOffice/PhpSpreadsheet/pull/5287)
