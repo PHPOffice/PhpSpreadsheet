@@ -18,12 +18,17 @@ class Size
      *
      * @param mixed $args Data values
      *
-     * @return float|string The result, or a string containing an error
+     * @return float|mixed[]|string The result, or a string containing an error.
+     *            If entry is an array, the result is an array with the same dimensions.
      */
     public static function large(mixed ...$args)
     {
+        $entry = array_pop($args);
+        if (is_array($entry) && count(Functions::flattenArray($entry)) > 1) {
+            return self::evaluateEachEntry(self::large(...), $args, $entry);
+        }
+        $entry = Functions::flattenSingleValue($entry);
         $aArgs = Functions::flattenArray($args);
-        $entry = array_pop($aArgs);
 
         if ((is_numeric($entry)) && (!is_string($entry))) {
             $entry = (int) floor($entry);
@@ -54,13 +59,17 @@ class Size
      *
      * @param mixed $args Data values
      *
-     * @return float|string The result, or a string containing an error
+     * @return float|mixed[]|string The result, or a string containing an error.
+     *            If entry is an array, the result is an array with the same dimensions.
      */
     public static function small(mixed ...$args)
     {
+        $entry = array_pop($args);
+        if (is_array($entry) && count(Functions::flattenArray($entry)) > 1) {
+            return self::evaluateEachEntry(self::small(...), $args, $entry);
+        }
+        $entry = Functions::flattenSingleValue($entry);
         $aArgs = Functions::flattenArray($args);
-
-        $entry = array_pop($aArgs);
 
         if ((is_numeric($entry)) && (!is_string($entry))) {
             $entry = (int) floor($entry);
@@ -97,5 +106,21 @@ class Size
         }
 
         return $mArgs;
+    }
+
+    /**
+     * @param mixed[] $args Data values
+     * @param mixed[] $entries
+     *
+     * @return mixed[]
+     */
+    private static function evaluateEachEntry(callable $method, array $args, array $entries): array
+    {
+        return array_map(
+            fn (mixed $entry): mixed => is_array($entry)
+                ? self::evaluateEachEntry($method, $args, $entry)
+                : $method($args, $entry),
+            $entries
+        );
     }
 }
