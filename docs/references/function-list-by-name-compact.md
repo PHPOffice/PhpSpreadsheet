@@ -439,10 +439,10 @@ Excel Function           | Category              | PhpSpreadsheet Function
 PDURATION                | FINANCIAL             | Financial\CashFlow\Single::periods
 PEARSON                  | STATISTICAL           | Statistical\Trends::CORREL
 PERCENTILE               | STATISTICAL           | Statistical\Percentiles::PERCENTILE
-PERCENTILE.EXC           | STATISTICAL           | **Not yet Implemented**
+PERCENTILE.EXC           | STATISTICAL           | Statistical\Percentiles::percentileExclusive
 PERCENTILE.INC           | STATISTICAL           | Statistical\Percentiles::PERCENTILE
 PERCENTRANK              | STATISTICAL           | Statistical\Percentiles::PERCENTRANK
-PERCENTRANK.EXC          | STATISTICAL           | **Not yet Implemented**
+PERCENTRANK.EXC          | STATISTICAL           | Statistical\Percentiles::percentRankExclusive
 PERCENTRANK.INC          | STATISTICAL           | Statistical\Percentiles::PERCENTRANK
 PERMUT                   | STATISTICAL           | Statistical\Permutations::PERMUT
 PERMUTATIONA             | STATISTICAL           | Statistical\Permutations::PERMUTATIONA
@@ -467,7 +467,7 @@ PV                       | FINANCIAL             | Financial\CashFlow\Constant\P
 Excel Function           | Category              | PhpSpreadsheet Function
 -------------------------|-----------------------|--------------------------------------
 QUARTILE                 | STATISTICAL           | Statistical\Percentiles::QUARTILE
-QUARTILE.EXC             | STATISTICAL           | **Not yet Implemented**
+QUARTILE.EXC             | STATISTICAL           | Statistical\Percentiles::quartileExclusive
 QUARTILE.INC             | STATISTICAL           | Statistical\Percentiles::QUARTILE
 QUOTIENT                 | MATH_AND_TRIG         | MathTrig\Operations::quotient
 
@@ -480,7 +480,7 @@ RAND                     | MATH_AND_TRIG         | MathTrig\Random::rand
 RANDARRAY                | MATH_AND_TRIG         | MathTrig\Random::randArray
 RANDBETWEEN              | MATH_AND_TRIG         | MathTrig\Random::randBetween
 RANK                     | STATISTICAL           | Statistical\Percentiles::RANK
-RANK.AVG                 | STATISTICAL           | **Not yet Implemented**
+RANK.AVG                 | STATISTICAL           | Statistical\Percentiles::rankAverage
 RANK.EQ                  | STATISTICAL           | Statistical\Percentiles::RANK
 RATE                     | FINANCIAL             | Financial\CashFlow\Constant\Periodic\Interest::rate
 RECEIVED                 | FINANCIAL             | Financial\Securities\Price::received

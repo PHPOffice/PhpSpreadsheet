@@ -13,7 +13,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Added
 
-- Nothing yet.
+- `PERCENTILE.EXC()`, `QUARTILE.EXC()`, `PERCENTRANK.EXC()` and `RANK.AVG()`, which returned nothing, are now calculated. [PR #5302](https://github.com/PHPOffice/PhpSpreadsheet/pull/5302)
 
 ### Removed
 
