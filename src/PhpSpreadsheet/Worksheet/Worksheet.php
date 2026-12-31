@@ -2692,9 +2692,9 @@ class Worksheet
                     }
                 } elseif ($endMergeInt >= $startRow) {
                     if ($endMergeInt <= $endRow) {
-                        $temp = $endMergeInt - 1;
+                        $temp = $startRow - 1;
                         $removeKeys[] = $key;
-                        if ($temp !== $startMergeInt) {
+                        if ($temp !== $startMergeInt || $matches[1] !== $matches[3]) {
                             $temp3 = $matches[1] . $matches[2] . ':' . $matches[3] . $temp;
                             $addKeys[] = $temp3;
                         }
@@ -2800,10 +2800,9 @@ class Worksheet
                     }
                 } elseif ($endMergeInt >= $startColumnInt) {
                     if ($endMergeInt <= $endColumnInt) {
-                        $temp = Coordinate::columnIndexFromString($matches[3]) - 1;
-                        $temp2 = Coordinate::stringFromColumnIndex($temp);
+                        $temp2 = Coordinate::stringFromColumnIndex($startColumnInt - 1);
                         $removeKeys[] = $key;
-                        if ($temp2 !== $matches[1]) {
+                        if ($temp2 !== $matches[1] || $matches[2] !== $matches[4]) {
                             $temp3 = $matches[1] . $matches[2] . ':' . $temp2 . $matches[4];
                             $addKeys[] = $temp3;
                         }
