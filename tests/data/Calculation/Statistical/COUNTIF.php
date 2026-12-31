@@ -127,4 +127,19 @@ return [
         ['great * ratings', 'bad * ratings', 'films * wars', 'films * trek', 'music * radio'],
         '*~* ra*s',
     ],
+    'criterion 0 does not match an empty cell' => [
+        1,
+        [0, null, 5],
+        0,
+    ],
+    'criterion <>0 matches an empty cell' => [
+        2,
+        [0, null, 5],
+        '<>0',
+    ],
+    'criterion FALSE does not match an empty cell' => [
+        1,
+        [false, null, true],
+        false,
+    ],
 ];
