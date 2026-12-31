@@ -13,7 +13,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Added
 
-- Nothing yet.
+- `Worksheet::getCellXfIndex()` and `Worksheet::setCellXfIndex()` read and set a cell's style index without creating the cell unless its style changes. [PR #5213](https://github.com/PHPOffice/PhpSpreadsheet/pull/5213)
 
 ### Removed
 
@@ -22,6 +22,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 ### Changed
 
 - Skip merging cell styles in the HTML writer when no enabled table or conditional formatting applies to the worksheet. [Issue #4807](https://github.com/PHPOffice/PhpSpreadsheet/issues/4807) [PR #5344](https://github.com/PHPOffice/PhpSpreadsheet/pull/5344)
+- Styling a cell range no longer creates every cell in it to read its style, and only creates a cell whose style actually changes. In a benchmark of repeated range styling this halved memory and cut time by around 60%. [PR #5213](https://github.com/PHPOffice/PhpSpreadsheet/pull/5213)
 
 ### Moved
 
@@ -40,6 +41,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - Xls Writer keeps non-ASCII characters in document properties, such as the title and the creator. [PR #5347](https://github.com/PHPOffice/PhpSpreadsheet/pull/5347)
 - Ods Writer and Reader keep durations of a day or more. The Writer turned 36:00 into `PT60H00M00S` and wrote an invalid value from 100 hours on, and the Reader lost a day from 48 hours up to 61 days. [Issue #5286](https://github.com/PHPOffice/PhpSpreadsheet/issues/5286) [PR #5287](https://github.com/PHPOffice/PhpSpreadsheet/pull/5287)
 - Digits, percent signs and other format characters in the literal text of a number format are shown as they are: `0.00" per 100"` no longer puts the number into the text, and `0.00" (incl. 20% VAT)"` no longer multiplies it by 100. [PR #5220](https://github.com/PHPOffice/PhpSpreadsheet/pull/5220)
+- `Worksheet::isCellLocked()` reports a missing cell as unlocked when the default style is unlocked, and ignores a row style index of 0 as cell creation does. [PR #5213](https://github.com/PHPOffice/PhpSpreadsheet/pull/5213)
 
 ## 2026-12-27 - 5.14.0
 
