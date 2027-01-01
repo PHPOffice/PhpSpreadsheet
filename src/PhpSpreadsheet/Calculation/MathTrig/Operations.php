@@ -37,14 +37,13 @@ class Operations
             return $e->getMessage();
         }
 
-        if (($dividend < 0.0) && ($divisor > 0.0)) {
-            return $divisor - fmod(abs($dividend), $divisor);
-        }
-        if (($dividend > 0.0) && ($divisor < 0.0)) {
-            return $divisor + fmod($dividend, abs($divisor));
+        $remainder = fmod($dividend, $divisor);
+        if ($remainder === 0.0) {
+            return 0.0;
         }
 
-        return fmod($dividend, $divisor);
+        // The result has the same sign as the divisor, but fmod uses the sign of the dividend.
+        return (($remainder < 0.0) === ($divisor < 0.0)) ? $remainder : ($remainder + $divisor);
     }
 
     /**
