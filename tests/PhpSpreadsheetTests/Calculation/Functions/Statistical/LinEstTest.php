@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PhpOffice\PhpSpreadsheetTests\Calculation\Functions\Statistical;
 
+use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
 use PhpOffice\PhpSpreadsheet\Calculation\Statistical;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -30,5 +31,10 @@ class LinEstTest extends TestCase
     public static function providerLINEST(): array
     {
         return require 'tests/data/Calculation/Statistical/LINEST.php';
+    }
+
+    public function testMismatchedCounts(): void
+    {
+        self::assertSame(ExcelError::NA(), Statistical\Trends::LINEST([1, 2, 3], [1, 2]));
     }
 }

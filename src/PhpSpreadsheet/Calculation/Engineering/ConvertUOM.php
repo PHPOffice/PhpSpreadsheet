@@ -312,24 +312,24 @@ class ConvertUOM
             'N' => 1.0,
             'dyn' => 1.0E+5,
             'dy' => 1.0E+5,
-            'lbf' => 2.24808923655339E-01,
+            'lbf' => 2.24808943099710E-01,
             'pond' => 1.01971621297793E+02,
         ],
         // Conversion uses Joule (J) as an intermediate unit
         self::CATEGORY_ENERGY => [
             'J' => 1.0,
-            'e' => 9.99999519343231E+06,
-            'c' => 2.39006249473467E-01,
-            'cal' => 2.38846190642017E-01,
-            'eV' => 6.24145700000000E+18,
-            'ev' => 6.24145700000000E+18,
-            'HPh' => 3.72506430801000E-07,
-            'hh' => 3.72506430801000E-07,
-            'Wh' => 2.77777916238711E-04,
-            'wh' => 2.77777916238711E-04,
-            'flb' => 2.37304222192651E+01,
-            'BTU' => 9.47815067349015E-04,
-            'btu' => 9.47815067349015E-04,
+            'e' => 1.00000000000000E+07,
+            'c' => 2.39005736137667E-01,
+            'cal' => 2.38845896627496E-01,
+            'eV' => 6.24150964712042E+18,
+            'ev' => 6.24150964712042E+18,
+            'HPh' => 3.72506135998619E-07,
+            'hh' => 3.72506135998619E-07,
+            'Wh' => 2.77777777777778E-04,
+            'wh' => 2.77777777777778E-04,
+            'flb' => 7.37562149277265E-01,
+            'BTU' => 9.47817120313317E-04,
+            'btu' => 9.47817120313317E-04,
         ],
         // Conversion uses Horsepower (HP) as an intermediate unit
         self::CATEGORY_POWER => [
@@ -590,7 +590,7 @@ class ConvertUOM
             }
             $unitCategory = self::$conversionUnits[$uom]['Group'];
 
-            return [$uom, $unitCategory, self::$conversionMultipliers[$multiplierType]['multiplier']];
+            return [$uom, $unitCategory, self::getPrefixMultiplier($multiplierType, $uom)];
         }
 
         $multiplierType .= substr($uom, 0, 1);
@@ -603,7 +603,7 @@ class ConvertUOM
             }
             $unitCategory = self::$conversionUnits[$uom]['Group'];
 
-            return [$uom, $unitCategory, self::$conversionMultipliers[$multiplierType]['multiplier']];
+            return [$uom, $unitCategory, self::getPrefixMultiplier($multiplierType, $uom)];
         }
 
         // Check 2-character binary multiplier prefixes
@@ -620,6 +620,23 @@ class ConvertUOM
         }
 
         throw new Exception('UoM Not Found');
+    }
+
+    /**
+     * In a square or cubic unit, the prefix applies to the length, so a km2 is (1000 m)², and not 1000 m².
+     */
+    private static function getPrefixMultiplier(string $prefix, string $uom): float
+    {
+        $multiplier = self::$conversionMultipliers[$prefix]['multiplier'];
+
+        $power = match (substr($uom, -1)) {
+            '2' => 2,
+            '3' => 3,
+            default => 1,
+        };
+
+        // Multiplying the exponent avoids the rounding error of, for example, 0.01 ** 3
+        return ($power === 1) ? $multiplier : 10 ** ($power * round(log10($multiplier)));
     }
 
     protected static function convertTemperature(string $fromUOM, string $toUOM, float|int $value): float|int

@@ -1,4 +1,5 @@
 site_name: PhpSpreadsheet Documentation
+site_url: !ENV [READTHEDOCS_CANONICAL_URL, "https://phpspreadsheet.readthedocs.io/en/latest/"]
 repo_url: https://github.com/PHPOffice/PhpSpreadsheet
 edit_uri: edit/master/docs/
 

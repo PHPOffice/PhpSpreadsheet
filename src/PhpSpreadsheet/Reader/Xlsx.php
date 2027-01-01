@@ -307,11 +307,21 @@ class Xlsx extends BaseReader
     {
         File::assertFile($filename, self::INITIAL_FILE);
 
+        try {
+            $this->zip = new ZipArchive();
+            $this->zip->open($filename);
+
+            return $this->listWorksheetNamesFromFile2();
+        } finally {
+            $this->zip->close();
+            unset($this->zip); //* @phpstan-ignore unset.possiblyHookedProperty (we do not use hooks)
+        }
+    }
+
+    /** @return string[] */
+    private function listWorksheetNamesFromFile2(): array
+    {
         $worksheetNames = [];
-
-        $this->zip = $zip = new ZipArchive();
-        $zip->open($filename);
-
         //    The files we're looking at here are small enough that simpleXML is more efficient than XMLReader
         $rels = $this->loadZip(self::INITIAL_FILE, Namespaces::RELATIONSHIPS);
         foreach ($rels->Relationship as $relx) {
@@ -329,9 +339,6 @@ class Xlsx extends BaseReader
                 }
             }
         }
-
-        $zip->close();
-        unset($this->zip); //* @phpstan-ignore unset.possiblyHookedProperty (we do not use hooks)
 
         return $worksheetNames;
     }
@@ -361,12 +368,24 @@ class Xlsx extends BaseReader
     private function listWorksheetInfoFromFile(string $filename): array
     {
         File::assertFile($filename, self::INITIAL_FILE);
+        $this->zip = new ZipArchive();
 
+        try {
+            $this->zip->open($filename);
+
+            return $this->listWorksheetInfoFromFile2();
+        } finally {
+            $this->zip->close();
+            unset($this->zip); //* @phpstan-ignore unset.possiblyHookedProperty (we do not use hooks)
+        }
+    }
+
+    /**
+     * @return array<int, array{worksheetName: string, lastColumnLetter: string, lastColumnIndex: int, totalRows: int, totalColumns: int, sheetState: string}>
+     */
+    private function listWorksheetInfoFromFile2(): array
+    {
         $worksheetInfo = [];
-
-        $this->zip = $zip = new ZipArchive();
-        $zip->open($filename);
-
         $rels = $this->loadZip(self::INITIAL_FILE, Namespaces::RELATIONSHIPS);
         foreach ($rels->Relationship as $relx) {
             $rel = self::getAttributes($relx);
@@ -419,7 +438,10 @@ class Xlsx extends BaseReader
                             null,
                             $this->parseHuge ? LIBXML_PARSEHUGE : 0
                         );
-                        $xml->setParserProperty(2, true);
+                        $xml->setParserProperty(XMLReader::LOADDTD, false);
+                        $xml->setParserProperty(XMLReader::DEFAULTATTRS, false);
+                        $xml->setParserProperty(XMLReader::VALIDATE, false);
+                        $xml->setParserProperty(XMLReader::SUBST_ENTITIES, false);
 
                         $currCells = 0;
                         $currRow = 0;
@@ -455,9 +477,6 @@ class Xlsx extends BaseReader
                 }
             }
         }
-
-        $zip->close();
-        unset($this->zip); //* @phpstan-ignore unset.possiblyHookedProperty (we do not use hooks)
 
         return $worksheetInfo;
     }
@@ -575,7 +594,21 @@ class Xlsx extends BaseReader
     protected function loadSpreadsheetFromFile(string $filename): Spreadsheet
     {
         File::assertFile($filename, self::INITIAL_FILE);
+        $this->zip = new ZipArchive();
+        $this->zip->open($filename);
+
+        try {
+            return $this->load2($filename);
+        } finally {
+            $this->zip->close();
+            unset($this->zip); //* @phpstan-ignore unset.possiblyHookedProperty (we do not use hooks)
+        }
+    }
+
+    protected function load2(string $filename): Spreadsheet
+    {
         $this->usedHyperlinkRangeCells = 0;
+        $zip = $this->zip;
 
         // Initialisations
         $excel = $this->newSpreadsheet();
@@ -587,10 +620,6 @@ class Xlsx extends BaseReader
 
         /** @var mixed[][][][] */
         $unparsedLoadedData = [];
-
-        $this->zip = $zip = new ZipArchive();
-        $zip->open($filename);
-
         //    Read the theme first, because we need the colour scheme when reading the styles
         [$workbookBasename, $xmlNamespaceBase] = $this->getWorkbookBaseName();
         $drawingNS = self::REL_TO_DRAWING[$xmlNamespaceBase] ?? Namespaces::DRAWINGML;
@@ -740,7 +769,7 @@ class Xlsx extends BaseReader
 
                                 break;
                             case Namespaces::RELATIONSHIPS_PIVOT_CACHE_DEFINITION:
-                                $pivotCacheRels[(string) $ele['Id']] = File::realpath("$dir/" . (string) $ele['Target']);
+                                $pivotCacheRels[(string) $ele['Id']] = self::getTargetPath($dir, (string) $ele['Target']);
 
                                 break;
                                 // a vbaProject ? (: some macros)
@@ -974,7 +1003,7 @@ class Xlsx extends BaseReader
                             ++$oldSheetId;
 
                             // Check if sheet should be skipped
-                            if (is_array($this->loadSheetsOnly) && !in_array((string) $eleSheetAttr['name'], $this->loadSheetsOnly)) {
+                            if (is_array($this->loadSheetsOnly) && !in_array((string) $eleSheetAttr['name'], $this->loadSheetsOnly, true)) {
                                 ++$countSkippedSheets;
                                 $mapSheetId[$oldSheetId] = null;
 
@@ -1239,7 +1268,7 @@ class Xlsx extends BaseReader
                                 // Loop through VML comments
                                 foreach ($vmlComments as $relName => $relPath) {
                                     // Load VML comments file
-                                    $relPath = File::realpath(dirname("$dir/$fileWorksheet") . '/' . $relPath);
+                                    $relPath = self::getTargetPath(dirname("$dir/$fileWorksheet"), $relPath);
 
                                     try {
                                         // no namespace okay - processed with Xpath
@@ -1348,6 +1377,7 @@ class Xlsx extends BaseReader
                                                     $objDrawing = new \PhpOffice\PhpSpreadsheet\Worksheet\Drawing();
                                                     $objDrawing->setName($fillImageTitle);
                                                     $imagePath = str_replace(['../', '/xl/'], 'xl/', $drowingImages[$fillImageRelId]);
+                                                    $this->checkZipMemberSize($zip, $imagePath);
                                                     $objDrawing->setPath(
                                                         'zip://' . File::realpath($filename) . '#' . $imagePath,
                                                         true,
@@ -1459,6 +1489,7 @@ class Xlsx extends BaseReader
                                                     }
                                                     $hfImages[$shapeId]->setDescription((string) $shape['alt']);
 
+                                                    $this->checkZipMemberSize($zip, $drawings[(string) $imageData['relid']]);
                                                     $hfImages[$shapeId]->setPath('zip://' . File::realpath($filename) . '#' . $drawings[(string) $imageData['relid']], false, $zip);
                                                     $hfImages[$shapeId]->setResizeProportional(false);
                                                     $hfImages[$shapeId]->setWidth($style['width']);
@@ -1595,6 +1626,7 @@ class Xlsx extends BaseReader
                                                         'embed'
                                                     );
                                                     if (isset($images[$embedImageKey])) {
+                                                        $this->checkZipMemberSize($zip, $images[$embedImageKey]);
                                                         $objDrawing->setPath(
                                                             'zip://' . File::realpath($filename) . '#'
                                                             . $images[$embedImageKey],
@@ -1708,6 +1740,7 @@ class Xlsx extends BaseReader
                                                         'embed'
                                                     );
                                                     if (isset($images[$embedImageKey])) {
+                                                        $this->checkZipMemberSize($zip, $images[$embedImageKey]);
                                                         $objDrawing->setPath(
                                                             'zip://' . File::realpath($filename) . '#'
                                                             . $images[$embedImageKey],
@@ -2104,9 +2137,6 @@ class Xlsx extends BaseReader
         /** @var array<array<array<array<string>|string>>> $unparsedLoadedData */
         $excel->setUnparsedLoadedData($unparsedLoadedData);
 
-        $zip->close();
-        unset($this->zip); //* @phpstan-ignore unset.possiblyHookedProperty (we do not use hooks)
-
         return $excel;
     }
 
@@ -2214,6 +2244,7 @@ class Xlsx extends BaseReader
                         if (isset($cAttr->vm, $richData['image']['rId' . $cAttr->vm]) && !$useFormula) {
                             $imagePath = $dir . '/' . str_replace('../', '', $richData['image']['rId' . $cAttr->vm]);
                             $objDrawing = new \PhpOffice\PhpSpreadsheet\Worksheet\Drawing();
+                            $this->checkZipMemberSize($this->zip, $imagePath);
                             $objDrawing->setPath(
                                 'zip://' . File::realpath($filename) . '#' . $imagePath,
                                 false,
@@ -2482,6 +2513,15 @@ class Xlsx extends BaseReader
         }
 
         return Preg::replace('~[^/]+/\.\./~', '', $target);
+    }
+
+    /**
+     * Get the path in the zip file for the target of a relationship.
+     * A target which starts with a slash is absolute, others are relative to the folder.
+     */
+    private static function getTargetPath(string $folder, string $target): string
+    {
+        return File::realpath(str_starts_with($target, '/') ? substr($target, 1) : "$folder/$target");
     }
 
     /** @return mixed[] */
@@ -2886,7 +2926,7 @@ class Xlsx extends BaseReader
             }
 
             $relTarget = (string) $relAttributes['Target'];
-            $pivotTablePath = File::realpath(dirname("$dir/$fileWorksheet") . '/' . $relTarget);
+            $pivotTablePath = self::getTargetPath(dirname("$dir/$fileWorksheet"), $relTarget);
             if (!$this->fileExistsInArchive($this->zip, $pivotTablePath)) {
                 continue;
             }
@@ -2942,9 +2982,7 @@ class Xlsx extends BaseReader
         foreach ($rels->Relationship as $relationship) {
             $relAttributes = self::getAttributes($relationship, '');
             if ((string) $relAttributes['Type'] === Namespaces::RELATIONSHIPS_PIVOT_CACHE_DEFINITION) {
-                $cachePath = File::realpath(
-                    dirname($pivotTablePath) . '/' . (string) $relAttributes['Target']
-                );
+                $cachePath = self::getTargetPath(dirname($pivotTablePath), (string) $relAttributes['Target']);
                 if (!$this->fileExistsInArchive($this->zip, $cachePath)) {
                     return null;
                 }
@@ -2987,7 +3025,7 @@ class Xlsx extends BaseReader
                 $rels = $this->loadZip($relsFileName, Namespaces::RELATIONSHIPS);
                 foreach ($rels->Relationship as $relationship) {
                     $relAttributes = self::getAttributes($relationship, '');
-                    $target = File::realpath(dirname($cachePath) . '/' . (string) $relAttributes['Target']);
+                    $target = self::getTargetPath(dirname($cachePath), (string) $relAttributes['Target']);
                     if ($this->fileExistsInArchive($this->zip, $target)) {
                         $this->preserveRawPart($target, $unparsedLoadedData);
                     }

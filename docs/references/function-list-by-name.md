@@ -396,7 +396,7 @@ NA                       | CATEGORY_INFORMATION           | \PhpOffice\PhpSpread
 NEGBINOM.DIST            | CATEGORY_STATISTICAL           | **Not yet Implemented**
 NEGBINOMDIST             | CATEGORY_STATISTICAL           | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Distributions\Binomial::negative
 NETWORKDAYS              | CATEGORY_DATE_AND_TIME         | \PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\NetworkDays::count
-NETWORKDAYS.INTL         | CATEGORY_DATE_AND_TIME         | **Not yet Implemented**
+NETWORKDAYS.INTL         | CATEGORY_DATE_AND_TIME         | \PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\NetworkDays::countIntl
 NOMINAL                  | CATEGORY_FINANCIAL             | \PhpOffice\PhpSpreadsheet\Calculation\Financial\InterestRate::nominal
 NORM.DIST                | CATEGORY_STATISTICAL           | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Distributions\Normal::distribution
 NORM.INV                 | CATEGORY_STATISTICAL           | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Distributions\Normal::inverse
@@ -442,7 +442,7 @@ PERCENTRANK.EXC          | CATEGORY_STATISTICAL           | **Not yet Implemente
 PERCENTRANK.INC          | CATEGORY_STATISTICAL           | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Percentiles::PERCENTRANK
 PERMUT                   | CATEGORY_STATISTICAL           | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Permutations::PERMUT
 PERMUTATIONA             | CATEGORY_STATISTICAL           | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Permutations::PERMUTATIONA
-PHI                      | CATEGORY_STATISTICAL           | **Not yet Implemented**
+PHI                      | CATEGORY_STATISTICAL           | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Distributions\StandardNormal::phi
 PHONETIC                 | CATEGORY_TEXT_AND_DATA         | **Not yet Implemented**
 PI                       | CATEGORY_MATH_AND_TRIG         | pi
 PMT                      | CATEGORY_FINANCIAL             | \PhpOffice\PhpSpreadsheet\Calculation\Financial\CashFlow\Constant\Periodic\Payments::annuity
@@ -627,7 +627,7 @@ WEEKNUM                  | CATEGORY_DATE_AND_TIME         | \PhpOffice\PhpSpread
 WEIBULL                  | CATEGORY_STATISTICAL           | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Distributions\Weibull::distribution
 WEIBULL.DIST             | CATEGORY_STATISTICAL           | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Distributions\Weibull::distribution
 WORKDAY                  | CATEGORY_DATE_AND_TIME         | \PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\WorkDay::date
-WORKDAY.INTL             | CATEGORY_DATE_AND_TIME         | **Not yet Implemented**
+WORKDAY.INTL             | CATEGORY_DATE_AND_TIME         | \PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\WorkDay::dateIntl
 WRAPCOLS                 | CATEGORY_MATH_AND_TRIG         | **Not yet Implemented**
 WRAPROWS                 | CATEGORY_MATH_AND_TRIG         | **Not yet Implemented**
 
