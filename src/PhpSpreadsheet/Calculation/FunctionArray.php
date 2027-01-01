@@ -1857,7 +1857,7 @@ class FunctionArray extends CalculationBase
         ],
         'PHI' => [
             'category' => Category::CATEGORY_STATISTICAL,
-            'functionCall' => [Functions::class, 'DUMMY'],
+            'functionCall' => [Statistical\Distributions\StandardNormal::class, 'phi'],
             'argumentCount' => '1',
         ],
         'PI' => [

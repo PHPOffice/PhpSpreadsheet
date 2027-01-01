@@ -442,7 +442,7 @@ PERCENTRANK.EXC          | CATEGORY_STATISTICAL           | **Not yet Implemente
 PERCENTRANK.INC          | CATEGORY_STATISTICAL           | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Percentiles::PERCENTRANK
 PERMUT                   | CATEGORY_STATISTICAL           | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Permutations::PERMUT
 PERMUTATIONA             | CATEGORY_STATISTICAL           | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Permutations::PERMUTATIONA
-PHI                      | CATEGORY_STATISTICAL           | **Not yet Implemented**
+PHI                      | CATEGORY_STATISTICAL           | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Distributions\StandardNormal::phi
 PHONETIC                 | CATEGORY_TEXT_AND_DATA         | **Not yet Implemented**
 PI                       | CATEGORY_MATH_AND_TRIG         | pi
 PMT                      | CATEGORY_FINANCIAL             | \PhpOffice\PhpSpreadsheet\Calculation\Financial\CashFlow\Constant\Periodic\Payments::annuity

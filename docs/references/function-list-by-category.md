@@ -474,7 +474,7 @@ PERCENTRANK.EXC          | **Not yet Implemented**
 PERCENTRANK.INC          | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Percentiles::PERCENTRANK
 PERMUT                   | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Permutations::PERMUT
 PERMUTATIONA             | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Permutations::PERMUTATIONA
-PHI                      | **Not yet Implemented**
+PHI                      | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Distributions\StandardNormal::phi
 POISSON                  | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Distributions\Poisson::distribution
 POISSON.DIST             | \PhpOffice\PhpSpreadsheet\Calculation\Statistical\Distributions\Poisson::distribution
 PROB                     | **Not yet Implemented**

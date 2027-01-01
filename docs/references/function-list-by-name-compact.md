@@ -446,7 +446,7 @@ PERCENTRANK.EXC          | STATISTICAL           | **Not yet Implemented**
 PERCENTRANK.INC          | STATISTICAL           | Statistical\Percentiles::PERCENTRANK
 PERMUT                   | STATISTICAL           | Statistical\Permutations::PERMUT
 PERMUTATIONA             | STATISTICAL           | Statistical\Permutations::PERMUTATIONA
-PHI                      | STATISTICAL           | **Not yet Implemented**
+PHI                      | STATISTICAL           | Statistical\Distributions\StandardNormal::phi
 PHONETIC                 | TEXT_AND_DATA         | **Not yet Implemented**
 PI                       | MATH_AND_TRIG         | pi
 PMT                      | FINANCIAL             | Financial\CashFlow\Constant\Periodic\Payments::annuity

@@ -299,6 +299,28 @@ values even when read data only has been set to true, so it can
 differentiate between dates/times and numbers; but this change hasn't
 yet been implemented for the other readers.
 
+In data-only mode, the `Xlsx` reader reads the values in hidden rows
+but skips the flag that marks a row as hidden. It also skips cell
+comments (notes in Excel). An empty `getComments()` result therefore
+doesn't tell you whether the original worksheet contains notes.
+
+For example, suppose the first worksheet in `example.xlsx` has a note in
+cell B2 and row 4 is hidden. To check for both, leave data-only mode off
+(the default).
+
+```php
+$reader = new \PhpOffice\PhpSpreadsheet\Reader\Xlsx();
+$spreadsheet = $reader->load('example.xlsx');
+$sheet = $spreadsheet->getSheet(0);
+
+$hasNote = isset($sheet->getComments()['B2']);
+$rows = $sheet->getRowDimensions();
+$rowIsHidden = isset($rows[4]) && !$rows[4]->getVisible();
+```
+
+Both `$hasNote` and `$rowIsHidden` are `true`. If you call
+`$reader->setReadDataOnly(true)` before `load()`, both are `false`.
+
 Reading Only Data from a Spreadsheet File applies to Readers:
 
 Reader    | Y/N |Reader  | Y/N |Reader        | Y/N |
