@@ -9,9 +9,13 @@ use PhpOffice\PhpSpreadsheet\Reader\Security\XmlScanner;
 use PhpOffice\PhpSpreadsheet\Reader\Xls;
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
 use PhpOffice\PhpSpreadsheet\Reader\Xml;
+use PhpOffice\PhpSpreadsheet\Shared\File;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx as XlsxWriter;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use XMLReader;
+use ZipArchive;
 
 class XmlScannerTest extends TestCase
 {
@@ -161,6 +165,117 @@ class XmlScannerTest extends TestCase
             ['utf8entity.dontuse', 'Detected use of ENTITY'],
             ['utf16entity.dontuse', 'Detected use of ENTITY'],
             ['ebcdic.dontuse', 'EBCDIC encoding not permitted'],
+            ['v2.xlsx', 'EBCDIC encoding not permitted'],
+        ];
+    }
+
+    /**
+     * Removing an encoding declaration must not join the text around it into a new declaration.
+     */
+    #[DataProvider('providerNestedEncoding')]
+    public function testNestedEncodingDeclaration(string $declaration): void
+    {
+        $this->expectException(ReaderException::class);
+        $this->expectExceptionMessage('UTF-7 encoding not permitted');
+        $scanner = new XmlScanner();
+        $scanner->scan('<?xml version="1.0" ' . $declaration . '?>' . "\n"
+            . '+ADw-!DOCTYPE foo [+ADw-!ENTITY e "from doctype">]><foo>&e;</foo>');
+    }
+
+    public static function providerNestedEncoding(): array
+    {
+        return [
+            'one level' => ['encencoding="ASCII"oding="UTF-7"'],
+            'two levels' => ['encencencoding="ASCII"oding="ASCII"oding="UTF-7"'],
+            'single quotes' => ["encencoding='ISO-8859-1'oding='utf-7'"],
+            'spaces' => ['encencoding = "ASCII"oding = "UTF-7"'],
+        ];
+    }
+
+    public function testNestedEncodingDeclarationIsRemoved(): void
+    {
+        $scanner = new XmlScanner();
+        $output = $scanner->scan('<?xml version="1.0" encencoding="ASCII"oding="ISO-8859-1"?><foo>bar</foo>');
+        self::assertStringNotContainsString('encoding', $output);
+        self::assertStringContainsString('<foo>bar</foo>', $output);
+    }
+
+    public function testNestedEncodingDeclarationInXlsx(): void
+    {
+        $spreadsheet = new Spreadsheet();
+        $spreadsheet->getActiveSheet()->setCellValue('A1', 'x');
+        $file = File::temporaryFilename();
+        (new XlsxWriter($spreadsheet))->save($file);
+        $spreadsheet->disconnectWorksheets();
+
+        $zip = new ZipArchive();
+        self::assertTrue($zip->open($file));
+        $sheet = (string) $zip->getFromName('xl/worksheets/sheet1.xml');
+        $sheet = (string) preg_replace('/^<\?xml[^>]*\?>\s*/', '', $sheet);
+        $zip->addFromString(
+            'xl/worksheets/sheet1.xml',
+            '<?xml version="1.0" encencoding="ASCII"oding="UTF-7"?>' . "\n"
+            . '+ADw-!DOCTYPE worksheet [+ADw-!ENTITY e "from doctype">]>' . "\n" . $sheet
+        );
+        $zip->close();
+
+        $reader = new Xlsx();
+        foreach (['listWorksheetInfo', 'load'] as $method) {
+            try {
+                $reader->$method($file);
+                self::fail("$method() did not throw");
+            } catch (ReaderException $e) {
+                self::assertSame('UTF-7 encoding not permitted', $e->getMessage(), $method);
+            }
+        }
+        unlink($file);
+    }
+
+    /**
+     * The text behind a UTF-8 BOM must not start with a different BOM: libxml uses the second one.
+     */
+    #[DataProvider('providerBomBehindUtf8Bom')]
+    public function testBomBehindUtf8Bom(string $bom, string $charset): void
+    {
+        $this->expectException(ReaderException::class);
+        $this->expectExceptionMessage('Double encoding not permitted');
+        $scanner = new XmlScanner();
+        $scanner->scan(
+            "\u{FEFF}" . $bom
+            . mb_convert_encoding('<?xml version="1.0" encoding="UTF-7"       ?>', $charset, 'UTF-8')
+            . '+ADwAIQ-DOCTYPE foo [+ADwAIQ-ENTITY e "from doctype">]><foo>&e;</foo>'
+        );
+    }
+
+    public static function providerBomBehindUtf8Bom(): array
+    {
+        return [
+            'UTF-16LE' => ["\xFF\xFE", 'UTF-16LE'],
+            'UTF-16BE' => ["\xFE\xFF", 'UTF-16BE'],
+            'UTF-32LE' => ["\xFF\xFE\x00\x00", 'UTF-32LE'],
+            'UTF-32BE' => ["\x00\x00\xFE\xFF", 'UTF-32BE'],
+        ];
+    }
+
+    #[DataProvider('providerValidEncodings')]
+    public function testValidEncodings(string $bom, string $charset): void
+    {
+        $xml = '<?xml version="1.0" encoding="' . $charset . '"?><foo>café</foo>';
+        $output = (new XmlScanner())->scan($bom . mb_convert_encoding($xml, $charset, 'UTF-8'));
+        $parsed = simplexml_load_string($output);
+        self::assertNotFalse($parsed);
+        self::assertSame('café', (string) $parsed);
+    }
+
+    public static function providerValidEncodings(): array
+    {
+        return [
+            'UTF-8' => ['', 'UTF-8'],
+            'UTF-8 with BOM' => ["\u{FEFF}", 'UTF-8'],
+            'UTF-16LE with BOM' => ["\xFF\xFE", 'UTF-16LE'],
+            'UTF-16BE with BOM' => ["\xFE\xFF", 'UTF-16BE'],
+            'ISO-8859-1' => ['', 'ISO-8859-1'],
+            'windows-1252' => ['', 'windows-1252'],
         ];
     }
 
