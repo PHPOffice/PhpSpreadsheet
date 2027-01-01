@@ -13,7 +13,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Added
 
-- Nothing yet.
+- `PHI()`, which returned nothing, now returns the value of the density function for a standard normal distribution, so `PHI(0.75)` is 0.301137432154804. [#5376](https://github.com/PHPOffice/PhpSpreadsheet/pull/5376)
 
 ### Removed
 
@@ -34,6 +34,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 ### Fixed
 
 - Formula calculation now parses the spill operator (`#`) during tokenization rather than via a pre-parse regex, preserving string literals like `="A1#"` and sheet-qualified calls like `=SUM(Sheet1!A1#)`, keeping literal quotes and apostrophes intact in worksheet names across cell references, row/column ranges, defined names, and `FORMULATEXT()`, comparing same-sheet range prefixes case-insensitively, and returning `#REF!` for missing sheets or non-formula spill anchors. [PR #5226](https://github.com/PHPOffice/PhpSpreadsheet/pull/5226)
+- Xlsx Writer no longer writes `AVERAGEIFS()` with the prefix `_xlfn.`, which made LibreOffice show `#NAME?`, and writes `HYPGEOM.DIST()` and `FORECAST.ETS()` with it. [Issue #5365](https://github.com/PHPOffice/PhpSpreadsheet/issues/5365) [PR #5371](https://github.com/PHPOffice/PhpSpreadsheet/pull/5371)
 - `Functions::flattenArray()` and `flattenArray2()` are linear instead of quadratic, speeding up MAX, MATCH, COUNTIF and other functions on large ranges. [PR #5101](https://github.com/PHPOffice/PhpSpreadsheet/pull/5101)
 - Date formats use the 12-hour clock wherever AM/PM is, for example in `h:mm" "AM/PM` or `AM/PM h:mm`, and support `A/P`. [PR #5218](https://github.com/PHPOffice/PhpSpreadsheet/pull/5218)
 - Arithmetic on an empty cell returned by `CHOOSE()` treats the cell as 0 again, instead of returning an empty array that made functions such as `ROUND()` run out of memory. [Issue #5348](https://github.com/PHPOffice/PhpSpreadsheet/issues/5348)
@@ -43,6 +44,9 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - Digits, percent signs and other format characters in the literal text of a number format are shown as they are: `0.00" per 100"` no longer puts the number into the text, and `0.00" (incl. 20% VAT)"` no longer multiplies it by 100. [PR #5220](https://github.com/PHPOffice/PhpSpreadsheet/pull/5220)
 - `CONVERT()` squares or cubes a metric prefix on a square or cubic unit, so `CONVERT(1,"km2","m2")` is 1000000 instead of 1000, and `CONVERT(1000,"cm3","l")` is 1 instead of 10000. [Issue #5269](https://github.com/PHPOffice/PhpSpreadsheet/issues/5269) [PR #5270](https://github.com/PHPOffice/PhpSpreadsheet/pull/5270)
 - Number formats that combine `General` with literal text, for example `General" kg"`, show the number instead of the word `General`. [PR #5352](https://github.com/PHPOffice/PhpSpreadsheet/pull/5352)
+- Number formats that start with a decimal point show the right number, so `.00` shows 0.5 as `.50` instead of `.01` and 1234.5 as `1234.50` instead of `.1235`. [PR #5283](https://github.com/PHPOffice/PhpSpreadsheet/pull/5283)
+- Html Reader keeps the space between a text and an element such as `<b>`, `<span>` or `<a>`, as a browser does, so `Hello <b>big</b> world` is no longer read as `Hellobigworld`. [Issue #5359](https://github.com/PHPOffice/PhpSpreadsheet/issues/5359)
+- `MOD()` returns 0 when the number is a multiple of the divisor and only one of them is negative, so `MOD(-4,2)` is 0 instead of 2. [PR #5281](https://github.com/PHPOffice/PhpSpreadsheet/pull/5281)
 
 ## 2026-12-27 - 5.14.0
 

@@ -239,6 +239,8 @@ class Formatter extends BaseFormatter
             $temp = $value;
             $value = DateFormatter::format($temp, $format);
         } else {
+            // With no digit placeholder before the decimal point, e.g. ".00", the whole part is shown as with "#.00"
+            $format = (string) preg_replace('/^((?:"[^"]*"|\[[^\]]*\]|[^0#?."\[])*)\.(?=[0#?])/u', '${1}#.', $format);
             if (str_starts_with($format, '"') && str_ends_with($format, '"') && substr_count($format, '"') === 2) {
                 $value = substr($format, 1, -1);
             } elseif ($format !== NumberFormat::FORMAT_GENERAL && preg_match(self::SECTION_WITH_GENERAL, $format) === 1) {
