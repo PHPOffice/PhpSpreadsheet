@@ -47,6 +47,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - Html Reader keeps the space between a text and an element such as `<b>`, `<span>` or `<a>`, as a browser does, so `Hello <b>big</b> world` is no longer read as `Hellobigworld`. [Issue #5359](https://github.com/PHPOffice/PhpSpreadsheet/issues/5359)
 - `MOD()` returns 0 when the number is a multiple of the divisor and only one of them is negative, so `MOD(-4,2)` is 0 instead of 2. [PR #5281](https://github.com/PHPOffice/PhpSpreadsheet/pull/5281)
 - `BASE()` of a number from 10^14 up, such as `BASE(123456789012345,16)`, returns `7048860DDF79` instead of a wrong result. [PR #5314](https://github.com/PHPOffice/PhpSpreadsheet/pull/5314)
+- Number formats with a separator other than a comma and text or a currency around the digits, such as `# ##0.00 €`, `#'##0.00 CHF` or `# ##0.00 EUR`, show the right number; 1234 was shown as `12340 000.00 €`. [PR #5221](https://github.com/PHPOffice/PhpSpreadsheet/pull/5221)
 
 ## 2026-12-27 - 5.14.0
 
@@ -98,7 +99,6 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - AVERAGEA ignores empty cells and counts text cells as 0, as Excel does, instead of returning #VALUE! for a range with a blank or text cell. [PR #5179](https://github.com/PHPOffice/PhpSpreadsheet/pull/5179)
 - The Xlsx Reader no longer keeps its `ZipArchive` once it has closed the file, so a reader can be serialized after `canRead()`, `listWorksheetNames()` or `listWorksheetInfo()` on PHP 8.6, which made `ZipArchive` unserializable. This broke queued imports that serialize the reader, such as Laravel-Excel's chunked imports.
 - Fraction number formats now limit variable denominators by their placeholder count and round numerators correctly for fixed denominators. [Issue #5138](https://github.com/PHPOffice/PhpSpreadsheet/issues/5138) [PR #5147](https://github.com/PHPOffice/PhpSpreadsheet/pull/5147)
-- Number formats with a separator other than a comma and text or a currency around the digits, such as `# ##0.00 €`, `#'##0.00 CHF` or `# ##0.00 EUR`, show the right number; 1234 was shown as `12340 000.00 €`. [PR #5221](https://github.com/PHPOffice/PhpSpreadsheet/pull/5221)
 - Xlsx Writer links rich-data parts for in-cell images even when only an inactive sheet contains them. [Issue #5142](https://github.com/PHPOffice/PhpSpreadsheet/issues/5142) [PR #5146](https://github.com/PHPOffice/PhpSpreadsheet/pull/5146)
 - OFFSET whose reference argument is the result of INDEX, CHOOSE or IF now anchors on the referenced cell and sheet rather than on the calling cell. [Issue #5090](https://github.com/PHPOffice/PhpSpreadsheet/issues/5090) [PR #5110](https://github.com/PHPOffice/PhpSpreadsheet/pull/5110)
 - With array return mode (which Xlsx Reader turns on for files with dynamic-array metadata), `SUM`, `MIN` and `MAX` ignore text in a single-cell reference, as Excel does, instead of returning #VALUE! for `=SUM(A1,A2)`. [Issue #5084](https://github.com/PHPOffice/PhpSpreadsheet/issues/5084) [PR #5098](https://github.com/PHPOffice/PhpSpreadsheet/pull/5098)
