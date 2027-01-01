@@ -5,7 +5,6 @@ namespace PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel;
 use DateTimeInterface;
 use PhpOffice\PhpSpreadsheet\Calculation\ArrayEnabled;
 use PhpOffice\PhpSpreadsheet\Calculation\Exception;
-use PhpOffice\PhpSpreadsheet\Shared\Date as SharedDateHelper;
 
 class Days
 {
@@ -19,10 +18,10 @@ class Days
      * Excel Function:
      *        DAYS(endDate, startDate)
      *
-     * @param array<mixed>|DateTimeInterface|float|int|string $endDate Excel date serial value (float),
+     * @param null|array<mixed>|DateTimeInterface|float|int|string $endDate Excel date serial value (float),
      *           PHP date timestamp (integer), PHP DateTime object, or a standard date string
      *                         Or can be an array of date values
-     * @param array<mixed>|DateTimeInterface|float|int|string $startDate Excel date serial value (float),
+     * @param null|array<mixed>|DateTimeInterface|float|int|string $startDate Excel date serial value (float),
      *           PHP date timestamp (integer), PHP DateTime object, or a standard date string
      *                         Or can be an array of date values
      *
@@ -30,29 +29,21 @@ class Days
      *         If an array of values is passed for the $startDate or $endDays,arguments, then the returned result
      *            will also be an array with matching dimensions
      */
-    public static function between(array|DateTimeInterface|float|int|string $endDate, array|DateTimeInterface|float|int|string $startDate): array|int|string
+    public static function between(null|array|DateTimeInterface|float|int|string $endDate, null|array|DateTimeInterface|float|int|string $startDate): array|int|string
     {
         if (is_array($endDate) || is_array($startDate)) {
             return self::evaluateArrayArguments([self::class, __FUNCTION__], $endDate, $startDate);
         }
 
         try {
-            $startDate = Helpers::getDateValue($startDate);
-            $endDate = Helpers::getDateValue($endDate);
+            $startDate = Helpers::getDateValue($startDate ?? 0);
+            $endDate = Helpers::getDateValue($endDate ?? 0);
         } catch (Exception $e) {
             return $e->getMessage();
         }
 
         // Execute function
-        $PHPStartDateObject = SharedDateHelper::excelToDateTimeObject($startDate);
-        $PHPEndDateObject = SharedDateHelper::excelToDateTimeObject($endDate);
-
-        $diff = $PHPStartDateObject->diff($PHPEndDateObject);
-        $days = $diff->days;
-        if ($diff->invert) {
-            $days = -$days;
-        }
-
-        return $days;
+        // DateTime can't be used here: the value of an empty cell, 0, is not a date.
+        return (int) round($endDate - $startDate, 6);
     }
 }
