@@ -35,4 +35,6 @@ return [
         '#VALUE!',
         49, 'NaN',
     ],
+    'result exceeds integer range' => [1.2676506002282294E+30, 2, 100],
+    'result exceeds float range' => ['#NUM!', 200, 150],
 ];
