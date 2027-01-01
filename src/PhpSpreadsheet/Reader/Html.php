@@ -305,6 +305,7 @@ class Html extends BaseReader
     {
         $cellContent = $cellContentx;
         if (is_string($cellContent)) {
+            $cellContent = rtrim($cellContent, ' ');
             //    Simple String content
             if (trim($cellContent) > '') {
                 //    Only actually write it if there's content in the string
@@ -438,6 +439,7 @@ class Html extends BaseReader
     {
         if ($child->nodeName === 'title') {
             $this->processDomElement($child, $sheet, $row, $column, $cellContent);
+            $cellContent = rtrim($cellContent, ' ');
 
             try {
                 $sheet->setTitle($cellContent, true, true);
@@ -507,7 +509,7 @@ class Html extends BaseReader
         if ($child->nodeName === 'br' || $child->nodeName === 'hr') {
             if ($this->tableLevel > 0) {
                 //    If we're inside a table, replace with a newline and set the cell to wrap
-                $cellContent .= "\n";
+                $cellContent = rtrim($cellContent, ' ') . "\n";
                 $sheet->getStyle($column . $row)->getAlignment()->setWrapText(true);
             } else {
                 //    Otherwise flush our existing content and move the row cursor on
@@ -552,6 +554,7 @@ class Html extends BaseReader
         if (in_array((string) $child->nodeName, self::H1_ETC, true)) {
             if ($this->tableLevel > 0) {
                 //    If we're inside a table, replace with a newline
+                $cellContent = rtrim($cellContent, ' ');
                 $cellContent .= $cellContent ? "\n" : '';
                 $sheet->getStyle($column . $row)->getAlignment()->setWrapText(true);
                 $this->processDomElement($child, $sheet, $row, $column, $cellContent);
@@ -581,6 +584,7 @@ class Html extends BaseReader
         if ($child->nodeName === 'li') {
             if ($this->tableLevel > 0) {
                 //    If we're inside a table, replace with a newline
+                $cellContent = rtrim($cellContent, ' ');
                 $cellContent .= $cellContent ? "\n" : '';
                 $this->processDomElement($child, $sheet, $row, $column, $cellContent);
             } else {
@@ -859,9 +863,14 @@ class Html extends BaseReader
     {
         foreach ($element->childNodes as $child) {
             if ($child instanceof DOMText) {
-                $domText = Preg::replace('/[\x09-\x0D\x20]+/', ' ', trim($child->nodeValue ?? ''));
-                if ($domText === "\u{a0}") {
-                    $domText = '';
+                $domText = Preg::replace('/[\x09-\x0D\x20]+/', ' ', $child->nodeValue ?? '');
+                if (trim($domText, ' ') === "\u{a0}") {
+                    $domText = ' ';
+                }
+                //    As in a browser, a space between two elements is kept,
+                //        but not at the start of a line nor after another space
+                if ($cellContent === '' || str_ends_with($cellContent, "\n") || str_ends_with($cellContent, ' ')) {
+                    $domText = ltrim($domText, ' ');
                 }
                 //    simply append the text if the cell content is a plain text string
                 $cellContent .= $domText;
