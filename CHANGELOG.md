@@ -13,7 +13,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Added
 
-- Nothing yet.
+- `PHI()`, which returned nothing, now returns the value of the density function for a standard normal distribution, so `PHI(0.75)` is 0.301137432154804. [#5376](https://github.com/PHPOffice/PhpSpreadsheet/pull/5376)
 
 ### Removed
 
