@@ -47,6 +47,8 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - Html Reader keeps the space between a text and an element such as `<b>`, `<span>` or `<a>`, as a browser does, so `Hello <b>big</b> world` is no longer read as `Hellobigworld`. [Issue #5359](https://github.com/PHPOffice/PhpSpreadsheet/issues/5359)
 - `MOD()` returns 0 when the number is a multiple of the divisor and only one of them is negative, so `MOD(-4,2)` is 0 instead of 2. [PR #5281](https://github.com/PHPOffice/PhpSpreadsheet/pull/5281)
 - `BASE()` of a number from 10^14 up, such as `BASE(123456789012345,16)`, returns `7048860DDF79` instead of a wrong result. [PR #5314](https://github.com/PHPOffice/PhpSpreadsheet/pull/5314)
+- `REPT()` treats an empty cell as a count of 0 and returns an error found in the count, instead of returning `#VALUE!` for both. [PR #5315](https://github.com/PHPOffice/PhpSpreadsheet/pull/5315)
+- `PERCENTRANK()` and `PERCENTRANK.INC()` truncate the rank to the requested number of significant digits, as Excel does, instead of rounding it, so the rank of 4 in 13, 12, 11, 8, 4, 3, 2, 1, 1, 1 is 0.555, not 0.556.
 - Number formats with a separator other than a comma and text or a currency around the digits, such as `# ##0.00 €`, `#'##0.00 "CHF"` or `# ##0.00 "EUR"`, show the right number; 1234 was shown as `12340 000.00 €`. [PR #5221](https://github.com/PHPOffice/PhpSpreadsheet/pull/5221)
 
 ## 2026-12-27 - 5.14.0
