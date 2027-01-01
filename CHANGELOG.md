@@ -33,8 +33,15 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Fixed
 
+- Formula calculation now parses the spill operator (`#`) during tokenization rather than via a pre-parse regex, preserving string literals like `="A1#"` and sheet-qualified calls like `=SUM(Sheet1!A1#)`, keeping literal quotes and apostrophes intact in worksheet names across cell references, row/column ranges, defined names, and `FORMULATEXT()`, comparing same-sheet range prefixes case-insensitively, and returning `#REF!` for missing sheets or non-formula spill anchors. [PR #5226](https://github.com/PHPOffice/PhpSpreadsheet/pull/5226)
+- `Functions::flattenArray()` and `flattenArray2()` are linear instead of quadratic, speeding up MAX, MATCH, COUNTIF and other functions on large ranges. [PR #5101](https://github.com/PHPOffice/PhpSpreadsheet/pull/5101)
 - Date formats use the 12-hour clock wherever AM/PM is, for example in `h:mm" "AM/PM` or `AM/PM h:mm`, and support `A/P`. [PR #5218](https://github.com/PHPOffice/PhpSpreadsheet/pull/5218)
 - Arithmetic on an empty cell returned by `CHOOSE()` treats the cell as 0 again, instead of returning an empty array that made functions such as `ROUND()` run out of memory. [Issue #5348](https://github.com/PHPOffice/PhpSpreadsheet/issues/5348)
+- `CONVERT()` takes the foot-pound (`flb`) as 1.3558 J instead of 0.0421 J, and the other energy units and `lbf` with the same size as in Excel, so `CONVERT(1,"Wh","J")` is 3600. [Issue #5317](https://github.com/PHPOffice/PhpSpreadsheet/issues/5317) [PR #5318](https://github.com/PHPOffice/PhpSpreadsheet/pull/5318)
+- Xls Writer keeps non-ASCII characters in document properties, such as the title and the creator. [PR #5347](https://github.com/PHPOffice/PhpSpreadsheet/pull/5347)
+- Ods Writer and Reader keep durations of a day or more. The Writer turned 36:00 into `PT60H00M00S` and wrote an invalid value from 100 hours on, and the Reader lost a day from 48 hours up to 61 days. [Issue #5286](https://github.com/PHPOffice/PhpSpreadsheet/issues/5286) [PR #5287](https://github.com/PHPOffice/PhpSpreadsheet/pull/5287)
+- Digits, percent signs and other format characters in the literal text of a number format are shown as they are: `0.00" per 100"` no longer puts the number into the text, and `0.00" (incl. 20% VAT)"` no longer multiplies it by 100. [PR #5220](https://github.com/PHPOffice/PhpSpreadsheet/pull/5220)
+- `CONVERT()` squares or cubes a metric prefix on a square or cubic unit, so `CONVERT(1,"km2","m2")` is 1000000 instead of 1000, and `CONVERT(1000,"cm3","l")` is 1 instead of 10000. [Issue #5269](https://github.com/PHPOffice/PhpSpreadsheet/issues/5269) [PR #5270](https://github.com/PHPOffice/PhpSpreadsheet/pull/5270)
 - Number formats that combine `General` with literal text, for example `General" kg"`, show the number instead of the word `General`. [PR #5352](https://github.com/PHPOffice/PhpSpreadsheet/pull/5352)
 
 ## 2026-12-27 - 5.14.0
