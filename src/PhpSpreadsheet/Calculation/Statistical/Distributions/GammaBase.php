@@ -217,6 +217,13 @@ abstract class GammaBase
         if ($value == 0.0) {
             return 0;
         }
+        if ($value < 0.0) {
+            // The series below only holds for positive values, so use the reflection formula
+            $result = M_PI / (sin(M_PI * $value) * self::gammaValue(1.0 - $value));
+
+            // Far below zero, the result is too small for a float
+            return ($result == 0.0) ? NAN : $result;
+        }
 
         $y = $x = $value;
         $tmp = $x + 5.5;
