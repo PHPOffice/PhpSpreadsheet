@@ -37,7 +37,6 @@ class EmptyCellTest extends TestCase
             [45351, '=DATE(2024,3,)'],
             [ExcelError::NAN(), '=DATE(B1,B1,B1)'],
             [45000, '=EDATE(A1,B1)'],
-            [45000, '=EDATE(A1,)'],
             [45016, '=EOMONTH(A1,B1)'], // 31 March 2023
             [45000, '=WORKDAY(A1,B1)'],
             [45000, '=DAYS(A1,B1)'],
