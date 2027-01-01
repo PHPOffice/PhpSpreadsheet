@@ -669,7 +669,7 @@ class Worksheet
     {
         $newColumnDimensions = [];
         foreach ($this->getColumnDimensions() as $objColumnDimension) {
-            $newColumnDimensions[$objColumnDimension->getColumnIndex()] = $objColumnDimension;
+            $newColumnDimensions[$objColumnDimension->getColumnIndex() ?? ''] = $objColumnDimension;
         }
 
         $this->columnDimensions = $newColumnDimensions;
@@ -686,7 +686,9 @@ class Worksheet
     {
         $newRowDimensions = [];
         foreach ($this->getRowDimensions() as $objRowDimension) {
-            $newRowDimensions[$objRowDimension->getRowIndex()] = $objRowDimension;
+            /** @var int */
+            $temp = $objRowDimension->getRowIndex();
+            $newRowDimensions[$temp] = $objRowDimension;
         }
 
         $this->rowDimensions = $newRowDimensions;
@@ -729,7 +731,7 @@ class Worksheet
         $autoSizes = [];
         foreach ($this->getColumnDimensions() as $colDimension) {
             if ($colDimension->getAutoSize()) {
-                $autoSizes[$colDimension->getColumnIndex()] = -1;
+                $autoSizes[$colDimension->getColumnIndex() ?? ''] = -1;
             }
         }
 
@@ -752,7 +754,9 @@ class Worksheet
 
                 if ($cell !== null && isset($autoSizes[$this->cellCollection->getCurrentColumn()])) {
                     //Determine if cell is in merge range
-                    $isMerged = isset($isMergeCell[$this->cellCollection->getCurrentCoordinate()]);
+                    /** @var string */
+                    $temp = $this->cellCollection->getCurrentCoordinate();
+                    $isMerged = isset($isMergeCell[$temp]);
 
                     //By default merged cells should be ignored
                     $isMergedButProceed = false;
@@ -826,7 +830,8 @@ class Worksheet
         if ($activeSheet !== null && $activeSheet >= 0) {
             // Okay, I get it now - if $activeSheet is not null,
             // then $this->getParent() must also be non-null.
-            $this->getParent()->setActiveSheetIndex($activeSheet);
+            // But phpstan has apparently changed its mind.
+            $this->getParent()?->setActiveSheetIndex($activeSheet);
         }
         $this->setSelectedCells($selectedCells);
 
@@ -907,7 +912,7 @@ class Worksheet
     public function setTitle(string $title, bool $updateFormulaCellReferences = true, bool $validate = true, bool $changeChartSheetNames = true): static
     {
         // Is this a 'rename' or not?
-        if ($this->getTitle() == $title) {
+        if ($this->getTitle() === $title) {
             return $this;
         }
 
@@ -1502,13 +1507,13 @@ class Worksheet
             $cellCoordinate = Validations::definedNameToCoordinate($cellCoordinate, $this);
         }
         $cellCoordinate = Validations::validateCellOrCellRange($cellCoordinate);
-        $cellCoordinate = str_replace('$', '', $cellCoordinate);
+        $cellCoordinate = strtoupper(str_replace('$', '', $cellCoordinate));
 
         // set this sheet as active
         $this->getParentOrThrow()->setActiveSheetIndex($this->getParentOrThrow()->getIndex($this));
 
         // set cell coordinate as active
-        $this->setSelectedCells($cellCoordinate);
+        $this->setSelectedCellsWithoutDefinedNames($cellCoordinate);
 
         return $this->getParentOrThrow()->getCellXfSupervisor();
     }
@@ -2734,6 +2739,7 @@ class Worksheet
         $highRow = $row + $numberOfRows - 1;
         $holdRowDimensions = [];
         foreach ($this->rowDimensions as $rowDimension) {
+            /** @var int */
             $num = $rowDimension->getRowIndex();
             if ($num < $row) {
                 $holdRowDimensions[$num] = $rowDimension;
@@ -2850,11 +2856,13 @@ class Worksheet
         foreach ($this->columnDimensions as $columnDimension) {
             $num = $columnDimension->getColumnNumeric();
             if ($num < $pColumnIndex) {
+                /** @var string */
                 $str = $columnDimension->getColumnIndex();
                 $holdColumnDimensions[$str] = $columnDimension;
             } elseif ($num > $highCol) {
                 $cloneDimension = clone $columnDimension;
                 $cloneDimension->setColumnNumeric($num - $numberOfColumns);
+                /** @var string */
                 $str = $cloneDimension->getColumnIndex();
                 $holdColumnDimensions[$str] = $cloneDimension;
             }
@@ -3117,6 +3125,17 @@ class Worksheet
         if (is_string($coordinate)) {
             $coordinate = Validations::definedNameToCoordinate($coordinate, $this);
         }
+
+        $this->setSelectedCellsWithoutDefinedNames($coordinate);
+
+        return $this;
+    }
+
+    /**
+     * @param AddressRange<CellAddress>|AddressRange<int>|AddressRange<string>|array{0: int, 1: int, 2: int, 3: int}|array{0: int, 1: int}|CellAddress|int|string $coordinate
+     */
+    private function setSelectedCellsWithoutDefinedNames(AddressRange|CellAddress|int|string|array $coordinate): void
+    {
         $coordinate = Validations::validateCellOrCellRange($coordinate);
 
         if (Coordinate::coordinateIsRange($coordinate)) {
@@ -3127,8 +3146,6 @@ class Worksheet
         }
         $this->selectedCells = $coordinate;
         $this->setSelectedCellsActivePane();
-
-        return $this;
     }
 
     private function setSelectedCellsActivePane(): void
@@ -4147,6 +4164,14 @@ class Worksheet
     public function getCodeName(): ?string
     {
         return $this->codeName;
+    }
+
+    /**
+     * Return the code name of the sheet, substituting null string for null.
+     */
+    public function getCodeNameString(): string
+    {
+        return $this->codeName ?? '';
     }
 
     /**

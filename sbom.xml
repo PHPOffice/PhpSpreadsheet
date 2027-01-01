@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bom xmlns="http://cyclonedx.org/schema/bom/1.5" version="1" serialNumber="urn:uuid:0932b2b2-0de3-49c4-9166-ba783f56374e">
+<bom xmlns="http://cyclonedx.org/schema/bom/1.5" version="1" serialNumber="urn:uuid:c4817cc2-e409-4ca4-af72-908c97e38d79">
   <metadata>
-    <timestamp><![CDATA[2026-11-22T06:29:41Z]]></timestamp>
+    <timestamp><![CDATA[2026-12-27T10:20:42Z]]></timestamp>
     <tools>
       <tool>
         <name><![CDATA[composer]]></name>
@@ -85,8 +85,8 @@
         </reference>
       </externalReferences>
       <properties>
-        <property name="cdx:composer:package:distReference"><![CDATA[8cc33b29caf5f38a25a71c64a71628555a2a3d3e]]></property>
-        <property name="cdx:composer:package:sourceReference"><![CDATA[8cc33b29caf5f38a25a71c64a71628555a2a3d3e]]></property>
+        <property name="cdx:composer:package:distReference"><![CDATA[564d004d5120c67b4dc6491cdb9398780f621632]]></property>
+        <property name="cdx:composer:package:sourceReference"><![CDATA[564d004d5120c67b4dc6491cdb9398780f621632]]></property>
         <property name="cdx:composer:package:type"><![CDATA[library]]></property>
       </properties>
     </component>

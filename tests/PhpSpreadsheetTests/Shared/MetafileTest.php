@@ -97,4 +97,66 @@ class MetafileTest extends TestCase
             self::assertInstanceOf(WMFException::class, $e->getPrevious());
         }
     }
+
+    /** A standard WMF (no placeable header) whose window is set by its records. */
+    private static function standardWmf(int $mapMode, int $originX, int $originY, int $extentX, int $extentY): string
+    {
+        $records = pack('Vvv', 4, 0x0103, $mapMode)
+            . pack('Vvss', 5, 0x020B, $originY, $originX)
+            . pack('Vvss', 5, 0x020C, $extentY, $extentX)
+            . pack('Vv', 3, 0x0000);
+
+        return pack('vvvVvVv', 1, 9, 0x0300, intdiv(18 + strlen($records), 2), 0, 5, 0) . $records;
+    }
+
+    /** An EMF with an empty frame: its size comes from the bounds. */
+    private static function emfWithBounds(int $left, int $top, int $right, int $bottom): string
+    {
+        $eof = pack('V5', 14, 20, 0, 16, 20);
+        $header = pack('V2', 1, 88) . pack('l4', $left, $top, $right, $bottom) . pack('l4', 0, 0, 0, 0)
+            . pack('V4', 0x464D4520, 0x10000, 88 + strlen($eof), 2) . pack('vv', 1, 0) . pack('V3', 0, 0, 0)
+            . pack('l4', 1920, 1080, 508, 286);
+
+        return $header . $eof;
+    }
+
+    /** @return array<string, array{string}> */
+    public static function providerSizes(): array
+    {
+        return [
+            'placeable wmf' => [(string) file_get_contents(self::DIRECTORY . 'metafile.wmf')],
+            'emf' => [(string) file_get_contents(self::DIRECTORY . 'metafile.emf')],
+            'emf+' => [(string) file_get_contents(self::DIRECTORY . 'metafile_emfplus.emf')],
+            'standard wmf, MM_TEXT' => [self::standardWmf(1, 0, 0, 200, 100)],
+            'standard wmf, MM_HIMETRIC' => [self::standardWmf(3, 10, 20, 5080, -2540)],
+            'standard wmf, MM_ANISOTROPIC' => [self::standardWmf(8, 0, 0, 2880, 1440)],
+            'emf without frame' => [self::emfWithBounds(0, 0, 199, 99)],
+        ];
+    }
+
+    /**
+     * The size from the header is the size of the rendered image.
+     */
+    #[DataProvider('providerSizes')]
+    public function testGetSize(string $content): void
+    {
+        $image = Metafile::toGdImage($content);
+        self::assertSame([imagesx($image), imagesy($image)], Metafile::getSize($content));
+    }
+
+    public function testGetSizeOfLargeImage(): void
+    {
+        // 32000 units at 1 unit per inch: the renderer scales the image down to 16 000 000 pixels
+        $content = pack('Vvssssv', 0x9AC6CDD7, 0, 0, 0, 32000, 32000, 1) . pack('Vv', 0, 0)
+            . pack('vvvVvVv', 1, 9, 0x0300, 12, 0, 3, 0) . pack('Vv', 3, 0);
+        self::assertSame([4000, 4000], Metafile::getSize($content));
+    }
+
+    public function testGetSizeWithoutSize(): void
+    {
+        self::assertNull(Metafile::getSize('not a metafile'));
+        // A standard WMF which defines no window
+        $records = pack('Vv', 3, 0x0000);
+        self::assertNull(Metafile::getSize(pack('vvvVvVv', 1, 9, 0x0300, 12, 0, 3, 0) . $records));
+    }
 }

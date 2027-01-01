@@ -228,7 +228,7 @@ class Style
         $this->writeBordersStyle($style->getBorders());
 
         // protection
-        $protection = self::PROTECTION_MAP[$style->getProtection()->getLocked()][$style->getProtection()->getHidden()] ?? '';
+        $protection = self::PROTECTION_MAP[$style->getProtection()->getLocked() ?? ''][$style->getProtection()->getHidden() ?? ''] ?? '';
         if ($protection !== '') {
             $this->writer->writeAttribute('style:cell-protect', $protection);
         }

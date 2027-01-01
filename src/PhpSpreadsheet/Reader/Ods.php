@@ -11,6 +11,7 @@ use DOMElement;
 use DOMNode;
 use DOMText;
 use PhpOffice\PhpSpreadsheet\Cell\AddressRange;
+use PhpOffice\PhpSpreadsheet\Cell\Cell;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\Helper\Dimension as HelperDimension;
@@ -128,17 +129,23 @@ class Ods extends BaseReader
         $zip->open($filename);
         $this->loadZipXml($xml, $zip, self::INITIAL_FILE);
         $zip->close();
-        $xml->setParserProperty(2, true);
+        $xml->setParserProperty(XMLReader::LOADDTD, false);
+        $xml->setParserProperty(XMLReader::DEFAULTATTRS, false);
+        $xml->setParserProperty(XMLReader::VALIDATE, false);
+        $xml->setParserProperty(XMLReader::SUBST_ENTITIES, false);
 
         // Step into the first level of content of the XML
         $xml->read();
         while ($xml->read()) {
             // Quickly jump through to the office:body node
             while ($xml->name !== 'office:body') {
-                if ($xml->isEmptyElement) {
-                    $xml->read();
+                if ($xml->name === '' || $xml->nodeType === XMLReader::NONE) {
+                    $advanced = false;
                 } else {
-                    $xml->next();
+                    $advanced = $xml->isEmptyElement ? $xml->read() : $xml->next();
+                }
+                if ($advanced === false) {
+                    throw new Exception('office:body tag is missing or empty');
                 }
             }
             // Now read each node until we find our first table:table node
@@ -183,7 +190,10 @@ class Ods extends BaseReader
         $zip->open($filename);
         $this->loadZipXml($xml, $zip, self::INITIAL_FILE);
         $zip->close();
-        $xml->setParserProperty(2, true);
+        $xml->setParserProperty(XMLReader::LOADDTD, false);
+        $xml->setParserProperty(XMLReader::DEFAULTATTRS, false);
+        $xml->setParserProperty(XMLReader::VALIDATE, false);
+        $xml->setParserProperty(XMLReader::SUBST_ENTITIES, false);
 
         // Step into the first level of content of the XML
         $xml->read();
@@ -194,7 +204,7 @@ class Ods extends BaseReader
             if ($xml->name === 'style:style') {
                 $styleType = $xml->getAttribute('style:family');
                 if ($styleType === 'table') {
-                    $lastTableStyle = $xml->getAttribute('style:name');
+                    $lastTableStyle = $xml->getAttribute('style:name') ?? '';
                 }
             } elseif ($xml->name === 'style:table-properties') {
                 $visibility = $xml->getAttribute('table:display');
@@ -211,18 +221,30 @@ class Ods extends BaseReader
                     'sheetState' => $visibility,
                 ];
 
-                // Loop through each child node of the table:table element reading
+                // Self-closing <table:table/> / <table:table-row/> have
+                // no children. XMLReader::read() then returns false at EOF while
+                // name stays '', and the unchecked do/while conditions never end.
                 $currRow = 0;
+                if ($xml->isEmptyElement) {
+                    throw new Exception('Empty table:table element');
+                }
                 do {
-                    $xml->read();
+                    if ($xml->read() === false) {
+                        break;
+                    }
                     if ($xml->name == 'table:table-row' && $xml->nodeType == XMLReader::ELEMENT) {
                         $rowspan = $xml->getAttribute('table:number-rows-repeated');
                         $rowspan = empty($rowspan) ? 1 : (int) $rowspan;
                         self::checkRowsRepeated($currRow, $rowspan);
                         $currRow += $rowspan;
                         $currCol = 0;
+                        if ($xml->isEmptyElement) {
+                            throw new Exception('Empty table:table-row element');
+                        }
                         // Step into the row
-                        $xml->read();
+                        if ($xml->read() === false) {
+                            break;
+                        }
                         do {
                             $doread = true;
                             if ($xml->name == 'table:table-cell' && $xml->nodeType == XMLReader::ELEMENT) {
@@ -236,7 +258,9 @@ class Ods extends BaseReader
                                 if (!$xml->isEmptyElement) {
                                     $tmpInfo['totalColumns'] = max($tmpInfo['totalColumns'], $currCol);
                                     $tmpInfo['totalRows'] = $currRow;
-                                    $xml->next();
+                                    if ($xml->next() === false) {
+                                        break 2;
+                                    }
                                     $doread = false;
                                 }
                             } elseif ($xml->name == 'table:covered-table-cell' && $xml->nodeType == XMLReader::ELEMENT) {
@@ -249,7 +273,9 @@ class Ods extends BaseReader
                                 $currCol += (int) $mergeSize;
                             }
                             if ($doread) {
-                                $xml->read();
+                                if ($xml->read() === false) {
+                                    break 2;
+                                }
                             }
                         } while ($xml->name != 'table:table-row');
                     }
@@ -319,6 +345,9 @@ class Ods extends BaseReader
      */
     private array $allStyles;
 
+    /** @var array<string, int> */
+    private array $xfIndexes = [];
+
     /** @var string[] */
     private array $numberFormats;
 
@@ -374,7 +403,7 @@ class Ods extends BaseReader
 
         // Styles
 
-        $this->allStyles = $this->numberFormats = [];
+        $this->allStyles = $this->numberFormats = $this->xfIndexes = [];
         $dom = $this->loadDom('styles.xml', $zip);
         $officeNs = (string) $dom->lookupNamespaceUri('office');
         $styleNs = (string) $dom->lookupNamespaceUri('style');
@@ -556,8 +585,8 @@ class Ods extends BaseReader
                 // Check loadSheetsOnly
                 if (
                     $this->loadSheetsOnly !== null
-                    && $worksheetName
-                    && !in_array($worksheetName, $this->loadSheetsOnly)
+                    && $worksheetName !== ''
+                    && !in_array($worksheetName, $this->loadSheetsOnly, true)
                 ) {
                     continue;
                 }
@@ -703,8 +732,8 @@ class Ods extends BaseReader
                 // Check loadSheetsOnly
                 if (
                     $this->loadSheetsOnly !== null
-                    && $worksheetName
-                    && !in_array($worksheetName, $this->loadSheetsOnly)
+                    && $worksheetName !== ''
+                    && !in_array($worksheetName, $this->loadSheetsOnly, true)
                 ) {
                     continue;
                 }
@@ -968,8 +997,12 @@ class Ods extends BaseReader
                 $spannedRange = "$columnID$rowID";
                 // the following is sufficient for ods,
                 // and does no harm for xlsx/xls.
-                $worksheet->getStyle($spannedRange)
-                    ->applyFromArray($this->allStyles[$styleName]);
+                $this->applyCellStyle(
+                    $worksheet,
+                    $worksheet->getCell($spannedRange),
+                    "s$styleName",
+                    $this->allStyles[$styleName]
+                );
                 // the rest of this block is needed for xlsx/xls,
                 // and does no harm for ods.
                 if (isset($this->allStyles[$styleName]['borders'])) {
@@ -1217,8 +1250,8 @@ class Ods extends BaseReader
                             $days = intdiv($timeArray[0], 24);
                             $hours = $timeArray[0] % 24;
                             $dt = new DateTime("1899-12-30 $hours:{$timeArray[1]}:{$timeArray[2]}", new DateTimeZone('UTC'));
-                            $dt->modify("+$days days");
-                            $dataValue = Date::PHPToExcel($dt);
+                            // A duration is not a date, so it does not depend on the calendar
+                            $dataValue = $days + Date::dateTimeToExcel($dt, Date::CALENDAR_WINDOWS_1900);
                             if ($minus === '-') {
                                 $dataValue *= -1;
                                 $formatting = '[hh]:mm:ss';
@@ -1276,17 +1309,13 @@ class Ods extends BaseReader
                         }
 
                         // Set other properties
-                        if ($formatting !== null) {
-                            $spreadsheet->getActiveSheet()
-                                ->getStyle($columnID . $rID)
-                                ->getNumberFormat()
-                                ->setFormatCode($formatting);
-                        } else {
-                            $spreadsheet->getActiveSheet()
-                                ->getStyle($columnID . $rID)
-                                ->getNumberFormat()
-                                ->setFormatCode(NumberFormat::FORMAT_GENERAL);
-                        }
+                        $formatCode = $formatting ?? NumberFormat::FORMAT_GENERAL;
+                        $this->applyCellStyle(
+                            $spreadsheet->getActiveSheet(),
+                            $cell,
+                            "f$formatCode",
+                            ['numberFormat' => ['formatCode' => $formatCode]]
+                        );
 
                         if ($hyperlink !== null) {
                             if ($hyperlink[0] === '#') {
@@ -1306,6 +1335,19 @@ class Ods extends BaseReader
             StringHelper::stringIncrement($columnID);
         }
         $rowID += $rowRepeats;
+    }
+
+    /** @param mixed[] $styleArray */
+    private function applyCellStyle(Worksheet $worksheet, Cell $cell, string $key, array $styleArray): void
+    {
+        $key .= '|' . $cell->getXfIndex();
+        if (isset($this->xfIndexes[$key])) {
+            $cell->setXfIndex($this->xfIndexes[$key]);
+            $worksheet->setSelectedCells($cell->getCoordinate());
+        } else {
+            $worksheet->getStyle($cell->getCoordinate())->applyFromArray($styleArray);
+            $this->xfIndexes[$key] = $cell->getXfIndex();
+        }
     }
 
     private function processDrawFrame(string $spannedRange, DOMElement $item, Worksheet $worksheet): void
@@ -1341,6 +1383,7 @@ class Ods extends BaseReader
             && $xlinkType === 'simple'
             && $xlinkShow === 'embed'
         ) {
+            $this->checkZipMemberSize($this->zip, $xlinkHref);
             $drawing = new Drawing();
             $drawing->setPath(
                 "zip://{$this->filename}#$xlinkHref",

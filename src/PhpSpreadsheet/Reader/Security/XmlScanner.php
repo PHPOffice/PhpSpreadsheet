@@ -51,7 +51,13 @@ class XmlScanner
                 throw new Reader\Exception('Double encoding not permitted');
             }
             $foundUtf7 = $foundUtf7 || (preg_match(self::ENCODING_UTF7, $xml) === 1);
-            $xml = preg_replace(self::ENCODING_PATTERN, '', $xml) ?? $xml;
+            // Removing a declaration can join the text around it into a new declaration,
+            // for example encencoding="ASCII"oding="UTF-7". Repeat until none is left.
+            do {
+                $before = $xml;
+                $xml = preg_replace(self::ENCODING_PATTERN, '', $xml) ?? $xml;
+                $foundUtf7 = $foundUtf7 || (preg_match(self::ENCODING_UTF7, $xml) === 1);
+            } while ($xml !== $before && !$foundUtf7);
         } else {
             $foundUtf7 = $foundUtf7 || (preg_match(self::ENCODING_UTF7, $xml) === 1);
         }
@@ -66,13 +72,18 @@ class XmlScanner
             }
             $xml = substr($xml, Reader\Csv::UTF8_BOM_LEN);
         }
+        // libxml chooses the encoding from the first bytes and the declaration of this text.
+        // It must not find an encoding which is different from the one that was scanned here.
+        if ($this->findCharSet($xml) !== 'UTF-8') {
+            throw new Reader\Exception('Double encoding not permitted');
+        }
 
         return $xml;
     }
 
     private function findCharSet(string $xml): string
     {
-        if (str_starts_with($xml, "\x4c\x6f\xa7\x94")) {
+        if (preg_match("/^(\xEF\xBB\xBF)?[\x40\x05\x15\x25\x0d\x0c\x08]*\x4c\x6f\xa7\x94/", $xml) === 1) {
             throw new Reader\Exception('EBCDIC encoding not permitted');
         }
         $encoding = Reader\Csv::guessEncodingBom('', $xml);
