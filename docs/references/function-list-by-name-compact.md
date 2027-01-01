@@ -400,7 +400,7 @@ NA                       | INFORMATION           | Information\ExcelError::NA
 NEGBINOM.DIST            | STATISTICAL           | **Not yet Implemented**
 NEGBINOMDIST             | STATISTICAL           | Statistical\Distributions\Binomial::negative
 NETWORKDAYS              | DATE_AND_TIME         | DateTimeExcel\NetworkDays::count
-NETWORKDAYS.INTL         | DATE_AND_TIME         | **Not yet Implemented**
+NETWORKDAYS.INTL         | DATE_AND_TIME         | DateTimeExcel\NetworkDays::countIntl
 NOMINAL                  | FINANCIAL             | Financial\InterestRate::nominal
 NORM.DIST                | STATISTICAL           | Statistical\Distributions\Normal::distribution
 NORM.INV                 | STATISTICAL           | Statistical\Distributions\Normal::inverse
@@ -631,7 +631,7 @@ WEEKNUM                  | DATE_AND_TIME         | DateTimeExcel\Week::number
 WEIBULL                  | STATISTICAL           | Statistical\Distributions\Weibull::distribution
 WEIBULL.DIST             | STATISTICAL           | Statistical\Distributions\Weibull::distribution
 WORKDAY                  | DATE_AND_TIME         | DateTimeExcel\WorkDay::date
-WORKDAY.INTL             | DATE_AND_TIME         | **Not yet Implemented**
+WORKDAY.INTL             | DATE_AND_TIME         | DateTimeExcel\WorkDay::dateIntl
 WRAPCOLS                 | MATH_AND_TRIG         | **Not yet Implemented**
 WRAPROWS                 | MATH_AND_TRIG         | **Not yet Implemented**
 

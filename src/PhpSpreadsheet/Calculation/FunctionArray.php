@@ -1670,7 +1670,7 @@ class FunctionArray extends CalculationBase
         ],
         'NETWORKDAYS.INTL' => [
             'category' => Category::CATEGORY_DATE_AND_TIME,
-            'functionCall' => [Functions::class, 'DUMMY'],
+            'functionCall' => [DateTimeExcel\NetworkDays::class, 'countIntl'],
             'argumentCount' => '2-4',
         ],
         'NOMINAL' => [
@@ -2608,7 +2608,7 @@ class FunctionArray extends CalculationBase
         ],
         'WORKDAY.INTL' => [
             'category' => Category::CATEGORY_DATE_AND_TIME,
-            'functionCall' => [Functions::class, 'DUMMY'],
+            'functionCall' => [DateTimeExcel\WorkDay::class, 'dateIntl'],
             'argumentCount' => '2-4',
         ],
         'WRAPCOLS' => [

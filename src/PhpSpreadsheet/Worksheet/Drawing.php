@@ -201,17 +201,17 @@ class Drawing extends BaseDrawing
     }
 
     /**
-     * Rendering Windows Metafiles (WMF, EMF, EMF+) to know their sizes.
+     * Set Fact Sizes and Type of Image. The sizes of a Windows Metafile (WMF, EMF, EMF+) come from its header.
      */
     protected function tryMeta(string $contents): void
     {
         $this->metafileType = Metafile::detect($contents);
         if ($this->metafileType !== null && $this->imageWidth === 0 && $this->imageHeight === 0) {
-            // If the metafile can not be rendered, its sizes stay unknown
-            $image = Metafile::tryToGdImage($contents);
-            if ($image !== null) {
-                $this->imageWidth = imagesx($image);
-                $this->imageHeight = imagesy($image);
+            // The metafile is not rendered here: a reader calls this for each picture of the file which it reads.
+            // If the header does not give the sizes, they stay unknown
+            $size = Metafile::getSize($contents);
+            if ($size !== null) {
+                [$this->imageWidth, $this->imageHeight] = $size;
             }
         }
     }
@@ -241,7 +241,27 @@ class Drawing extends BaseDrawing
         if ($path === '') {
             return null;
         }
+        if (str_starts_with($path, 'zip://')) {
+            return self::getZipMemberContents($path);
+        }
         $contents = @file_get_contents($path, context: File::getContext($path));
+
+        return ($contents === false) ? null : $contents;
+    }
+
+    /**
+     * Read not more than the size which the zip directory gives for the member.
+     * A zip:// stream does not stop there if a hostile file gives a size which is too small.
+     */
+    private static function getZipMemberContents(string $path): ?string
+    {
+        $stream = @fopen($path, 'rb');
+        if ($stream === false) {
+            return null;
+        }
+        $size = fstat($stream)['size'] ?? 0;
+        $contents = ($size > 0) ? @stream_get_contents($stream, $size) : '';
+        fclose($stream);
 
         return ($contents === false) ? null : $contents;
     }

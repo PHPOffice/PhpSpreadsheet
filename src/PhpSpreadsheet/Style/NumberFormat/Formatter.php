@@ -22,6 +22,20 @@ class Formatter extends BaseFormatter
      */
     private const SECTION_SPLIT = '/;(?=(?:[^"]*"[^"]*")*[^"]*\Z)/miu';
 
+    /**
+     * Characters that have a meaning in a format, and what stands for them while they are in a quoted string.
+     */
+    private const LITERAL_REPLACEMENTS = [
+        '.' => "\x00",
+        '0' => "\x10",
+        '#' => "\x11",
+        '?' => "\x12",
+        '%' => "\x13",
+        ',' => "\x14",
+        '*' => "\x15",
+        '_' => "\x16",
+    ];
+
     private static function splitFormatComparison(
         mixed $value,
         ?string $condition,
@@ -189,14 +203,18 @@ class Formatter extends BaseFormatter
         // Ignore square-$-brackets prefix in format string, like "[$-411]ge.m.d", "[$-010419]0%", etc
         $format = (string) preg_replace('/^\[\$-[^\]]*\]/', '', $format);
 
-        $format = (string) preg_replace_callback(
-            '/(["])(?:(?=(\\\?))\2.)*?\1/u',
-            fn (array $matches): string => str_replace('.', chr(0x00), $matches[0]),
-            $format
-        );
+        // An escaped quote doesn't start or end a quoted string, unless the backslash itself is escaped
+        $format = (string) preg_replace('/\\\\\\\(*SKIP)(*FAIL)|\\\"/', self::QUOTE_REPLACEMENT, $format);
 
         // Convert any other escaped characters to quoted strings, e.g. (\T to "T")
         $format = (string) preg_replace('/(\\\(((.)(?!((AM\/PM)|(A\/P))))|([^ ])))(?=(?:[^"]|"[^"]*")*$)/ui', '"${2}"', $format);
+
+        // Hide any characters in quoted strings that have a meaning in a format
+        $format = (string) preg_replace_callback(
+            '/"[^"]*"/',
+            fn (array $matches): string => strtr($matches[0], self::LITERAL_REPLACEMENTS),
+            $format
+        );
 
         // Get the sections, there can be up to four sections, separated with a semicolon (but only if not a quoted literal)
         $sections = preg_split(self::SECTION_SPLIT, $format) ?: [];
@@ -234,11 +252,13 @@ class Formatter extends BaseFormatter
             }
         }
 
+        $value = strtr($value, [self::QUOTE_REPLACEMENT => '"'] + array_flip(self::LITERAL_REPLACEMENTS));
+
         // Additional formatting provided by callback function
         if (is_callable($callBack)) {
             $value = $callBack($value, $colors);
         }
 
-        return str_replace(chr(0x00), '.', $value);
+        return $value;
     }
 }

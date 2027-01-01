@@ -47,7 +47,7 @@ ISOWEEKNUM               | \PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\W
 MINUTE                   | \PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\TimeParts::minute
 MONTH                    | \PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\DateParts::month
 NETWORKDAYS              | \PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\NetworkDays::count
-NETWORKDAYS.INTL         | **Not yet Implemented**
+NETWORKDAYS.INTL         | \PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\NetworkDays::countIntl
 NOW                      | \PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\Current::now
 SECOND                   | \PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\TimeParts::second
 THAIDAYOFWEEK            | **Not yet Implemented**
@@ -59,7 +59,7 @@ TODAY                    | \PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\C
 WEEKDAY                  | \PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\Week::day
 WEEKNUM                  | \PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\Week::number
 WORKDAY                  | \PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\WorkDay::date
-WORKDAY.INTL             | **Not yet Implemented**
+WORKDAY.INTL             | \PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\WorkDay::dateIntl
 YEAR                     | \PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\DateParts::year
 YEARFRAC                 | \PhpOffice\PhpSpreadsheet\Calculation\DateTimeExcel\YearFrac::fraction
 

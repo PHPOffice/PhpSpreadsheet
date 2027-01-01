@@ -8,6 +8,7 @@ use PhpOffice\PhpSpreadsheet\Reader\Exception as ReaderException;
 use PhpOffice\PhpSpreadsheet\Reader\Security\XmlScanner;
 use PhpOffice\PhpSpreadsheet\Shared\File;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use ZipArchive;
 
 abstract class BaseReader implements IReader2
 {
@@ -108,6 +109,19 @@ abstract class BaseReader implements IReader2
         $this->maxLength = $maxLength;
 
         return $this;
+    }
+
+    /**
+     * Throw an exception if a zip member (for example a picture) is larger than the maximum length.
+     */
+    protected function checkZipMemberSize(ZipArchive $zip, string $memberName): void
+    {
+        $stat = $zip->statName($memberName);
+        if ($stat !== false && $stat['size'] > $this->maxLength) {
+            throw new ReaderException(
+                "Zip member $memberName expands to {$stat['size']} bytes, over the limit"
+            );
+        }
     }
 
     public function getReadDataOnly(): bool
