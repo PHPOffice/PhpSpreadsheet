@@ -453,8 +453,9 @@ class DataSeriesValues extends Properties
                 }
                 unset($dataValue);
             } else {
+                // The data source can be a union, e.g. (Sheet1!$A$1:$A$2,Sheet1!$A$4:$A$5); this takes its last range.
                 [, $cellRange] = Worksheet::extractSheetTitle($this->dataSource, true);
-                $dimensions = Coordinate::rangeDimension(str_replace('$', '', $cellRange ?? ''));
+                $dimensions = Coordinate::rangeDimension(str_replace(['$', ')'], '', $cellRange ?? ''));
                 if (($dimensions[0] == 1) || ($dimensions[1] == 1)) {
                     $this->dataValues = Functions::flattenArray($newDataValues);
                 } else {
