@@ -5,7 +5,6 @@ namespace PhpOffice\PhpSpreadsheet\Calculation\Statistical;
 use PhpOffice\PhpSpreadsheet\Calculation\ArrayEnabled;
 use PhpOffice\PhpSpreadsheet\Calculation\Exception;
 use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
-use PhpOffice\PhpSpreadsheet\Shared\IntOrFloat;
 
 class Permutations
 {
@@ -45,7 +44,8 @@ class Permutations
         if ($numInSet < 0 || $numObjs < $numInSet) {
             return ExcelError::NAN();
         }
-        $result = 1.0;
+        /** @var float|int $result Becomes a float when too large for an int */
+        $result = 1;
         for ($i = 0; $i < $numInSet && $result < INF; ++$i) {
             $result *= $numObjs - $i;
         }
@@ -53,7 +53,7 @@ class Permutations
             return ExcelError::NAN();
         }
 
-        return IntOrFloat::evaluate($result);
+        return $result;
     }
 
     /**
@@ -88,8 +88,6 @@ class Permutations
             return ExcelError::NAN();
         }
 
-        $result = $numObjs ** $numInSet;
-
-        return IntOrFloat::evaluate($result);
+        return $numObjs ** $numInSet;
     }
 }
