@@ -42,6 +42,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - Ods Writer and Reader keep durations of a day or more. The Writer turned 36:00 into `PT60H00M00S` and wrote an invalid value from 100 hours on, and the Reader lost a day from 48 hours up to 61 days. [Issue #5286](https://github.com/PHPOffice/PhpSpreadsheet/issues/5286) [PR #5287](https://github.com/PHPOffice/PhpSpreadsheet/pull/5287)
 - Digits, percent signs and other format characters in the literal text of a number format are shown as they are: `0.00" per 100"` no longer puts the number into the text, and `0.00" (incl. 20% VAT)"` no longer multiplies it by 100. [PR #5220](https://github.com/PHPOffice/PhpSpreadsheet/pull/5220)
 - `CONVERT()` squares or cubes a metric prefix on a square or cubic unit, so `CONVERT(1,"km2","m2")` is 1000000 instead of 1000, and `CONVERT(1000,"cm3","l")` is 1 instead of 10000. [Issue #5269](https://github.com/PHPOffice/PhpSpreadsheet/issues/5269) [PR #5270](https://github.com/PHPOffice/PhpSpreadsheet/pull/5270)
+- Number formats that start with a decimal point show the right number, so `.00` shows 0.5 as `.50` instead of `.01` and 1234.5 as `1234.50` instead of `.1235`. [PR #5283](https://github.com/PHPOffice/PhpSpreadsheet/pull/5283)
 
 ## 2026-12-27 - 5.14.0
 
@@ -72,7 +73,6 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - Sheet names that are numerically equal, such as `1.1` and `1.10`, are no longer taken for the same sheet by `setLoadSheetsOnly()` and `Worksheet::setTitle()`. [PR #5260](https://github.com/PHPOffice/PhpSpreadsheet/pull/5260)
 - A structured reference to a single cell of a table on another sheet, such as `=One[rate]` for a table with one data row, reads the cell from the table's sheet instead of the formula's sheet. [Issue #5296](https://github.com/PHPOffice/PhpSpreadsheet/issues/5296) [PR #5298](https://github.com/PHPOffice/PhpSpreadsheet/pull/5298)
 - Xls Reader opens workbooks with many text boxes again. Drawing data after a text box was skipped, which since 5.13.0 stopped the file from loading with "Invalid Escher record length" and before that lost pictures and comments. [Issue #5304](https://github.com/PHPOffice/PhpSpreadsheet/issues/5304)
-- Number formats that start with a decimal point show the right number, so `.00` shows 0.5 as `.50` instead of `.01` and 1234.5 as `1234.50` instead of `.1235`. [PR #5283](https://github.com/PHPOffice/PhpSpreadsheet/pull/5283)
 
 ## 2026-12-13 - 5.13.0
 
