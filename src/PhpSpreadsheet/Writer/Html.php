@@ -165,6 +165,19 @@ class Html extends BaseWriter
     protected bool $isPdf = false;
 
     /**
+     * Image types which the PDF writers embed.
+     * A PDF library renders an SVG image, and an SVG can point to other files and URLs.
+     */
+    private const PDF_IMAGE_TYPES = [
+        'image/bmp',
+        'image/gif',
+        'image/jpeg',
+        'image/png',
+        'image/webp',
+        'image/x-ms-bmp',
+    ];
+
+    /**
      * Generate the Navigation block.
      */
     private bool $generateSheetNavigationBlock = true;
@@ -265,8 +278,13 @@ class Html extends BaseWriter
     {
         $this->checkRtlAndLtr();
         $sheets = $this->generateSheetPrep();
+        $usedCells = 0;
         foreach ($sheets as $sheet) {
             $sheet->calculateArrays($this->preCalculateFormulas);
+            $usedCells += $sheet->getHighestDataRow() * Coordinate::columnIndexFromString($sheet->getHighestDataColumn());
+        }
+        if ($usedCells > $this->maxCells) {
+            throw new Exception("Exceeding cell limit of {$this->maxCells} - used=$usedCells");
         }
         // garbage collect
         $this->spreadsheet->garbageCollect();
@@ -288,7 +306,7 @@ class Html extends BaseWriter
         }
 
         // Write data
-        $html .= $this->generateSheetData();
+        $html .= $this->generateSheetData(false);
 
         // Write footer
         $html .= $this->generateHTMLFooter();
@@ -567,11 +585,22 @@ class Html extends BaseWriter
     /**
      * Generate sheet data.
      */
-    public function generateSheetData(): string
+    public function generateSheetData(bool $capCells = true): string
     {
+
         // Ensure that Spans have been calculated?
         $this->calculateSpans();
         $sheets = $this->generateSheetPrep();
+        if ($capCells) {
+            $usedCells = 0;
+            foreach ($sheets as $sheet) {
+                $sheet->calculateArrays($this->preCalculateFormulas);
+                $usedCells += $sheet->getHighestDataRow() * Coordinate::columnIndexFromString($sheet->getHighestDataColumn());
+            }
+            if ($usedCells > $this->maxCells) {
+                throw new Exception("Exceeding cell limit of {$this->maxCells} - used=$usedCells");
+            }
+        }
 
         // Construct HTML
         $html = '';
@@ -613,6 +642,9 @@ class Html extends BaseWriter
             [$maxCol, $maxRow] = Coordinate::indexesFromString($max);
             $this->extendRowsAndColumns($sheet, $maxCol, $maxRow);
             $this->extendRowsAndColumnsForMerge($sheet, $maxCol, $maxRow);
+            if ($maxRow * $maxCol > $this->maxCells) {
+                throw new Exception("Exceeding cell limit of {$this->maxCells} - rows=$maxRow columns=$maxCol");
+            }
 
             [$theadStart, $theadEnd, $tbodyStart] = $this->generateSheetStarts($sheet, $minRow);
             // Loop through cells
@@ -801,7 +833,7 @@ class Html extends BaseWriter
                     if ($picture !== null) {
                         $finfo = new finfo(FILEINFO_MIME_TYPE);
                         $mimeContentType = $finfo->buffer($picture) ?: 'application/octet-stream';
-                        if (str_starts_with($mimeContentType, 'image/')) {
+                        if ($this->canEmbedImageType($mimeContentType)) {
                             // base64 encode the binary data
                             $base64 = base64_encode($picture);
                             $imageData = 'data:' . $mimeContentType . ';base64,' . $base64;
@@ -839,6 +871,18 @@ class Html extends BaseWriter
         }
 
         return $html;
+    }
+
+    /**
+     * Can an image of this type be embedded as data URI?
+     */
+    private function canEmbedImageType(string $mimeType): bool
+    {
+        if ($this->isPdf) {
+            return in_array($mimeType, self::PDF_IMAGE_TYPES, true);
+        }
+
+        return str_starts_with($mimeType, 'image/');
     }
 
     /**
@@ -1001,7 +1045,7 @@ class Html extends BaseWriter
             $css["table.sheet$sheetIndex"]['break-inside'] = 'avoid';
         }
         $picture = $sheet->getBackgroundImage();
-        if ($picture !== '') {
+        if ($picture !== '' && $this->canEmbedImageType($sheet->getBackgroundMime())) {
             $base64 = base64_encode($picture);
             $css["table.sheet$sheetIndex"]['background-image'] = 'url(data:' . $sheet->getBackgroundMime() . ';base64,' . $base64 . ')';
         }
@@ -1883,27 +1927,32 @@ class Html extends BaseWriter
 
         $html = $this->generateRowSpans($html, $rowSpan, $colSpan);
 
-        $mergedCellStyle = new MergedCellStyle();
-        $mergedStyle = $mergedCellStyle->getMergedStyle(
-            $worksheet,
-            $coordinate,
-            $this->tableFormats,
-            $this->conditionalFormatting,
-            $this->tableFormatsBuiltin
-        );
-        if ($mergedCellStyle->getMatched()) {
-            $styles = $this->createCSSStyle($mergedStyle, true);
-            $html .= ' style="';
-            if ($holdCss !== '') {
-                $html .= "$holdCss; ";
-                $holdCss = '';
-            }
-            foreach ($styles as $key => $value) {
-                if (!str_starts_with($key, 'border-') || $value !== 'none #000000') {
-                    $html .= $key . ':' . $value . ';';
+        if (
+            (($this->tableFormats || $this->tableFormatsBuiltin) && $worksheet->getTableCollection()->count() > 0)
+            || ($this->conditionalFormatting && $worksheet->getConditionalStylesCollection() !== [])
+        ) {
+            $mergedCellStyle = new MergedCellStyle();
+            $mergedStyle = $mergedCellStyle->getMergedStyle(
+                $worksheet,
+                $coordinate,
+                $this->tableFormats,
+                $this->conditionalFormatting,
+                $this->tableFormatsBuiltin
+            );
+            if ($mergedCellStyle->getMatched()) {
+                $styles = $this->createCSSStyle($mergedStyle, true);
+                $html .= ' style="';
+                if ($holdCss !== '') {
+                    $html .= "$holdCss; ";
+                    $holdCss = '';
                 }
+                foreach ($styles as $key => $value) {
+                    if (!str_starts_with($key, 'border-') || $value !== 'none #000000') {
+                        $html .= $key . ':' . $value . ';';
+                    }
+                }
+                $html .= '"';
             }
-            $html .= '"';
         }
         if ($holdCss !== '') {
             $html .= ' style="' . $holdCss . '"';
@@ -2186,6 +2235,18 @@ class Html extends BaseWriter
         //   appropriate rowspan / colspan attribute
         $sheetIndexes = $this->sheetIndex !== null
             ? [$this->sheetIndex] : range(0, $this->spreadsheet->getSheetCount() - 1);
+
+        $mergedCells = 0;
+        $maxMergeCells = $this->maxMergeCells;
+        foreach ($sheetIndexes as $sheetIndex) {
+            foreach ($this->spreadsheet->getSheet($sheetIndex)->getMergeCells() as $range) {
+                [$width, $height] = Coordinate::rangeDimension($range);
+                $mergedCells += $width * $height;
+                if ($mergedCells > $maxMergeCells) {
+                    throw new Exception("Exceeding merged cell limit of $maxMergeCells");
+                }
+            }
+        }
 
         foreach ($sheetIndexes as $sheetIndex) {
             $sheet = $this->spreadsheet->getSheet($sheetIndex);

@@ -2,7 +2,9 @@
 
 namespace PhpOffice\PhpSpreadsheet\Reader\Gnumeric;
 
+use Generator;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
+use PhpOffice\PhpSpreadsheet\Collection\Cells;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
@@ -17,6 +19,14 @@ class Styles
     private Spreadsheet $spreadsheet;
 
     protected bool $readDataOnly;
+
+    private int $maxRegionCells;
+
+    private int $usedRegionCells = 0;
+
+    private int $maxRegionVisits;
+
+    private int $usedRegionVisits = 0;
 
     /**
      * @deprecated 5.10.0 No longer used, replaced by const which is not user-accessible.
@@ -86,10 +96,20 @@ class Styles
         ],
     ];
 
-    public function __construct(Spreadsheet $spreadsheet, bool $readDataOnly)
+    /**
+     * @param int $maxRegionCells maximum number of cells, counted over all calls to read,
+     *                               to which style regions are applied cell by cell;
+     *                               beyond that, a region is applied only to cells which exist
+     * @param int $maxRegionVisits maximum number of cells, counted over all calls to read,
+     *                                visited to apply regions to cells which exist;
+     *                                beyond that, such regions are not applied
+     */
+    public function __construct(Spreadsheet $spreadsheet, bool $readDataOnly, int $maxRegionCells = PHP_INT_MAX, int $maxRegionVisits = PHP_INT_MAX)
     {
         $this->spreadsheet = $spreadsheet;
         $this->readDataOnly = $readDataOnly;
+        $this->maxRegionCells = $maxRegionCells;
+        $this->maxRegionVisits = $maxRegionVisits;
     }
 
     public function read(SimpleXMLElement $sheet, int $maxRow, int $maxCol): void
@@ -122,10 +142,90 @@ class Styles
                     $styleArray = $this->readStyle($styleArray, $styleAttributes, $style);
                 }
                 /** @var mixed[][] $styleArray */
-                $this->spreadsheet
-                    ->getActiveSheet()
-                    ->getStyle($cellRange)
-                    ->applyFromArray($styleArray);
+                $this->applyStyle($cellRange, $styleArray);
+            }
+        }
+    }
+
+    /** @param mixed[][] $styleArray */
+    private function applyStyle(string $cellRange, array $styleArray): void
+    {
+        $worksheet = $this->spreadsheet->getActiveSheet();
+        [$rangeStart, $rangeEnd] = Coordinate::rangeBoundaries($cellRange);
+        $minColumn = min($rangeStart[0], $rangeEnd[0]);
+        $maxColumn = max($rangeStart[0], $rangeEnd[0]);
+        $minRow = min($rangeStart[1], $rangeEnd[1]);
+        $maxRow = max($rangeStart[1], $rangeEnd[1]);
+        $rangeCells = ($maxColumn - $minColumn + 1) * ($maxRow - $minRow + 1);
+        $newRegionCells = $this->usedRegionCells + $rangeCells;
+        if ($this->maxRegionCells >= $newRegionCells) {
+            $this->usedRegionCells = $newRegionCells;
+            $worksheet->getStyle($cellRange)->applyFromArray($styleArray);
+
+            return;
+        }
+
+        // Region too large - style only the cells which already exist,
+        // visiting whichever is smaller, the region or the cell collection.
+        // The cells visited are limited as well, so that many large regions
+        // over many cells cannot keep the reader busy.
+        $cellCollection = $worksheet->getCellCollection();
+        $existingCells = count($cellCollection->getCoordinates());
+        $newRegionVisits = $this->usedRegionVisits + min($rangeCells, $existingCells);
+        if ($newRegionVisits > $this->maxRegionVisits) {
+            return;
+        }
+        $this->usedRegionVisits = $newRegionVisits;
+        // Give each cell what applyFromArray would give it for the whole range:
+        // borders only on the outer edges of the region.
+        // As there, work out the new style once for each old style.
+        $newXfIndexes = [];
+        foreach (self::existingCells($cellCollection, $rangeCells <= $existingCells, $minColumn, $maxColumn, $minRow, $maxRow) as [$coordinate, $column, $row]) {
+            $cellStyleArray = $styleArray;
+            $innerEdges = '';
+            if (isset($styleArray['borders'])) {
+                $outerEdges = ['top' => $row === $minRow, 'bottom' => $row === $maxRow, 'left' => $column === $minColumn, 'right' => $column === $maxColumn];
+                foreach ($outerEdges as $edge => $isOuter) {
+                    if (!$isOuter) {
+                        unset($cellStyleArray['borders'][$edge]);
+                        $innerEdges .= ",$edge";
+                    }
+                }
+            }
+            $cell = $worksheet->getCell($coordinate);
+            $key = $cell->getXfIndex() . $innerEdges;
+            if (isset($newXfIndexes[$key])) {
+                $cell->setXfIndex($newXfIndexes[$key]);
+            } else {
+                $worksheet->getStyle($coordinate)->applyFromArray($cellStyleArray);
+                $newXfIndexes[$key] = $worksheet->getCell($coordinate)->getXfIndex();
+            }
+        }
+    }
+
+    /**
+     * Cells which exist in a range, found by visiting either every position in the range
+     * or every cell in the collection.
+     *
+     * @return Generator<int, array{string, int, int}> coordinate, column index, row
+     */
+    private static function existingCells(Cells $cellCollection, bool $visitRange, int $minColumn, int $maxColumn, int $minRow, int $maxRow): Generator
+    {
+        if ($visitRange) {
+            for ($column = $minColumn; $column <= $maxColumn; ++$column) {
+                $columnId = Coordinate::stringFromColumnIndex($column);
+                for ($row = $minRow; $row <= $maxRow; ++$row) {
+                    if ($cellCollection->has($columnId . $row)) {
+                        yield [$columnId . $row, $column, $row];
+                    }
+                }
+            }
+        } else {
+            foreach ($cellCollection->getCoordinates() as $coordinate) {
+                [$column, $row] = Coordinate::indexesFromString($coordinate);
+                if ($column >= $minColumn && $column <= $maxColumn && $row >= $minRow && $row <= $maxRow) {
+                    yield [$coordinate, $column, $row];
+                }
             }
         }
     }

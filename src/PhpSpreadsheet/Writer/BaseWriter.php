@@ -2,8 +2,14 @@
 
 namespace PhpOffice\PhpSpreadsheet\Writer;
 
+use PhpOffice\PhpSpreadsheet\Cell\AddressRange;
+
 abstract class BaseWriter implements IWriter
 {
+    protected int $maxCells = AddressRange::MAX_ROW_XLS * AddressRange::MAX_COLUMN_INT_XLS;
+
+    protected int $maxMergeCells = 250_000;
+
     /**
      * Write charts that are defined in the workbook?
      * Identifies whether the Writer should write definitions for any charts that exist in the PhpSpreadsheet object.
@@ -172,5 +178,19 @@ abstract class BaseWriter implements IWriter
                 throw new Exception('Could not close file after writing.');
             }
         }
+    }
+
+    public function setMaxCells(int $maxCells): static
+    {
+        $this->maxCells = $maxCells;
+
+        return $this;
+    }
+
+    public function setMaxMergeCells(int $maxMergeCells): static
+    {
+        $this->maxMergeCells = $maxMergeCells;
+
+        return $this;
     }
 }

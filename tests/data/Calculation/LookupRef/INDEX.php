@@ -8,6 +8,9 @@ return [
         // Input
         [20 => ['R' => 1]],
     ],
+    'Scalar, row and column 1' => [5, 5, 1, 1],
+    'Scalar, column 1 only' => [5, 5, 0, 1],
+    'Scalar, row out of range' => ['#REF!', 5, 2],
     'Negative Row' => [
         '#VALUE!', // Expected
         // Input
