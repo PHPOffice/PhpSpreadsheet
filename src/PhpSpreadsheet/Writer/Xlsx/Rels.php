@@ -277,7 +277,7 @@ class Rels extends WriterPart
             reset($drawingOriginalIds);
             $relPath = key($drawingOriginalIds);
             if (isset($relPath, $drawingOriginalIds[$relPath])) {
-                $rId = (int) (substr($drawingOriginalIds[$relPath], 3));
+                $rId = Preg::replace('/^rId/', '', $drawingOriginalIds[$relPath]);
             }
 
             // Generate new $relPath to write drawing relationship
