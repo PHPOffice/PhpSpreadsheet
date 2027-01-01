@@ -241,11 +241,11 @@ class PreservedPartNamesTest extends TestCase
         $spreadsheet->setRibbonXMLData($ribbonTarget, self::MARKER);
         $spreadsheet->setRibbonBinObjects(['img1' => 'images/img1.png'], ['images/img1.png' => self::MARKER]);
         $parts = [];
-        foreach ($ctrlProps as $path => $content) { //* @phpstan-ignore foreach.unusedKeyFlow (I think phpstan is wrong), foreach.unusedValueFlow (ditto)
+        foreach ($ctrlProps as $path => $content) {
             $parts['rId' . (count($parts) + 1)] = ['filePath' => $path, 'relFilePath' => $path, 'content' => $content];
         }
         $codeName = $spreadsheet->getActiveSheet()->getCodeNameString();
-        $spreadsheet->setUnparsedLoadedData(['sheets' => [$codeName => ['ctrlProps' => $parts]]]);
+        $spreadsheet->setUnparsedLoadedData(['sheets' => [$codeName => ['ctrlProps' => $parts]]]); //* @phpstan-ignore argument.type (don't know what phpstan is looking for)
         $this->outfile = File::temporaryFilename();
         (new XlsxWriter($spreadsheet))->save($this->outfile);
         $spreadsheet->disconnectWorksheets();
