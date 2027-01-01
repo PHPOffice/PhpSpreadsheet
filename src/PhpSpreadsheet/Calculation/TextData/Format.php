@@ -344,6 +344,8 @@ class Format
         /** @var null|array<scalar>|scalar $value */
         if (!is_array($value) && !is_numeric($value)) {
             $value = StringHelper::convertToString($value);
+            // Excel ignores spaces, even in the middle of the text, before looking at the separators
+            $value = str_replace(' ', '', $value);
             $decimalPositions = Preg::matchAllWithOffsets('/' . preg_quote($decimalSeparator, '/') . '/', $value, $matches);
             if ($decimalPositions > 1) {
                 return ExcelError::VALUE();
@@ -353,8 +355,7 @@ class Format
                 return ExcelError::VALUE();
             }
 
-            // Excel ignores spaces, even in the middle of the text
-            $value = str_replace([$groupSeparator, $decimalSeparator, ' '], ['', '.', ''], $value);
+            $value = str_replace([$groupSeparator, $decimalSeparator], ['', '.'], $value);
 
             // Handle the special case of trailing % signs
             $percentageString = rtrim($value, '%');
