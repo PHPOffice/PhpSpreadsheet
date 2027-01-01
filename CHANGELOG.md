@@ -22,7 +22,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 ### Changed
 
 - Skip merging cell styles in the HTML writer when no enabled table or conditional formatting applies to the worksheet. [Issue #4807](https://github.com/PHPOffice/PhpSpreadsheet/issues/4807) [PR #5344](https://github.com/PHPOffice/PhpSpreadsheet/pull/5344)
-- Find the merged range of a cell through an index instead of checking every merged range, so auto-sizing columns and the Ods Writer stay fast on worksheets with many merged cells. [Issue #2871](https://github.com/PHPOffice/PhpSpreadsheet/issues/2871)
+- Find the merged range of a cell through an index instead of checking every merged range, so auto-sizing columns and the Ods Writer stay fast on worksheets with many merged cells. [Issue #2871](https://github.com/PHPOffice/PhpSpreadsheet/issues/2871) [PR #5379](https://github.com/PHPOffice/PhpSpreadsheet/pull/5379)
 
 ### Moved
 
