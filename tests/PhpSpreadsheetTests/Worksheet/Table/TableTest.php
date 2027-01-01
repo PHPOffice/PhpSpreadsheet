@@ -558,4 +558,31 @@ class TableTest extends SetupTeardown
             self::assertSame($columnFilter, $ruleParent);
         }
     }
+
+    public function testSetRangeToMaxRow(): void
+    {
+        $table = new Table('A1:B3');
+        self::assertSame('A1:B3', $table->setRangeToMaxRow()->getRange(), 'unchanged without a worksheet');
+
+        $sheet = $this->getSheet();
+        $sheet->addTable($table);
+        $sheet->getCell('A10')->setValue('x');
+        self::assertSame('A1:B10', $table->setRangeToMaxRow()->getRange());
+    }
+
+    public function testSetAutoFilter(): void
+    {
+        $table = new Table(self::INITIAL_RANGE);
+        $autoFilter = new AutoFilter(self::INITIAL_RANGE);
+        self::assertSame($autoFilter, $table->setAutoFilter($autoFilter)->getAutoFilter());
+    }
+
+    public function testSetEmptyColumn(): void
+    {
+        $table = new Table(self::INITIAL_RANGE);
+
+        $this->expectException(PhpSpreadsheetException::class);
+        $this->expectExceptionMessage('Column is not within the table range.');
+        $table->setColumn('');
+    }
 }
