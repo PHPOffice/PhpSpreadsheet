@@ -47,6 +47,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - Html Reader keeps the space between a text and an element such as `<b>`, `<span>` or `<a>`, as a browser does, so `Hello <b>big</b> world` is no longer read as `Hellobigworld`. [Issue #5359](https://github.com/PHPOffice/PhpSpreadsheet/issues/5359)
 - `MOD()` returns 0 when the number is a multiple of the divisor and only one of them is negative, so `MOD(-4,2)` is 0 instead of 2. [PR #5281](https://github.com/PHPOffice/PhpSpreadsheet/pull/5281)
 - `BASE()` of a number from 10^14 up, such as `BASE(123456789012345,16)`, returns `7048860DDF79` instead of a wrong result. [PR #5314](https://github.com/PHPOffice/PhpSpreadsheet/pull/5314)
+- `REPT()` treats an empty cell as a count of 0 and returns an error found in the count, instead of returning `#VALUE!` for both. [PR #5315](https://github.com/PHPOffice/PhpSpreadsheet/pull/5315)
 
 ## 2026-12-27 - 5.14.0
 
@@ -67,7 +68,6 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - Minor changes for hex and decimal conversions. [PR #5237](https://github.com/PHPOffice/PhpSpreadsheet/pull/5237)
 - `T.INV()` returns `#NUM!` for a probability of 0 or 1 instead of throwing a `DivisionByZeroError`, and `T.INV.2T()` and `TINV()` return `#NUM!` for a probability of 0 instead of 100. [PR #5208](https://github.com/PHPOffice/PhpSpreadsheet/pull/5208)
 - `EDATE()` and `EOMONTH()` truncate a negative fraction of months towards 0, as Excel does, so `EDATE(DATE(2024,1,15),-1.9)` moves back one month instead of two. [PR #5204](https://github.com/PHPOffice/PhpSpreadsheet/pull/5204)
-- `REPT()` treats an empty cell as a count of 0 and returns an error found in the count, instead of returning `#VALUE!` for both. [PR #5315](https://github.com/PHPOffice/PhpSpreadsheet/pull/5315)
 - `WEEKDAY()` accepts return types 11 to 17, which number the days from 1 starting on Monday to Sunday respectively, instead of returning `#NUM!`. [PR #5203](https://github.com/PHPOffice/PhpSpreadsheet/pull/5203)
 - `UNICHAR()` of a surrogate code point (55296 to 57343) returns `#N/A`, as in Excel, instead of an empty string. [PR #5202](https://github.com/PHPOffice/PhpSpreadsheet/pull/5202)
 - `PROPER()` starts a new word after any character that is not a letter, as Excel does, so `HELLO.THERE` becomes `Hello.There` and `don't` becomes `Don'T`. [PR #5197](https://github.com/PHPOffice/PhpSpreadsheet/pull/5197)
