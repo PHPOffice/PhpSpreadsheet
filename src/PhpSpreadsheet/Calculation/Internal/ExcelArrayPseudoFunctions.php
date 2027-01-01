@@ -46,11 +46,16 @@ class ExcelArrayPseudoFunctions
         $worksheet = $cell->getWorksheet();
 
         [$referenceWorksheetName, $referenceCellCoordinate] = Worksheet::extractSheetTitle($cellReference, true, true);
-        $referenceCell = ($referenceWorksheetName === '')
-            ? $worksheet->getCell((string) $referenceCellCoordinate)
-            : $worksheet->getParentOrThrow()
-                ->getSheetByNameOrThrow((string) $referenceWorksheetName)
-                ->getCell((string) $referenceCellCoordinate);
+        $referenceSheet = ($referenceWorksheetName === '')
+            ? $worksheet
+            : $worksheet->getParentOrThrow()->getSheetByName((string) $referenceWorksheetName);
+        if ($referenceSheet === null) {
+            return ExcelError::REF();
+        }
+        $referenceCell = $referenceSheet->getCell((string) $referenceCellCoordinate);
+        if (!$referenceCell->isFormula()) {
+            return ExcelError::REF();
+        }
 
         // We should always use the sizing for the array formula range from the referenced cell formula
         //$referenceRange = null;
