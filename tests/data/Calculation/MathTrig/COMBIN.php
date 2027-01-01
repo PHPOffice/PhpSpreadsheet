@@ -135,4 +135,8 @@ return [
     ['#VALUE!', 1, true],
     ['#VALUE!', 1, null],
     ['#NUM!', 1E+20, 1],
+    'factorial too large for a float' => [19900, 200, 2],
+    'many combinations' => [8637487551, 255, 5],
+    'result too large for a float' => ['#NUM!', 1100, 550],
+    'fractions are truncated' => [10, 5.1, 2.9],
 ];
