@@ -47,6 +47,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - Html Reader keeps the space between a text and an element such as `<b>`, `<span>` or `<a>`, as a browser does, so `Hello <b>big</b> world` is no longer read as `Hellobigworld`. [Issue #5359](https://github.com/PHPOffice/PhpSpreadsheet/issues/5359)
 - `MOD()` returns 0 when the number is a multiple of the divisor and only one of them is negative, so `MOD(-4,2)` is 0 instead of 2. [PR #5281](https://github.com/PHPOffice/PhpSpreadsheet/pull/5281)
 - `BASE()` of a number from 10^14 up, such as `BASE(123456789012345,16)`, returns `7048860DDF79` instead of a wrong result. [PR #5314](https://github.com/PHPOffice/PhpSpreadsheet/pull/5314)
+- A `#` in a number format no longer adds leading zeros: `#0.00` shows 5 as `5.00` instead of `05.00`. Formats without a `0` before the decimal point, such as `#`, `#,###` and `#%`, show nothing for a whole part of 0. Negative numbers get all the zeros of a format such as `0000`. [PR #5222](https://github.com/PHPOffice/PhpSpreadsheet/pull/5222)
 
 ## 2026-12-27 - 5.14.0
 
@@ -71,7 +72,6 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - `UNICHAR()` of a surrogate code point (55296 to 57343) returns `#N/A`, as in Excel, instead of an empty string. [PR #5202](https://github.com/PHPOffice/PhpSpreadsheet/pull/5202)
 - `PROPER()` starts a new word after any character that is not a letter, as Excel does, so `HELLO.THERE` becomes `Hello.There` and `don't` becomes `Don'T`. [PR #5197](https://github.com/PHPOffice/PhpSpreadsheet/pull/5197)
 - `NUMBERVALUE()` of a text without a decimal separator, such as `"1,234"` or `"50%"`, returns the number instead of #VALUE!. [PR #5212](https://github.com/PHPOffice/PhpSpreadsheet/pull/5212)
-- A `#` in a number format no longer adds leading zeros: `#0.00` shows 5 as `5.00` instead of `05.00`. Formats without a `0` before the decimal point, such as `#`, `#,###` and `#%`, show nothing for a whole part of 0. Negative numbers get all the zeros of a format such as `0000`. [PR #5222](https://github.com/PHPOffice/PhpSpreadsheet/pull/5222)
 - `m` and `mm` in a date format are minutes next to hours or seconds whatever separates them, as in Excel, so `hhmm`, `hh-mm-ss` or `h"h" mm"m"` no longer show the month. [PR #5217](https://github.com/PHPOffice/PhpSpreadsheet/pull/5217)
 - Xlsx Writer keeps plot groups of the same type separate so that a chart with multiple bar groups no longer has duplicate settings in a single bar chart element. [Issue #3994](https://github.com/PHPOffice/PhpSpreadsheet/issues/3994) [PR #5248](https://github.com/PHPOffice/PhpSpreadsheet/pull/5248)
 - `SLOPE()`, `INTERCEPT()`, `FORECAST()`, `STEYX()`, `CORREL()`, `PEARSON()`, `RSQ()` and `COVAR()` no longer throw a `DivisionByZeroError` when all the x values or all the y values are equal. As in Excel, they return #DIV/0! when the x values are all equal (for `CORREL()`, `PEARSON()` and `RSQ()`, also when the y values are), and otherwise return the result, so `SLOPE()` of equal y values is 0.
