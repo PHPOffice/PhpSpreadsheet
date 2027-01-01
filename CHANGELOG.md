@@ -39,7 +39,6 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - Date formats use the 12-hour clock wherever AM/PM is, for example in `h:mm" "AM/PM` or `AM/PM h:mm`, and support `A/P`. [PR #5218](https://github.com/PHPOffice/PhpSpreadsheet/pull/5218)
 - Arithmetic on an empty cell returned by `CHOOSE()` treats the cell as 0 again, instead of returning an empty array that made functions such as `ROUND()` run out of memory. [Issue #5348](https://github.com/PHPOffice/PhpSpreadsheet/issues/5348)
 - `CONVERT()` takes the foot-pound (`flb`) as 1.3558 J instead of 0.0421 J, and the other energy units and `lbf` with the same size as in Excel, so `CONVERT(1,"Wh","J")` is 3600. [Issue #5317](https://github.com/PHPOffice/PhpSpreadsheet/issues/5317) [PR #5318](https://github.com/PHPOffice/PhpSpreadsheet/pull/5318)
-- `PERCENTRANK()` and `PERCENTRANK.INC()` truncate the rank to the requested number of significant digits, as Excel does, instead of rounding it, so the rank of 4 in 13, 12, 11, 8, 4, 3, 2, 1, 1, 1 is 0.555, not 0.556.
 - Xls Writer keeps non-ASCII characters in document properties, such as the title and the creator. [PR #5347](https://github.com/PHPOffice/PhpSpreadsheet/pull/5347)
 - Ods Writer and Reader keep durations of a day or more. The Writer turned 36:00 into `PT60H00M00S` and wrote an invalid value from 100 hours on, and the Reader lost a day from 48 hours up to 61 days. [Issue #5286](https://github.com/PHPOffice/PhpSpreadsheet/issues/5286) [PR #5287](https://github.com/PHPOffice/PhpSpreadsheet/pull/5287)
 - Digits, percent signs and other format characters in the literal text of a number format are shown as they are: `0.00" per 100"` no longer puts the number into the text, and `0.00" (incl. 20% VAT)"` no longer multiplies it by 100. [PR #5220](https://github.com/PHPOffice/PhpSpreadsheet/pull/5220)
@@ -49,6 +48,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - `MOD()` returns 0 when the number is a multiple of the divisor and only one of them is negative, so `MOD(-4,2)` is 0 instead of 2. [PR #5281](https://github.com/PHPOffice/PhpSpreadsheet/pull/5281)
 - `BASE()` of a number from 10^14 up, such as `BASE(123456789012345,16)`, returns `7048860DDF79` instead of a wrong result. [PR #5314](https://github.com/PHPOffice/PhpSpreadsheet/pull/5314)
 - `REPT()` treats an empty cell as a count of 0 and returns an error found in the count, instead of returning `#VALUE!` for both. [PR #5315](https://github.com/PHPOffice/PhpSpreadsheet/pull/5315)
+- `PERCENTRANK()` and `PERCENTRANK.INC()` truncate the rank to the requested number of significant digits, as Excel does, instead of rounding it, so the rank of 4 in 13, 12, 11, 8, 4, 3, 2, 1, 1, 1 is 0.555, not 0.556.
 
 ## 2026-12-27 - 5.14.0
 
