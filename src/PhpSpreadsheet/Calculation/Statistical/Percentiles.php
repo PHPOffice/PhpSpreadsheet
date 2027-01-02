@@ -66,9 +66,8 @@ class Percentiles
      * PERCENTRANK.
      *
      * Returns the rank of a value in a data set as a percentage of the data set.
-     * Note that the returned rank is simply rounded to the appropriate significant digits,
-     *      rather than floored (as MS Excel), so value 3 for a value set of  1, 2, 3, 4 will return
-     *      0.667 rather than 0.666
+     * As in MS Excel, the returned rank is truncated to the requested number of significant digits,
+     *      rather than rounded, so value 3 for a value set of 1, 2, 3, 4 will return 0.666
      *
      * @param mixed $valueSet An array of (float) values, or a reference to, a list of numbers
      * @param mixed $value The number whose rank you want to find
@@ -114,7 +113,10 @@ class Percentiles
             $pos += (($value - $valueSet[$pos]) / ($testValue - $valueSet[$pos]));
         }
 
-        return round(((float) $pos) / $valueAdjustor, $significance);
+        $multiplier = 10 ** $significance;
+
+        // Round first, so that float noise such as 289.99999999999994 doesn't lose a digit
+        return floor(round(((float) $pos) / $valueAdjustor * $multiplier, 8)) / $multiplier;
     }
 
     /**
