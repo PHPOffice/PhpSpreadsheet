@@ -23,6 +23,13 @@ class NewtonRaphson
         $xLo = 100;
         $xHi = 0;
 
+        // The callback decreases as x grows, so while it is still above the
+        // probability at the end of the interval, the root lies beyond it.
+        while (call_user_func($this->callback, $xLo) > $probability) {
+            $xHi = $xLo;
+            $xLo *= 2;
+        }
+
         $dx = 1;
         $x = $xNew = 1;
         $i = 0;
