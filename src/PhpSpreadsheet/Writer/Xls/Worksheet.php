@@ -370,7 +370,7 @@ class Worksheet extends BIFFwriter
                     }
                     $arrcRun[] = ['strlen' => $str_pos, 'fontidx' => $str_fontidx];
                     // Position FROM
-                    $str_pos += StringHelper::countCharacters($element->getText(), 'UTF-8');
+                    $str_pos += StringHelper::countCharactersUtf16($element->getText());
                 }
                 /** @var array<int, array{strlen: int, fontidx: int}> $arrcRun */
                 $this->writeRichTextString($row, $column, $cVal->getPlainText(), $xfIndex, $arrcRun);
@@ -1028,7 +1028,7 @@ class Worksheet extends BIFFwriter
         $url .= "\0";
 
         // character count
-        $url_len = StringHelper::countCharacters($url);
+        $url_len = StringHelper::countCharactersUtf16($url);
         $url_len = pack('V', $url_len);
 
         $url = StringHelper::convertEncoding($url, 'UTF-16LE', 'UTF-8');

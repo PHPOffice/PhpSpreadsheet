@@ -494,7 +494,7 @@ class Parser
      */
     private function convert(string $token): string
     {
-        if (Preg::isMatch('/"([^"]|""){0,255}"/', $token)) {
+        if (Preg::isMatch('/"([^"]|""){0,255}"/u', $token)) {
             return $this->convertString($token);
         }
         if (is_numeric($token)) {
@@ -591,7 +591,7 @@ class Parser
     {
         // chop away beggining and ending quotes
         $string = substr($string, 1, -1);
-        if (strlen($string) > 255) {
+        if (StringHelper::countCharactersUtf16($string) > 255) {
             throw new WriterException('String is too long');
         }
 
@@ -1133,7 +1133,7 @@ class Parser
             return $token;
         }
         if (
-            Preg::isMatch('/"([^"]|""){0,255}"/', $token)
+            Preg::isMatch('/"([^"]|""){0,255}"/u', $token)
             && $this->lookAhead !== '"'
             && (substr_count($token, '"') % 2 == 0)
         ) {
@@ -1256,7 +1256,7 @@ class Parser
     private function expression(): array
     {
         // If it's a string return a string node
-        if (Preg::isMatch('/"([^"]|""){0,255}"/', $this->currentToken)) {
+        if (Preg::isMatch('/"([^"]|""){0,255}"/u', $this->currentToken)) {
             $tmp = str_replace('""', '"', $this->currentToken);
             if (($tmp == '"') || ($tmp == '')) {
                 //    Trap for "" that has been used for an empty string

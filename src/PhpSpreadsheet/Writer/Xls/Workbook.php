@@ -713,7 +713,7 @@ class Workbook extends BIFFwriter
         $options = $isBuiltIn ? 0x20 : 0x00;
 
         // length of the name, character count
-        $nlen = StringHelper::countCharacters($name);
+        $nlen = StringHelper::countCharactersUtf16($name);
 
         // name with stripped length field
         $name = substr(StringHelper::UTF8toBIFF8UnicodeLong($name), 2);

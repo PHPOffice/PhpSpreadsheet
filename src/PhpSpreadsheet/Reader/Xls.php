@@ -2848,7 +2848,8 @@ class Xls extends XlsBase
                 $richText = new RichText();
                 $charPos = 0;
                 $sstCount = count($fmtRuns);
-                $sstValueLength = StringHelper::countCharacters($sstValue);
+                // positions are in UTF-16 code units
+                $sstValueUtf16 = StringHelper::convertEncoding($sstValue, 'UTF-16LE', 'UTF-8');
                 $lastFontIndex = count($this->objFonts) - 1;
                 for ($i = 0; $i <= $sstCount; ++$i) {
                     /** @var mixed[][] $fmtRuns */
@@ -2857,11 +2858,12 @@ class Xls extends XlsBase
                         $temp = $fmtRuns[$i];
                         $temp = $temp['charPos'];
                         /** @var int $charPos */
-                        $text = StringHelper::substring($sstValue, $charPos, $temp - $charPos);
+                        $text = substr($sstValueUtf16, 2 * $charPos, 2 * ($temp - $charPos));
                         $charPos = $temp;
                     } else {
-                        $text = StringHelper::substring($sstValue, $charPos, $sstValueLength);
+                        $text = substr($sstValueUtf16, 2 * $charPos);
                     }
+                    $text = StringHelper::convertEncoding($text, 'UTF-8', 'UTF-16LE');
 
                     if (StringHelper::countCharacters($text) > 0) {
                         if ($i == 0) { // first text run, no style
