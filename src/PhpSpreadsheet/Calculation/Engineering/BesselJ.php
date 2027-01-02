@@ -11,9 +11,7 @@ class BesselJ
     use ArrayEnabled;
 
     /**
-     * BESSELJ.
-     *
-     *    Returns the Bessel function
+     *    Returns the Bessel function.
      *
      *    Excel Function:
      *        BESSELJ(x,ord)

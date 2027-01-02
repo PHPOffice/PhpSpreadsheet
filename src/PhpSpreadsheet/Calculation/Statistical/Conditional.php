@@ -20,9 +20,7 @@ class Conditional
     private const CONDITIONAL_COLUMN_NAME = 'CONDITIONAL %d';
 
     /**
-     * AVERAGEIF.
-     *
-     * Returns the average value from a range of cells that contain numbers within the list of arguments
+     * Returns the average value from a range of cells that contain numbers within the list of arguments.
      *
      * Excel Function:
      *        AVERAGEIF(range,condition[, average_range])
@@ -52,9 +50,7 @@ class Conditional
     }
 
     /**
-     * AVERAGEIFS.
-     *
-     * Counts the number of cells that contain numbers within the list of arguments
+     * Counts the number of cells that contain numbers within the list of arguments.
      *
      * Excel Function:
      *        AVERAGEIFS(average_range, criteria_range1, criteria1, [criteria_range2, criteria2]…)
@@ -82,9 +78,7 @@ class Conditional
     }
 
     /**
-     * COUNTIF.
-     *
-     * Counts the number of cells that contain numbers within the list of arguments
+     * Counts the number of cells that contain numbers within the list of arguments.
      *
      * Excel Function:
      *        COUNTIF(range,condition)
@@ -121,9 +115,7 @@ class Conditional
     }
 
     /**
-     * COUNTIFS.
-     *
-     * Counts the number of cells that contain numbers within the list of arguments
+     * Counts the number of cells that contain numbers within the list of arguments.
      *
      * Excel Function:
      *        COUNTIFS(criteria_range1, criteria1, [criteria_range2, criteria2]…)
@@ -145,9 +137,7 @@ class Conditional
     }
 
     /**
-     * MAXIFS.
-     *
-     * Returns the maximum value within a range of cells that contain numbers within the list of arguments
+     * Returns the maximum value within a range of cells that contain numbers within the list of arguments.
      *
      * Excel Function:
      *        MAXIFS(max_range, criteria_range1, criteria1, [criteria_range2, criteria2]…)
@@ -167,9 +157,7 @@ class Conditional
     }
 
     /**
-     * MINIFS.
-     *
-     * Returns the minimum value within a range of cells that contain numbers within the list of arguments
+     * Returns the minimum value within a range of cells that contain numbers within the list of arguments.
      *
      * Excel Function:
      *        MINIFS(min_range, criteria_range1, criteria1, [criteria_range2, criteria2]…)
@@ -189,9 +177,7 @@ class Conditional
     }
 
     /**
-     * SUMIF.
-     *
-     * Totals the values of cells that contain numbers within the list of arguments
+     * Totals the values of cells that contain numbers within the list of arguments.
      *
      * Excel Function:
      *        SUMIF(range, criteria, [sum_range])
@@ -222,9 +208,7 @@ class Conditional
     }
 
     /**
-     * SUMIFS.
-     *
-     * Counts the number of cells that contain numbers within the list of arguments
+     * Counts the number of cells that contain numbers within the list of arguments.
      *
      * Excel Function:
      *        SUMIFS(average_range, criteria_range1, criteria1, [criteria_range2, criteria2]…)

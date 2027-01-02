@@ -17,9 +17,6 @@ class Shadow implements IComparable
     const SHADOW_TOP_LEFT = 'tl';
     const SHADOW_TOP_RIGHT = 'tr';
 
-    /**
-     * Visible.
-     */
     private bool $visible;
 
     /**
@@ -46,14 +43,8 @@ class Shadow implements IComparable
      */
     private string $alignment;
 
-    /**
-     * Color.
-     */
     private Color $color;
 
-    /**
-     * Alpha.
-     */
     private int $alpha;
 
     /**
@@ -71,17 +62,12 @@ class Shadow implements IComparable
         $this->alpha = 50;
     }
 
-    /**
-     * Get Visible.
-     */
     public function getVisible(): bool
     {
         return $this->visible;
     }
 
     /**
-     * Set Visible.
-     *
      * @return $this
      */
     public function setVisible(bool $visible): static
@@ -91,17 +77,12 @@ class Shadow implements IComparable
         return $this;
     }
 
-    /**
-     * Get Blur radius.
-     */
     public function getBlurRadius(): int
     {
         return $this->blurRadius;
     }
 
     /**
-     * Set Blur radius.
-     *
      * @return $this
      */
     public function setBlurRadius(int $blurRadius): static
@@ -171,17 +152,12 @@ class Shadow implements IComparable
         return $this;
     }
 
-    /**
-     * Get Color.
-     */
     public function getColor(): Color
     {
         return $this->color;
     }
 
     /**
-     * Set Color.
-     *
      * @return $this
      */
     public function setColor(Color $color): static
@@ -191,17 +167,12 @@ class Shadow implements IComparable
         return $this;
     }
 
-    /**
-     * Get Alpha.
-     */
     public function getAlpha(): int
     {
         return $this->alpha;
     }
 
     /**
-     * Set Alpha.
-     *
      * @return $this
      */
     public function setAlpha(int $alpha): static
@@ -212,8 +183,6 @@ class Shadow implements IComparable
     }
 
     /**
-     * Get hash code.
-     *
      * @return string Hash code
      */
     public function getHashCode(): string

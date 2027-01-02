@@ -236,19 +236,10 @@ class StringHelper
         "\x1BNHy" => 'ÿ', // 255 in CP1252
     ];
 
-    /**
-     * Decimal separator.
-     */
     protected static ?string $decimalSeparator = null;
 
-    /**
-     * Thousands separator.
-     */
     protected static ?string $thousandsSeparator = null;
 
-    /**
-     * Currency code.
-     */
     protected static ?string $currencyCode = null;
 
     /**
@@ -256,9 +247,6 @@ class StringHelper
      */
     protected static ?bool $isIconvEnabled = null;
 
-    /**
-     * iconv options.
-     */
     protected static string $iconvOptions = '//IGNORE//TRANSLIT';
 
     /** @var string[] */

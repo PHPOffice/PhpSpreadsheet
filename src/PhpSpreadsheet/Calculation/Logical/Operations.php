@@ -12,8 +12,6 @@ class Operations
     use ArrayEnabled;
 
     /**
-     * LOGICAL_AND.
-     *
      * Returns boolean TRUE if all its arguments are TRUE; returns FALSE if one or more argument is FALSE.
      *
      * Excel Function:
@@ -37,8 +35,6 @@ class Operations
     }
 
     /**
-     * LOGICAL_OR.
-     *
      * Returns boolean TRUE if any argument is TRUE; returns FALSE if all arguments are FALSE.
      *
      * Excel Function:
@@ -62,8 +58,6 @@ class Operations
     }
 
     /**
-     * LOGICAL_XOR.
-     *
      * Returns the Exclusive Or logical operation for one or more supplied conditions.
      * i.e. the Xor function returns TRUE if an odd number of the supplied conditions evaluate to TRUE,
      *      and FALSE otherwise.
@@ -89,8 +83,6 @@ class Operations
     }
 
     /**
-     * NOT.
-     *
      * Returns the boolean inverse of the argument.
      *
      * Excel Function:

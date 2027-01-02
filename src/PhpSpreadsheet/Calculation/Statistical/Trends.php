@@ -79,8 +79,6 @@ class Trends
     }
 
     /**
-     * CORREL.
-     *
      * Returns covariance, the average of the products of deviations for each data point pair.
      *
      * @param mixed $yValues array of mixed Data Series Y
@@ -107,8 +105,6 @@ class Trends
     }
 
     /**
-     * COVAR.
-     *
      * Returns covariance, the average of the products of deviations for each data point pair.
      *
      * @param mixed[] $yValues array of mixed Data Series Y
@@ -129,8 +125,6 @@ class Trends
     }
 
     /**
-     * FORECAST.
-     *
      * Calculates, or predicts, a future value by using existing values.
      * The predicted value is a y-value for a given x-value.
      *
@@ -163,9 +157,7 @@ class Trends
     }
 
     /**
-     * GROWTH.
-     *
-     * Returns values along a predicted exponential Trend
+     * Returns values along a predicted exponential Trend.
      *
      * @param mixed[] $yValues Data Series Y
      * @param mixed[] $xValues Data Series X
@@ -196,8 +188,6 @@ class Trends
     }
 
     /**
-     * INTERCEPT.
-     *
      * Calculates the point at which a line will intersect the y-axis by using existing x-values and y-values.
      *
      * @param mixed[] $yValues Data Series Y
@@ -219,8 +209,6 @@ class Trends
     }
 
     /**
-     * LINEST.
-     *
      * Calculates the statistics for a line by using the "least squares" method to calculate a straight line
      *     that best fits your data, and then returns an array that describes the line.
      *
@@ -280,8 +268,6 @@ class Trends
     }
 
     /**
-     * LOGEST.
-     *
      * Calculates an exponential curve that best fits the X and Y data series,
      *        and then returns an array that describes the line.
      *
@@ -347,8 +333,6 @@ class Trends
     }
 
     /**
-     * RSQ.
-     *
      * Returns the square of the Pearson product moment correlation coefficient through data points
      *     in known_y's and known_x's.
      *
@@ -374,8 +358,6 @@ class Trends
     }
 
     /**
-     * SLOPE.
-     *
      * Returns the slope of the linear regression line through data points in known_y's and known_x's.
      *
      * @param mixed[] $yValues Data Series Y
@@ -399,8 +381,6 @@ class Trends
     }
 
     /**
-     * STEYX.
-     *
      * Returns the standard error of the predicted y-value for each x in the regression.
      *
      * @param mixed[] $yValues Data Series Y
@@ -422,9 +402,7 @@ class Trends
     }
 
     /**
-     * TREND.
-     *
-     * Returns values along a linear Trend
+     * Returns values along a linear Trend.
      *
      * @param mixed[] $yValues Data Series Y
      * @param mixed[] $xValues Data Series X

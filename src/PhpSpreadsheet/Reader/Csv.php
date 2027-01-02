@@ -32,9 +32,6 @@ class Csv extends BaseReader
     const UTF32LE_BOM_LEN = 4;
     const UTF32LE_LF = "\x0a\x00\x00\x00";
 
-    /**
-     * Input encoding.
-     */
     protected string $inputEncoding = 'UTF-8';
 
     /**
@@ -42,14 +39,8 @@ class Csv extends BaseReader
      */
     protected string $fallbackEncoding = self::DEFAULT_FALLBACK_ENCODING;
 
-    /**
-     * Delimiter.
-     */
     protected ?string $delimiter = null;
 
-    /**
-     * Enclosure.
-     */
     protected string $enclosure = '"';
 
     /**

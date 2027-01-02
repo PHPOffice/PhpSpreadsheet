@@ -20,9 +20,6 @@ abstract class Supervisor implements IComparable
      */
     protected $parent;
 
-    /**
-     * Parent property name.
-     */
     protected ?string $parentPropertyName = null;
 
     /**

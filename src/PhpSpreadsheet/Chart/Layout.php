@@ -6,19 +6,10 @@ use PhpOffice\PhpSpreadsheet\Style\Font;
 
 class Layout
 {
-    /**
-     * layoutTarget.
-     */
     private ?string $layoutTarget = null;
 
-    /**
-     * X Mode.
-     */
     private ?string $xMode = null;
 
-    /**
-     * Y Mode.
-     */
     private ?string $yMode = null;
 
     /**
@@ -31,14 +22,8 @@ class Layout
      */
     private ?float $yPos = null;
 
-    /**
-     * width.
-     */
     private ?float $width = null;
 
-    /**
-     * height.
-     */
     private ?float $height = null;
 
     /**
@@ -80,9 +65,6 @@ class Layout
      */
     private ?bool $showPercent = null;
 
-    /**
-     * show bubble size.
-     */
     private ?bool $showBubbleSize = null;
 
     /**
@@ -213,17 +195,12 @@ class Layout
         }
     }
 
-    /**
-     * Get Layout Target.
-     */
     public function getLayoutTarget(): ?string
     {
         return $this->layoutTarget;
     }
 
     /**
-     * Set Layout Target.
-     *
      * @return $this
      */
     public function setLayoutTarget(?string $target): static
@@ -233,17 +210,12 @@ class Layout
         return $this;
     }
 
-    /**
-     * Get X-Mode.
-     */
     public function getXMode(): ?string
     {
         return $this->xMode;
     }
 
     /**
-     * Set X-Mode.
-     *
      * @return $this
      */
     public function setXMode(?string $mode): static
@@ -253,17 +225,12 @@ class Layout
         return $this;
     }
 
-    /**
-     * Get Y-Mode.
-     */
     public function getYMode(): ?string
     {
         return $this->yMode;
     }
 
     /**
-     * Set Y-Mode.
-     *
      * @return $this
      */
     public function setYMode(?string $mode): static
@@ -273,17 +240,12 @@ class Layout
         return $this;
     }
 
-    /**
-     * Get X-Position.
-     */
     public function getXPosition(): null|float|int
     {
         return $this->xPos;
     }
 
     /**
-     * Set X-Position.
-     *
      * @return $this
      */
     public function setXPosition(float $position): static
@@ -293,17 +255,12 @@ class Layout
         return $this;
     }
 
-    /**
-     * Get Y-Position.
-     */
     public function getYPosition(): ?float
     {
         return $this->yPos;
     }
 
     /**
-     * Set Y-Position.
-     *
      * @return $this
      */
     public function setYPosition(float $position): static
@@ -313,17 +270,12 @@ class Layout
         return $this;
     }
 
-    /**
-     * Get Width.
-     */
     public function getWidth(): ?float
     {
         return $this->width;
     }
 
     /**
-     * Set Width.
-     *
      * @return $this
      */
     public function setWidth(?float $width): static
@@ -333,17 +285,12 @@ class Layout
         return $this;
     }
 
-    /**
-     * Get Height.
-     */
     public function getHeight(): ?float
     {
         return $this->height;
     }
 
     /**
-     * Set Height.
-     *
      * @return $this
      */
     public function setHeight(?float $height): static
@@ -359,7 +306,6 @@ class Layout
     }
 
     /**
-     * Set show legend key
      * Specifies that legend keys should be shown in data labels.
      */
     public function setShowLegendKey(?bool $showLegendKey): self
@@ -375,7 +321,6 @@ class Layout
     }
 
     /**
-     * Set show val
      * Specifies that the value should be shown in data labels.
      */
     public function setShowVal(?bool $showDataLabelValues): self
@@ -391,7 +336,6 @@ class Layout
     }
 
     /**
-     * Set show cat name
      * Specifies that the category name should be shown in data labels.
      */
     public function setShowCatName(?bool $showCategoryName): self
@@ -439,7 +383,6 @@ class Layout
     }
 
     /**
-     * Set show bubble size.
      * Specifies that the bubble size should be shown in data labels.
      */
     public function setShowBubbleSize(?bool $showBubbleSize): self
@@ -455,7 +398,6 @@ class Layout
     }
 
     /**
-     * Set show leader lines.
      * Specifies that leader lines should be shown in data labels.
      */
     public function setShowLeaderLines(?bool $showLeaderLines): self

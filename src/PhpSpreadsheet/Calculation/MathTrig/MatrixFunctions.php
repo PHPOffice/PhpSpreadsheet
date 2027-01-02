@@ -249,8 +249,6 @@ class MatrixFunctions
     }
 
     /**
-     * SEQUENCE.
-     *
      * Generates a list of sequential numbers in an array.
      *
      * Excel Function:

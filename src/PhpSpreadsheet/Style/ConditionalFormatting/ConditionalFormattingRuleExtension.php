@@ -19,9 +19,6 @@ class ConditionalFormattingRuleExtension
     /** @var string Sequence of References */
     private string $sqref = '';
 
-    /**
-     * ConditionalFormattingRuleExtension constructor.
-     */
     public function __construct(?string $id = null, string $cfRule = self::CONDITION_EXTENSION_DATABAR)
     {
         if (null === $id) {

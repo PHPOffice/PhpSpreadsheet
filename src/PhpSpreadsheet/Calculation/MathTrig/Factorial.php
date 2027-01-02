@@ -13,8 +13,6 @@ class Factorial
     use ArrayEnabled;
 
     /**
-     * FACT.
-     *
      * Returns the factorial of a number.
      * The factorial of a number is equal to 1*2*3*...* number.
      *
@@ -60,8 +58,6 @@ class Factorial
     }
 
     /**
-     * FACTDOUBLE.
-     *
      * Returns the double factorial of a number.
      *
      * Excel Function:
@@ -101,8 +97,6 @@ class Factorial
     }
 
     /**
-     * MULTINOMIAL.
-     *
      * Returns the ratio of the factorial of a sum of values to the product of factorials.
      *
      * @param mixed[] $args An array of mixed values for the Data Series

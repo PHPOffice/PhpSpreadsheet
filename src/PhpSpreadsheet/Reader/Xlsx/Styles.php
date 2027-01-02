@@ -338,9 +338,6 @@ class Styles extends BaseParserClass
         return $formatString;
     }
 
-    /**
-     * Read style.
-     */
     public function readStyle(Style $docStyle, SimpleXMLElement|stdClass $style): void
     {
         if ($style instanceof SimpleXMLElement) {
@@ -546,8 +543,6 @@ class Styles extends BaseParserClass
     }
 
     /**
-     * Get array item.
-     *
      * @param null|false|SimpleXMLElement[] $array (usually array, in theory can be false)
      */
     private static function getArrayItem(mixed $array): ?SimpleXMLElement

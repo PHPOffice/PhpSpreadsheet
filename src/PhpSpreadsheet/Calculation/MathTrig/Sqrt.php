@@ -10,8 +10,6 @@ class Sqrt
     use ArrayEnabled;
 
     /**
-     * SQRT.
-     *
      * Returns the result of builtin function sqrt after validating args.
      *
      * @param mixed $number Should be numeric, or can be an array of numbers

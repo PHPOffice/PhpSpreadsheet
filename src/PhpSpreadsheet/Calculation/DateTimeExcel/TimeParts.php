@@ -59,8 +59,6 @@ class TimeParts
     }
 
     /**
-     * MINUTE.
-     *
      * Returns the minutes of a time value.
      * The minute is given as an integer, ranging from 0 to 59.
      *
@@ -105,8 +103,6 @@ class TimeParts
     }
 
     /**
-     * SECOND.
-     *
      * Returns the seconds of a time value.
      * The minute is given as an integer, ranging from 0 to 59.
      *

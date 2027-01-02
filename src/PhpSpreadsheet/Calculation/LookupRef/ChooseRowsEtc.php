@@ -28,8 +28,6 @@ class ChooseRowsEtc
     }
 
     /**
-     * CHOOSECOLS.
-     *
      * @param mixed $input expecting two-dimensional array
      *
      * @return mixed[]|string
@@ -45,8 +43,6 @@ class ChooseRowsEtc
     }
 
     /**
-     * CHOOSEROWS.
-     *
      * @param mixed $input expecting two-dimensional array
      *
      * @return mixed[]|string
@@ -111,8 +107,6 @@ class ChooseRowsEtc
     }
 
     /**
-     * DROP.
-     *
      * @param mixed $input expect two-dimensional array
      *
      * @return mixed[]|string
@@ -169,8 +163,6 @@ class ChooseRowsEtc
     }
 
     /**
-     * TAKE.
-     *
      * @param mixed $input expecting two-dimensional array
      *
      * @return mixed[]|string
@@ -201,8 +193,6 @@ class ChooseRowsEtc
     }
 
     /**
-     * EXPAND.
-     *
      * @param mixed $input expecting two-dimensional array
      *
      * @return mixed[]|string

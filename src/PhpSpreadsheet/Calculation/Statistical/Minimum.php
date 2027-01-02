@@ -8,8 +8,6 @@ use PhpOffice\PhpSpreadsheet\Calculation\Information\ErrorValue;
 class Minimum extends MaxMinBase
 {
     /**
-     * MIN.
-     *
      * MIN returns the value of the element of the values passed that has the smallest value,
      *        with negative numbers considered smaller than positive numbers.
      *
@@ -47,9 +45,7 @@ class Minimum extends MaxMinBase
     }
 
     /**
-     * MINA.
-     *
-     * Returns the smallest value in a list of arguments, including numbers, text, and logical values
+     * Returns the smallest value in a list of arguments, including numbers, text, and logical values.
      *
      * Excel Function:
      *        MINA(value1[,value2[, ...]])

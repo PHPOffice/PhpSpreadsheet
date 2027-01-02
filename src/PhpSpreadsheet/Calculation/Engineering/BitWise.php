@@ -23,8 +23,6 @@ class BitWise
     }
 
     /**
-     * BITAND.
-     *
      * Returns the bitwise AND of two integer values.
      *
      * Excel Function:
@@ -55,8 +53,6 @@ class BitWise
     }
 
     /**
-     * BITOR.
-     *
      * Returns the bitwise OR of two integer values.
      *
      * Excel Function:
@@ -88,8 +84,6 @@ class BitWise
     }
 
     /**
-     * BITXOR.
-     *
      * Returns the bitwise XOR of two integer values.
      *
      * Excel Function:
@@ -121,8 +115,6 @@ class BitWise
     }
 
     /**
-     * BITLSHIFT.
-     *
      * Returns the number value shifted left by shift_amount bits.
      *
      * Excel Function:
@@ -156,8 +148,6 @@ class BitWise
     }
 
     /**
-     * BITRSHIFT.
-     *
      * Returns the number value shifted right by shift_amount bits.
      *
      * Excel Function:

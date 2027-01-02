@@ -11,8 +11,6 @@ use PhpOffice\PhpSpreadsheet\Exception as SpreadsheetException;
 class Validations
 {
     /**
-     * Validate a cell address.
-     *
      * @param null|array{0: int, 1: int}|CellAddress|string $cellAddress Coordinate of the cell as a string, eg: 'C5';
      *               or as an array of [$columnIndex, $row] (e.g. [3, 5]), or a CellAddress object.
      */
@@ -71,8 +69,6 @@ class Validations
     }
 
     /**
-     * Validate a cell range.
-     *
      * @param AddressRange<CellAddress>|AddressRange<int>|AddressRange<string>|array{0: int, 1: int, 2: int, 3: int}|array{0: int, 1: int}|string $cellRange Coordinate of the cells as a string, eg: 'C5:F12';
      *               or as an array of [$fromColumnIndex, $fromRow, $toColumnIndex, $toRow] (e.g. [3, 5, 6, 12]),
      *               or as an AddressRange object.

@@ -13,8 +13,6 @@ class Percentiles
     public const RANK_SORT_ASCENDING = 1;
 
     /**
-     * PERCENTILE.
-     *
      * Returns the nth percentile of values in a range..
      *
      * Excel Function:
@@ -63,11 +61,9 @@ class Percentiles
     }
 
     /**
-     * PERCENTRANK.
-     *
      * Returns the rank of a value in a data set as a percentage of the data set.
      * As in MS Excel, the returned rank is truncated to the requested number of significant digits,
-     *      rather than rounded, so value 3 for a value set of 1, 2, 3, 4 will return 0.666
+     *      rather than rounded, so value 3 for a value set of 1, 2, 3, 4 will return 0.666.
      *
      * @param mixed $valueSet An array of (float) values, or a reference to, a list of numbers
      * @param mixed $value The number whose rank you want to find
@@ -120,8 +116,6 @@ class Percentiles
     }
 
     /**
-     * QUARTILE.
-     *
      * Returns the quartile of a data set.
      *
      * Excel Function:
@@ -152,8 +146,6 @@ class Percentiles
     }
 
     /**
-     * RANK.
-     *
      * Returns the rank of a number in a list of numbers.
      *
      * @param mixed $value The number whose rank you want to find

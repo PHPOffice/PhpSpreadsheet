@@ -13,8 +13,6 @@ class Extract
     use ArrayEnabled;
 
     /**
-     * LEFT.
-     *
      * @param mixed $value String value from which to extract characters
      *                         Or can be an array of values
      * @param mixed $chars The number of characters to extract (as an integer)
@@ -41,8 +39,6 @@ class Extract
     }
 
     /**
-     * MID.
-     *
      * @param mixed $value String value from which to extract characters
      *                         Or can be an array of values
      * @param mixed $start Integer offset of the first character that we want to extract
@@ -72,8 +68,6 @@ class Extract
     }
 
     /**
-     * RIGHT.
-     *
      * @param mixed $value String value from which to extract characters
      *                         Or can be an array of values
      * @param mixed $chars The number of characters to extract (as an integer)

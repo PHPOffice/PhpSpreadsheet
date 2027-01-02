@@ -10,9 +10,6 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet as ActualWorksheet;
 
 class AutoFilter extends WriterPart
 {
-    /**
-     * Write AutoFilter.
-     */
     public static function writeAutoFilter(XMLWriter $objWriter, ActualWorksheet $worksheet): void
     {
         $autoFilterRange = $worksheet->getAutoFilter()->getRange();

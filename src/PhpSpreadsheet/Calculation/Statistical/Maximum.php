@@ -8,8 +8,6 @@ use PhpOffice\PhpSpreadsheet\Calculation\Information\ErrorValue;
 class Maximum extends MaxMinBase
 {
     /**
-     * MAX.
-     *
      * MAX returns the value of the element of the values passed that has the highest value,
      *        with negative numbers considered smaller than positive numbers.
      *
@@ -47,9 +45,7 @@ class Maximum extends MaxMinBase
     }
 
     /**
-     * MAXA.
-     *
-     * Returns the greatest value in a list of arguments, including numbers, text, and logical values
+     * Returns the greatest value in a list of arguments, including numbers, text, and logical values.
      *
      * Excel Function:
      *        MAXA(value1[,value2[, ...]])

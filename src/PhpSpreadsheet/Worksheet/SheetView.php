@@ -67,16 +67,12 @@ class SheetView
     {
     }
 
-    /**
-     * Get ZoomScale.
-     */
     public function getZoomScale(): ?int
     {
         return $this->zoomScale;
     }
 
     /**
-     * Set ZoomScale.
      * Valid values range from 10 to 400.
      *
      * @return $this
@@ -94,9 +90,6 @@ class SheetView
         return $this;
     }
 
-    /**
-     * Get ZoomScaleNormal.
-     */
     public function getZoomScaleNormal(): ?int
     {
         return $this->zoomScaleNormal;
@@ -164,21 +157,16 @@ class SheetView
         return $this->showZeros;
     }
 
-    /**
-     * Get View.
-     */
     public function getView(): string
     {
         return $this->sheetviewType;
     }
 
     /**
-     * Set View.
-     *
      * Valid values are
      *        'normal'            self::SHEETVIEW_NORMAL
      *        'pageLayout'        self::SHEETVIEW_PAGE_LAYOUT
-     *        'pageBreakPreview'  self::SHEETVIEW_PAGE_BREAK_PREVIEW
+     *        'pageBreakPreview'  self::SHEETVIEW_PAGE_BREAK_PREVIEW.
      *
      * @return $this
      */

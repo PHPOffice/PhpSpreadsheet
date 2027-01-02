@@ -98,9 +98,6 @@ class Workbook extends WriterPart
         $objWriter->endElement();
     }
 
-    /**
-     * Write file version.
-     */
     private function writeFileVersion(XMLWriter $objWriter): void
     {
         $objWriter->startElement('fileVersion');
@@ -111,9 +108,6 @@ class Workbook extends WriterPart
         $objWriter->endElement();
     }
 
-    /**
-     * Write WorkbookPr.
-     */
     private function writeWorkbookPr(XMLWriter $objWriter, Spreadsheet $spreadsheet): void
     {
         $objWriter->startElement('workbookPr');
@@ -127,9 +121,6 @@ class Workbook extends WriterPart
         $objWriter->endElement();
     }
 
-    /**
-     * Write BookViews.
-     */
     private function writeBookViews(XMLWriter $objWriter, Spreadsheet $spreadsheet): void
     {
         // bookViews
@@ -153,9 +144,6 @@ class Workbook extends WriterPart
         $objWriter->endElement();
     }
 
-    /**
-     * Write WorkbookProtection.
-     */
     private function writeWorkbookProtection(XMLWriter $objWriter, Spreadsheet $spreadsheet): void
     {
         $security = $spreadsheet->getSecurity();
@@ -194,8 +182,6 @@ class Workbook extends WriterPart
     }
 
     /**
-     * Write calcPr.
-     *
      * @param bool $preCalculateFormulas If true, formulas will be calculated before writing
      */
     private function writeCalcPr(XMLWriter $objWriter, bool $preCalculateFormulas, ?bool $forceFullCalc): void
@@ -219,9 +205,6 @@ class Workbook extends WriterPart
         $objWriter->endElement();
     }
 
-    /**
-     * Write sheets.
-     */
     private function writeSheets(XMLWriter $objWriter, Spreadsheet $spreadsheet): void
     {
         // Write sheets
@@ -242,8 +225,6 @@ class Workbook extends WriterPart
     }
 
     /**
-     * Write sheet.
-     *
      * @param string $worksheetName Sheet name
      * @param int $worksheetId Sheet id
      * @param int $relId Relationship ID

@@ -16,8 +16,6 @@ class Conditional
     use ArrayEnabled;
 
     /**
-     * STATEMENT_IF.
-     *
      * Returns one value if a condition you specify evaluates to TRUE and another value if it evaluates to FALSE.
      *
      * Excel Function:
@@ -66,8 +64,6 @@ class Conditional
     }
 
     /**
-     * STATEMENT_SWITCH.
-     *
      * Returns corresponding with first match (any data type such as a string, numeric, date, etc).
      *
      * Excel Function:
@@ -151,8 +147,6 @@ class Conditional
     }
 
     /**
-     * IFERROR.
-     *
      * Excel Function:
      *        =IFERROR(testValue,errorpart)
      *
@@ -178,8 +172,6 @@ class Conditional
     }
 
     /**
-     * IFNA.
-     *
      * Excel Function:
      *        =IFNA(testValue,napart)
      *
@@ -205,8 +197,6 @@ class Conditional
     }
 
     /**
-     * IFS.
-     *
      * Excel Function:
      *         =IFS(testValue1;returnIfTrue1;testValue2;returnIfTrue2;...;testValue_n;returnIfTrue_n)
      *

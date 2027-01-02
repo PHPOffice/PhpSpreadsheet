@@ -9,14 +9,8 @@ class Protection extends Supervisor
     const PROTECTION_PROTECTED = 'protected';
     const PROTECTION_UNPROTECTED = 'unprotected';
 
-    /**
-     * Locked.
-     */
     protected ?string $locked = null;
 
-    /**
-     * Hidden.
-     */
     protected ?string $hidden = null;
 
     /**
@@ -97,9 +91,6 @@ class Protection extends Supervisor
         return $this;
     }
 
-    /**
-     * Get locked.
-     */
     public function getLocked(): ?string
     {
         if ($this->isSupervisor) {
@@ -110,8 +101,6 @@ class Protection extends Supervisor
     }
 
     /**
-     * Set locked.
-     *
      * @param string $lockType see self::PROTECTION_*
      *
      * @return $this
@@ -128,9 +117,6 @@ class Protection extends Supervisor
         return $this;
     }
 
-    /**
-     * Get hidden.
-     */
     public function getHidden(): ?string
     {
         if ($this->isSupervisor) {
@@ -141,8 +127,6 @@ class Protection extends Supervisor
     }
 
     /**
-     * Set hidden.
-     *
      * @param string $hiddenType see self::PROTECTION_*
      *
      * @return $this
@@ -160,8 +144,6 @@ class Protection extends Supervisor
     }
 
     /**
-     * Get hash code.
-     *
      * @return string Hash code
      */
     public function getHashCode(): string

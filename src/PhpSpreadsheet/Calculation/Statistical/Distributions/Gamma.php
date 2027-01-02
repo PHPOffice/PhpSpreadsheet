@@ -11,8 +11,6 @@ class Gamma extends GammaBase
     use ArrayEnabled;
 
     /**
-     * GAMMA.
-     *
      * Return the gamma function value.
      *
      * @param mixed $value Float value for which we want the probability

@@ -30,9 +30,6 @@ class Column
      */
     private string $columnIndex;
 
-    /**
-     * Show Filter Button.
-     */
     private bool $showFilterButton = true;
 
     /**
@@ -50,14 +47,8 @@ class Column
      */
     private ?string $totalsRowFormula = null;
 
-    /**
-     * Column Formula.
-     */
     private ?string $columnFormula = null;
 
-    /**
-     * Table.
-     */
     private ?Table $table;
 
     /**
@@ -98,17 +89,11 @@ class Column
         return $this;
     }
 
-    /**
-     * Get show Filter Button.
-     */
     public function getShowFilterButton(): bool
     {
         return $this->showFilterButton;
     }
 
-    /**
-     * Set show Filter Button.
-     */
     public function setShowFilterButton(bool $showFilterButton): self
     {
         $this->showFilterButton = $showFilterButton;
@@ -233,17 +218,11 @@ class Column
         return null;
     }
 
-    /**
-     * Get column Formula.
-     */
     public function getColumnFormula(): ?string
     {
         return $this->columnFormula;
     }
 
-    /**
-     * Set column Formula.
-     */
     public function setColumnFormula(string $columnFormula): self
     {
         $this->columnFormula = $columnFormula;

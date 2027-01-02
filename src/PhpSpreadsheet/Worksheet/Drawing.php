@@ -20,9 +20,6 @@ class Drawing extends BaseDrawing
 
     const UNSUPPORTED_IMAGE_TYPE_MESSAGE = 'Unsupported image type in comment background. Supported types: PNG, JPEG, BMP, GIF, WMF, EMF.';
 
-    /**
-     * Path.
-     */
     private string $path;
 
     /**
@@ -50,9 +47,6 @@ class Drawing extends BaseDrawing
         parent::__construct();
     }
 
-    /**
-     * Get Filename.
-     */
     public function getFilename(): string
     {
         return basename($this->path);
@@ -66,9 +60,6 @@ class Drawing extends BaseDrawing
         return md5($this->path) . '.' . $this->getExtension();
     }
 
-    /**
-     * Get Extension.
-     */
     public function getExtension(): string
     {
         if (Preg::isMatch('~^data:image/([^;]+);base64,~', $this->path, $matches)) {
@@ -90,17 +81,12 @@ class Drawing extends BaseDrawing
         return sprintf('image%d%s', $this->getImageIndex(), $this->getImageFileExtensionForSave());
     }
 
-    /**
-     * Get Path.
-     */
     public function getPath(): string
     {
         return $this->path;
     }
 
     /**
-     * Set Path.
-     *
      * @param string $path File path
      * @param bool $verifyFile Verify file
      * @param ?ZipArchive $zip Zip archive instance
@@ -274,17 +260,12 @@ class Drawing extends BaseDrawing
         return $this->metafileType !== null || array_key_exists($this->type, self::IMAGE_TYPES_CONVERTION_MAP);
     }
 
-    /**
-     * Get isURL.
-     */
     public function getIsURL(): bool
     {
         return $this->isUrl;
     }
 
     /**
-     * Get hash code.
-     *
      * @return string Hash code
      */
     public function getHashCode(): string
@@ -296,9 +277,6 @@ class Drawing extends BaseDrawing
         );
     }
 
-    /**
-     * Get Image Type for Save.
-     */
     public function getImageTypeForSave(): int
     {
         // Windows Metafiles are converted to PNG
@@ -312,9 +290,6 @@ class Drawing extends BaseDrawing
         return self::IMAGE_TYPES_CONVERTION_MAP[$this->type];
     }
 
-    /**
-     * Get Image file extension for Save.
-     */
     public function getImageFileExtensionForSave(bool $includeDot = true): string
     {
         $result = image_type_to_extension($this->getImageTypeForSave(), $includeDot);
@@ -322,9 +297,6 @@ class Drawing extends BaseDrawing
         return "$result";
     }
 
-    /**
-     * Get Image mime type.
-     */
     public function getImageMimeType(): string
     {
         return image_type_to_mime_type($this->getImageTypeForSave());

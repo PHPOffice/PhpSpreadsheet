@@ -6,28 +6,16 @@ use PhpOffice\PhpSpreadsheet\Shared\StringHelper;
 
 class Font
 {
-    /**
-     * Color index.
-     */
     private int $colorIndex;
 
-    /**
-     * Font.
-     */
     private \PhpOffice\PhpSpreadsheet\Style\Font $font;
 
-    /**
-     * Constructor.
-     */
     public function __construct(\PhpOffice\PhpSpreadsheet\Style\Font $font)
     {
         $this->colorIndex = 0x7FFF;
         $this->font = $font;
     }
 
-    /**
-     * Set the color index.
-     */
     public function setColorIndex(int $colorIndex): void
     {
         $this->colorIndex = $colorIndex;
@@ -119,9 +107,6 @@ class Font
         \PhpOffice\PhpSpreadsheet\Style\Font::UNDERLINE_DOUBLEACCOUNTING => 0x22,
     ];
 
-    /**
-     * Map underline.
-     */
     private static function mapUnderline(string $underline): int
     {
         if (isset(self::$mapUnderline[$underline])) {

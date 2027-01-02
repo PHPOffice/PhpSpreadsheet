@@ -13,9 +13,6 @@ use Stringable;
 
 class Comment implements IComparable, Stringable
 {
-    /**
-     * Author.
-     */
     private string $author;
 
     /**
@@ -38,9 +35,6 @@ class Comment implements IComparable, Stringable
      */
     private string $marginTop = '1.5pt';
 
-    /**
-     * Visible.
-     */
     private bool $visible = false;
 
     /**
@@ -53,9 +47,6 @@ class Comment implements IComparable, Stringable
      */
     private Color $fillColor;
 
-    /**
-     * Alignment.
-     */
     private string $alignment;
 
     /**
@@ -84,17 +75,11 @@ class Comment implements IComparable, Stringable
         $this->backgroundImage = new Drawing();
     }
 
-    /**
-     * Get Author.
-     */
     public function getAuthor(): string
     {
         return $this->author;
     }
 
-    /**
-     * Set Author.
-     */
     public function setAuthor(string $author): self
     {
         $this->author = $author;
@@ -222,9 +207,6 @@ class Comment implements IComparable, Stringable
         return $this;
     }
 
-    /**
-     * Set fill color.
-     */
     public function setFillColor(Color $color): self
     {
         $this->fillColor = $color;
@@ -232,9 +214,6 @@ class Comment implements IComparable, Stringable
         return $this;
     }
 
-    /**
-     * Get fill color.
-     */
     public function getFillColor(): Color
     {
         return $this->fillColor;
@@ -264,9 +243,6 @@ class Comment implements IComparable, Stringable
         return $this->textboxDirection;
     }
 
-    /**
-     * Get hash code.
-     */
     public function getHashCode(): string
     {
         return md5(

@@ -159,24 +159,12 @@ class PageSetup
     const PAGEORDER_OVER_THEN_DOWN = 'overThenDown';
     const PAGEORDER_DOWN_THEN_OVER = 'downThenOver';
 
-    /**
-     * Paper size default.
-     */
     private static int $paperSizeDefault = self::PAPERSIZE_LETTER;
 
-    /**
-     * Paper size.
-     */
     private ?int $paperSize = null;
 
-    /**
-     * Orientation default.
-     */
     private static string $orientationDefault = self::ORIENTATION_DEFAULT;
 
-    /**
-     * Orientation.
-     */
     private string $orientation;
 
     /**
@@ -206,15 +194,11 @@ class PageSetup
     private ?int $fitToWidth = 1;
 
     /**
-     * Columns to repeat at left.
-     *
      * @var array{string, string} Containing start column and end column, empty array if option unset
      */
     private array $columnsToRepeatAtLeft = ['', ''];
 
     /**
-     * Rows to repeat at top.
-     *
      * @var int[] Containing start row number and end row number, empty array if option unset
      */
     private array $rowsToRepeatAtTop = [0, 0];
@@ -229,14 +213,8 @@ class PageSetup
      */
     private bool $verticalCentered = false;
 
-    /**
-     * Print area.
-     */
     private ?string $printArea = null;
 
-    /**
-     * First page number.
-     */
     private ?int $firstPageNumber = null;
 
     private string $pageOrder = self::PAGEORDER_DOWN_THEN_OVER;
@@ -249,17 +227,12 @@ class PageSetup
         $this->orientation = self::$orientationDefault;
     }
 
-    /**
-     * Get Paper Size.
-     */
     public function getPaperSize(): int
     {
         return $this->paperSize ?? self::$paperSizeDefault;
     }
 
     /**
-     * Set Paper Size.
-     *
      * @param int $paperSize see self::PAPERSIZE_*
      *
      * @return $this
@@ -271,33 +244,22 @@ class PageSetup
         return $this;
     }
 
-    /**
-     * Get Paper Size default.
-     */
     public static function getPaperSizeDefault(): int
     {
         return self::$paperSizeDefault;
     }
 
-    /**
-     * Set Paper Size Default.
-     */
     public static function setPaperSizeDefault(int $paperSize): void
     {
         self::$paperSizeDefault = $paperSize;
     }
 
-    /**
-     * Get Orientation.
-     */
     public function getOrientation(): string
     {
         return $this->orientation;
     }
 
     /**
-     * Set Orientation.
-     *
      * @param string $orientation see self::ORIENTATION_*
      *
      * @return $this
@@ -323,16 +285,12 @@ class PageSetup
         }
     }
 
-    /**
-     * Get Scale.
-     */
     public function getScale(): ?int
     {
         return $this->scale;
     }
 
     /**
-     * Set Scale.
      * Print scaling. Valid values range from 10 to 400
      * This setting is overridden when fitToWidth and/or fitToHeight are in use.
      *
@@ -356,17 +314,12 @@ class PageSetup
         return $this;
     }
 
-    /**
-     * Get Fit To Page.
-     */
     public function getFitToPage(): bool
     {
         return $this->fitToPage;
     }
 
     /**
-     * Set Fit To Page.
-     *
      * @return $this
      */
     public function setFitToPage(bool $fitToPage): static
@@ -376,17 +329,12 @@ class PageSetup
         return $this;
     }
 
-    /**
-     * Get Fit To Height.
-     */
     public function getFitToHeight(): ?int
     {
         return $this->fitToHeight;
     }
 
     /**
-     * Set Fit To Height.
-     *
      * @param bool $update Update fitToPage so it applies rather than scaling
      *
      * @return $this
@@ -401,17 +349,12 @@ class PageSetup
         return $this;
     }
 
-    /**
-     * Get Fit To Width.
-     */
     public function getFitToWidth(): ?int
     {
         return $this->fitToWidth;
     }
 
     /**
-     * Set Fit To Width.
-     *
      * @param bool $update Update fitToPage so it applies rather than scaling
      *
      * @return $this
@@ -439,8 +382,6 @@ class PageSetup
     }
 
     /**
-     * Get Columns to repeat at left.
-     *
      * @return array{string, string} Containing start column and end column, empty array if option unset
      */
     public function getColumnsToRepeatAtLeft(): array
@@ -449,8 +390,6 @@ class PageSetup
     }
 
     /**
-     * Set Columns to repeat at left.
-     *
      * @param array{string, string}|array{} $columnsToRepeatAtLeft Containing start column and end column, empty array if option unset
      *
      * @return $this
@@ -463,8 +402,6 @@ class PageSetup
     }
 
     /**
-     * Set Columns to repeat at left by start and end.
-     *
      * @param string $start eg: 'A'
      * @param string $end eg: 'B'
      *
@@ -492,8 +429,6 @@ class PageSetup
     }
 
     /**
-     * Get Rows to repeat at top.
-     *
      * @return int[] Containing start column and end column, empty array if option unset
      */
     public function getRowsToRepeatAtTop(): array
@@ -502,8 +437,6 @@ class PageSetup
     }
 
     /**
-     * Set Rows to repeat at top.
-     *
      * @param int[] $rowsToRepeatAtTop Containing start column and end column, empty array if option unset
      *
      * @return $this
@@ -516,8 +449,6 @@ class PageSetup
     }
 
     /**
-     * Set Rows to repeat at top by start and end.
-     *
      * @param int $start eg: 1
      * @param int $end eg: 1
      *
@@ -571,8 +502,6 @@ class PageSetup
     }
 
     /**
-     * Get print area.
-     *
      * @param int $index Identifier for a specific print area range if several ranges have been set
      *                            Default behaviour, or an index value of 0, will return all ranges as a comma-separated string
      *                            Otherwise, the specific range identified by the value of $index will be returned
@@ -610,8 +539,6 @@ class PageSetup
     }
 
     /**
-     * Clear a print area.
-     *
      * @param int $index Identifier for a specific print area range if several ranges have been set
      *                            Default behaviour, or an index value of 0, will clear all print ranges that are set
      *                            Otherwise, the range identified by the value of $index will be removed from the series
@@ -776,17 +703,12 @@ class PageSetup
         );
     }
 
-    /**
-     * Get first page number.
-     */
     public function getFirstPageNumber(): ?int
     {
         return $this->firstPageNumber;
     }
 
     /**
-     * Set first page number.
-     *
      * @return $this
      */
     public function setFirstPageNumber(?int $value): static
@@ -797,8 +719,6 @@ class PageSetup
     }
 
     /**
-     * Reset first page number.
-     *
      * @return $this
      */
     public function resetFirstPageNumber(): static

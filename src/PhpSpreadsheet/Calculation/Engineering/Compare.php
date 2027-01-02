@@ -10,8 +10,6 @@ class Compare
     use ArrayEnabled;
 
     /**
-     * DELTA.
-     *
      *    Excel Function:
      *        DELTA(a[,b])
      *
@@ -46,8 +44,6 @@ class Compare
     }
 
     /**
-     * GESTEP.
-     *
      *    Excel Function:
      *        GESTEP(number[,step])
      *

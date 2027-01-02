@@ -112,9 +112,6 @@ class Protection
      */
     private string $salt = '';
 
-    /**
-     * Spin count.
-     */
     private int $spinCount = 10000;
 
     /**
@@ -350,8 +347,6 @@ class Protection
     }
 
     /**
-     * Set Password.
-     *
      * @param bool $alreadyHashed If the password has already been hashed, set this to true
      *
      * @return $this
@@ -398,9 +393,6 @@ class Protection
         return $this->setAlgorithmName($algorithm);
     }
 
-    /**
-     * Set algorithm name.
-     */
     public function setAlgorithmName(string $algorithm): self
     {
         $this->algorithm = $algorithm;
@@ -425,17 +417,11 @@ class Protection
         return $this;
     }
 
-    /**
-     * Get spin count.
-     */
     public function getSpinCount(): int
     {
         return $this->spinCount;
     }
 
-    /**
-     * Set spin count.
-     */
     public function setSpinCount(int $spinCount): self
     {
         $this->spinCount = $spinCount;

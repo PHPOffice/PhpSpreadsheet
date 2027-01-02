@@ -83,15 +83,10 @@ class Calculation extends CalculationLocale
     private ?Spreadsheet $spreadsheet;
 
     /**
-     * Calculation cache.
-     *
      * @var mixed[]
      */
     private array $calculationCache = [];
 
-    /**
-     * Calculation cache enabled.
-     */
     private bool $calculationCacheEnabled = true;
 
     /**
@@ -360,33 +355,21 @@ class Calculation extends CalculationLocale
         return $this;
     }
 
-    /**
-     * Enable calculation cache.
-     */
     public function enableCalculationCache(): void
     {
         $this->setCalculationCacheEnabled(true);
     }
 
-    /**
-     * Disable calculation cache.
-     */
     public function disableCalculationCache(): void
     {
         $this->setCalculationCacheEnabled(false);
     }
 
-    /**
-     * Clear calculation cache.
-     */
     public function clearCalculationCache(): void
     {
         $this->calculationCache = [];
     }
 
-    /**
-     * Clear the formula token cache.
-     */
     public function clearFormulaTokenCache(): void
     {
         $this->formulaTokenCache = [];

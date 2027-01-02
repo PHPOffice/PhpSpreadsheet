@@ -208,9 +208,6 @@ class Worksheet extends WriterPart
         }
     }
 
-    /**
-     * Write SheetPr.
-     */
     private function writeSheetPr(XMLWriter $objWriter, PhpspreadsheetWorksheet $worksheet): void
     {
         // sheetPr
@@ -261,9 +258,6 @@ class Worksheet extends WriterPart
         $objWriter->endElement();
     }
 
-    /**
-     * Write Dimension.
-     */
     private function writeDimension(XMLWriter $objWriter, PhpspreadsheetWorksheet $worksheet): void
     {
         // dimension
@@ -272,9 +266,6 @@ class Worksheet extends WriterPart
         $objWriter->endElement();
     }
 
-    /**
-     * Write SheetViews.
-     */
     private function writeSheetViews(XMLWriter $objWriter, PhpspreadsheetWorksheet $worksheet): void
     {
         // sheetViews
@@ -430,9 +421,6 @@ class Worksheet extends WriterPart
         $objWriter->endElement();
     }
 
-    /**
-     * Write SheetFormatPr.
-     */
     private function writeSheetFormatPr(XMLWriter $objWriter, PhpspreadsheetWorksheet $worksheet): void
     {
         // sheetFormatPr
@@ -477,9 +465,6 @@ class Worksheet extends WriterPart
         $objWriter->endElement();
     }
 
-    /**
-     * Write Cols.
-     */
     private function writeCols(XMLWriter $objWriter, PhpspreadsheetWorksheet $worksheet): void
     {
         $dimensions = $worksheet->getColumnDimensions();
@@ -545,9 +530,6 @@ class Worksheet extends WriterPart
         $objWriter->endElement();
     }
 
-    /**
-     * Write SheetProtection.
-     */
     private function writeSheetProtection(XMLWriter $objWriter, PhpspreadsheetWorksheet $worksheet): void
     {
         $protection = $worksheet->getProtection();
@@ -927,9 +909,6 @@ class Worksheet extends WriterPart
         $objWriter->endElement(); // end iconSet
     }
 
-    /**
-     * Write ConditionalFormatting.
-     */
     private function writeConditionalFormatting(XMLWriter $objWriter, PhpspreadsheetWorksheet $worksheet): void
     {
         // Conditional id
@@ -1014,9 +993,6 @@ class Worksheet extends WriterPart
         }
     }
 
-    /**
-     * Write DataValidations.
-     */
     private function writeDataValidations(XMLWriter $objWriter, PhpspreadsheetWorksheet $worksheet): void
     {
         // Datavalidation collection
@@ -1076,9 +1052,6 @@ class Worksheet extends WriterPart
         }
     }
 
-    /**
-     * Write Hyperlinks.
-     */
     private function writeHyperlinks(XMLWriter $objWriter, PhpspreadsheetWorksheet $worksheet): void
     {
         // Hyperlink collection
@@ -1124,9 +1097,6 @@ class Worksheet extends WriterPart
         }
     }
 
-    /**
-     * Write ProtectedRanges.
-     */
     private function writeProtectedRanges(XMLWriter $objWriter, PhpspreadsheetWorksheet $worksheet): void
     {
         if (count($worksheet->getProtectedCellRanges()) > 0) {
@@ -1150,9 +1120,6 @@ class Worksheet extends WriterPart
         }
     }
 
-    /**
-     * Write MergeCells.
-     */
     private function writeMergeCells(XMLWriter $objWriter, PhpspreadsheetWorksheet $worksheet): void
     {
         if (count($worksheet->getMergeCells()) > 0) {
@@ -1171,9 +1138,6 @@ class Worksheet extends WriterPart
         }
     }
 
-    /**
-     * Write PrintOptions.
-     */
     private function writePrintOptions(XMLWriter $objWriter, PhpspreadsheetWorksheet $worksheet): void
     {
         // printOptions
@@ -1193,9 +1157,6 @@ class Worksheet extends WriterPart
         $objWriter->endElement();
     }
 
-    /**
-     * Write PageMargins.
-     */
     private function writePageMargins(XMLWriter $objWriter, PhpspreadsheetWorksheet $worksheet): void
     {
         // pageMargins
@@ -1209,17 +1170,11 @@ class Worksheet extends WriterPart
         $objWriter->endElement();
     }
 
-    /**
-     * Write AutoFilter.
-     */
     private function writeAutoFilter(XMLWriter $objWriter, PhpspreadsheetWorksheet $worksheet): void
     {
         AutoFilter::writeAutoFilter($objWriter, $worksheet);
     }
 
-    /**
-     * Write Table.
-     */
     private function writeTable(XMLWriter $objWriter, PhpspreadsheetWorksheet $worksheet): void
     {
         $tableCount = $worksheet->getTableCollection()->count();
@@ -1239,9 +1194,6 @@ class Worksheet extends WriterPart
         $objWriter->endElement();
     }
 
-    /**
-     * Write Background Image.
-     */
     private function writeBackgroundImage(XMLWriter $objWriter, PhpspreadsheetWorksheet $worksheet): void
     {
         if ($worksheet->getBackgroundImage() !== '') {
@@ -1251,9 +1203,6 @@ class Worksheet extends WriterPart
         }
     }
 
-    /**
-     * Write PageSetup.
-     */
     private function writePageSetup(XMLWriter $objWriter, PhpspreadsheetWorksheet $worksheet): void
     {
         // pageSetup
@@ -1323,9 +1272,6 @@ class Worksheet extends WriterPart
         $objWriter->endElement(); // headerFooter
     }
 
-    /**
-     * Write Breaks.
-     */
     private function writeBreaks(XMLWriter $objWriter, PhpspreadsheetWorksheet $worksheet): void
     {
         // Get row and column breaks
@@ -1390,8 +1336,6 @@ class Worksheet extends WriterPart
     }
 
     /**
-     * Write SheetData.
-     *
      * @param string[] $stringTable String table
      */
     private function writeSheetData(XMLWriter $objWriter, PhpspreadsheetWorksheet $worksheet, array $stringTable): void
@@ -1719,8 +1663,6 @@ class Worksheet extends WriterPart
     }
 
     /**
-     * Write Cell.
-     *
      * @param string $cellAddress Cell Address
      * @param string[] $flippedStringTable String table (flipped), for faster index searching
      */
@@ -1806,8 +1748,6 @@ class Worksheet extends WriterPart
     }
 
     /**
-     * Write Drawings.
-     *
      * @param bool $includeCharts Flag indicating if we should include drawing details for charts
      */
     private function writeDrawings(XMLWriter $objWriter, PhpspreadsheetWorksheet $worksheet, bool $includeCharts = false): void
@@ -1838,9 +1778,6 @@ class Worksheet extends WriterPart
         $objWriter->endElement();
     }
 
-    /**
-     * Write LegacyDrawing.
-     */
     private function writeLegacyDrawing(XMLWriter $objWriter, PhpspreadsheetWorksheet $worksheet): void
     {
         // If sheet contains comments, add the relationships
@@ -1853,9 +1790,6 @@ class Worksheet extends WriterPart
         }
     }
 
-    /**
-     * Write LegacyDrawingHF.
-     */
     private function writeLegacyDrawingHF(XMLWriter $objWriter, PhpspreadsheetWorksheet $worksheet): void
     {
         // If sheet contains images, add the relationships

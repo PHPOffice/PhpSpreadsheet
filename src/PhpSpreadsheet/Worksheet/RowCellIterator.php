@@ -23,9 +23,6 @@ class RowCellIterator extends CellIterator
      */
     private int $currentColumnIndex;
 
-    /**
-     * Row index.
-     */
     private int $rowIndex;
 
     /**

@@ -50,9 +50,6 @@ class DefaultValueBinder implements IValueBinder
         return true;
     }
 
-    /**
-     * DataType for value.
-     */
     public static function dataTypeForValue(mixed $value): string
     {
         // Match the value against a few data types

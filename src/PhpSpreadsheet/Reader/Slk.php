@@ -20,8 +20,6 @@ class Slk extends BaseReader
     private int $sheetIndex = 0;
 
     /**
-     * Formats.
-     *
      * @var mixed[]
      */
     private array $formats = [];
@@ -32,15 +30,10 @@ class Slk extends BaseReader
     private int $format = 0;
 
     /**
-     * Fonts.
-     *
      * @var mixed[]
      */
     private array $fonts = [];
 
-    /**
-     * Font Count.
-     */
     private int $fontcount = 0;
 
     /**
@@ -567,17 +560,12 @@ class Slk extends BaseReader
         }
     }
 
-    /**
-     * Get sheet index.
-     */
     public function getSheetIndex(): int
     {
         return $this->sheetIndex;
     }
 
     /**
-     * Set sheet index.
-     *
      * @param int $sheetIndex Sheet index
      *
      * @return $this

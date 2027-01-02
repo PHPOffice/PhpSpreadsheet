@@ -29,17 +29,12 @@ class Hyperlink
         $this->tooltip = $tooltip;
     }
 
-    /**
-     * Get URL.
-     */
     public function getUrl(): string
     {
         return $this->url;
     }
 
     /**
-     * Set URL.
-     *
      * @return $this
      */
     public function setUrl(string $url): static
@@ -49,17 +44,12 @@ class Hyperlink
         return $this;
     }
 
-    /**
-     * Get tooltip.
-     */
     public function getTooltip(): string
     {
         return $this->tooltip;
     }
 
     /**
-     * Set tooltip.
-     *
      * @return $this
      */
     public function setTooltip(string $tooltip): static
@@ -100,8 +90,6 @@ class Hyperlink
     }
 
     /**
-     * Get hash code.
-     *
      * @return string Hash code
      */
     public function getHashCode(): string

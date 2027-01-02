@@ -130,9 +130,6 @@ class ChartColor
         return $this->type !== '' && $this->value !== '';
     }
 
-    /**
-     * Get Color Property.
-     */
     public function getColorProperty(string $propertyName): null|int|string
     {
         $retVal = null;

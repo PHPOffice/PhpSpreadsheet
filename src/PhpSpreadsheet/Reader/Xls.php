@@ -139,8 +139,6 @@ class Xls extends XlsBase
     protected array $sheets;
 
     /**
-     * External books.
-     *
      * @var mixed[][]
      */
     protected array $externalBooks;
@@ -153,8 +151,6 @@ class Xls extends XlsBase
     protected array $ref;
 
     /**
-     * External names.
-     *
      * @var array<array<string, mixed>|string>
      */
     protected array $externalNames;
@@ -404,9 +400,6 @@ class Xls extends XlsBase
         $this->documentSummaryInformation = $ole->getStream($ole->documentSummaryInformation);
     }
 
-    /**
-     * Read summary information.
-     */
     protected function readSummaryInformation(): void
     {
         if (!isset($this->summaryInformation)) {
@@ -820,9 +813,6 @@ class Xls extends XlsBase
         return $recordData;
     }
 
-    /**
-     * Read BOF.
-     */
     protected function readBof(): void
     {
         $length = self::getUInt2d($this->data, $this->pos + 2);

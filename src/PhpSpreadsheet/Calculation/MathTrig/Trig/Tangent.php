@@ -12,8 +12,6 @@ class Tangent
     use ArrayEnabled;
 
     /**
-     * TAN.
-     *
      * Returns the result of builtin function tan after validating args.
      *
      * @param mixed $angle Should be numeric, or can be an array of numbers
@@ -38,8 +36,6 @@ class Tangent
     }
 
     /**
-     * TANH.
-     *
      * Returns the result of builtin function sinh after validating args.
      *
      * @param mixed $angle Should be numeric, or can be an array of numbers
@@ -64,8 +60,6 @@ class Tangent
     }
 
     /**
-     * ATAN.
-     *
      * Returns the arctangent of a number.
      *
      * @param array<mixed>|float $number Number, or can be an array of numbers
@@ -90,8 +84,6 @@ class Tangent
     }
 
     /**
-     * ATANH.
-     *
      * Returns the inverse hyperbolic tangent of a number.
      *
      * @param array<mixed>|float $number Number, or can be an array of numbers
@@ -116,8 +108,6 @@ class Tangent
     }
 
     /**
-     * ATAN2.
-     *
      * This function calculates the arc tangent of the two variables x and y. It is similar to
      *        calculating the arc tangent of y ÷ x, except that the signs of both arguments are used
      *        to determine the quadrant of the result.

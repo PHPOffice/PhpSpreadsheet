@@ -17,8 +17,6 @@ class Value
     use ArrayEnabled;
 
     /**
-     * IS_BLANK.
-     *
      * @param mixed $value Value to check
      *                      Or can be an array of values
      *
@@ -35,8 +33,6 @@ class Value
     }
 
     /**
-     * IS_REF.
-     *
      * @param mixed $value Value to check
      */
     public static function isRef(mixed $value, ?Cell $cell = null): bool
@@ -68,8 +64,6 @@ class Value
     }
 
     /**
-     * IS_EVEN.
-     *
      * @param mixed $value Value to check
      *                      Or can be an array of values
      *
@@ -93,8 +87,6 @@ class Value
     }
 
     /**
-     * IS_ODD.
-     *
      * @param mixed $value Value to check
      *                      Or can be an array of values
      *
@@ -118,8 +110,6 @@ class Value
     }
 
     /**
-     * IS_NUMBER.
-     *
      * @param mixed $value Value to check
      *                      Or can be an array of values
      *
@@ -140,8 +130,6 @@ class Value
     }
 
     /**
-     * IS_LOGICAL.
-     *
      * @param mixed $value Value to check
      *                      Or can be an array of values
      *
@@ -158,8 +146,6 @@ class Value
     }
 
     /**
-     * IS_TEXT.
-     *
      * @param mixed $value Value to check
      *                      Or can be an array of values
      *
@@ -176,8 +162,6 @@ class Value
     }
 
     /**
-     * IS_NONTEXT.
-     *
      * @param mixed $value Value to check
      *                      Or can be an array of values
      *
@@ -194,8 +178,6 @@ class Value
     }
 
     /**
-     * ISFORMULA.
-     *
      * @param mixed $cellReference The cell to check
      * @param ?Cell $cell The current cell (containing this formula)
      *
@@ -275,9 +257,7 @@ class Value
     }
 
     /**
-     * TYPE.
-     *
-     * Returns a number that identifies the type of a value
+     * Returns a number that identifies the type of a value.
      *
      * @param null|mixed $value The value you want tested
      *

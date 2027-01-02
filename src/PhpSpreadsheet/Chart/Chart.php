@@ -17,9 +17,6 @@ class Chart
      */
     private string $description = '';
 
-    /**
-     * Worksheet.
-     */
     private ?Worksheet $worksheet = null;
 
     /**
@@ -32,14 +29,8 @@ class Chart
      */
     private ?Legend $legend;
 
-    /**
-     * X-Axis Label.
-     */
     private ?Title $xAxisLabel;
 
-    /**
-     * Y-Axis Label.
-     */
     private ?Title $yAxisLabel;
 
     /**
@@ -52,14 +43,8 @@ class Chart
      */
     private ?PlotArea $plotArea;
 
-    /**
-     * Plot Visible Only.
-     */
     private bool $plotVisibleOnly;
 
-    /**
-     * Display Blanks as.
-     */
     private string $displayBlanksAs;
 
     /**
@@ -77,14 +62,8 @@ class Chart
      */
     private string $topLeftCellRef = 'A1';
 
-    /**
-     * Top-Left X-Offset.
-     */
     private int $topLeftXOffset = 0;
 
-    /**
-     * Top-Left Y-Offset.
-     */
     private int $topLeftYOffset = 0;
 
     /**
@@ -92,14 +71,8 @@ class Chart
      */
     private string $bottomRightCellRef = '';
 
-    /**
-     * Bottom-Right X-Offset.
-     */
     private int $bottomRightXOffset = 10;
 
-    /**
-     * Bottom-Right Y-Offset.
-     */
     private int $bottomRightYOffset = 10;
 
     private ?int $rotX = null;
@@ -196,9 +169,6 @@ class Chart
         $this->worksheet = null;
     }
 
-    /**
-     * Get Name.
-     */
     public function getName(): string
     {
         return $this->name;
@@ -223,17 +193,12 @@ class Chart
         return $this;
     }
 
-    /**
-     * Get Worksheet.
-     */
     public function getWorksheet(): ?Worksheet
     {
         return $this->worksheet;
     }
 
     /**
-     * Set Worksheet.
-     *
      * @return $this
      */
     public function setWorksheet(?Worksheet $worksheet = null): static
@@ -249,8 +214,6 @@ class Chart
     }
 
     /**
-     * Set Title.
-     *
      * @return $this
      */
     public function setTitle(Title $title): static
@@ -266,8 +229,6 @@ class Chart
     }
 
     /**
-     * Set Legend.
-     *
      * @return $this
      */
     public function setLegend(Legend $legend): static
@@ -283,8 +244,6 @@ class Chart
     }
 
     /**
-     * Set X-Axis Label.
-     *
      * @return $this
      */
     public function setXAxisLabel(Title $label): static
@@ -300,8 +259,6 @@ class Chart
     }
 
     /**
-     * Set Y-Axis Label.
-     *
      * @return $this
      */
     public function setYAxisLabel(Title $label): static
@@ -331,9 +288,6 @@ class Chart
         return $this->chartEx;
     }
 
-    /**
-     * Set ChartEx.
-     */
     public function setChartEx(ChartEx $chartEx): static
     {
         if ($this->plotArea !== null) {
@@ -345,9 +299,6 @@ class Chart
         return $this;
     }
 
-    /**
-     * Set Plot Area.
-     */
     public function setPlotArea(PlotArea $plotArea): self
     {
         if ($this->chartEx !== null) {
@@ -359,17 +310,12 @@ class Chart
         return $this;
     }
 
-    /**
-     * Get Plot Visible Only.
-     */
     public function getPlotVisibleOnly(): bool
     {
         return $this->plotVisibleOnly;
     }
 
     /**
-     * Set Plot Visible Only.
-     *
      * @return $this
      */
     public function setPlotVisibleOnly(bool $plotVisibleOnly): static
@@ -379,17 +325,12 @@ class Chart
         return $this;
     }
 
-    /**
-     * Get Display Blanks as.
-     */
     public function getDisplayBlanksAs(): string
     {
         return $this->displayBlanksAs;
     }
 
     /**
-     * Set Display Blanks as.
-     *
      * @return $this
      */
     public function setDisplayBlanksAs(string $displayBlanksAs): static

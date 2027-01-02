@@ -109,8 +109,6 @@ class PPS
     public OLE $ole;
 
     /**
-     * The constructor.
-     *
      * @param ?int $No The PPS index
      * @param ?string $name The PPS name
      * @param ?int $type The PPS type. Dir, Root or File

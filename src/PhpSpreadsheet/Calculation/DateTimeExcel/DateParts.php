@@ -92,8 +92,6 @@ class DateParts
     }
 
     /**
-     * YEAR.
-     *
      * Returns the year corresponding to a date.
      * The year is returned as an integer in the range 1900-9999.
      *

@@ -227,9 +227,6 @@ class Color extends Supervisor
         return '';
     }
 
-    /**
-     * Get ARGB.
-     */
     public function getARGB(): ?string
     {
         if ($this->isSupervisor) {
@@ -240,8 +237,6 @@ class Color extends Supervisor
     }
 
     /**
-     * Set ARGB.
-     *
      * @param ?string $colorValue  ARGB value, or a named color
      *
      * @return $this
@@ -267,9 +262,6 @@ class Color extends Supervisor
         return $this;
     }
 
-    /**
-     * Get RGB.
-     */
     public function getRGB(): string
     {
         if ($this->isSupervisor) {
@@ -280,8 +272,6 @@ class Color extends Supervisor
     }
 
     /**
-     * Set RGB.
-     *
      * @param ?string $colorValue RGB value, or a named color
      *
      * @return $this
@@ -403,8 +393,6 @@ class Color extends Supervisor
     }
 
     /**
-     * Get hash code.
-     *
      * @return string Hash code
      */
     public function getHashCode(): string

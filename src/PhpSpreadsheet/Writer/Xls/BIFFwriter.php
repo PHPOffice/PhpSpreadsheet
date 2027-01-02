@@ -33,9 +33,6 @@ class BIFFwriter
      */
     private int $limit = 8224;
 
-    /**
-     * Constructor.
-     */
     public function __construct()
     {
         $this->biffData = '';

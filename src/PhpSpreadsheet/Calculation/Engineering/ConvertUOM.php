@@ -491,7 +491,6 @@ class ConvertUOM
     }
 
     /**
-     *    getConversionMultipliers
      * Returns an array of the Multiplier prefixes that can be used with Units of Measure in CONVERTUOM().
      *
      * @return array<string, array{multiplier: float, name: string}>
@@ -502,7 +501,6 @@ class ConvertUOM
     }
 
     /**
-     *    getBinaryConversionMultipliers
      * Returns an array of the additional Multiplier prefixes that can be used with Information Units of Measure in CONVERTUOM().
      *
      * @return array<string, array{multiplier: float|int, name: string}>
@@ -513,8 +511,6 @@ class ConvertUOM
     }
 
     /**
-     * CONVERT.
-     *
      * Converts a number from one measurement system to another.
      *    For example, CONVERT can translate a table of distances in miles to a table of distances
      * in kilometers.

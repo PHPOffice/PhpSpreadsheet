@@ -33,8 +33,6 @@ class Workbook extends BIFFwriter
     //private int $biffSize;
 
     /**
-     * XF Writers.
-     *
      * @var Xf[]
      */
     private array $xfWriters = [];
@@ -133,8 +131,6 @@ class Workbook extends BIFFwriter
     private ?\PhpOffice\PhpSpreadsheet\Shared\Escher $escher = null;
 
     /**
-     * Class constructor.
-     *
      * @param Spreadsheet $spreadsheet The Workbook
      * @param int $str_total Total number of strings
      * @param int $str_unique Total number of unique strings

@@ -99,25 +99,17 @@ class HashTable
         $this->keyMap = [];
     }
 
-    /**
-     * Count.
-     */
     public function count(): int
     {
         return count($this->items);
     }
 
-    /**
-     * Get index for hash code.
-     */
     public function getIndexForHashCode(string $hashCode): false|int
     {
         return array_search($hashCode, $this->keyMap, true);
     }
 
     /**
-     * Get by index.
-     *
      * @return null|T
      */
     public function getByIndex(int $index): ?IComparable
@@ -130,8 +122,6 @@ class HashTable
     }
 
     /**
-     * Get by hashcode.
-     *
      * @return null|T
      */
     public function getByHashCode(string $hashCode): ?IComparable

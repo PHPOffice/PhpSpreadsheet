@@ -41,8 +41,6 @@ class Functions
     protected static string $returnDateType = self::RETURNDATE_EXCEL;
 
     /**
-     * Set the Compatibility Mode.
-     *
      * @param string $compatibilityMode Compatibility Mode
      *                                  Permitted values are:
      *                                      Functions::COMPATIBILITY_EXCEL        'Excel'
@@ -121,8 +119,6 @@ class Functions
     }
 
     /**
-     * DUMMY.
-     *
      * @return string #Not Yet Implemented
      */
     public static function DUMMY(): string

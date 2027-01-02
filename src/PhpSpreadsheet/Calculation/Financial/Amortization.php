@@ -10,8 +10,6 @@ use PhpOffice\PhpSpreadsheet\Calculation\Functions;
 class Amortization
 {
     /**
-     * AMORDEGRC.
-     *
      * Returns the depreciation for each accounting period.
      * This function is provided for the French accounting system. If an asset is purchased in
      * the middle of the accounting period, the prorated depreciation is taken into account.
@@ -100,8 +98,6 @@ class Amortization
     }
 
     /**
-     * AMORLINC.
-     *
      * Returns the depreciation for each accounting period.
      * This function is provided for the French accounting system. If an asset is purchased in
      * the middle of the accounting period, the prorated depreciation is taken into account.

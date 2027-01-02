@@ -6,29 +6,14 @@ use PhpOffice\PhpSpreadsheet\Shared\PasswordHasher;
 
 class Security
 {
-    /**
-     * LockRevision.
-     */
     private bool $lockRevision = false;
 
-    /**
-     * LockStructure.
-     */
     private bool $lockStructure = false;
 
-    /**
-     * LockWindows.
-     */
     private bool $lockWindows = false;
 
-    /**
-     * RevisionsPassword.
-     */
     private string $revisionsPassword = '';
 
-    /**
-     * WorkbookPassword.
-     */
     private string $workbookPassword = '';
 
     private string $workbookAlgorithmName = '';
@@ -105,8 +90,6 @@ class Security
     }
 
     /**
-     * Set RevisionsPassword.
-     *
      * @param bool $alreadyHashed If the password has already been hashed, set this to true
      *
      * @return $this
@@ -137,8 +120,6 @@ class Security
     }
 
     /**
-     * Set WorkbookPassword.
-     *
      * @param bool $alreadyHashed If the password has already been hashed, set this to true
      *
      * @return $this

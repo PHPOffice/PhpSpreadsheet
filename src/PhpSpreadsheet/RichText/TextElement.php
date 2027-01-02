@@ -6,9 +6,6 @@ use PhpOffice\PhpSpreadsheet\Style\Font;
 
 class TextElement implements ITextElement
 {
-    /**
-     * Text.
-     */
     private string $text;
 
     /**
@@ -23,8 +20,6 @@ class TextElement implements ITextElement
     }
 
     /**
-     * Get text.
-     *
      * @return string Text
      */
     public function getText(): string
@@ -33,8 +28,6 @@ class TextElement implements ITextElement
     }
 
     /**
-     * Set text.
-     *
      * @param string $text Text
      *
      * @return $this
@@ -55,8 +48,6 @@ class TextElement implements ITextElement
     }
 
     /**
-     * Get hash code.
-     *
      * @return string Hash code
      */
     public function getHashCode(): string

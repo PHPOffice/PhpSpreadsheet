@@ -10,8 +10,6 @@ class ErrorValue
     use ArrayEnabled;
 
     /**
-     * IS_ERR.
-     *
      * @param mixed $value Value to check
      *                      Or can be an array of values
      *
@@ -28,8 +26,6 @@ class ErrorValue
     }
 
     /**
-     * IS_ERROR.
-     *
      * @param mixed $value Value to check
      *                      Or can be an array of values
      *
@@ -53,8 +49,6 @@ class ErrorValue
     }
 
     /**
-     * IS_NA.
-     *
      * @param mixed $value Value to check
      *                      Or can be an array of values
      *

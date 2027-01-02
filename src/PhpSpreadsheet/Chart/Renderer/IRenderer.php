@@ -6,9 +6,6 @@ use PhpOffice\PhpSpreadsheet\Chart\Chart;
 
 interface IRenderer
 {
-    /**
-     * IRenderer constructor.
-     */
     public function __construct(Chart $chart);
 
     /**

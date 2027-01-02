@@ -330,9 +330,6 @@ class Cells
             : uniqid('phpspreadsheet.', true) . '.';
     }
 
-    /**
-     * Clone the cell collection.
-     */
     public function cloneCellCollection(Worksheet $worksheet): static
     {
         $this->storeCurrentCell();

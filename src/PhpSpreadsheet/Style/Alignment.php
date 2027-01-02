@@ -109,19 +109,10 @@ class Alignment extends Supervisor
      */
     protected ?string $vertical = self::VERTICAL_BOTTOM;
 
-    /**
-     * Text rotation.
-     */
     protected ?int $textRotation = 0;
 
-    /**
-     * Wrap text.
-     */
     protected bool $wrapText = false;
 
-    /**
-     * Shrink to fit.
-     */
     protected bool $shrinkToFit = false;
 
     /**
@@ -129,9 +120,6 @@ class Alignment extends Supervisor
      */
     protected int $indent = 0;
 
-    /**
-     * Read order.
-     */
     protected int $readOrder = 0;
 
     /**
@@ -234,9 +222,6 @@ class Alignment extends Supervisor
         return $this;
     }
 
-    /**
-     * Get Horizontal.
-     */
     public function getHorizontal(): null|string
     {
         if ($this->isSupervisor) {
@@ -247,8 +232,6 @@ class Alignment extends Supervisor
     }
 
     /**
-     * Set Horizontal.
-     *
      * @param string $horizontalAlignment see self::HORIZONTAL_*
      *
      * @return $this
@@ -270,9 +253,6 @@ class Alignment extends Supervisor
         return $this;
     }
 
-    /**
-     * Get Justify Last Line.
-     */
     public function getJustifyLastLine(): ?bool
     {
         if ($this->isSupervisor) {
@@ -283,8 +263,6 @@ class Alignment extends Supervisor
     }
 
     /**
-     * Set Justify Last Line.
-     *
      * @return $this
      */
     public function setJustifyLastLine(bool $justifyLastLine): static
@@ -299,9 +277,6 @@ class Alignment extends Supervisor
         return $this;
     }
 
-    /**
-     * Get Vertical.
-     */
     public function getVertical(): null|string
     {
         if ($this->isSupervisor) {
@@ -312,8 +287,6 @@ class Alignment extends Supervisor
     }
 
     /**
-     * Set Vertical.
-     *
      * @param string $verticalAlignment see self::VERTICAL_*
      *
      * @return $this
@@ -332,9 +305,6 @@ class Alignment extends Supervisor
         return $this;
     }
 
-    /**
-     * Get TextRotation.
-     */
     public function getTextRotation(): null|int
     {
         if ($this->isSupervisor) {
@@ -345,8 +315,6 @@ class Alignment extends Supervisor
     }
 
     /**
-     * Set TextRotation.
-     *
      * @return $this
      */
     public function setTextRotation(int $angleInDegrees): static
@@ -371,9 +339,6 @@ class Alignment extends Supervisor
         return $this;
     }
 
-    /**
-     * Get Wrap Text.
-     */
     public function getWrapText(): bool
     {
         if ($this->isSupervisor) {
@@ -384,8 +349,6 @@ class Alignment extends Supervisor
     }
 
     /**
-     * Set Wrap Text.
-     *
      * @return $this
      */
     public function setWrapText(bool $wrapped): static
@@ -400,9 +363,6 @@ class Alignment extends Supervisor
         return $this;
     }
 
-    /**
-     * Get Shrink to fit.
-     */
     public function getShrinkToFit(): bool
     {
         if ($this->isSupervisor) {
@@ -413,8 +373,6 @@ class Alignment extends Supervisor
     }
 
     /**
-     * Set Shrink to fit.
-     *
      * @return $this
      */
     public function setShrinkToFit(bool $shrink): static
@@ -429,9 +387,6 @@ class Alignment extends Supervisor
         return $this;
     }
 
-    /**
-     * Get indent.
-     */
     public function getIndent(): int
     {
         if ($this->isSupervisor) {
@@ -442,8 +397,6 @@ class Alignment extends Supervisor
     }
 
     /**
-     * Set indent.
-     *
      * @return $this
      */
     public function setIndent(int $indent): static
@@ -468,9 +421,6 @@ class Alignment extends Supervisor
         return $this;
     }
 
-    /**
-     * Get read order.
-     */
     public function getReadOrder(): int
     {
         if ($this->isSupervisor) {
@@ -481,8 +431,6 @@ class Alignment extends Supervisor
     }
 
     /**
-     * Set read order.
-     *
      * @return $this
      */
     public function setReadOrder(int $readOrder): static
@@ -501,8 +449,6 @@ class Alignment extends Supervisor
     }
 
     /**
-     * Get hash code.
-     *
      * @return string Hash code
      */
     public function getHashCode(): string

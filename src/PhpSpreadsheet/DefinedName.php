@@ -9,9 +9,6 @@ abstract class DefinedName
 {
     protected const REGEXP_IDENTIFY_FORMULA = '[^_\p{N}\p{L}:, \$\'!]';
 
-    /**
-     * Name.
-     */
     protected string $name;
 
     /**
@@ -29,9 +26,6 @@ abstract class DefinedName
      */
     protected bool $localOnly;
 
-    /**
-     * Scope.
-     */
     protected ?Worksheet $scope;
 
     /**
@@ -123,17 +117,11 @@ abstract class DefinedName
         return false;
     }
 
-    /**
-     * Get name.
-     */
     public function getName(): string
     {
         return $this->name;
     }
 
-    /**
-     * Set name.
-     */
     public function setName(string $name): self
     {
         if (!empty($name)) {
@@ -160,17 +148,11 @@ abstract class DefinedName
         return $this;
     }
 
-    /**
-     * Get worksheet.
-     */
     public function getWorksheet(): ?Worksheet
     {
         return $this->worksheet;
     }
 
-    /**
-     * Set worksheet.
-     */
     public function setWorksheet(?Worksheet $worksheet): self
     {
         $this->worksheet = $worksheet;
@@ -196,17 +178,11 @@ abstract class DefinedName
         return $this;
     }
 
-    /**
-     * Get localOnly.
-     */
     public function getLocalOnly(): bool
     {
         return $this->localOnly;
     }
 
-    /**
-     * Set localOnly.
-     */
     public function setLocalOnly(bool $localScope): self
     {
         $this->localOnly = $localScope;
@@ -215,17 +191,11 @@ abstract class DefinedName
         return $this;
     }
 
-    /**
-     * Get scope.
-     */
     public function getScope(): ?Worksheet
     {
         return $this->scope;
     }
 
-    /**
-     * Set scope.
-     */
     public function setScope(?Worksheet $worksheet): self
     {
         $this->scope = $worksheet;

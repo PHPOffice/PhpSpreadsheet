@@ -76,8 +76,6 @@ class CharacterConvert
     }
 
     /**
-     * CODE.
-     *
      * @param mixed $characters String character to convert to its ASCII value
      *                              Or can be an array of values
      *

@@ -24,24 +24,12 @@ class BaseDrawing implements IComparable
      */
     protected string $editAs = '';
 
-    /**
-     * Image counter.
-     */
     private static int $imageCounter = 0;
 
-    /**
-     * Image index.
-     */
     private int $imageIndex;
 
-    /**
-     * Name.
-     */
     protected string $name = '';
 
-    /**
-     * Description.
-     */
     protected string $description = '';
 
     /**
@@ -49,49 +37,22 @@ class BaseDrawing implements IComparable
      */
     protected bool $decorative = false;
 
-    /**
-     * Worksheet.
-     */
     protected ?Worksheet $worksheet = null;
 
-    /**
-     * Coordinates.
-     */
     protected string $coordinates = 'A1';
 
-    /**
-     * Offset X.
-     */
     protected int $offsetX = 0;
 
-    /**
-     * Offset Y.
-     */
     protected int $offsetY = 0;
 
-    /**
-     * Coordinates2.
-     */
     protected string $coordinates2 = '';
 
-    /**
-     * Offset X2.
-     */
     protected int $offsetX2 = 0;
 
-    /**
-     * Offset Y2.
-     */
     protected int $offsetY2 = 0;
 
-    /**
-     * Width.
-     */
     protected int $width = 0;
 
-    /**
-     * Height.
-     */
     protected int $height = 0;
 
     /**
@@ -109,18 +70,12 @@ class BaseDrawing implements IComparable
      */
     protected bool $resizeProportional = true;
 
-    /**
-     * Rotation.
-     */
     protected int $rotation = 0;
 
     protected bool $flipVertical = false;
 
     protected bool $flipHorizontal = false;
 
-    /**
-     * Shadow.
-     */
     protected Shadow $shadow;
 
     /**
@@ -211,8 +166,6 @@ class BaseDrawing implements IComparable
     }
 
     /**
-     * Set Worksheet.
-     *
      * @param bool $overrideOld If a Worksheet has already been assigned, overwrite it and remove image from old Worksheet?
      */
     public function setWorksheet(?Worksheet $worksheet = null, bool $overrideOld = false): self
@@ -444,8 +397,6 @@ class BaseDrawing implements IComparable
     }
 
     /**
-     * Get hash code.
-     *
      * @return string Hash code
      */
     public function getHashCode(): string

@@ -47,14 +47,9 @@ class FormulaParser
     const OPERATORS_INFIX = '+-*/^&=><';
     const OPERATORS_POSTFIX = '%';
 
-    /**
-     * Formula.
-     */
     private string $formula;
 
     /**
-     * Tokens.
-     *
      * @var FormulaToken[]
      */
     private array $tokens = [];
@@ -77,17 +72,12 @@ class FormulaParser
         $this->parseToTokens();
     }
 
-    /**
-     * Get Formula.
-     */
     public function getFormula(): string
     {
         return $this->formula;
     }
 
     /**
-     * Get Token.
-     *
      * @param int $id Token id
      */
     public function getToken(int $id = 0): FormulaToken
@@ -99,17 +89,12 @@ class FormulaParser
         throw new Exception("Token with id $id does not exist.");
     }
 
-    /**
-     * Get Token count.
-     */
     public function getTokenCount(): int
     {
         return count($this->tokens);
     }
 
     /**
-     * Get Tokens.
-     *
      * @return FormulaToken[]
      */
     public function getTokens(): array
@@ -117,9 +102,6 @@ class FormulaParser
         return $this->tokens;
     }
 
-    /**
-     * Parse to tokens.
-     */
     private function parseToTokens(): void
     {
         // No attempt is made to verify formulas; assumes formulas are derived from Excel, where

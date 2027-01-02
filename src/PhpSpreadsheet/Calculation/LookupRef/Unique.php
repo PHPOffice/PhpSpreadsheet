@@ -9,7 +9,6 @@ use PhpOffice\PhpSpreadsheet\Shared\StringHelper;
 class Unique
 {
     /**
-     * UNIQUE
      * The UNIQUE function searches for value either from a one-row or one-column range or from an array.
      *
      * @param mixed $lookupVector The range of cells being searched

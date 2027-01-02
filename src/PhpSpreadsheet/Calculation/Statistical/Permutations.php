@@ -13,8 +13,6 @@ class Permutations
     use ArrayEnabled;
 
     /**
-     * PERMUT.
-     *
      * Returns the number of permutations for a given number of objects that can be
      *        selected from number objects. A permutation is any set or subset of objects or
      *        events where internal order is significant. Permutations are different from
@@ -62,8 +60,6 @@ class Permutations
     }
 
     /**
-     * PERMUTATIONA.
-     *
      * Returns the number of permutations for a given number of objects (with repetitions)
      *     that can be selected from the total objects.
      *

@@ -11,8 +11,6 @@ class Secant
     use ArrayEnabled;
 
     /**
-     * SEC.
-     *
      * Returns the secant of an angle.
      *
      * @param array<mixed>|float $angle Number, or can be an array of numbers
@@ -37,8 +35,6 @@ class Secant
     }
 
     /**
-     * SECH.
-     *
      * Returns the hyperbolic secant of an angle.
      *
      * @param array<mixed>|float $angle Number, or can be an array of numbers

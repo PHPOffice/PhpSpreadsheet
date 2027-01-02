@@ -20,8 +20,6 @@ class Floor
     }
 
     /**
-     * FLOOR.
-     *
      * Rounds number down, toward zero, to the nearest multiple of significance.
      *
      * Excel Function:

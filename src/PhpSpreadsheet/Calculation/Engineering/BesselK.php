@@ -11,8 +11,6 @@ class BesselK
     use ArrayEnabled;
 
     /**
-     * BESSELK.
-     *
      *    Returns the modified Bessel function Kn(x), which is equivalent to the Bessel functions evaluated
      *        for purely imaginary arguments.
      *

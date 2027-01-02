@@ -286,9 +286,6 @@ class Sample
         $this->log(sprintf('%s() Result is ', $functionName) . $worksheet->getCell($formulaCell)->getCalculatedValueString());
     }
 
-    /**
-     * Log ending notes.
-     */
     public function logEndingNotes(): void
     {
         // Do not show execution time for index

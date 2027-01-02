@@ -12,34 +12,16 @@ class Borders extends Supervisor
     const DIAGONAL_DOWN = 2;
     const DIAGONAL_BOTH = 3;
 
-    /**
-     * Left.
-     */
     protected Border $left;
 
-    /**
-     * Right.
-     */
     protected Border $right;
 
-    /**
-     * Top.
-     */
     protected Border $top;
 
-    /**
-     * Bottom.
-     */
     protected Border $bottom;
 
-    /**
-     * Diagonal.
-     */
     protected Border $diagonal;
 
-    /**
-     * DiagonalDirection.
-     */
     protected int $diagonalDirection;
 
     /**
@@ -208,41 +190,26 @@ class Borders extends Supervisor
         return $this;
     }
 
-    /**
-     * Get Left.
-     */
     public function getLeft(): Border
     {
         return $this->left;
     }
 
-    /**
-     * Get Right.
-     */
     public function getRight(): Border
     {
         return $this->right;
     }
 
-    /**
-     * Get Top.
-     */
     public function getTop(): Border
     {
         return $this->top;
     }
 
-    /**
-     * Get Bottom.
-     */
     public function getBottom(): Border
     {
         return $this->bottom;
     }
 
-    /**
-     * Get Diagonal.
-     */
     public function getDiagonal(): Border
     {
         return $this->diagonal;
@@ -308,9 +275,6 @@ class Borders extends Supervisor
         return $this->horizontal;
     }
 
-    /**
-     * Get DiagonalDirection.
-     */
     public function getDiagonalDirection(): int
     {
         if ($this->isSupervisor) {
@@ -321,8 +285,6 @@ class Borders extends Supervisor
     }
 
     /**
-     * Set DiagonalDirection.
-     *
      * @param int $direction see self::DIAGONAL_*
      *
      * @return $this
@@ -340,8 +302,6 @@ class Borders extends Supervisor
     }
 
     /**
-     * Get hash code.
-     *
      * @return string Hash code
      */
     public function getHashCode(): string

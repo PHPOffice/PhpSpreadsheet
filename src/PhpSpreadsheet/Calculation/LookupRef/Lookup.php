@@ -10,7 +10,6 @@ class Lookup
     use ArrayEnabled;
 
     /**
-     * LOOKUP
      * The LOOKUP function searches for value either from a one-row or one-column range or from an array.
      *
      * @param mixed $lookupValue The value that you want to match in lookup_array

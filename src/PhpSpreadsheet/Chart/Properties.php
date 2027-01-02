@@ -131,9 +131,6 @@ abstract class Properties
         $this->shadowColor->setAlpha(40);
     }
 
-    /**
-     * Get Object State.
-     */
     public function getObjectState(): bool
     {
         return $this->objectState;
@@ -425,9 +422,6 @@ abstract class Properties
         return $reference;
     }
 
-    /**
-     * Set Glow Properties.
-     */
     public function setGlowProperties(float $size, ?string $colorValue = null, ?int $colorAlpha = null, ?string $colorType = null): void
     {
         $this
@@ -443,8 +437,6 @@ abstract class Properties
     }
 
     /**
-     * Get Glow Property.
-     *
      * @param mixed[]|string $property
      *
      * @return null|array<mixed>|float|int|string
@@ -482,17 +474,12 @@ abstract class Properties
         return $this->glowColor;
     }
 
-    /**
-     * Get Glow Size.
-     */
     public function getGlowSize(): ?float
     {
         return $this->glowSize;
     }
 
     /**
-     * Set Glow Size.
-     *
      * @return $this
      */
     protected function setGlowSize(?float $size)
@@ -513,9 +500,6 @@ abstract class Properties
         }
     }
 
-    /**
-     * Get Soft Edges Size.
-     */
     public function getSoftEdgesSize(): ?float
     {
         return $this->softEdges['size'];
@@ -536,9 +520,6 @@ abstract class Properties
         return $this;
     }
 
-    /**
-     * Set Shadow Properties.
-     */
     public function setShadowProperties(int $presets, ?string $colorValue = null, ?string $colorType = null, null|float|int|string $colorAlpha = null, ?float $blur = null, ?int $angle = null, ?float $distance = null): void
     {
         $this->activateObject()->setShadowPresetsProperties((int) $presets);
@@ -563,8 +544,6 @@ abstract class Properties
     }
 
     /**
-     * Set Shadow Presets Properties.
-     *
      * @return $this
      */
     protected function setShadowPresetsProperties(int $presets)
@@ -612,8 +591,6 @@ abstract class Properties
     }
 
     /**
-     * Set Shadow Blur.
-     *
      * @return $this
      */
     protected function setShadowBlur(?float $blur)
@@ -626,8 +603,6 @@ abstract class Properties
     }
 
     /**
-     * Set Shadow Angle.
-     *
      * @return $this
      */
     protected function setShadowAngle(null|float|int|string $angle)
@@ -640,8 +615,6 @@ abstract class Properties
     }
 
     /**
-     * Set Shadow Distance.
-     *
      * @return $this
      */
     protected function setShadowDistance(?float $distance)
@@ -659,8 +632,6 @@ abstract class Properties
     }
 
     /**
-     * Get Shadow Property.
-     *
      * @param string|string[] $elements
      *
      * @return null|mixed[]|string
@@ -737,9 +708,6 @@ abstract class Properties
         return $this->lineColor;
     }
 
-    /**
-     * Set Line Color Properties.
-     */
     public function setLineColorProperties(?string $value, ?int $alpha = null, ?string $colorType = null): void
     {
         $this->activateObject();
@@ -752,17 +720,11 @@ abstract class Properties
         );
     }
 
-    /**
-     * Get Line Color Property.
-     */
     public function getLineColorProperty(string $propertyName): null|int|string
     {
         return $this->lineColor->getColorProperty($propertyName);
     }
 
-    /**
-     * Set Line Style Properties.
-     */
     public function setLineStyleProperties(
         null|float|int|string $lineWidth = null,
         ?string $compoundType = '',
@@ -861,8 +823,6 @@ abstract class Properties
     }
 
     /**
-     * Get Line Style Property.
-     *
      * @param array<mixed>|string $elements
      */
     public function getLineStyleProperty(array|string $elements): ?string
@@ -891,25 +851,16 @@ abstract class Properties
         9 => ['w' => 'lg', 'len' => 'lg'],
     ];
 
-    /**
-     * Get Line Style Arrow Size.
-     */
     protected function getLineStyleArrowSize(int $arraySelector, string $arrayKaySelector): string
     {
         return self::ARROW_SIZES[$arraySelector][$arrayKaySelector] ?? '';
     }
 
-    /**
-     * Get Line Style Arrow Parameters.
-     */
     public function getLineStyleArrowParameters(string $arrowSelector, string $propertySelector): string
     {
         return $this->getLineStyleArrowSize((int) $this->lineStyleProperties['arrow'][$arrowSelector]['size'], $propertySelector);
     }
 
-    /**
-     * Get Line Style Arrow Width.
-     */
     public function getLineStyleArrowWidth(string $arrow): ?string
     {
         return $this->getLineStyleProperty(['arrow', $arrow, 'w']);

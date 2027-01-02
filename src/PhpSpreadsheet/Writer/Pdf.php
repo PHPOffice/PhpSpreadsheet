@@ -14,9 +14,6 @@ abstract class Pdf extends Html
      */
     protected string $tempDir;
 
-    /**
-     * Font.
-     */
     protected string $font = 'freesans';
 
     /**
@@ -116,9 +113,6 @@ abstract class Pdf extends Html
         $this->isPdf = true;
     }
 
-    /**
-     * Get Font.
-     */
     public function getFont(): string
     {
         return $this->font;
@@ -140,17 +134,12 @@ abstract class Pdf extends Html
         return $this;
     }
 
-    /**
-     * Get Paper Size.
-     */
     public function getPaperSize(): ?int
     {
         return $this->paperSize;
     }
 
     /**
-     * Set Paper Size.
-     *
      * @param int $paperSize Paper size see PageSetup::PAPERSIZE_*
      */
     public function setPaperSize(int $paperSize): self
@@ -160,17 +149,12 @@ abstract class Pdf extends Html
         return $this;
     }
 
-    /**
-     * Get Orientation.
-     */
     public function getOrientation(): ?string
     {
         return $this->orientation;
     }
 
     /**
-     * Set Orientation.
-     *
      * @param string $orientation Page orientation see PageSetup::ORIENTATION_*
      */
     public function setOrientation(string $orientation): self
