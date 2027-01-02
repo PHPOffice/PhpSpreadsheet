@@ -54,6 +54,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - `REPT()` treats an empty cell as a count of 0 and returns an error found in the count, instead of returning `#VALUE!` for both. [PR #5315](https://github.com/PHPOffice/PhpSpreadsheet/pull/5315)
 - Ods Writer separates the rows of an array constant with `|`, as OpenDocument does, so `{1,2;3,4}` is no longer saved as the single row `{1,2,3,4}`.
 - `PERCENTRANK()` and `PERCENTRANK.INC()` truncate the rank to the requested number of significant digits, as Excel does, instead of rounding it, so the rank of 4 in 13, 12, 11, 8, 4, 3, 2, 1, 1, 1 is 0.555, not 0.556.
+- `DATE()`, `DAYS()`, `EDATE()`, `EOMONTH()` and `WORKDAY()` take an empty cell as 0 instead of throwing a `TypeError`, and `DAYS()` returns the right number of days from or to 0. [PR #5378](https://github.com/PHPOffice/PhpSpreadsheet/pull/5378)
 
 ## 2026-12-27 - 5.14.0
 

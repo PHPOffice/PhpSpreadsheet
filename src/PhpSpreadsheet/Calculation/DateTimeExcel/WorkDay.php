@@ -26,7 +26,7 @@ class WorkDay
      * @param array<mixed>|mixed $startDate Excel date serial value (float), PHP date timestamp (integer),
      *                                        PHP DateTime object, or a standard date string
      *                         Or can be an array of date values
-     * @param array<mixed>|int $endDays The number of nonweekend and nonholiday days before or after
+     * @param null|array<mixed>|int $endDays The number of nonweekend and nonholiday days before or after
      *                                        startDate. A positive value for days yields a future date; a
      *                                        negative value yields a past date.
      *                         Or can be an array of int values
@@ -37,7 +37,7 @@ class WorkDay
      *         If an array of values is passed for the $startDate or $endDays,arguments, then the returned result
      *            will also be an array with matching dimensions
      */
-    public static function date(mixed $startDate, array|int|string $endDays, mixed ...$dateArgs): array|float|int|DateTime|string
+    public static function date(mixed $startDate, null|array|int|string $endDays, mixed ...$dateArgs): array|float|int|DateTime|string
     {
         if (is_array($startDate) || is_array($endDays)) {
             return self::evaluateArrayArgumentsSubset(
