@@ -2,6 +2,7 @@
 
 namespace PhpOffice\PhpSpreadsheet;
 
+use Composer\Pcre\Preg;
 use PhpOffice\PhpSpreadsheet\Calculation\Calculation;
 use PhpOffice\PhpSpreadsheet\Cell\AddressRange;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
@@ -19,6 +20,7 @@ class ReferenceHelper
     private const SHEETNAME = '(?<!' . self::UNQUOTED_SHEETNAME_CHARACTER . ")(?<![\\[\\]'])(?:(?:\\[[^\\[\\]]++\\])?"
         . self::UNQUOTED_SHEETNAME_CHARACTER . "++|'(?:[^']++|'')*+')";
     private const SHEETNAME_PART = '((' . self::SHEETNAME . ')!)';
+    private const SHEETNAME_LIKE_REFERENCE = '/^(?:[a-z]{1,3}\d+|r\d*(?:c\d*)?|c\d*)$/i';
     private const REFERENCE_BEGIN = '(?<![A-Za-z0-9_.$?\\\])(?<![^\x00-\x7F])';
     private const REFERENCE_END = '(?![\w.?$!\'\\\]|[^\x00-\x7F])';
     private const CELL = '\$?[a-z]{1,3}\$?\d+';
@@ -1109,14 +1111,41 @@ class ReferenceHelper
                 $cell = $sheet->getCell($coordinate);
                 if ($cell->getDataType() === DataType::TYPE_FORMULA) {
                     $formula = $cell->getValueString();
-                    if (str_contains($formula, $oldName)) {
-                        $formula = str_replace("'" . $oldName . "'!", "'" . $newName . "'!", $formula);
-                        $formula = str_replace($oldName . '!', $newName . '!', $formula);
-                        $cell->setValueExplicit($formula, DataType::TYPE_FORMULA);
+                    $newFormula = self::renameWorksheetInFormula($formula, $oldName, $newName);
+                    if ($newFormula !== $formula) {
+                        $cell->setValueExplicit($newFormula, DataType::TYPE_FORMULA);
                     }
                 }
             }
         }
+    }
+
+    private static function renameWorksheetInFormula(string $formula, string $oldName, string $newName): string
+    {
+        if (!str_contains($formula, '!')) {
+            return $formula;
+        }
+        $oldName = StringHelper::strToLower($oldName);
+        $quotedName = "'" . str_replace("'", "''", $newName) . "'";
+        $needsQuotes = Worksheet::nameRequiresQuotes($newName) || Preg::isMatch(self::SHEETNAME_LIKE_REFERENCE, $newName);
+
+        // The first alternative skips string literals
+        return Preg::replaceCallback(
+            '/"(?:[^"]|"")*"|' . self::SHEETNAME_PART . '/mui',
+            function (array $matches) use ($oldName, $newName, $quotedName, $needsQuotes): string {
+                $name = $matches[2] ?? '';
+                $isQuoted = str_starts_with($name, "'");
+                if ($isQuoted) {
+                    $name = str_replace("''", "'", substr($name, 1, -1));
+                }
+                if (StringHelper::strToLower($name) !== $oldName) {
+                    return $matches[0];
+                }
+
+                return ($isQuoted || $needsQuotes ? $quotedName : $newName) . '!';
+            },
+            $formula
+        );
     }
 
     private function updateDefinedNames(Worksheet $worksheet, string $beforeCellAddress, int $numberOfColumns, int $numberOfRows): void
