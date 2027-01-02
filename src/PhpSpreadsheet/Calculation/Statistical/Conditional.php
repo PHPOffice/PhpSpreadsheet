@@ -30,9 +30,15 @@ class Conditional
      * @param mixed $range Data values, expect array
      * @param mixed $condition the criteria that defines which cells will be checked, expect null|mixed[]|string
      * @param mixed $averageRange Data values
+     *
+     * @return null|float|int|mixed[][]|string If a criterion is an array, the result is an array with the same dimensions
      */
-    public static function AVERAGEIF(mixed $range, mixed $condition, mixed $averageRange = []): null|int|float|string
+    public static function AVERAGEIF(mixed $range, mixed $condition, mixed $averageRange = []): null|array|int|float|string
     {
+        $arrayResult = self::evaluateArrayCriteria(__FUNCTION__, 1, [$range, $condition, $averageRange]);
+        if ($arrayResult !== null) {
+            return $arrayResult;
+        }
         if ($condition !== null && !is_array($condition)) {
             $condition = StringHelper::convertToString($condition);
         }
@@ -60,14 +66,20 @@ class Conditional
      *        AVERAGEIFS(average_range, criteria_range1, criteria1, [criteria_range2, criteria2]…)
      *
      * @param mixed $args Pairs of Ranges and Criteria
+     *
+     * @return null|float|int|mixed[][]|string If a criterion is an array, the result is an array with the same dimensions
      */
-    public static function AVERAGEIFS(mixed ...$args): null|int|float|string
+    public static function AVERAGEIFS(mixed ...$args): null|array|int|float|string
     {
         if (empty($args)) {
             return 0.0;
         }
         if (count($args) === 3) {
             return self::AVERAGEIF($args[1], $args[2], $args[0]);
+        }
+        $arrayResult = self::evaluateArrayCriteria(__FUNCTION__, 2, $args);
+        if ($arrayResult !== null) {
+            return $arrayResult;
         }
         foreach ($args as $arg) {
             if (is_array($arg) && array_key_exists(0, $arg)) {
@@ -91,9 +103,15 @@ class Conditional
      *
      * @param mixed $range Data values, expect array
      * @param null|bool|float|int|mixed[]|string $condition the criteria that defines which cells will be counted
+     *
+     * @return int|mixed[][]|string If a criterion is an array, the result is an array with the same dimensions
      */
-    public static function COUNTIF(mixed $range, null|array|bool|float|int|string $condition): string|int
+    public static function COUNTIF(mixed $range, null|array|bool|float|int|string $condition): array|string|int
     {
+        $arrayResult = self::evaluateArrayCriteria(__FUNCTION__, 1, [$range, $condition]);
+        if ($arrayResult !== null) {
+            return $arrayResult;
+        }
         if (
             !is_array($range)
             || array_key_exists(0, $range)
@@ -129,13 +147,19 @@ class Conditional
      *        COUNTIFS(criteria_range1, criteria1, [criteria_range2, criteria2]…)
      *
      * @param mixed $args Pairs of Ranges and Criteria
+     *
+     * @return int|mixed[][]|string If a criterion is an array, the result is an array with the same dimensions
      */
-    public static function COUNTIFS(mixed ...$args): int|string
+    public static function COUNTIFS(mixed ...$args): array|int|string
     {
         if (empty($args)) {
             return 0;
         } elseif (count($args) === 2) {
             return self::COUNTIF(...$args);
+        }
+        $arrayResult = self::evaluateArrayCriteria(__FUNCTION__, 1, $args);
+        if ($arrayResult !== null) {
+            return $arrayResult;
         }
 
         $database = self::buildDatabase(...$args);
@@ -153,11 +177,17 @@ class Conditional
      *        MAXIFS(max_range, criteria_range1, criteria1, [criteria_range2, criteria2]…)
      *
      * @param mixed $args Pairs of Ranges and Criteria
+     *
+     * @return null|float|mixed[][]|string If a criterion is an array, the result is an array with the same dimensions
      */
-    public static function MAXIFS(mixed ...$args): null|float|string
+    public static function MAXIFS(mixed ...$args): null|array|float|string
     {
         if (empty($args)) {
             return 0.0;
+        }
+        $arrayResult = self::evaluateArrayCriteria(__FUNCTION__, 2, $args);
+        if ($arrayResult !== null) {
+            return $arrayResult;
         }
 
         $conditions = self::buildConditionSetForValueRange(...$args);
@@ -175,11 +205,17 @@ class Conditional
      *        MINIFS(min_range, criteria_range1, criteria1, [criteria_range2, criteria2]…)
      *
      * @param mixed $args Pairs of Ranges and Criteria
+     *
+     * @return null|float|mixed[][]|string If a criterion is an array, the result is an array with the same dimensions
      */
-    public static function MINIFS(mixed ...$args): null|float|string
+    public static function MINIFS(mixed ...$args): null|array|float|string
     {
         if (empty($args)) {
             return 0.0;
+        }
+        $arrayResult = self::evaluateArrayCriteria(__FUNCTION__, 2, $args);
+        if ($arrayResult !== null) {
+            return $arrayResult;
         }
 
         $conditions = self::buildConditionSetForValueRange(...$args);
@@ -198,9 +234,15 @@ class Conditional
      *
      * @param mixed $range Data values, expecting array
      * @param mixed $sumRange Data values, expecting array
+     *
+     * @return null|float|mixed[][]|string If a criterion is an array, the result is an array with the same dimensions
      */
-    public static function SUMIF(mixed $range, mixed $condition, mixed $sumRange = []): null|float|string
+    public static function SUMIF(mixed $range, mixed $condition, mixed $sumRange = []): null|array|float|string
     {
+        $arrayResult = self::evaluateArrayCriteria(__FUNCTION__, 1, [$range, $condition, $sumRange]);
+        if ($arrayResult !== null) {
+            return $arrayResult;
+        }
         if (
             !is_array($range)
             || array_key_exists(0, $range)
@@ -230,19 +272,81 @@ class Conditional
      *        SUMIFS(average_range, criteria_range1, criteria1, [criteria_range2, criteria2]…)
      *
      * @param mixed $args Pairs of Ranges and Criteria
+     *
+     * @return null|float|mixed[][]|string If a criterion is an array, the result is an array with the same dimensions
      */
-    public static function SUMIFS(mixed ...$args): null|float|string
+    public static function SUMIFS(mixed ...$args): null|array|float|string
     {
         if (empty($args)) {
             return 0.0;
         } elseif (count($args) === 3) {
             return self::SUMIF($args[1], $args[2], $args[0]);
         }
+        $arrayResult = self::evaluateArrayCriteria(__FUNCTION__, 2, $args);
+        if ($arrayResult !== null) {
+            return $arrayResult;
+        }
 
         $conditions = self::buildConditionSetForValueRange(...$args);
         $database = self::buildDatabaseWithValueRange(...$args);
 
         return DSum::evaluate($database, self::VALUE_COLUMN_NAME, $conditions);
+    }
+
+    /**
+     * When a criterion is an array, as in COUNTIF(A1:A9,{"x","y"}), Excel evaluates the function
+     * once for each of its values. When more than one criterion is an array, the values
+     * at the same position belong together; a single row or column is repeated.
+     *
+     * @param mixed[] $args
+     *
+     * @return null|mixed[][] null if no criterion has more than one value
+     */
+    private static function evaluateArrayCriteria(string $function, int $firstCriterion, array $args): ?array
+    {
+        $criteria = [];
+        $rows = $columns = 1;
+        for ($argument = $firstCriterion; $argument < count($args); $argument += 2) {
+            if (is_array($args[$argument])) {
+                $matrix = array_map(
+                    fn ($row): array => is_array($row) ? array_values($row) : [$row],
+                    array_values($args[$argument])
+                );
+                $criteria[$argument] = $matrix;
+                $rows = max($rows, count($matrix));
+                $columns = max($columns, count($matrix[0] ?? []));
+            }
+        }
+        if ($rows === 1 && $columns === 1) {
+            return null;
+        }
+
+        /** @var callable */
+        $callable = [self::class, $function];
+        $evaluated = [];
+        $result = [];
+        for ($row = 0; $row < $rows; ++$row) {
+            for ($column = 0; $column < $columns; ++$column) {
+                $isComplete = true;
+                foreach ($criteria as $argument => $matrix) {
+                    $matrixRow = $matrix[count($matrix) === 1 ? 0 : $row] ?? [];
+                    $matrixColumn = count($matrixRow) === 1 ? 0 : $column;
+                    $isComplete = $isComplete && array_key_exists($matrixColumn, $matrixRow);
+                    $args[$argument] = $matrixRow[$matrixColumn] ?? null;
+                }
+                if (!$isComplete) {
+                    $result[$row][$column] = ExcelError::NA();
+
+                    continue;
+                }
+                // The criteria are often a range which has the same value many times
+                $key = serialize(array_intersect_key($args, $criteria));
+                $evaluated[$key] ??= $callable(...$args);
+                $result[$row][$column] = $evaluated[$key];
+            }
+        }
+
+        return $result;
     }
 
     /**
