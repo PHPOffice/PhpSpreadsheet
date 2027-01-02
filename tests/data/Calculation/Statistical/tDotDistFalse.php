@@ -52,4 +52,28 @@ return [
         '#NUM!',
         1, 0,
     ],
+    'largest degrees before any overflow' => [
+        0.24161636187841494,
+        1, 341,
+    ],
+    'the gamma function itself overflows' => [
+        0.24161842562418073,
+        1, 343,
+    ],
+    'an intermediate product overflows' => [
+        0.24161739676479481,
+        1, 342,
+    ],
+    'zero with many degrees' => [
+        0.39884255731385816,
+        0, 1000,
+    ],
+    'negative value with many degrees' => [
+        0.058529428361493743,
+        -1.96, 1000,
+    ],
+    'close to the normal distribution' => [
+        0.017529420643109394,
+        2.5, 100000,
+    ],
 ];
