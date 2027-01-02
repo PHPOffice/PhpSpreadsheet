@@ -179,8 +179,12 @@ class NumberFormatter extends BaseFormatter
                 [, $prefix, $digits, $suffix] = $parts;
             }
 
-            if ($valueFloat == floor($valueFloat) && substr_count($digits, '.') === 1) {
-                $value *= 10 ** substr_count(explode('.', $digits)[1], '0'); //* @phpstan-ignore assignOp.invalid ($value may be mixed)
+            if (substr_count($digits, '.') === 1) {
+                $decimals = substr_count(explode('.', $digits)[1], '0');
+                $rounded = round($valueFloat, $decimals);
+                if ($rounded == floor($rounded)) {
+                    $value = $rounded * 10 ** $decimals;
+                }
             }
 
             $result = self::complexNumberFormatMask($value, $digits);

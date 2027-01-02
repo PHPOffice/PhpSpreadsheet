@@ -1522,6 +1522,8 @@ return [
     'complex mask with currency after integer value' => ['1 234.00 €', 1234, '# ##0.00 €'],
     'complex mask with currency after decimal value' => ['1 234.50 €', 1234.5, '# ##0.00 €'],
     'complex mask with currency after negative value' => ['-1 234.00 €', -1234, '# ##0.00 €'],
+    'complex mask with currency after decimal value rounded to an integer' => ['3 175.00 €', 3174.99855038865, '# ##0.00 €'],
+    'complex mask with decimal value rounded to an integer' => ['1 234.00', 1234.004, '# ##0.00'],
     'complex mask with currency before value' => ["-CHF 1'234.50", -1234.5, "\"CHF\" #'##0.00"],
     'complex mask with quoted currency' => ['1 234.00 zł', 1234, '# ##0.00 "zł"'],
     'complex mask with currency code in square brackets' => ['1 234.50 €', 1234.5, '# ##0.00 [$€-40C]'],
