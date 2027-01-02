@@ -16,7 +16,7 @@ class BoxWhisker implements ChartEx
     /**
      * @var BoxWhiskerSeries[]
      */
-    private array $series;
+    private readonly array $series;
 
     private bool $showMeanLine = false;
 

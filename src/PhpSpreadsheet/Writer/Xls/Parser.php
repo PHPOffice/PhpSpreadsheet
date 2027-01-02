@@ -467,7 +467,7 @@ class Parser
         'BAHTTEXT' => [368, 1, 0, 0],
     ];
 
-    private Spreadsheet $spreadsheet;
+    private readonly Spreadsheet $spreadsheet;
 
     /**
      * The class constructor.

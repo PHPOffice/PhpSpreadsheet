@@ -11,9 +11,9 @@ use SimpleXMLElement;
 
 class AutoFilter
 {
-    private Table|Worksheet $parent;
+    private readonly Table|Worksheet $parent;
 
-    private SimpleXMLElement $worksheetXml;
+    private readonly SimpleXMLElement $worksheetXml;
 
     public function __construct(Table|Worksheet $parent, SimpleXMLElement $worksheetXml)
     {

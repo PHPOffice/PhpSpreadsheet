@@ -8,7 +8,7 @@ use SimpleXMLElement;
 
 class Properties
 {
-    private Spreadsheet $spreadsheet;
+    private readonly Spreadsheet $spreadsheet;
 
     public function __construct(Spreadsheet $spreadsheet)
     {

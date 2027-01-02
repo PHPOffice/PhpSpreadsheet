@@ -10,11 +10,11 @@ use SimpleXMLElement;
 
 class SheetViews extends BaseParserClass
 {
-    private SimpleXMLElement $sheetViewXml;
+    private readonly SimpleXMLElement $sheetViewXml;
 
-    private SimpleXMLElement $sheetViewAttributes;
+    private readonly SimpleXMLElement $sheetViewAttributes;
 
-    private Worksheet $worksheet;
+    private readonly Worksheet $worksheet;
 
     private string $activePane = '';
 

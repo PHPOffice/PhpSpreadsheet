@@ -26,7 +26,7 @@ class Style
     public const TABLE_STYLE_PREFIX = 'ta';
     public const INDENT_TO_INCHES = 0.1043; // undocumented, used trial and error
 
-    private XMLWriter $writer;
+    private readonly XMLWriter $writer;
 
     /** @var array<string, callable> */
     private array $additionalNumberFormats;

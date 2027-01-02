@@ -11,9 +11,9 @@ use SimpleXMLElement;
 
 class TableReader
 {
-    private Worksheet $worksheet;
+    private readonly Worksheet $worksheet;
 
-    private SimpleXMLElement $tableXml;
+    private readonly SimpleXMLElement $tableXml;
 
     /** @var mixed[]|SimpleXMLElement */
     private $tableAttributes;

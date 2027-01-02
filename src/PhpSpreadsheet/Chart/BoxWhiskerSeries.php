@@ -6,11 +6,11 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 class BoxWhiskerSeries
 {
-    private DataSeriesValues $categories;
+    private readonly DataSeriesValues $categories;
 
-    private DataSeriesValues $values;
+    private readonly DataSeriesValues $values;
 
-    private ?DataSeriesValues $label;
+    private readonly ?DataSeriesValues $label;
 
     public function __construct(DataSeriesValues $categories, DataSeriesValues $values, ?DataSeriesValues $label = null)
     {

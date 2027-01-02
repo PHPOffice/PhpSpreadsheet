@@ -8,7 +8,7 @@ use PhpOffice\PhpSpreadsheet\Shared\StringHelper;
 
 class Stack
 {
-    private BranchPruner $branchPruner;
+    private readonly BranchPruner $branchPruner;
 
     /**
      * The parser stack for formulae.

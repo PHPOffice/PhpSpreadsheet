@@ -15,9 +15,9 @@ class MyReadFilter implements IReadFilter
 {
     /** @param array<int, string> $columns */
     public function __construct(
-        private int $startRow,
-        private int $endRow,
-        private array $columns
+        private readonly int $startRow,
+        private readonly int $endRow,
+        private readonly array $columns
     ) {
     }
 

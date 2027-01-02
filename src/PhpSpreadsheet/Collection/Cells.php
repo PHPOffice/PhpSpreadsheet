@@ -15,7 +15,7 @@ class Cells
     /** @deprecated 5.6.0 use AddressRange::MAX_COLUMN_INT */
     protected const MAX_COLUMN_ID = AddressRange::MAX_COLUMN_INT;
 
-    private CacheInterface $cache;
+    private readonly CacheInterface $cache;
 
     /**
      * Parent worksheet.

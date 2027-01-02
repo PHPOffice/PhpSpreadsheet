@@ -49,7 +49,7 @@ class Gnumeric extends BaseReader
      */
     private Spreadsheet $spreadsheet;
 
-    private ReferenceHelper $referenceHelper;
+    private readonly ReferenceHelper $referenceHelper;
 
     /**
      * Maximum number of cells, counted over all style regions in one load,
