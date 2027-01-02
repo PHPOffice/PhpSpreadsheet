@@ -102,15 +102,15 @@ class Text
      *                              false = skip empty cells
      *                              Defaults to TRUE, which creates an empty cell
      * @param bool $matchMode Determines whether the match is case-sensitive or not.
-     *                              true = case-sensitive
-     *                              false = case-insensitive
+     *                              true = case-insensitive
+     *                              false = case-sensitive
      *                         By default, a case-sensitive match is done.
      * @param mixed $padding The value with which to pad the result.
      *                              The default is #N/A.
      *
      * @return array<mixed>|string the array built from the text, split by the row and column delimiters, or an error string
      */
-    public static function split(mixed $text, $columnDelimiter = null, $rowDelimiter = null, bool $ignoreEmpty = false, bool $matchMode = true, mixed $padding = '#N/A'): array|string
+    public static function split(mixed $text, $columnDelimiter = null, $rowDelimiter = null, bool $ignoreEmpty = false, bool $matchMode = false, mixed $padding = '#N/A'): array|string
     {
         $text = Functions::flattenSingleValue($text);
         if (ErrorValue::isError($text, true)) {
