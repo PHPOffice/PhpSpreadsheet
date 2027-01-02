@@ -57,6 +57,34 @@ class FormulaTranslatorTest extends TestCase
                 'SUM(\'testbug\'!A5:A7,\'testbug\'!B5:B7)',
                 'SUM([\'testbug\'.A5:.A7];[\'testbug\'.B5:.B7])',
             ],
+            'double quote in sheet name' => [
+                'SUM(\'סה"כ\'!A5:A7,B5)',
+                'SUM([$\'סה"כ\'.A5:.A7];[.B5])',
+            ],
+            'double quote in two sheet names' => [
+                '\'סה"כ\'!A1+\'a"b\'\'c.d\'!B1',
+                '[\'סה"כ\'.A1]+[\'a"b\'\'c.d\'.B1]',
+            ],
+            'double quote in sheet name of another file' => [
+                '\'file:///a"b.ods\'#$\'Sheet 1\'!A1+B1',
+                '[\'file:///a"b.ods\'#$\'Sheet 1\'.A1]+[.B1]',
+            ],
+            'double quote in sheet name and string literals' => [
+                'IF(\'סה"כ\'!A1=1,"it\'s ""[.A1]; x","\'")&\'סה"כ\'!B1',
+                'IF([\'סה"כ\'.A1]=1;"it\'s ""[.A1]; x";"\'")&[\'סה"כ\'.B1]',
+            ],
+            'apostrophe which does not belong to a sheet name' => [
+                'SUM(Sales[\'#])&"it\'s [.A1]"',
+                'SUM(Sales[\'#])&"it\'s [.A1]"',
+            ],
+            'string literal between table columns with an escaped character' => [
+                'CONCATENATE(SUM(T[Item \'#]),"; ",SUM(T[Order \'#]))',
+                'CONCATENATE(SUM(T[Item \'#]);"; ";SUM(T[Order \'#]))',
+            ],
+            'double quote in names of another file and its sheet' => [
+                '\'file:///a"b.ods\'#$\'S"1\'!A1&"[.A1]"',
+                '[\'file:///a"b.ods\'#$\'S"1\'.A1]&"[.A1]"',
+            ],
         ];
     }
 }

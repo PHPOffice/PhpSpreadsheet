@@ -49,7 +49,9 @@ class Formula
 
     /**
      * Splits a formula into alternating segments outside and inside string literals,
-     * with the literals themselves at the odd offsets.
+     * with the literals themselves at the odd offsets. A double quote in the name of a
+     * worksheet, as in 'a"b'!A1, doesn't start a literal. An apostrophe in the column
+     * of a table, as in T[Item '#], doesn't start a name.
      *
      * A range such as A1:B2 can never be interrupted by a string literal, so every
      * reference stays within a single segment and keeps its surrounding context.
@@ -59,7 +61,7 @@ class Formula
     private function splitOnStringLiterals(string $formula): array
     {
         return Preg::split(
-            '/(' . Calculation::CALCULATION_REGEXP_STRING . ')/ui',
+            "/(?<!')'(?:[^']++|'')*+'!(*SKIP)(*FAIL)|\\[(?:[^\\[\\]']++|'[\\]#'@])*+\\](*SKIP)(*FAIL)|(\"(?:[^\"]++|\"\")*+\")/u",
             $formula,
             -1,
             PREG_SPLIT_DELIM_CAPTURE

@@ -53,7 +53,14 @@ class FormulaTranslator
 
     public static function convertToExcelFormulaValue(string $openOfficeFormula): string
     {
-        $temp = explode(Calculation::FORMULA_STRING_QUOTE, $openOfficeFormula);
+        // Split on string literals, but not on a double quote in the name of a worksheet, as in ['a"b'.A1],
+        // and skip the column of a table, as in T[Item '#], where the apostrophe doesn't start a name
+        $temp = Preg::split(
+            "/(?<!')'(?:[^']++|'')*+'(?=[.#])(*SKIP)(*FAIL)|\\[(?:[^\\[\\]']++|'[\\]#'@])*+\\](*SKIP)(*FAIL)|(\"(?:[^\"]++|\"\")*+\")/u",
+            $openOfficeFormula,
+            -1,
+            PREG_SPLIT_DELIM_CAPTURE
+        );
         $tKey = false;
         $inMatrixBracesLevel = 0;
         $inFunctionBracesLevel = 0;
@@ -120,7 +127,7 @@ class FormulaTranslator
         }
 
         // Then rebuild the formula string
-        $excelFormula = implode('"', $temp);
+        $excelFormula = implode('', $temp);
 
         return $excelFormula;
     }
