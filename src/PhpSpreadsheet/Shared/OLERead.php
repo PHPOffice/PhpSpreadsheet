@@ -31,6 +31,9 @@ class OLERead
     // property storage offsets (directory offsets)
     const SIZE_OF_NAME_POS = 0x40;
     const TYPE_POS = 0x42;
+    const LEFT_SIBLING_POS = 0x44;
+    const RIGHT_SIBLING_POS = 0x48;
+    const CHILD_POS = 0x4C;
     const START_BLOCK_POS = 0x74;
     const SIZE_POS = 0x78;
 
@@ -257,12 +260,16 @@ class OLERead
         $offset = 0;
         $this->props = [];
         $this->rootentry = null;
+        $this->wrkbook = null;
+        $this->summaryInformation = null;
+        $this->documentSummaryInformation = null;
 
         // loop through entries, each entry is 128 bytes
         $entryLen = strlen($this->entry);
         if ($entryLen === 0 || $entryLen % self::PROPERTY_STORAGE_BLOCK_SIZE !== 0) {
             throw new ReaderException('Invalid OLE directory stream size.');
         }
+        $topLevel = $this->getTopLevelEntries();
         while ($offset < $entryLen) {
             // entry data (128 bytes)
             $d = substr($this->entry, $offset, self::PROPERTY_STORAGE_BLOCK_SIZE);
@@ -296,7 +303,7 @@ class OLERead
             }
             // Workbook directory entry (BIFF5 uses Book, BIFF8 uses Workbook)
             if (($upName === 'WORKBOOK') || ($upName === 'BOOK')) {
-                $this->wrkbook = count($this->props) - 1;
+                $this->wrkbook = self::preferTopLevel($this->wrkbook, count($this->props) - 1, $topLevel);
             } elseif ($this->rootentry === null && ($upName === 'ROOT ENTRY' || $upName === 'R')) {
                 // Root entry
                 $this->rootentry = count($this->props) - 1;
@@ -304,16 +311,56 @@ class OLERead
 
             // Summary information
             if ($name == chr(5) . 'SummaryInformation') {
-                $this->summaryInformation = count($this->props) - 1;
+                $this->summaryInformation = self::preferTopLevel($this->summaryInformation, count($this->props) - 1, $topLevel);
             }
 
             // Additional Document Summary information
             if ($name == chr(5) . 'DocumentSummaryInformation') {
-                $this->documentSummaryInformation = count($this->props) - 1;
+                $this->documentSummaryInformation = self::preferTopLevel($this->documentSummaryInformation, count($this->props) - 1, $topLevel);
             }
 
             $offset += self::PROPERTY_STORAGE_BLOCK_SIZE;
         }
+    }
+
+    /**
+     * Find the entries directly below the root entry. An embedded object is stored
+     * in a storage of its own, and can have streams with the same names as the file itself.
+     *
+     * @return array<int, true>
+     */
+    private function getTopLevelEntries(): array
+    {
+        $entryCount = intdiv(strlen($this->entry), self::PROPERTY_STORAGE_BLOCK_SIZE);
+        $topLevel = [];
+        $pending = [self::getInt4d($this->entry, self::CHILD_POS)];
+        while ($pending !== []) {
+            $index = array_pop($pending);
+            if ($index <= 0 || $index >= $entryCount || isset($topLevel[$index])) {
+                continue;
+            }
+            $topLevel[$index] = true;
+            $offset = $index * self::PROPERTY_STORAGE_BLOCK_SIZE;
+            $pending[] = self::getInt4d($this->entry, $offset + self::LEFT_SIBLING_POS);
+            $pending[] = self::getInt4d($this->entry, $offset + self::RIGHT_SIBLING_POS);
+        }
+
+        return $topLevel;
+    }
+
+    /**
+     * Choose between two entries with the same name. The later one is used
+     * unless only the earlier one is directly below the root entry.
+     *
+     * @param array<int, true> $topLevel
+     */
+    private static function preferTopLevel(?int $current, int $new, array $topLevel): int
+    {
+        if ($current !== null && isset($topLevel[$current]) && !isset($topLevel[$new])) {
+            return $current;
+        }
+
+        return $new;
     }
 
     /**
