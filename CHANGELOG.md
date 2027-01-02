@@ -54,6 +54,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - `REPT()` treats an empty cell as a count of 0 and returns an error found in the count, instead of returning `#VALUE!` for both. [PR #5315](https://github.com/PHPOffice/PhpSpreadsheet/pull/5315)
 - Ods Writer separates the rows of an array constant with `|`, as OpenDocument does, so `{1,2;3,4}` is no longer saved as the single row `{1,2,3,4}`.
 - `PERCENTRANK()` and `PERCENTRANK.INC()` truncate the rank to the requested number of significant digits, as Excel does, instead of rounding it, so the rank of 4 in 13, 12, 11, 8, 4, 3, 2, 1, 1, 1 is 0.555, not 0.556.
+- A union of ranges that include the sheet name, such as `(Sheet1!A1:A2,Sheet1!A4:A5)`, is calculated instead of throwing "3D Range references are not yet supported", so workbooks with a chart on non-adjacent ranges can be saved. And a string such as `"((A1,B1))"` in a formula keeps its comma. [PR #5396](https://github.com/PHPOffice/PhpSpreadsheet/pull/5396)
 
 ## 2026-12-27 - 5.14.0
 

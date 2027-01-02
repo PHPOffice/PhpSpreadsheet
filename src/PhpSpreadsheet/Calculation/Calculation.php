@@ -1177,7 +1177,9 @@ class Calculation extends CalculationLocale
         $matches1 = (string) $matches[1];
         $matches2 = (string) $matches[2];
 
-        return $matches1 . str_replace(',', '∪', $matches2);
+        // A comma in a quoted sheet name is not an operator. And without the spaces,
+        // the operator would be taken as part of the sheet name that follows it.
+        return $matches1 . Preg::replace("/'(?:[^']|'')*'(*SKIP)(*FAIL)|,/", ' ∪ ', $matches2);
     }
 
     private const CELL_OR_CELLRANGE_OR_DEFINED_NAME
@@ -1188,7 +1190,8 @@ class Calculation extends CalculationLocale
         . ')'
         ;
 
-    public const UNIONABLE_COMMAS = '/((?:[,(]|^)\s*)' // comma or open paren or start of string, followed by optional whitespace
+    public const UNIONABLE_COMMAS = '/(?:"[^"]*+(?:""[^"]*+)*+"|\'[^\']*+(?:\'\'[^\']*+)*+\')(*SKIP)(*FAIL)' // skip strings and quoted sheet names
+        . '|((?:[,(]|^)\s*)' // comma or open paren or start of string, followed by optional whitespace
         . '([(]' // open paren
         . self::CELL_OR_CELLRANGE_OR_DEFINED_NAME // cell address
         . '(?:\s*,\s*' // optioonal whitespace, comma, optional whitespace, non-capturing
