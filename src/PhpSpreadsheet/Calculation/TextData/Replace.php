@@ -102,9 +102,15 @@ class Replace
 
     private static function executeSubstitution(string $text, string $fromText, string $toText, int $instance): string
     {
-        $pos = -1;
+        if ($fromText === '') {
+            return $text;
+        }
+
+        // Excel also counts matches that overlap. Calc and Gnumeric continue after the end of the last match.
+        $step = Functions::getCompatibilityMode() === Functions::COMPATIBILITY_EXCEL ? 1 : StringHelper::countCharacters($fromText);
+        $pos = -$step;
         while ($instance > 0) {
-            $pos = mb_strpos($text, $fromText, $pos + 1, 'UTF-8');
+            $pos = mb_strpos($text, $fromText, $pos + $step, 'UTF-8');
             if ($pos === false) {
                 return $text;
             }
