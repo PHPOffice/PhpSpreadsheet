@@ -107,10 +107,13 @@ class Formula
         $columns = $splitRanges[6];
         $rows = $splitRanges[7];
 
-        // Replace any commas in the formula with semicolons for Ods
-        // If by chance there are commas in worksheet names, then they will be "fixed" again in the loop
-        //    because we've already extracted worksheet names with our Preg::matchAllWithOffsets()
-        $formula = str_replace(',', ';', $formula);
+        // Replace any commas in the formula with semicolons for Ods, and the semicolons
+        //    which separate the rows of an array constant with pipes, but not in worksheet names
+        $formula = Preg::replaceCallback(
+            "/'(?:[^']|'')*'|[,;]/",
+            fn (array $matches): string => [',' => ';', ';' => '|'][$matches[0]] ?? $matches[0],
+            $formula
+        );
         while ($splitCount > 0) {
             --$splitCount;
             $length = $lengths[$splitCount];
