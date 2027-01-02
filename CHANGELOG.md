@@ -33,6 +33,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Fixed
 
+- `AND`, `OR` and `XOR` return an error argument instead of ignoring it, so `=AND(TRUE, 5/0)` is `#DIV/0!` rather than `TRUE`. [PR #5389](https://github.com/PHPOffice/PhpSpreadsheet/pull/5389)
 - Formula calculation now parses the spill operator (`#`) during tokenization rather than via a pre-parse regex, preserving string literals like `="A1#"` and sheet-qualified calls like `=SUM(Sheet1!A1#)`, keeping literal quotes and apostrophes intact in worksheet names across cell references, row/column ranges, defined names, and `FORMULATEXT()`, comparing same-sheet range prefixes case-insensitively, and returning `#REF!` for missing sheets or non-formula spill anchors. [PR #5226](https://github.com/PHPOffice/PhpSpreadsheet/pull/5226)
 - Xlsx Writer no longer writes `AVERAGEIFS()` with the prefix `_xlfn.`, which made LibreOffice show `#NAME?`, and writes `HYPGEOM.DIST()` and `FORECAST.ETS()` with it. [Issue #5365](https://github.com/PHPOffice/PhpSpreadsheet/issues/5365) [PR #5371](https://github.com/PHPOffice/PhpSpreadsheet/pull/5371)
 - `Functions::flattenArray()` and `flattenArray2()` are linear instead of quadratic, speeding up MAX, MATCH, COUNTIF and other functions on large ranges. [PR #5101](https://github.com/PHPOffice/PhpSpreadsheet/pull/5101)
