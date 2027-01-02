@@ -74,6 +74,10 @@ return [
         null,
         null,
     ],
-    ['#VALUE!', 1, 'y', 3],
+    [6, 2, 'y', 3], // error if entered in formula, but not in cell
+    [6, 2, '', 3], // error if entered in formula, but not in cell
+    [6, 2, false, 3],
+    [0.0, 'x', 'y'],
+    ['#DIV/0!', 2, '=1/0', 3],
     [6, 1, '2', 3],
 ];

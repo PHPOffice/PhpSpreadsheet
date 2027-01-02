@@ -5,6 +5,7 @@ namespace PhpOffice\PhpSpreadsheet\Calculation\MathTrig;
 use PhpOffice\PhpSpreadsheet\Calculation\ArrayEnabled;
 use PhpOffice\PhpSpreadsheet\Calculation\Exception;
 use PhpOffice\PhpSpreadsheet\Calculation\Functions;
+use PhpOffice\PhpSpreadsheet\Calculation\Information\ErrorValue;
 use PhpOffice\PhpSpreadsheet\Calculation\Information\ExcelError;
 
 class Operations
@@ -97,20 +98,15 @@ class Operations
      */
     public static function product(mixed ...$args): string|float
     {
-        $args = array_filter(
-            Functions::flattenArray($args),
-            fn ($value): bool => $value !== null
-        );
-
-        // Return value
-        $returnValue = (count($args) === 0) ? 0.0 : 1.0;
+        $returnValue = null;
 
         // Loop through arguments
-        foreach ($args as $arg) {
+        foreach (Functions::flattenArrayIndexed($args) as $key => $arg) {
             // Is it a numeric value?
             if (is_numeric($arg)) {
-                $returnValue *= $arg;
-            } else {
+                $returnValue = ($returnValue ?? 1.0) * $arg;
+            } elseif ($arg !== null && (!Functions::isCellValue($key) || ErrorValue::isError($arg, true))) {
+                // ignore text and booleans from cells, but fail as literals
                 return ExcelError::throwError($arg);
             }
         }

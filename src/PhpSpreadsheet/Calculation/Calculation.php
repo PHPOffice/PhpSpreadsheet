@@ -501,7 +501,7 @@ class Calculation extends CalculationLocale
             || is_array($value)
             || !is_string($arg['reference'])
             || $this->getInstanceArrayReturnType() !== self::RETURN_ARRAY_AS_ARRAY
-            || !in_array($functionName, ['MAX', 'MIN', 'SUM'], true)
+            || !in_array($functionName, ['MAX', 'MIN', 'PRODUCT', 'SUM', 'SUMSQ'], true)
         ) {
             return $value;
         }

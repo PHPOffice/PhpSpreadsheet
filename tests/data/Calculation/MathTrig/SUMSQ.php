@@ -49,10 +49,11 @@ return [
     [14, 1, '2', 3],
     [14, 1, '=2', 3],
     [14, 1, '="2"', 3],
-    ['#VALUE!', 1, 'X', 3],
-    ['#VALUE!', 1, '', 3],
-    ['#VALUE!', false, 2, 3],
-    ['#VALUE!', 1, 2, true],
+    [10, 1, 'X', 3], // error if entered in formula, but not in cell
+    [10, 1, '', 3], // error if entered in formula, but not in cell
+    [13, false, 2, 3],
+    [5, 1, 2, true],
+    ['#DIV/0!', 1, '=1/0', 3],
     [5, 1, 2, null],
     [10, 1, null, 3, null],
 ];
