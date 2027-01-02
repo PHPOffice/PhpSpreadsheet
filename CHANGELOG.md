@@ -13,7 +13,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 
 ### Added
 
-- Nothing yet.
+- `PHI()`, which returned nothing, now returns the value of the density function for a standard normal distribution, so `PHI(0.75)` is 0.301137432154804. [#5376](https://github.com/PHPOffice/PhpSpreadsheet/pull/5376)
 
 ### Removed
 
@@ -34,6 +34,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 ### Fixed
 
 - Formula calculation now parses the spill operator (`#`) during tokenization rather than via a pre-parse regex, preserving string literals like `="A1#"` and sheet-qualified calls like `=SUM(Sheet1!A1#)`, keeping literal quotes and apostrophes intact in worksheet names across cell references, row/column ranges, defined names, and `FORMULATEXT()`, comparing same-sheet range prefixes case-insensitively, and returning `#REF!` for missing sheets or non-formula spill anchors. [PR #5226](https://github.com/PHPOffice/PhpSpreadsheet/pull/5226)
+- Xlsx Writer no longer writes `AVERAGEIFS()` with the prefix `_xlfn.`, which made LibreOffice show `#NAME?`, and writes `HYPGEOM.DIST()` and `FORECAST.ETS()` with it. [Issue #5365](https://github.com/PHPOffice/PhpSpreadsheet/issues/5365) [PR #5371](https://github.com/PHPOffice/PhpSpreadsheet/pull/5371)
 - `Functions::flattenArray()` and `flattenArray2()` are linear instead of quadratic, speeding up MAX, MATCH, COUNTIF and other functions on large ranges. [PR #5101](https://github.com/PHPOffice/PhpSpreadsheet/pull/5101)
 - Date formats use the 12-hour clock wherever AM/PM is, for example in `h:mm" "AM/PM` or `AM/PM h:mm`, and support `A/P`. [PR #5218](https://github.com/PHPOffice/PhpSpreadsheet/pull/5218)
 - Arithmetic on an empty cell returned by `CHOOSE()` treats the cell as 0 again, instead of returning an empty array that made functions such as `ROUND()` run out of memory. [Issue #5348](https://github.com/PHPOffice/PhpSpreadsheet/issues/5348)
@@ -43,6 +44,12 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - Digits, percent signs and other format characters in the literal text of a number format are shown as they are: `0.00" per 100"` no longer puts the number into the text, and `0.00" (incl. 20% VAT)"` no longer multiplies it by 100. [PR #5220](https://github.com/PHPOffice/PhpSpreadsheet/pull/5220)
 - `CONVERT()` squares or cubes a metric prefix on a square or cubic unit, so `CONVERT(1,"km2","m2")` is 1000000 instead of 1000, and `CONVERT(1000,"cm3","l")` is 1 instead of 10000. [Issue #5269](https://github.com/PHPOffice/PhpSpreadsheet/issues/5269) [PR #5270](https://github.com/PHPOffice/PhpSpreadsheet/pull/5270)
 - Renaming a worksheet keeps formulas that refer to it valid. The new title is quoted where needed, so renaming `Data` to `Q1 Report` turns `=Data!A1` into `='Q1 Report'!A1` instead of `=Q1 Report!A1`, titles with an apostrophe are found, and references to other worksheets such as `MyData!A1` are left alone. [Issue #5382](https://github.com/PHPOffice/PhpSpreadsheet/issues/5382)
+- Number formats that start with a decimal point show the right number, so `.00` shows 0.5 as `.50` instead of `.01` and 1234.5 as `1234.50` instead of `.1235`. [PR #5283](https://github.com/PHPOffice/PhpSpreadsheet/pull/5283)
+- Html Reader keeps the space between a text and an element such as `<b>`, `<span>` or `<a>`, as a browser does, so `Hello <b>big</b> world` is no longer read as `Hellobigworld`. [Issue #5359](https://github.com/PHPOffice/PhpSpreadsheet/issues/5359)
+- `MOD()` returns 0 when the number is a multiple of the divisor and only one of them is negative, so `MOD(-4,2)` is 0 instead of 2. [PR #5281](https://github.com/PHPOffice/PhpSpreadsheet/pull/5281)
+- `BASE()` of a number from 10^14 up, such as `BASE(123456789012345,16)`, returns `7048860DDF79` instead of a wrong result. [PR #5314](https://github.com/PHPOffice/PhpSpreadsheet/pull/5314)
+- `REPT()` treats an empty cell as a count of 0 and returns an error found in the count, instead of returning `#VALUE!` for both. [PR #5315](https://github.com/PHPOffice/PhpSpreadsheet/pull/5315)
+- `PERCENTRANK()` and `PERCENTRANK.INC()` truncate the rank to the requested number of significant digits, as Excel does, instead of rounding it, so the rank of 4 in 13, 12, 11, 8, 4, 3, 2, 1, 1, 1 is 0.555, not 0.556.
 
 ## 2026-12-27 - 5.14.0
 
