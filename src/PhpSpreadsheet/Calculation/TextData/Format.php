@@ -296,7 +296,7 @@ class Format
             $value = $value->getPlainText();
         }
         if (is_string($value)) {
-            $value = ($format === true) ? StringHelper::convertToString(Calculation::wrapResult($value)) : $value;
+            $value = ($format === true) ? StringHelper::convertToString(Calculation::wrapResult(str_replace('"', '""', $value))) : $value;
             $value = str_replace("\n", '', $value);
         } elseif (is_bool($value)) {
             $value = Calculation::getLocaleBoolean($value ? 'TRUE' : 'FALSE');
