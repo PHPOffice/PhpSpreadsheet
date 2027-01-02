@@ -17,6 +17,6 @@ return [
     'Negative value -0.6' => [-3.696932572929, -0.6],
     'Negative value -2.5' => [-0.945308720483, -2.5],
     'Negative value -4.2' => [-0.164061050478, -4.2],
-    'Negative value too far below zero' => ['#NUM!', -200.5],
+    'Negative value too far below zero' => [0.0, -200.5],
     ['#VALUE!', 'NAN'],
 ];

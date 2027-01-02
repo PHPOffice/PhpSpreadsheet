@@ -221,8 +221,8 @@ abstract class GammaBase
             // The series below only holds for positive values, so use the reflection formula
             $result = M_PI / (sin(M_PI * $value) * self::gammaValue(1.0 - $value));
 
-            // Far below zero, the result is too small for a float
-            return ($result == 0.0) ? NAN : $result;
+            // Far below zero, the result is too small for a float, and Excel returns 0
+            return ($result == 0.0) ? 0.0 : $result;
         }
 
         $y = $x = $value;
