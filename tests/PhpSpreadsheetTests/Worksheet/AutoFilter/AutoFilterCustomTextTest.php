@@ -69,6 +69,43 @@ class AutoFilterCustomTextTest extends SetupTeardown
         self::assertEquals($expectedVisible, $this->getVisible());
     }
 
+    /** @return array<string, array{int[], string, string}> */
+    public static function providerNotAsciiOrMultiLine(): array
+    {
+        return [
+            'one character after 가' => [[2], Rule::AUTOFILTER_COLUMN_RULE_EQUAL, '가?'],
+            'begins with é in any case' => [[4, 5], Rule::AUTOFILTER_COLUMN_RULE_EQUAL, 'é*'],
+            'contains apple on any line' => [[6, 7, 8], Rule::AUTOFILTER_COLUMN_RULE_EQUAL, '*apple*'],
+            'does not contain apple on any line' => [[2, 3, 4, 5, 9], Rule::AUTOFILTER_COLUMN_RULE_NOTEQUAL, '*apple*'],
+        ];
+    }
+
+    /** @param int[] $expectedVisible */
+    #[DataProvider('providerNotAsciiOrMultiLine')]
+    public function testNotAsciiOrMultiLine(array $expectedVisible, string $rule, string $pattern): void
+    {
+        $sheet = $this->getSheet();
+        $sheet->getCell('A1')->setValue('Header');
+        $sheet->getCell('A2')->setValue('가나');
+        $sheet->getCell('A3')->setValue('가나다');
+        $sheet->getCell('A4')->setValue('été');
+        $sheet->getCell('A5')->setValue('Été');
+        $sheet->getCell('A6')->setValue("apple\nbanana");
+        $sheet->getCell('A7')->setValue("banana\napple");
+        $sheet->getCell('A8')->setValue('pineapple');
+        $sheet->getCell('A9')->setValue('kiwi');
+        $this->maxRow = 9;
+        $autoFilter = $sheet->getAutoFilter();
+        $autoFilter->setRange('A1:A9');
+        $columnFilter = $autoFilter->getColumn('A');
+        $columnFilter->setFilterType(Column::AUTOFILTER_FILTERTYPE_CUSTOMFILTER);
+        $columnFilter->createRule()
+            ->setRule($rule, $pattern)
+            ->setRuleType(Rule::AUTOFILTER_RULETYPE_CUSTOMFILTER);
+
+        self::assertSame($expectedVisible, $this->getVisible());
+    }
+
     public function testCustomTestNotEqualBlank(): void
     {
         $sheet = $this->initSheet();
