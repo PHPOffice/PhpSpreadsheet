@@ -1283,7 +1283,8 @@ class Worksheet extends WriterPart
         /** @var string[][][] */
         $getUnparsedLoadedData = $worksheet->getParentOrThrow()->getUnparsedLoadedData();
         if (isset($getUnparsedLoadedData['sheets'][$worksheet->getCodeNameString()]['pageSetupRelId'])) {
-            $objWriter->writeAttribute('r:id', $getUnparsedLoadedData['sheets'][$worksheet->getCodeNameString()]['pageSetupRelId']);
+            // The reader has removed the first 3 characters, usually rId, from the id for the rels file
+            $objWriter->writeAttribute('r:id', 'rId' . substr($getUnparsedLoadedData['sheets'][$worksheet->getCodeNameString()]['pageSetupRelId'], 3));
         }
 
         $objWriter->endElement();
@@ -1827,10 +1828,12 @@ class Worksheet extends WriterPart
             $drawingOriginalIds = $unparsedLoadedData['sheets'][$worksheet->getCodeNameString()]['drawingOriginalIds'];
             // take first. In future can be overriten
             // (! synchronize with \PhpOffice\PhpSpreadsheet\Writer\Xlsx\Rels::writeWorksheetRelationships)
-            $rId = reset($drawingOriginalIds);
+            /** @var string */
+            $originalId = reset($drawingOriginalIds);
+            // Not every application uses ids that start with rId, but Rels::writeRelationship always does
+            $rId = 'rId' . Preg::replace('/^rId/', '', $originalId);
         }
 
-        /** @var string $rId */
         $objWriter->writeAttribute('r:id', $rId);
         $objWriter->endElement();
     }
