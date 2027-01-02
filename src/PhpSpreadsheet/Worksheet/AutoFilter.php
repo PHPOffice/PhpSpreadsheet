@@ -761,7 +761,7 @@ class AutoFilter implements Stringable
         $retVal = null;
         if ($this->workSheet !== null) {
             $dataValues = Functions::flattenArray($this->workSheet->rangeToArray($range, null, true, false));
-            $dataValues = array_filter($dataValues);
+            $dataValues = array_filter($dataValues, is_numeric(...));
 
             if ($ruleType == Rule::AUTOFILTER_COLUMN_RULE_TOPTEN_TOP) {
                 rsort($dataValues);
