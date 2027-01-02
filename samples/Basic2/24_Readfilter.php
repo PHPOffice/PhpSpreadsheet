@@ -23,7 +23,7 @@ class MyReadFilter implements IReadFilter
     public function readCell(string $columnAddress, int $row, string $worksheetName = ''): bool
     {
         // Read title row and rows 20 - 30
-        if ($row == 1 || ($row >= 20 && $row <= 30)) {
+        if ($row === 1 || ($row >= 20 && $row <= 30)) {
             return true;
         }
 

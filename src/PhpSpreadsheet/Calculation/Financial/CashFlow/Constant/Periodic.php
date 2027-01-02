@@ -136,7 +136,7 @@ class Periodic
         }
 
         // Validate parameters
-        if ($payment == 0.0) {
+        if ($payment === 0.0) {
             return ExcelError::NAN();
         }
 
@@ -166,7 +166,7 @@ class Periodic
         float $futureValue,
         int $type
     ): float {
-        if ($rate != 0.0) {
+        if ($rate !== 0.0) {
             return (-$payment * (1 + $rate * $type)
                     * (((1 + $rate) ** $numberOfPeriods - 1) / $rate) - $futureValue) / (1 + $rate) ** $numberOfPeriods;
         }
@@ -181,8 +181,8 @@ class Periodic
         float $futureValue,
         int $type
     ): string|float {
-        if ($rate != 0.0) {
-            if ($presentValue == 0.0) {
+        if ($rate !== 0.0) {
+            if ($presentValue === 0.0) {
                 return ExcelError::NAN();
             }
 

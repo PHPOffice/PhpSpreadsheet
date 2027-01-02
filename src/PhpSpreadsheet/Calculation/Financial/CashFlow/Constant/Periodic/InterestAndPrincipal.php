@@ -23,7 +23,7 @@ class InterestAndPrincipal
         $interest = 0.0;
         $principal = 0.0;
         for ($i = 1; $i <= $period; ++$i) {
-            $interest = ($type === FinancialConstants::PAYMENT_BEGINNING_OF_PERIOD && $i == 1) ? 0 : -$capital * $rate;
+            $interest = ($type === FinancialConstants::PAYMENT_BEGINNING_OF_PERIOD && $i === 1) ? 0 : -$capital * $rate;
             $principal = (float) $payment - $interest;
             $capital += $principal;
         }

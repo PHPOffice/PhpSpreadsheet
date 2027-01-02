@@ -151,7 +151,7 @@ class Ods extends BaseReader
             // Now read each node until we find our first table:table node
             while ($xml->read()) {
                 $xmlName = $xml->name;
-                if ($xmlName == 'table:table' && $xml->nodeType == XMLReader::ELEMENT) {
+                if ($xmlName === 'table:table' && $xml->nodeType == XMLReader::ELEMENT) {
                     // Loop through each table:table node reading the table:name attribute for each worksheet name
                     do {
                         $worksheetName = $xml->getAttribute('table:name');
@@ -159,7 +159,7 @@ class Ods extends BaseReader
                             $worksheetNames[] = $worksheetName;
                         }
                         $xml->next();
-                    } while ($xml->name == 'table:table' && $xml->nodeType == XMLReader::ELEMENT);
+                    } while ($xml->name === 'table:table' && $xml->nodeType == XMLReader::ELEMENT);
                 }
             }
         }
@@ -1207,7 +1207,7 @@ class Ods extends BaseReader
                         } elseif (substr($allCellDataText, -3, 1) === '.') {
                             $formatting = NumberFormat::FORMAT_NUMBER_00;
                         }
-                        if (floor($dataValue) == $dataValue) {
+                        if (floor($dataValue) === $dataValue) {
                             if ($dataValue == (int) $dataValue) {
                                 $dataValue = (int) $dataValue;
                             }

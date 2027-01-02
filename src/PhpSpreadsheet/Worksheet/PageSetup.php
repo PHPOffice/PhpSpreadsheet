@@ -580,7 +580,7 @@ class PageSetup
      */
     public function getPrintArea(int $index = 0): string
     {
-        if ($index == 0) {
+        if ($index === 0) {
             return (string) $this->printArea;
         }
         $printAreas = explode(',', (string) $this->printArea);
@@ -601,7 +601,7 @@ class PageSetup
      */
     public function isPrintAreaSet(int $index = 0): bool
     {
-        if ($index == 0) {
+        if ($index === 0) {
             return $this->printArea !== null;
         }
         $printAreas = explode(',', (string) $this->printArea);
@@ -621,7 +621,7 @@ class PageSetup
      */
     public function clearPrintArea(int $index = 0): static
     {
-        if ($index == 0) {
+        if ($index === 0) {
             $this->printArea = null;
         } else {
             $printAreas = explode(',', (string) $this->printArea);
@@ -668,7 +668,7 @@ class PageSetup
         }
 
         if ($method == self::SETPRINTRANGE_OVERWRITE) {
-            if ($index == 0) {
+            if ($index === 0) {
                 $this->printArea = $value;
             } else {
                 $printAreas = explode(',', (string) $this->printArea);
@@ -682,7 +682,7 @@ class PageSetup
                 $this->printArea = implode(',', $printAreas);
             }
         } elseif ($method == self::SETPRINTRANGE_INSERT) {
-            if ($index == 0) {
+            if ($index === 0) {
                 $this->printArea = $this->printArea ? ($this->printArea . ',' . $value) : $value;
             } else {
                 $printAreas = explode(',', (string) $this->printArea);

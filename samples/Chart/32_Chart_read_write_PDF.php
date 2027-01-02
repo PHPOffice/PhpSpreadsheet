@@ -70,10 +70,10 @@ foreach ($inputFileNames as $inputFileName) {
                         $chartTypes[] = $chart->getPlotAreaOrThrow()->getPlotGroupByIndex($i)->getPlotType();
                     }
                     $chartTypes = array_unique($chartTypes);
-                    if (count($chartTypes) == 1) {
+                    if (count($chartTypes) === 1) {
                         $chartType = 'Multiple Plot ' . array_pop($chartTypes);
                         $helper->log('    ' . $chartType);
-                    } elseif (count($chartTypes) == 0) {
+                    } elseif (count($chartTypes) === 0) {
                         $helper->log('    *** Type not yet implemented');
                     } else {
                         $helper->log('    Combination Chart');

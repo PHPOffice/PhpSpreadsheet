@@ -339,7 +339,7 @@ class Date
             //    This affects every date following 28th February 1900
             //
             $excel1900isLeapYear = true;
-            if (($year == 1900) && ($month <= 2)) {
+            if (($year === 1900) && ($month <= 2)) {
                 $excel1900isLeapYear = false;
             }
             $myexcelBaseDate = 2415020;

@@ -28,7 +28,7 @@ class Drawing
     public static function EMUToPixels($emuValue): int
     {
         $emuValue = (int) $emuValue;
-        if ($emuValue != 0) {
+        if ($emuValue !== 0) {
             return (int) round($emuValue / 9525);
         }
 
@@ -141,7 +141,7 @@ class Drawing
     public static function angleToDegrees($angle): int
     {
         $angle = (int) $angle;
-        if ($angle != 0) {
+        if ($angle !== 0) {
             return (int) round($angle / 60000);
         }
 

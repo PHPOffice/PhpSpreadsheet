@@ -47,7 +47,7 @@ class Payments
         }
 
         // Calculate
-        if ($interestRate != 0.0) {
+        if ($interestRate !== 0.0) {
             return (-$futureValue - $presentValue * (1 + $interestRate) ** $numberOfPeriods)
                 / (1 + $interestRate * $type) / (((1 + $interestRate) ** $numberOfPeriods - 1) / $interestRate);
         }

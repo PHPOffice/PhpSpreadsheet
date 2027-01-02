@@ -98,7 +98,7 @@ class DateValue
     /** @param list<float|int|string> $t1 */
     private static function t1ToString(array $t1, DateTimeImmutable $dti, bool $yearFound): string
     {
-        if (count($t1) == 2) {
+        if (count($t1) === 2) {
             //    We only have two parts of the date: either day/month or month/year
             if ($yearFound) {
                 array_unshift($t1, 1);

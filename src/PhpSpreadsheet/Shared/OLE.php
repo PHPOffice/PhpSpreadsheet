@@ -708,7 +708,7 @@ class OLE
      */
     public static function OLE2LocalDate(string $oleTimestamp)
     {
-        if (strlen($oleTimestamp) != 8) {
+        if (strlen($oleTimestamp) !== 8) {
             throw new ReaderException('Expecting 8 byte string');
         }
 

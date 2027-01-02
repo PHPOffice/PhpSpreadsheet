@@ -60,7 +60,7 @@ class Beta
             $rMin = $rMax;
             $rMax = $tmp;
         }
-        if (($value < $rMin) || ($value > $rMax) || ($alpha <= 0) || ($beta <= 0) || ($rMin == $rMax)) {
+        if (($value < $rMin) || ($value > $rMax) || ($alpha <= 0) || ($beta <= 0) || ($rMin === $rMax)) {
             return ExcelError::NAN();
         }
 
@@ -113,7 +113,7 @@ class Beta
             $rMin = $rMax;
             $rMax = $tmp;
         }
-        if (($alpha <= 0) || ($beta <= 0) || ($rMin == $rMax) || ($probability <= 0.0)) {
+        if (($alpha <= 0) || ($beta <= 0) || ($rMin === $rMax) || ($probability <= 0.0)) {
             return ExcelError::NAN();
         }
         if (($alpha + $beta) > self::LOG_GAMMA_X_MAX_VALUE) {

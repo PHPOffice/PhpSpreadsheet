@@ -352,12 +352,12 @@ class Alignment extends Supervisor
     public function setTextRotation(int $angleInDegrees): static
     {
         // Excel2007 value 255 => PhpSpreadsheet value -165
-        if ($angleInDegrees == self::TEXTROTATION_STACK_EXCEL) {
+        if ($angleInDegrees === self::TEXTROTATION_STACK_EXCEL) {
             $angleInDegrees = self::TEXTROTATION_STACK_PHPSPREADSHEET;
         }
 
         // Set rotation
-        if (($angleInDegrees >= -90 && $angleInDegrees <= 90) || $angleInDegrees == self::TEXTROTATION_STACK_PHPSPREADSHEET) {
+        if (($angleInDegrees >= -90 && $angleInDegrees <= 90) || $angleInDegrees === self::TEXTROTATION_STACK_PHPSPREADSHEET) {
             if ($this->isSupervisor) {
                 $styleArray = $this->getStyleArray(['textRotation' => $angleInDegrees]);
                 $this->getActiveSheet()->getStyle($this->getSelectedCells())->applyFromArray($styleArray);

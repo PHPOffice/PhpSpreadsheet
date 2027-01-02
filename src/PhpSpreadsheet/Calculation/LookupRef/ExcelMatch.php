@@ -47,7 +47,7 @@ class ExcelMatch
             self::validateLookupArray($lookupArray);
 
             $keySet = array_keys($lookupArray);
-            if ($matchType == self::MATCHTYPE_LARGEST_VALUE) {
+            if ($matchType === self::MATCHTYPE_LARGEST_VALUE) {
                 // If match_type is 1 the list has to be processed from last to first
                 $lookupArray = array_reverse($lookupArray);
                 $keySet = array_reverse($keySet);

@@ -516,7 +516,7 @@ class FormulaParser
             $previousToken = $tokens2[$i - 1] ?? null;
 
             if ($token->getTokenType() == FormulaToken::TOKEN_TYPE_OPERATORINFIX && $token->getValue() == '-') {
-                if ($i == 0) {
+                if ($i === 0) {
                     $token->setTokenType(FormulaToken::TOKEN_TYPE_OPERATORPREFIX);
                 } elseif (
                     (($previousToken?->getTokenType() == FormulaToken::TOKEN_TYPE_FUNCTION)
@@ -537,7 +537,7 @@ class FormulaParser
             }
 
             if ($token->getTokenType() == FormulaToken::TOKEN_TYPE_OPERATORINFIX && $token->getValue() == '+') {
-                if ($i == 0) {
+                if ($i === 0) {
                     continue;
                 } elseif (
                     (($previousToken?->getTokenType() == FormulaToken::TOKEN_TYPE_FUNCTION)
@@ -579,7 +579,7 @@ class FormulaParser
                 && $token->getTokenSubType() == FormulaToken::TOKEN_SUBTYPE_NOTHING
             ) {
                 if (!is_numeric($token->getValue())) {
-                    if (strtoupper($token->getValue()) == 'TRUE' || strtoupper($token->getValue()) == 'FALSE') {
+                    if (strtoupper($token->getValue()) === 'TRUE' || strtoupper($token->getValue()) === 'FALSE') {
                         $token->setTokenSubType(FormulaToken::TOKEN_SUBTYPE_LOGICAL);
                     } else {
                         $token->setTokenSubType(FormulaToken::TOKEN_SUBTYPE_RANGE);

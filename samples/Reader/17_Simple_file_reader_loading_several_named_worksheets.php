@@ -13,7 +13,7 @@ $reader = new Xls();
 $helper->log('Read the list of Worksheets in the WorkBook');
 $worksheetNames = $reader->listWorksheetNames($inputFileName);
 
-$helper->log('There are ' . count($worksheetNames) . ' worksheet' . ((count($worksheetNames) == 1) ? '' : 's') . ' in the workbook');
+$helper->log('There are ' . count($worksheetNames) . ' worksheet' . ((count($worksheetNames) === 1) ? '' : 's') . ' in the workbook');
 foreach ($worksheetNames as $worksheetName) {
     $helper->log($worksheetName);
 }

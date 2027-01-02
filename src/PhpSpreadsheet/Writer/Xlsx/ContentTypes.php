@@ -346,7 +346,7 @@ class ContentTypes extends WriterPart
      */
     private function writeDefaultContentType(XMLWriter $objWriter, string $partName, string $contentType): void
     {
-        if ($partName != '' && $contentType != '') {
+        if ($partName !== '' && $contentType !== '') {
             // Write content type
             $objWriter->startElement('Default');
             $objWriter->writeAttribute('Extension', $partName);
@@ -365,7 +365,7 @@ class ContentTypes extends WriterPart
      */
     private function writeOverrideContentType(XMLWriter $objWriter, string $partName, string $contentType): void
     {
-        if ($partName != '' && $contentType != '') {
+        if ($partName !== '' && $contentType !== '') {
             // Write content type
             $objWriter->startElement('Override');
             $objWriter->writeAttribute('PartName', $partName);

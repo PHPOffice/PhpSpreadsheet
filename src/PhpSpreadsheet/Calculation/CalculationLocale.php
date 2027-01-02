@@ -61,7 +61,7 @@ class CalculationLocale extends CalculationBase
         $localeFileNames = glob($localeFileDirectory . '*', GLOB_ONLYDIR) ?: [];
         foreach ($localeFileNames as $filename) {
             $filename = substr($filename, strlen($localeFileDirectory));
-            if ($filename != 'en') {
+            if ($filename !== 'en') {
                 self::$validLocaleLanguages[] = $filename;
                 $subdirs = glob("$localeFileDirectory$filename/*", GLOB_ONLYDIR) ?: [];
                 foreach ($subdirs as $subdir) {
@@ -121,7 +121,7 @@ class CalculationLocale extends CalculationBase
         if (!empty(self::$falseTrueArray)) {
             return self::$falseTrueArray;
         }
-        if (count(self::$validLocaleLanguages) == 1) {
+        if (count(self::$validLocaleLanguages) === 1) {
             self::loadLocales();
         }
         $falseTrueArray = [['FALSE'], ['TRUE']];
@@ -171,7 +171,7 @@ class CalculationLocale extends CalculationBase
         if (str_contains($locale, '_')) {
             [$language] = explode('_', $locale);
         }
-        if (count(self::$validLocaleLanguages) == 1) {
+        if (count(self::$validLocaleLanguages) === 1) {
             self::loadLocales();
         }
 

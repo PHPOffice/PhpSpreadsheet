@@ -199,7 +199,7 @@ class BitWise
 
         if (is_numeric($value)) {
             $value = (float) $value;
-            if ($value == floor($value)) {
+            if ($value === floor($value)) {
                 if (($value > 2 ** 48 - 1) || ($value < 0)) {
                     throw new Exception(ExcelError::NAN());
                 }

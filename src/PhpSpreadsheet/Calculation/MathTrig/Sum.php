@@ -97,7 +97,7 @@ class Sum
         foreach ($arrayList as $matrixData) {
             $array2 = Functions::flattenArray($matrixData);
             $count = count($array2);
-            if ($wrkCellCount != $count) {
+            if ($wrkCellCount !== $count) {
                 return ExcelError::VALUE();
             }
 

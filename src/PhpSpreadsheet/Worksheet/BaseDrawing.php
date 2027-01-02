@@ -346,8 +346,8 @@ class BaseDrawing implements IComparable
     public function setWidth(int $width): self
     {
         // Resize proportional?
-        if ($this->resizeProportional && $width != 0) {
-            $ratio = $this->height / ($this->width != 0 ? $this->width : 1);
+        if ($this->resizeProportional && $width !== 0) {
+            $ratio = $this->height / ($this->width !== 0 ? $this->width : 1);
             $this->height = (int) round($ratio * $width);
         }
 
@@ -365,8 +365,8 @@ class BaseDrawing implements IComparable
     public function setHeight(int $height): self
     {
         // Resize proportional?
-        if ($this->resizeProportional && $height != 0) {
-            $ratio = $this->width / ($this->height != 0 ? $this->height : 1);
+        if ($this->resizeProportional && $height !== 0) {
+            $ratio = $this->width / ($this->height !== 0 ? $this->height : 1);
             $this->width = (int) round($ratio * $height);
         }
 

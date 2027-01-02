@@ -153,7 +153,7 @@ class ConditionalColorScale
         if ($value >= $this->maxValue) {
             return $maxColor;
         }
-        if ($value == $this->midValue) {
+        if ($value === $this->midValue) {
             return $midColor;
         }
         if ($value < $this->midValue) {

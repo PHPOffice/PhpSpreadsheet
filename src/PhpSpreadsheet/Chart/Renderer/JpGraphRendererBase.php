@@ -160,7 +160,7 @@ abstract class JpGraphRendererBase implements IRenderer
         $sumValues = [];
         //    Adjust our values to a percentage value across all series in the group
         for ($i = 0; $i < $seriesCount; ++$i) {
-            if ($i == 0) {
+            if ($i === 0) {
                 $sumValues = $this->chart->getPlotArea()->getPlotGroupByIndex($groupID)->getPlotValuesByIndex($i)->getDataValues();
             } else {
                 $nextValues = $this->chart->getPlotArea()->getPlotGroupByIndex($groupID)->getPlotValuesByIndex($i)->getDataValues();
@@ -254,7 +254,7 @@ abstract class JpGraphRendererBase implements IRenderer
 
         //    Rotate for bar rather than column chart
         $rotation = $this->chart->getPlotArea()->getPlotGroupByIndex(0)->getPlotDirection();
-        $reverse = $rotation == 'bar';
+        $reverse = $rotation === 'bar';
 
         $xAxisLabel = $this->chart->getXAxisLabel();
         if ($xAxisLabel !== null) {
@@ -378,7 +378,7 @@ abstract class JpGraphRendererBase implements IRenderer
     {
         $rotation = $this->chart->getPlotArea()->getPlotGroupByIndex($groupID)->getPlotDirection();
         //    Rotate for bar rather than column chart
-        if (($groupID == 0) && ($rotation == 'bar')) {
+        if (($groupID === 0) && ($rotation == 'bar')) {
             $this->graph->Set90AndMargin();
         }
         $grouping = $this->chart->getPlotArea()->getPlotGroupByIndex($groupID)->getPlotGrouping();
@@ -669,7 +669,7 @@ abstract class JpGraphRendererBase implements IRenderer
         for ($groupID = 0; $groupID < $iLimit; ++$groupID) {
             $exploded = $this->chart->getPlotArea()->getPlotGroupByIndex($groupID)->getPlotStyle();
             $datasetLabels = [];
-            if ($groupID == 0) {
+            if ($groupID === 0) {
                 $labelCount = $this->chart->getPlotArea()->getPlotGroupByIndex($groupID)->getPlotValuesByIndex(0)->getPointCount();
                 if ($labelCount > 0) {
                     $datasetLabels = $this->chart->getPlotArea()->getPlotGroupByIndex($groupID)->getPlotCategoryByIndex(0)->getDataValues();
@@ -719,7 +719,7 @@ abstract class JpGraphRendererBase implements IRenderer
                 if ($dimensions != '3d') {
                     $seriesPlot->SetGuideLines(false);
                 }
-                if ($j == 0) {
+                if ($j === 0) {
                     if ($exploded) {
                         $seriesPlot->ExplodeAll();
                     }
@@ -820,9 +820,9 @@ abstract class JpGraphRendererBase implements IRenderer
                 $chartTypes[] = $this->chart->getPlotArea()->getPlotGroupByIndex($i)->getPlotType();
             }
             $chartTypes = array_unique($chartTypes);
-            if (count($chartTypes) == 1) {
+            if (count($chartTypes) === 1) {
                 $chartType = array_pop($chartTypes);
-            } elseif (count($chartTypes) == 0) {
+            } elseif (count($chartTypes) === 0) {
                 echo 'Chart is not yet implemented<br />';
 
                 return false;

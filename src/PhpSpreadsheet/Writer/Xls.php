@@ -254,7 +254,7 @@ class Xls extends BaseWriter
 
             // check if there are any shapes for this sheet
             $filterRange = $sheet->getAutoFilter()->getRange();
-            if (count($sheet->getDrawingCollection()) == 0 && empty($filterRange)) {
+            if (count($sheet->getDrawingCollection()) === 0 && empty($filterRange)) {
                 continue;
             }
 

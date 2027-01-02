@@ -307,7 +307,7 @@ class Font extends Supervisor
      */
     public function setName(string $fontname): self
     {
-        if ($fontname == '') {
+        if ($fontname === '') {
             $fontname = 'Calibri';
         }
         if ($this->isSupervisor) {
@@ -322,7 +322,7 @@ class Font extends Supervisor
 
     public function setLatin(string $fontname): self
     {
-        if ($fontname == '') {
+        if ($fontname === '') {
             $fontname = 'Calibri';
         }
         if (!$this->isSupervisor) {
@@ -340,7 +340,7 @@ class Font extends Supervisor
 
     public function setEastAsian(string $fontname): self
     {
-        if ($fontname == '') {
+        if ($fontname === '') {
             $fontname = 'Calibri';
         }
         if (!$this->isSupervisor) {
@@ -358,7 +358,7 @@ class Font extends Supervisor
 
     public function setComplexScript(string $fontname): self
     {
-        if ($fontname == '') {
+        if ($fontname === '') {
             $fontname = 'Calibri';
         }
         if (!$this->isSupervisor) {

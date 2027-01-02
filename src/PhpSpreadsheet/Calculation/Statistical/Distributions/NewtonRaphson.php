@@ -35,7 +35,7 @@ class NewtonRaphson
             }
             $error = $result - $probability;
 
-            if ($error == 0.0) {
+            if ($error === 0.0) {
                 $dx = 0;
             } elseif ($error < 0.0) {
                 $xLo = $x;
@@ -44,7 +44,7 @@ class NewtonRaphson
             }
 
             // Avoid division by zero
-            if ($result != 0.0) {
+            if ($result !== 0.0) {
                 $dx = $error / $result;
                 $xNew = $x - $dx;
             }
@@ -52,14 +52,14 @@ class NewtonRaphson
             // If the NR fails to converge (which for example may be the
             // case if the initial guess is too rough) we apply a bisection
             // step to determine a more narrow interval around the root.
-            if (($xNew < $xLo) || ($xNew > $xHi) || ($result == 0.0)) {
+            if (($xNew < $xLo) || ($xNew > $xHi) || ($result === 0.0)) {
                 $xNew = ($xLo + $xHi) / 2;
                 $dx = $xNew - $x;
             }
             $x = $xNew;
         }
 
-        if ($i == self::MAX_ITERATIONS) {
+        if ($i === self::MAX_ITERATIONS) {
             return ExcelError::NA();
         }
 

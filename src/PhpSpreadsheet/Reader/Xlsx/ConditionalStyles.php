@@ -243,9 +243,9 @@ class ConditionalStyles
             $objConditional->setPriority((int) (string) $cfRule['priority']);
             $objConditional->setNoFormatSet(!isset($cfRule['dxfId']));
 
-            if ((string) $cfRule['text'] != '') {
+            if ((string) $cfRule['text'] !== '') {
                 $objConditional->setText((string) $cfRule['text']);
-            } elseif ((string) $cfRule['timePeriod'] != '') {
+            } elseif ((string) $cfRule['timePeriod'] !== '') {
                 $objConditional->setText((string) $cfRule['timePeriod']);
             }
 

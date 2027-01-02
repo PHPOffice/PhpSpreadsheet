@@ -366,7 +366,7 @@ class Xls extends XlsBase
             $this->rc4Key->RC4(str_repeat("\0", $step));
 
             // Decrypt record data (re-keying at the end of every block)
-            while ($block != $endBlock) {
+            while ($block !== $endBlock) {
                 $step = self::REKEY_BLOCK - ($pos % self::REKEY_BLOCK);
                 $recordData .= $this->rc4Key->RC4(substr($data, 0, $step));
                 $data = substr($data, $step);
@@ -609,7 +609,7 @@ class Xls extends XlsBase
                     break;
                 case 0x0B:  // Boolean
                     $value = self::getUInt2d($this->documentSummaryInformation, $secOffset + 4 + $offset);
-                    $value = ($value == 0 ? false : true);
+                    $value = ($value === 0 ? false : true);
 
                     break;
                 case 0x13:    //    4 byte unsigned integer
@@ -972,7 +972,7 @@ class Xls extends XlsBase
 
         $md5->reset();
 
-        while ($offset != 16) {
+        while ($offset !== 16) {
             if ((64 - $offset) < 5) {
                 $tocopy = 64 - $offset;
             }
@@ -981,7 +981,7 @@ class Xls extends XlsBase
             }
             $offset += $tocopy;
 
-            if ($offset == 64) {
+            if ($offset === 64) {
                 $md5->add($pwarray);
                 $keyoffset = $tocopy;
                 $tocopy = 5 - $tocopy;
@@ -1069,7 +1069,7 @@ class Xls extends XlsBase
         // offset: 0; size: 2; 0 = base 1900, 1 = base 1904
         Date::setExcelCalendar(Date::CALENDAR_WINDOWS_1900);
         $this->spreadsheet->setExcelCalendar(Date::CALENDAR_WINDOWS_1900);
-        if (ord($recordData[0]) == 1) {
+        if (ord($recordData[0]) === 1) {
             Date::setExcelCalendar(Date::CALENDAR_MAC_1904);
             $this->spreadsheet->setExcelCalendar(Date::CALENDAR_MAC_1904);
         }
@@ -1271,7 +1271,7 @@ class Xls extends XlsBase
                     $rotation = $angle;
                 } elseif ($angle <= 180) {
                     $rotation = 90 - $angle;
-                } elseif ($angle == Alignment::TEXTROTATION_STACK_EXCEL) {
+                } elseif ($angle === Alignment::TEXTROTATION_STACK_EXCEL) {
                     $rotation = Alignment::TEXTROTATION_STACK_PHPSPREADSHEET;
                 }
                 $objStyle->getAlignment()->setTextRotation($rotation);
@@ -1434,7 +1434,7 @@ class Xls extends XlsBase
             // add cellStyleXf or cellXf and update mapping
             if ($isCellStyleXf) {
                 // we only read one style XF record which is always the first
-                if ($this->xfIndex == 0) {
+                if ($this->xfIndex === 0) {
                     $this->spreadsheet->addCellStyleXf($objStyle);
                     $this->mapCellStyleXfIndex[$this->xfIndex] = 0;
                 }
@@ -1491,7 +1491,7 @@ class Xls extends XlsBase
                         $xclfType = self::getUInt2d($extData, 0); // color type
                         $xclrValue = substr($extData, 4, 4); // color value (value based on color type)
 
-                        if ($xclfType == 2) {
+                        if ($xclfType === 2) {
                             $rgb = sprintf('%02X%02X%02X', ord($xclrValue[0]), ord($xclrValue[1]), ord($xclrValue[2]));
 
                             // modify the relevant style property
@@ -1507,7 +1507,7 @@ class Xls extends XlsBase
                         $xclfType = self::getUInt2d($extData, 0); // color type
                         $xclrValue = substr($extData, 4, 4); // color value (value based on color type)
 
-                        if ($xclfType == 2) {
+                        if ($xclfType === 2) {
                             $rgb = sprintf('%02X%02X%02X', ord($xclrValue[0]), ord($xclrValue[1]), ord($xclrValue[2]));
 
                             // modify the relevant style property
@@ -1523,7 +1523,7 @@ class Xls extends XlsBase
                         $xclfType = self::getUInt2d($extData, 0); // color type
                         $xclrValue = substr($extData, 4, 4); // color value (value based on color type)
 
-                        if ($xclfType == 2) {
+                        if ($xclfType === 2) {
                             $rgb = sprintf('%02X%02X%02X', ord($xclrValue[0]), ord($xclrValue[1]), ord($xclrValue[2]));
 
                             // modify the relevant style property
@@ -1539,7 +1539,7 @@ class Xls extends XlsBase
                         $xclfType = self::getUInt2d($extData, 0); // color type
                         $xclrValue = substr($extData, 4, 4); // color value (value based on color type)
 
-                        if ($xclfType == 2) {
+                        if ($xclfType === 2) {
                             $rgb = sprintf('%02X%02X%02X', ord($xclrValue[0]), ord($xclrValue[1]), ord($xclrValue[2]));
 
                             // modify the relevant style property
@@ -1555,7 +1555,7 @@ class Xls extends XlsBase
                         $xclfType = self::getUInt2d($extData, 0); // color type
                         $xclrValue = substr($extData, 4, 4); // color value (value based on color type)
 
-                        if ($xclfType == 2) {
+                        if ($xclfType === 2) {
                             $rgb = sprintf('%02X%02X%02X', ord($xclrValue[0]), ord($xclrValue[1]), ord($xclrValue[2]));
 
                             // modify the relevant style property
@@ -1571,7 +1571,7 @@ class Xls extends XlsBase
                         $xclfType = self::getUInt2d($extData, 0); // color type
                         $xclrValue = substr($extData, 4, 4); // color value (value based on color type)
 
-                        if ($xclfType == 2) {
+                        if ($xclfType === 2) {
                             $rgb = sprintf('%02X%02X%02X', ord($xclrValue[0]), ord($xclrValue[1]), ord($xclrValue[2]));
 
                             // modify the relevant style property
@@ -1587,7 +1587,7 @@ class Xls extends XlsBase
                         $xclfType = self::getUInt2d($extData, 0); // color type
                         $xclrValue = substr($extData, 4, 4); // color value (value based on color type)
 
-                        if ($xclfType == 2) {
+                        if ($xclfType === 2) {
                             $rgb = sprintf('%02X%02X%02X', ord($xclrValue[0]), ord($xclrValue[1]), ord($xclrValue[2]));
 
                             // modify the relevant style property
@@ -1603,7 +1603,7 @@ class Xls extends XlsBase
                         $xclfType = self::getUInt2d($extData, 0); // color type
                         $xclrValue = substr($extData, 4, 4); // color value (value based on color type)
 
-                        if ($xclfType == 2) {
+                        if ($xclfType === 2) {
                             $rgb = sprintf('%02X%02X%02X', ord($xclrValue[0]), ord($xclrValue[1]), ord($xclrValue[2]));
 
                             // modify the relevant style property
@@ -2004,13 +2004,13 @@ class Xls extends XlsBase
             ++$pos;
 
             // bit: 0; mask: 0x01; 0 = compressed; 1 = uncompressed
-            $isCompressed = (($optionFlags & 0x01) == 0);
+            $isCompressed = (($optionFlags & 0x01) === 0);
 
             // bit: 2; mask: 0x02; 0 = ordinary; 1 = Asian phonetic
-            $hasAsian = (($optionFlags & 0x04) != 0);
+            $hasAsian = (($optionFlags & 0x04) !== 0);
 
             // bit: 3; mask: 0x03; 0 = ordinary; 1 = Rich-Text
-            $hasRichText = (($optionFlags & 0x08) != 0);
+            $hasRichText = (($optionFlags & 0x08) !== 0);
 
             $formattingRuns = 0;
             if ($hasRichText) {
@@ -2091,14 +2091,14 @@ class Xls extends XlsBase
                     ++$pos;
 
                     /** @var int $limitpos */
-                    if ($isCompressed && ($option == 0)) {
+                    if ($isCompressed && ($option === 0)) {
                         // 1st fragment compressed
                         // this fragment compressed
                         /** @var int */
                         $len = min($charsLeft, $limitpos - $pos);
                         $retstr .= substr($recordData, $pos, $len);
                         $charsLeft -= $len;
-                    } elseif (!$isCompressed && ($option != 0)) {
+                    } elseif (!$isCompressed && ($option !== 0)) {
                         // 1st fragment uncompressed
                         // this fragment uncompressed
                         /** @var int */
@@ -2625,7 +2625,7 @@ class Xls extends XlsBase
 
         // offset: 0; size: 2; default column width
         $width = self::getUInt2d($recordData, 0);
-        if ($width != 8) {
+        if ($width !== 8) {
             $this->phpSheet->getDefaultColumnDimension()->setWidth($width);
         }
     }
@@ -2667,7 +2667,7 @@ class Xls extends XlsBase
             // offset: 10; size: 2; not used
 
             for ($i = $firstColumnIndex + 1; $i <= $lastColumnIndex + 1; ++$i) {
-                if ($lastColumnIndex == AddressRange::MAX_COLUMN_INT_XLS - 1 || $lastColumnIndex == AddressRange::MAX_COLUMN_INT) {
+                if ($lastColumnIndex == AddressRange::MAX_COLUMN_INT_XLS - 1 || $lastColumnIndex === AddressRange::MAX_COLUMN_INT) {
                     $this->phpSheet->getDefaultColumnDimension()->setWidth($width / 256);
 
                     break;
@@ -3041,7 +3041,7 @@ class Xls extends XlsBase
         // We can apparently not rely on $isPartOfSharedFormula. Even when $isPartOfSharedFormula = true
         // the formula data may be ordinary formula data, therefore we need to check
         // explicitly for the tExp token (0x01)
-        $isPartOfSharedFormula = $isPartOfSharedFormula && ord($formulaStructure[2]) == 0x01;
+        $isPartOfSharedFormula = $isPartOfSharedFormula && ord($formulaStructure[2]) === 0x01;
 
         if ($isPartOfSharedFormula) {
             // part of shared formula which means there will be a formula with a tExp token and nothing else
@@ -3065,8 +3065,8 @@ class Xls extends XlsBase
 
             // offset: 6; size: 8; result of the formula
             $resultType = ord($recordData[6]);
-            $isSpecialResult = (ord($recordData[12]) == 255) && (ord($recordData[13]) == 255);
-            if (($resultType == 0) && $isSpecialResult) {
+            $isSpecialResult = (ord($recordData[12]) === 255) && (ord($recordData[13]) === 255);
+            if (($resultType === 0) && $isSpecialResult) {
                 // String formula. Result follows in appended STRING record
                 $dataType = DataType::TYPE_STRING;
 
@@ -3078,15 +3078,15 @@ class Xls extends XlsBase
 
                 // read STRING record
                 $value = $this->readString();
-            } elseif (($resultType == 1) && $isSpecialResult) {
+            } elseif (($resultType === 1) && $isSpecialResult) {
                 // Boolean formula. Result is in +2; 0=false, 1=true
                 $dataType = DataType::TYPE_BOOL;
                 $value = (bool) ord($recordData[8]);
-            } elseif (($resultType == 2) && $isSpecialResult) {
+            } elseif (($resultType === 2) && $isSpecialResult) {
                 // Error formula. Error code is in +2
                 $dataType = DataType::TYPE_ERROR;
                 $value = Xls\ErrorCode::lookup(ord($recordData[8]));
-            } elseif (($resultType == 3) && $isSpecialResult) {
+            } elseif (($resultType === 3) && $isSpecialResult) {
                 // Formula result is a null string
                 $dataType = DataType::TYPE_NULL;
                 $value = '';
@@ -3776,9 +3776,9 @@ class Xls extends XlsBase
                 $hyperlinkType = 'UNC';
             } elseif (!$isFileLinkOrUrl) {
                 $hyperlinkType = 'workbook';
-            } elseif (ord($recordData[$offset]) == 0x03) {
+            } elseif (ord($recordData[$offset]) === 0x03) {
                 $hyperlinkType = 'local';
-            } elseif (ord($recordData[$offset]) == 0xE0) {
+            } elseif (ord($recordData[$offset]) === 0xE0) {
                 $hyperlinkType = 'URL';
             }
 
@@ -3975,7 +3975,7 @@ class Xls extends XlsBase
 
         // offset: 12; size: 2; Shared feature type index (2=Enhanced Protetion, 4=SmartTag)
         $isf = self::getUInt2d($recordData, 12);
-        if ($isf != 2) {
+        if ($isf !== 2) {
             return;
         }
 
@@ -4075,7 +4075,7 @@ class Xls extends XlsBase
 
             // offset: 12; size: 2; shared feature type, 2 = enhanced protection, 4 = smart tag
             $isf = self::getUInt2d($recordData, 12);
-            if ($isf != 2) {
+            if ($isf !== 2) {
                 // we only read FEAT records of type 2
                 return;
             }
@@ -4128,7 +4128,7 @@ class Xls extends XlsBase
 
         // check if we are reading drawing data
         // this is in case a free CONTINUE record occurs in other circumstances we are unaware of
-        if ($this->drawingData == '') {
+        if ($this->drawingData === '') {
             // move stream pointer to next record
             $this->pos += 4 + $length;
 

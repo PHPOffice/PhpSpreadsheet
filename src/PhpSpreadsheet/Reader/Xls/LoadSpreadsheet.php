@@ -652,7 +652,7 @@ class LoadSpreadsheet extends Xls
                                     $extractedRange = str_replace('$', '', $extractedRange);
 
                                     $coordinateStrings = explode(':', $extractedRange);
-                                    if (count($coordinateStrings) == 2) {
+                                    if (count($coordinateStrings) === 2) {
                                         [$firstColumn, $firstRow] = Coordinate::coordinateFromString($coordinateStrings[0]);
                                         [$lastColumn, $lastRow] = Coordinate::coordinateFromString($coordinateStrings[1]);
                                         $firstRow = (int) $firstRow;

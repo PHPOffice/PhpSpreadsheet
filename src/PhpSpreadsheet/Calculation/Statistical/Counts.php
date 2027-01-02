@@ -86,7 +86,7 @@ class Counts extends AggregateBase
         $aArgs = Functions::flattenArray($range);
         foreach ($aArgs as $arg) {
             // Is it a blank cell?
-            if (($arg === null) || ((is_string($arg)) && ($arg == ''))) {
+            if (($arg === null) || ((is_string($arg)) && ($arg === ''))) {
                 ++$returnValue;
             }
         }

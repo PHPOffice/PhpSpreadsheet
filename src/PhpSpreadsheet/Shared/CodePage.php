@@ -100,7 +100,7 @@ class CodePage
                 return $value;
             }
         }
-        if ($codePage == 720 || $codePage == 32769) {
+        if ($codePage === 720 || $codePage === 32769) {
             throw new PhpSpreadsheetException("Code page $codePage not supported."); //    OEM Arabic
         }
 

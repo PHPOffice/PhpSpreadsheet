@@ -101,7 +101,7 @@ class PolynomialBestFit extends BestFit
      */
     public function getSlope(int $dp = 0): float
     {
-        if ($dp != 0) {
+        if ($dp !== 0) {
             $coefficients = [];
             foreach ($this->slope as $coefficient) { //* @phpstan-ignore foreach.nonIterable (this whole class is a mess)
                 /** @var float|int $coefficient */

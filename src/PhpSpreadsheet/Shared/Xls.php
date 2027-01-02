@@ -242,10 +242,10 @@ class Xls
         // Bitmap isn't allowed to start or finish in a hidden cell, i.e. a cell
         // with zero height or width.
         if (
-            self::sizeCol($worksheet, Coordinate::stringFromColumnIndex($col_start)) == 0
-            || self::sizeCol($worksheet, Coordinate::stringFromColumnIndex($col_end)) == 0
-            || self::sizeRow($worksheet, $row_start + 1) == 0
-            || self::sizeRow($worksheet, $row_end + 1) == 0
+            self::sizeCol($worksheet, Coordinate::stringFromColumnIndex($col_start)) === 0
+            || self::sizeCol($worksheet, Coordinate::stringFromColumnIndex($col_end)) === 0
+            || self::sizeRow($worksheet, $row_start + 1) === 0
+            || self::sizeRow($worksheet, $row_end + 1) === 0
         ) {
             return null;
         }

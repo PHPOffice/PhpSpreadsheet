@@ -483,7 +483,7 @@ class Styles extends BaseParserClass
             if ($this->styleXml->cellStyles) {
                 foreach ($this->styleXml->cellStyles->cellStyle as $cellStylex) {
                     $cellStyle = Xlsx::getAttributes($cellStylex);
-                    if ((int) ($cellStyle['builtinId']) == 0) {
+                    if ((int) ($cellStyle['builtinId']) === 0) {
                         if (isset($this->cellStyles[(int) ($cellStyle['xfId'])])) {
                             // Set default style
                             $style = new Style();

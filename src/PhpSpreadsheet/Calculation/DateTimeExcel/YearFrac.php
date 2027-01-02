@@ -101,9 +101,9 @@ class YearFrac
         $endDay = (int) DateParts::day($endDate);
         $startMonthDay = 100 * $startMonth + $startDay;
         $endMonthDay = 100 * $endMonth + $endDay;
-        if ($years == 1) {
+        if ($years === 1) {
             $tmpCalcAnnualBasis = 365 + (int) Helpers::isLeapYear($endYear);
-        } elseif ($years == 2 && $startMonthDay >= $endMonthDay) {
+        } elseif ($years === 2 && $startMonthDay >= $endMonthDay) {
             if (Helpers::isLeapYear($startYear)) {
                 $tmpCalcAnnualBasis = 365 + (int) ($startMonthDay <= 229);
             } elseif (Helpers::isLeapYear($endYear)) {

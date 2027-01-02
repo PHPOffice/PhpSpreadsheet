@@ -42,7 +42,7 @@ abstract class Coordinate
             }
         } elseif (self::coordinateIsRange($cellAddress)) {
             throw new Exception('Cell coordinate string can not be a range of cells');
-        } elseif ($cellAddress == '') {
+        } elseif ($cellAddress === '') {
             throw new Exception('Cell coordinate can not be zero-length string');
         }
 

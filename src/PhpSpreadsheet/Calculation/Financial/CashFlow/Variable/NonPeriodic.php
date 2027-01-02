@@ -142,7 +142,7 @@ class NonPeriodic
         if (!$valuesIsArray && !$datesIsArray) {
             return ExcelError::NA();
         }
-        if (count($values) != count($dates)) {
+        if (count($values) !== count($dates)) {
             return ExcelError::NAN();
         }
 
@@ -314,7 +314,7 @@ class NonPeriodic
             throw new Exception(ExcelError::VALUE());
         }
         $valCount = count($values);
-        if ($valCount != count($dates)) {
+        if ($valCount !== count($dates)) {
             throw new Exception(ExcelError::NAN());
         }
         if (count($values) > 1 && ((min($values) > 0) || (max($values) < 0))) {

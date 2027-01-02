@@ -99,7 +99,7 @@ class Erf
             $term *= $xsqr / $j;
             $sum += $term / (2 * $j + 1);
             ++$j;
-            if ($sum == 0.0) {
+            if ($sum === 0.0) {
                 break;
             }
         } while (abs($term / $sum) > Functions::PRECISION);

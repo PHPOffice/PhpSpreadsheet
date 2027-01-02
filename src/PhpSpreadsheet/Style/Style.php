@@ -289,18 +289,18 @@ class Style extends Supervisor
                 // loop through up to 3 x 3 = 9 regions
                 for ($x = 1; $x <= $xMax; ++$x) {
                     // start column index for region
-                    $colStart = ($x == 3)
+                    $colStart = ($x === 3)
                         ? Coordinate::stringFromColumnIndex($rangeEndIndexes[0])
                         : Coordinate::stringFromColumnIndex($rangeStartIndexes[0] + $x - 1);
                     // end column index for region
-                    $colEnd = ($x == 1)
+                    $colEnd = ($x === 1)
                         ? Coordinate::stringFromColumnIndex($rangeStartIndexes[0])
                         : Coordinate::stringFromColumnIndex($rangeEndIndexes[0] - $xMax + $x);
 
                     for ($y = 1; $y <= $yMax; ++$y) {
                         // which edges are touching the region
                         $edges = [];
-                        if ($x == 1) {
+                        if ($x === 1) {
                             // are we at left edge
                             $edges[] = 'left';
                         }
@@ -308,7 +308,7 @@ class Style extends Supervisor
                             // are we at right edge
                             $edges[] = 'right';
                         }
-                        if ($y == 1) {
+                        if ($y === 1) {
                             // are we at top edge?
                             $edges[] = 'top';
                         }
@@ -318,11 +318,11 @@ class Style extends Supervisor
                         }
 
                         // start row index for region
-                        $rowStart = ($y == 3)
+                        $rowStart = ($y === 3)
                             ? $rangeEndIndexes[1] : $rangeStartIndexes[1] + $y - 1;
 
                         // end row index for region
-                        $rowEnd = ($y == 1)
+                        $rowEnd = ($y === 1)
                             ? $rangeStartIndexes[1] : $rangeEndIndexes[1] - $yMax + $y;
 
                         // build range for region

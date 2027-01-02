@@ -436,14 +436,14 @@ class Worksheet
     private static function checkSheetCodeName(string $sheetCodeName): string
     {
         $charCount = StringHelper::countCharacters($sheetCodeName);
-        if ($charCount == 0) {
+        if ($charCount === 0) {
             throw new Exception('Sheet code name cannot be empty.');
         }
         // Some of the printable ASCII characters are invalid:  * : / \ ? [ ] and  first and last characters cannot be a "'"
         if (
             (str_replace(self::INVALID_CHARACTERS, '', $sheetCodeName) !== $sheetCodeName)
-            || (StringHelper::substring($sheetCodeName, -1, 1) == '\'')
-            || (StringHelper::substring($sheetCodeName, 0, 1) == '\'')
+            || (StringHelper::substring($sheetCodeName, -1, 1) === '\'')
+            || (StringHelper::substring($sheetCodeName, 0, 1) === '\'')
         ) {
             throw new Exception('Invalid character found in sheet code name');
         }
@@ -934,11 +934,11 @@ class Worksheet
                     $i = 1;
                     while ($this->parent->sheetNameExists($title . ' ' . $i)) {
                         ++$i;
-                        if ($i == 10) {
+                        if ($i === 10) {
                             if (StringHelper::countCharacters($title) > 28) {
                                 $title = StringHelper::substring($title, 0, 28);
                             }
-                        } elseif ($i == 100) {
+                        } elseif ($i === 100) {
                             if (StringHelper::countCharacters($title) > 27) {
                                 $title = StringHelper::substring($title, 0, 27);
                             }
@@ -3038,7 +3038,7 @@ class Worksheet
             throw new Exception('Cell coordinate string can not be a range of cells.');
         } elseif (str_contains($cellAddress, '$')) {
             throw new Exception('Cell coordinate string must not be absolute.');
-        } elseif ($cellAddress == '') {
+        } elseif ($cellAddress === '') {
             throw new Exception('Cell coordinate can not be zero-length string.');
         }
         // Check if we have a comment for this cell and delete it
@@ -3063,7 +3063,7 @@ class Worksheet
             throw new Exception('Cell coordinate string can not be a range of cells.');
         } elseif (str_contains($cellAddress, '$')) {
             throw new Exception('Cell coordinate string must not be absolute.');
-        } elseif ($cellAddress == '') {
+        } elseif ($cellAddress === '') {
             throw new Exception('Cell coordinate can not be zero-length string.');
         }
 
@@ -4137,11 +4137,11 @@ class Worksheet
                     $i = 1;
                     while ($this->getParentOrThrow()->sheetCodeNameExists($codeName . '_' . $i)) {
                         ++$i;
-                        if ($i == 10) {
+                        if ($i === 10) {
                             if (StringHelper::countCharacters($codeName) > 28) {
                                 $codeName = StringHelper::substring($codeName, 0, 28);
                             }
-                        } elseif ($i == 100) {
+                        } elseif ($i === 100) {
                             if (StringHelper::countCharacters($codeName) > 27) {
                                 $codeName = StringHelper::substring($codeName, 0, 27);
                             }

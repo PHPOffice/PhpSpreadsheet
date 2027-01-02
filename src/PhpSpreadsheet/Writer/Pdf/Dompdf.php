@@ -41,7 +41,7 @@ class Dompdf extends Pdf
             $paperSize = [0.0, 0.0, $paperSize[0], $paperSize[1]];
         }
 
-        $orientation = ($orientation == 'L') ? 'landscape' : 'portrait';
+        $orientation = ($orientation === 'L') ? 'landscape' : 'portrait';
 
         //  Create PDF
         $pdf = $this->createExternalWriterInstance();

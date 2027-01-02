@@ -367,7 +367,7 @@ class Chart extends WriterPart
                 $objWriter->writeAttribute('val', '150');
                 $objWriter->endElement();
 
-                if ($plotGroupingType == 'percentStacked' || $plotGroupingType == 'stacked') {
+                if ($plotGroupingType === 'percentStacked' || $plotGroupingType === 'stacked') {
                     $objWriter->startElement('c:overlap');
                     $objWriter->writeAttribute('val', '100');
                     $objWriter->endElement();

@@ -54,7 +54,7 @@ class PowerBestFit extends BestFit
      */
     public function getIntersect(int $dp = 0): float
     {
-        if ($dp != 0) {
+        if ($dp !== 0) {
             return round(exp($this->intersect), $dp);
         }
 

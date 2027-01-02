@@ -261,7 +261,7 @@ class Biff8 extends Xls
         $fc = Coordinate::stringFromColumnIndex($fc + 1);
         $lc = Coordinate::stringFromColumnIndex($lc + 1);
 
-        if ($fr == $lr && $fc == $lc) {
+        if ($fr === $lr && $fc == $lc) {
             return "$fc$fr";
         }
 

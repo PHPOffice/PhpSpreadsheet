@@ -191,7 +191,7 @@ class Sort extends LookupRefValidations
     private static function validateSortOrder(mixed $sortOrder): int
     {
         $sortOrder = self::validateInt($sortOrder);
-        if (($sortOrder == self::ORDER_ASCENDING || $sortOrder === self::ORDER_DESCENDING) === false) {
+        if (($sortOrder === self::ORDER_ASCENDING || $sortOrder === self::ORDER_DESCENDING) === false) {
             throw new Exception(ExcelError::VALUE());
         }
 

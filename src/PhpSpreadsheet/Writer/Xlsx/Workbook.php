@@ -251,12 +251,12 @@ class Workbook extends WriterPart
      */
     private function writeSheet(XMLWriter $objWriter, string $worksheetName, int $worksheetId = 1, int $relId = 1, string $sheetState = 'visible'): void
     {
-        if ($worksheetName != '') {
+        if ($worksheetName !== '') {
             // Write sheet
             $objWriter->startElement('sheet');
             $objWriter->writeAttribute('name', $worksheetName);
             $objWriter->writeAttribute('sheetId', (string) $worksheetId);
-            if ($sheetState !== 'visible' && $sheetState != '') {
+            if ($sheetState !== 'visible' && $sheetState !== '') {
                 $objWriter->writeAttribute('state', $sheetState);
             }
             $objWriter->writeAttribute('r:id', 'rId' . $relId);

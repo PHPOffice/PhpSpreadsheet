@@ -161,10 +161,10 @@ class Floor
      */
     private static function argumentsOkPrecise(float $number, float $significance): string|float
     {
-        if ($significance == 0.0) {
+        if ($significance === 0.0) {
             return ExcelError::DIV0();
         }
-        if ($number == 0.0) {
+        if ($number === 0.0) {
             return 0.0;
         }
 
@@ -196,7 +196,7 @@ class Floor
      */
     private static function floorMathTest(float $number, float $significance, int $mode): bool
     {
-        return Helpers::returnSign($significance) == -1 || (Helpers::returnSign($number) == -1 && !empty($mode));
+        return Helpers::returnSign($significance) === -1 || (Helpers::returnSign($number) === -1 && !empty($mode));
     }
 
     /**
@@ -204,10 +204,10 @@ class Floor
      */
     private static function argumentsOk(float $number, float $significance): string|float
     {
-        if ($significance == 0.0) {
+        if ($significance === 0.0) {
             return ExcelError::DIV0();
         }
-        if ($number == 0.0) {
+        if ($number === 0.0) {
             return 0.0;
         }
         $signSig = Helpers::returnSign($significance);
