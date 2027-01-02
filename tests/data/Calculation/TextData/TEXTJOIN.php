@@ -46,7 +46,7 @@ return [
         ['-', true, 'Boolean', '', true],
     ],
     [
-        'Boolean-TRUE',
+        'Boolean-  -TRUE',
         ['-', true, 'Boolean', '  ', true],
     ],
     [
