@@ -18,7 +18,7 @@ class FillTest extends TestCase
         $fill->setFillType(Fill::FILL_PATTERN_GRAY125);
         $fill->setStartColor($startColor);
         $fill->setEndColor($endColor);
-        self::assertEquals('FF0000', $fill->getStartColor()->getRGB());
-        self::assertEquals('00FFFF', $fill->getEndColor()->getRGB());
+        self::assertSame('FF0000', $fill->getStartColor()->getRGB());
+        self::assertSame('00FFFF', $fill->getEndColor()->getRGB());
     }
 }

@@ -55,7 +55,7 @@ class AutoFilterAverageTop10Test extends SetupTeardown
             )
             ->setRuleType(Rule::AUTOFILTER_RULETYPE_DYNAMICFILTER);
 
-        self::assertEquals($expectedVisible, $this->getVisible());
+        self::assertSame($expectedVisible, $this->getVisible());
     }
 
     public static function providerTop10(): array
@@ -86,7 +86,7 @@ class AutoFilterAverageTop10Test extends SetupTeardown
             )
             ->setRuleType(Rule::AUTOFILTER_RULETYPE_TOPTENFILTER);
 
-        self::assertEquals($expectedVisible, $this->getVisible());
+        self::assertSame($expectedVisible, $this->getVisible());
     }
 
     public function initsheetTies(): Worksheet
@@ -137,7 +137,7 @@ class AutoFilterAverageTop10Test extends SetupTeardown
             )
             ->setRuleType(Rule::AUTOFILTER_RULETYPE_TOPTENFILTER);
 
-        self::assertEquals($expectedVisible, $this->getVisible());
+        self::assertSame($expectedVisible, $this->getVisible());
     }
 
     public function testTop10Exceeds500(): void

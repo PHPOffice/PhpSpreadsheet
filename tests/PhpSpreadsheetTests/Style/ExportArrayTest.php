@@ -30,7 +30,7 @@ class ExportArrayTest extends TestCase
         $cell1style->getFill()->setStartColor(new Color('FF0000FF'));
         $cell1style->getFill()->setEndColor(new Color('FF00FF00'));
         $cell1style->getFont()->setUnderline(true);
-        self::assertEquals(Font::UNDERLINE_SINGLE, $cell1style->getFont()->getUnderline());
+        self::assertSame(Font::UNDERLINE_SINGLE, $cell1style->getFont()->getUnderline());
         $cell1style->getProtection()->setHidden(Protection::PROTECTION_UNPROTECTED);
         $cell1style->getProtection()->setLocked(Protection::PROTECTION_UNPROTECTED);
         /** @var mixed[][] */
@@ -40,21 +40,21 @@ class ExportArrayTest extends TestCase
         $cell2style = $cell2->getStyle();
         $cell2style->applyFromArray($styleArray);
 
-        self::AssertEquals($cell1style->getAlignment()->getHorizontal(), $cell2style->getAlignment()->getHorizontal());
-        self::AssertEquals($cell1style->getFont()->getColor()->getARGB(), $cell2style->getFont()->getColor()->getARGB());
-        self::AssertEquals($cell1style->getFont()->getBold(), $cell2style->getFont()->getBold());
-        self::AssertEquals($cell1style->getFont()->getUnderline(), $cell2style->getFont()->getUnderline());
-        self::AssertEquals($cell1style->getFill()->getFillType(), $cell2style->getFill()->getFillType());
-        self::AssertEquals($cell1style->getFill()->getStartColor()->getARGB(), $cell2style->getFill()->getStartColor()->getARGB());
-        self::AssertEquals($cell1style->getFill()->getEndColor()->getARGB(), $cell2style->getFill()->getEndColor()->getARGB());
-        self::AssertEquals($cell1style->getProtection()->getLocked(), $cell2style->getProtection()->getLocked());
-        self::AssertEquals($cell1style->getProtection()->getHidden(), $cell2style->getProtection()->getHidden());
+        self::assertSame($cell1style->getAlignment()->getHorizontal(), $cell2style->getAlignment()->getHorizontal());
+        self::assertSame($cell1style->getFont()->getColor()->getARGB(), $cell2style->getFont()->getColor()->getARGB());
+        self::assertSame($cell1style->getFont()->getBold(), $cell2style->getFont()->getBold());
+        self::assertSame($cell1style->getFont()->getUnderline(), $cell2style->getFont()->getUnderline());
+        self::assertSame($cell1style->getFill()->getFillType(), $cell2style->getFill()->getFillType());
+        self::assertSame($cell1style->getFill()->getStartColor()->getARGB(), $cell2style->getFill()->getStartColor()->getARGB());
+        self::assertSame($cell1style->getFill()->getEndColor()->getARGB(), $cell2style->getFill()->getEndColor()->getARGB());
+        self::assertSame($cell1style->getProtection()->getLocked(), $cell2style->getProtection()->getLocked());
+        self::assertSame($cell1style->getProtection()->getHidden(), $cell2style->getProtection()->getHidden());
 
-        self::AssertEquals($cell1style->getHashCode(), $cell2style->getHashCode());
-        self::AssertEquals($cell1style->getAlignment()->getHashCode(), $cell2style->getAlignment()->getHashCode());
-        self::AssertEquals($cell1style->getFont()->getHashCode(), $cell2style->getFont()->getHashCode());
-        self::AssertEquals($cell1style->getFill()->getHashCode(), $cell2style->getFill()->getHashCode());
-        self::AssertEquals($cell1style->getProtection()->getHashCode(), $cell2style->getProtection()->getHashCode());
+        self::assertSame($cell1style->getHashCode(), $cell2style->getHashCode());
+        self::assertSame($cell1style->getAlignment()->getHashCode(), $cell2style->getAlignment()->getHashCode());
+        self::assertSame($cell1style->getFont()->getHashCode(), $cell2style->getFont()->getHashCode());
+        self::assertSame($cell1style->getFill()->getHashCode(), $cell2style->getFill()->getHashCode());
+        self::assertSame($cell1style->getProtection()->getHashCode(), $cell2style->getProtection()->getHashCode());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -73,7 +73,7 @@ class ExportArrayTest extends TestCase
         $cell1style->getFill()->getEndColor()->setRGB('00FF00');
         $cell1style->getFill()->setRotation(45);
         $cell1style->getFont()->setUnderline(true);
-        self::assertEquals(Font::UNDERLINE_SINGLE, $cell1style->getFont()->getUnderline());
+        self::assertSame(Font::UNDERLINE_SINGLE, $cell1style->getFont()->getUnderline());
         $cell1style->getProtection()->applyFromArray(['hidden' => Protection::PROTECTION_UNPROTECTED, 'locked' => Protection::PROTECTION_UNPROTECTED]);
         /** @var mixed[][] */
         $styleArray = $cell1style->exportArray();
@@ -82,19 +82,19 @@ class ExportArrayTest extends TestCase
         $cell2style = $cell2->getStyle();
         $cell2style->applyFromArray($styleArray);
 
-        self::AssertEquals($cell1style->getAlignment()->getHorizontal(), $cell2style->getAlignment()->getHorizontal());
-        self::AssertEquals($cell1style->getFont()->getColor()->getARGB(), $cell2style->getFont()->getColor()->getARGB());
-        self::AssertEquals($cell1style->getFont()->getBold(), $cell2style->getFont()->getBold());
-        self::AssertEquals($cell1style->getFont()->getUnderline(), $cell2style->getFont()->getUnderline());
-        self::AssertEquals($cell1style->getFill()->getFillType(), $cell2style->getFill()->getFillType());
-        self::AssertEquals($cell1style->getFill()->getRotation(), $cell2style->getFill()->getRotation());
-        self::AssertEquals($cell1style->getFill()->getStartColor()->getARGB(), $cell2style->getFill()->getStartColor()->getARGB());
-        self::AssertEquals($cell1style->getFill()->getEndColor()->getARGB(), $cell2style->getFill()->getEndColor()->getARGB());
-        self::AssertEquals($cell1style->getProtection()->getLocked(), $cell2style->getProtection()->getLocked());
-        self::AssertEquals($cell1style->getProtection()->getHidden(), $cell2style->getProtection()->getHidden());
+        self::assertSame($cell1style->getAlignment()->getHorizontal(), $cell2style->getAlignment()->getHorizontal());
+        self::assertSame($cell1style->getFont()->getColor()->getARGB(), $cell2style->getFont()->getColor()->getARGB());
+        self::assertSame($cell1style->getFont()->getBold(), $cell2style->getFont()->getBold());
+        self::assertSame($cell1style->getFont()->getUnderline(), $cell2style->getFont()->getUnderline());
+        self::assertSame($cell1style->getFill()->getFillType(), $cell2style->getFill()->getFillType());
+        self::assertSame($cell1style->getFill()->getRotation(), $cell2style->getFill()->getRotation());
+        self::assertSame($cell1style->getFill()->getStartColor()->getARGB(), $cell2style->getFill()->getStartColor()->getARGB());
+        self::assertSame($cell1style->getFill()->getEndColor()->getARGB(), $cell2style->getFill()->getEndColor()->getARGB());
+        self::assertSame($cell1style->getProtection()->getLocked(), $cell2style->getProtection()->getLocked());
+        self::assertSame($cell1style->getProtection()->getHidden(), $cell2style->getProtection()->getHidden());
 
-        self::AssertEquals($cell1style->getFill()->getStartColor()->getHashCode(), $cell2style->getFill()->getStartColor()->getHashCode());
-        self::AssertEquals($cell1style->getFill()->getEndColor()->getHashCode(), $cell2style->getFill()->getEndColor()->getHashCode());
+        self::assertSame($cell1style->getFill()->getStartColor()->getHashCode(), $cell2style->getFill()->getStartColor()->getHashCode());
+        self::assertSame($cell1style->getFill()->getEndColor()->getHashCode(), $cell2style->getFill()->getEndColor()->getHashCode());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -107,19 +107,19 @@ class ExportArrayTest extends TestCase
         $fmt2 = '$ #,##0.000';
         $cell1style->getNumberFormat()->setFormatCode($fmt2);
         $cell1style->getFont()->setUnderline('');
-        self::assertEquals(Font::UNDERLINE_NONE, $cell1style->getFont()->getUnderline());
+        self::assertSame(Font::UNDERLINE_NONE, $cell1style->getFont()->getUnderline());
         $cell1->setValue(2345.679);
         /** @var mixed[][] */
         $styleArray = $cell1style->exportArray();
-        self::assertEquals('$ 2,345.679', $cell1->getFormattedValue());
+        self::assertSame('$ 2,345.679', $cell1->getFormattedValue());
 
         $cell2 = $sheet->getCell('B1');
         $cell2->setValue(12345.679);
         $cell2style = $cell2->getStyle();
         $cell2style->applyFromArray($styleArray);
-        self::assertEquals('$ 12,345.679', $cell2->getFormattedValue());
+        self::assertSame('$ 12,345.679', $cell2->getFormattedValue());
 
-        self::AssertEquals($cell1style->getNumberFormat()->getHashCode(), $cell2style->getNumberFormat()->getHashCode());
+        self::assertSame($cell1style->getNumberFormat()->getHashCode(), $cell2style->getNumberFormat()->getHashCode());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -132,23 +132,23 @@ class ExportArrayTest extends TestCase
         $fmt2 = '$ #,##0.000';
         $cell1style->getNumberFormat()->applyFromArray(['formatCode' => $fmt2]);
         $cell1style->getFont()->setUnderline('');
-        self::assertEquals(Font::UNDERLINE_NONE, $cell1style->getFont()->getUnderline());
+        self::assertSame(Font::UNDERLINE_NONE, $cell1style->getFont()->getUnderline());
         $cell1style->getBorders()->getTop()->setBorderStyle(Border::BORDER_THIN);
         $cell1->setValue(2345.679);
         /** @var mixed[][] */
         $styleArray = $cell1style->exportArray();
-        self::assertEquals('$ 2,345.679', $cell1->getFormattedValue());
+        self::assertSame('$ 2,345.679', $cell1->getFormattedValue());
 
         $cell2 = $sheet->getCell('B1');
         $cell2->setValue(12345.679);
         $cell2style = $cell2->getStyle();
         $cell2style->applyFromArray($styleArray);
-        self::assertEquals('$ 12,345.679', $cell2->getFormattedValue());
+        self::assertSame('$ 12,345.679', $cell2->getFormattedValue());
 
-        self::AssertEquals($cell1style->getNumberFormat()->getHashCode(), $cell2style->getNumberFormat()->getHashCode());
-        self::AssertEquals($cell1style->getBorders()->getHashCode(), $cell2style->getBorders()->getHashCode());
-        self::AssertEquals($cell1style->getBorders()->getTop()->getHashCode(), $cell2style->getBorders()->getTop()->getHashCode());
-        self::AssertEquals($cell1style->getBorders()->getTop()->getBorderStyle(), $cell2style->getBorders()->getTop()->getBorderStyle());
+        self::assertSame($cell1style->getNumberFormat()->getHashCode(), $cell2style->getNumberFormat()->getHashCode());
+        self::assertSame($cell1style->getBorders()->getHashCode(), $cell2style->getBorders()->getHashCode());
+        self::assertSame($cell1style->getBorders()->getTop()->getHashCode(), $cell2style->getBorders()->getTop()->getHashCode());
+        self::assertSame($cell1style->getBorders()->getTop()->getBorderStyle(), $cell2style->getBorders()->getTop()->getBorderStyle());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -160,7 +160,7 @@ class ExportArrayTest extends TestCase
         $cell1->setValue('Cell A1');
         $cell1style = $cell1->getStyle();
         $cell1style->getAlignment()->setTextRotation(Alignment::TEXTROTATION_STACK_EXCEL);
-        self::assertEquals(Alignment::TEXTROTATION_STACK_PHPSPREADSHEET, $cell1style->getAlignment()->getTextRotation());
+        self::assertSame(Alignment::TEXTROTATION_STACK_PHPSPREADSHEET, $cell1style->getAlignment()->getTextRotation());
         /** @var mixed[][] */
         $styleArray = $cell1style->exportArray();
         $cell2 = $sheet->getCell('B1');
@@ -168,7 +168,7 @@ class ExportArrayTest extends TestCase
         $cell2style = $cell2->getStyle();
         $cell2style->applyFromArray($styleArray);
 
-        self::AssertEquals($cell1style->getAlignment()->getTextRotation(), $cell2style->getAlignment()->getTextRotation());
+        self::assertSame($cell1style->getAlignment()->getTextRotation(), $cell2style->getAlignment()->getTextRotation());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -184,7 +184,7 @@ class ExportArrayTest extends TestCase
         $cell1style->getFill()->getStartColor()
             ->setArgb('FF112233');
         $styleArray = $cell1style->exportArray();
-        self::assertEquals(
+        self::assertSame(
             [
                 'fillType' => Fill::FILL_PATTERN_GRAY125,
                 'rotation' => 0.0,
@@ -199,7 +199,7 @@ class ExportArrayTest extends TestCase
         $cell1style = $cell1->getStyle();
         $cell1style->getFill()->setFillType(Fill::FILL_PATTERN_GRAY125);
         $styleArray = $cell1style->exportArray();
-        self::assertEquals(
+        self::assertSame(
             [
                 'fillType' => Fill::FILL_PATTERN_GRAY125,
                 'rotation' => 0.0,
@@ -214,7 +214,7 @@ class ExportArrayTest extends TestCase
             ->setFillType(Fill::FILL_PATTERN_GRAY125);
         $cell1style->getFill()->getEndColor()->setArgb('FF112233');
         $styleArray = $cell1style->exportArray();
-        self::assertEquals(
+        self::assertSame(
             [
                 'fillType' => Fill::FILL_PATTERN_GRAY125,
                 'rotation' => 0.0,
@@ -231,7 +231,7 @@ class ExportArrayTest extends TestCase
             ->setFillType(Fill::FILL_PATTERN_GRAY125);
         $cell1style->getFill()->setEndColor(new Color('FF0000FF'));
         $styleArray = $cell1style->exportArray();
-        self::assertEquals(
+        self::assertSame(
             [
                 'fillType' => Fill::FILL_PATTERN_GRAY125,
                 'rotation' => 0.0,
@@ -288,7 +288,7 @@ class ExportArrayTest extends TestCase
         );
         $cell1style = $cell1->getStyle();
         $styleArray = $cell1style->exportArray();
-        self::assertEquals(
+        self::assertSame(
             [
                 'fillType' => Fill::FILL_PATTERN_GRAY125,
                 'rotation' => 0.0,

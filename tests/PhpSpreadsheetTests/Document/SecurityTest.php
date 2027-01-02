@@ -22,13 +22,13 @@ class SecurityTest extends AbstractFunctional
         $revisionsPassword = 'revpasswd';
         $security->setRevisionsPassword($revisionsPassword);
         $hashedRevisionsPassword = $security->getRevisionsPassword();
-        self::assertNotEquals($revisionsPassword, $hashedRevisionsPassword);
+        self::assertNotSame($revisionsPassword, $hashedRevisionsPassword);
         $security->setLockWindows(true);
         $security->setLockStructure(true);
         $workbookPassword = 'wbpasswd';
         $security->setWorkbookPassword($workbookPassword);
         $hashedWorkbookPassword = $security->getWorkbookPassword();
-        self::assertNotEquals($workbookPassword, $hashedWorkbookPassword);
+        self::assertNotSame($workbookPassword, $hashedWorkbookPassword);
 
         $reloadedSpreadsheet = $this->writeAndReload($spreadsheet, 'Xlsx');
         $reloadedSecurity = $reloadedSpreadsheet->getSecurity();

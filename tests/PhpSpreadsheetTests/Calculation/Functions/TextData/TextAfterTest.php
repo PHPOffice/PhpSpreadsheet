@@ -29,7 +29,7 @@ class TextAfterTest extends AllSetupTeardown
         $worksheet->getCell('B1')->setValue("=TEXTAFTER({$args})");
 
         $result = $worksheet->getCell('B1')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerTEXTAFTER(): array

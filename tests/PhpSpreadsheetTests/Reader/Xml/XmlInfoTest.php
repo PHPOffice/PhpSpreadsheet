@@ -16,8 +16,8 @@ class XmlInfoTest extends TestCase
         $reader = new Xml();
         $names = $reader->listWorksheetNames($filename);
         self::assertCount(2, $names);
-        self::assertEquals('Sample Data', $names[0]);
-        self::assertEquals('Report Data', $names[1]);
+        self::assertSame('Sample Data', $names[0]);
+        self::assertSame('Report Data', $names[1]);
     }
 
     public function testListNamesInvalidFile(): void
@@ -61,7 +61,7 @@ class XmlInfoTest extends TestCase
                 'sheetState' => 'visible',
             ],
         ];
-        self::assertEquals($expected, $info);
+        self::assertSame($expected, $info);
     }
 
     public function testListInfoInvalidFile(): void

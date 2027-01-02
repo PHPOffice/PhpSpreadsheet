@@ -92,7 +92,7 @@ class ImLog2Test extends ComplexAssert
 
         $formula = "=IMLOG2({$complex})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerImLog2Array(): array

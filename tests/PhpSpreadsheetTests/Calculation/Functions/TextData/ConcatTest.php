@@ -22,7 +22,7 @@ class ConcatTest extends AllSetupTeardown
         }
         $this->setCell('B1', "=CONCAT($finalArg)");
         $result = $sheet->getCell('B1')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerCONCAT(): array

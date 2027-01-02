@@ -21,7 +21,7 @@ class IsTextTest extends TestCase
     public function testIsText(bool $expectedResult, mixed $value): void
     {
         $result = Value::isText($value);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerIsText(): array

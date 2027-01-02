@@ -30,7 +30,7 @@ class Issue2266Test extends AbstractFunctional
 
         self::assertCount(1, $reloadedSpreadsheet->getAllSheets());
         self::assertCount(0, $reloadedSpreadsheet->getDefinedNames());
-        self::assertNotEquals('Sheet2', $reloadedSpreadsheet->getSheet(0)->getTitle());
+        self::assertNotSame('Sheet2', $reloadedSpreadsheet->getSheet(0)->getTitle());
 
         $reloadedSpreadsheet->disconnectWorksheets();
     }

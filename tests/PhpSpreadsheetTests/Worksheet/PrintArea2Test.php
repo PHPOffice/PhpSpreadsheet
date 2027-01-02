@@ -66,11 +66,11 @@ class PrintArea2Test extends TestCase
         $sheet = $this->spreadsheet->getActiveSheet();
         $pageSetup = $sheet->getPageSetup();
         $pageSetup->setPrintArea('A1:B2,D3:F5,G6:I8');
-        self::assertSame($pageSetup->getPrintArea(), 'A1:B2,D3:F5,G6:I8');
+        self::assertSame('A1:B2,D3:F5,G6:I8', $pageSetup->getPrintArea());
         $pageSetup->clearPrintArea(9);
-        self::assertSame($pageSetup->getPrintArea(), 'A1:B2,D3:F5,G6:I8');
+        self::assertSame('A1:B2,D3:F5,G6:I8', $pageSetup->getPrintArea());
         $pageSetup->clearPrintArea(2);
-        self::assertSame($pageSetup->getPrintArea(), 'A1:B2,G6:I8');
+        self::assertSame('A1:B2,G6:I8', $pageSetup->getPrintArea());
         $pageSetup->clearPrintArea();
         self::assertSame('', $pageSetup->getPrintArea());
     }

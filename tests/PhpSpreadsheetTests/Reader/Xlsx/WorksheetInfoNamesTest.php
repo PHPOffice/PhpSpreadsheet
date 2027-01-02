@@ -56,7 +56,7 @@ class WorksheetInfoNamesTest extends TestCase
             ],
         ];
 
-        self::assertEquals($expected, $actual);
+        self::assertSame($expected, $actual);
     }
 
     public function testListWorksheetNames(): void
@@ -67,7 +67,7 @@ class WorksheetInfoNamesTest extends TestCase
 
         $expected = ['Sheet1'];
 
-        self::assertEquals($expected, $actual);
+        self::assertSame($expected, $actual);
     }
 
     public function testListWorksheetNamesNamespace(): void
@@ -78,7 +78,7 @@ class WorksheetInfoNamesTest extends TestCase
 
         $expected = ['transactions'];
 
-        self::assertEquals($expected, $actual);
+        self::assertSame($expected, $actual);
     }
 
     public function testListWorksheetNamesChartSheet(): void
@@ -89,7 +89,7 @@ class WorksheetInfoNamesTest extends TestCase
 
         $expected = ['Sheet1', 'Chart1'];
 
-        self::assertEquals($expected, $actual);
+        self::assertSame($expected, $actual);
     }
 
     public function testListWorksheetInfoChartSheet(): void

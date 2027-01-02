@@ -24,7 +24,7 @@ class CodePageTest extends TestCase
         if (is_array($expectedResult)) {
             self::assertContains($result, $expectedResult);
         } else {
-            self::assertEquals($expectedResult, $result);
+            self::assertSame($expectedResult, $result);
         }
     }
 
@@ -46,7 +46,7 @@ class CodePageTest extends TestCase
             $covered[$test[1]] = 1;
         }
         foreach ($covered as $key => $val) {
-            self::assertEquals(1, $val, "Codepage $key not tested");
+            self::assertSame(1, $val, "Codepage $key not tested");
         }
     }
 
@@ -57,7 +57,7 @@ class CodePageTest extends TestCase
         try {
             CodePage::numberToName($invalidCodePage);
         } catch (Exception $e) {
-            self::assertEquals($e->getMessage(), 'Unknown codepage: 12345');
+            self::assertSame('Unknown codepage: 12345', $e->getMessage());
 
             return;
         }
@@ -71,7 +71,7 @@ class CodePageTest extends TestCase
         try {
             CodePage::numberToName($unsupportedCodePage);
         } catch (Exception $e) {
-            self::assertEquals($e->getMessage(), 'Code page 720 not supported.');
+            self::assertSame('Code page 720 not supported.', $e->getMessage());
 
             return;
         }

@@ -18,10 +18,10 @@ class RemoveTableTest extends SetupTeardown
         $table->setName('Table1');
         $sheet->addTable($table);
 
-        self::assertEquals(1, $sheet->getTableCollection()->count());
+        self::assertCount(1, $sheet->getTableCollection());
 
         $sheet->removeTableByName('table1'); // case-insensitive
-        self::assertEquals(0, $sheet->getTableCollection()->count());
+        self::assertCount(0, $sheet->getTableCollection());
     }
 
     public function testRemoveCollection(): void
@@ -32,9 +32,9 @@ class RemoveTableTest extends SetupTeardown
         $table->setName('Table1');
         $sheet->addTable($table);
 
-        self::assertEquals(1, $sheet->getTableCollection()->count());
+        self::assertCount(1, $sheet->getTableCollection());
 
         $sheet->removeTableCollection();
-        self::assertEquals(0, $sheet->getTableCollection()->count());
+        self::assertCount(0, $sheet->getTableCollection());
     }
 }

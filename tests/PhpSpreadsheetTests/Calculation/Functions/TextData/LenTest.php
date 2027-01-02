@@ -21,7 +21,7 @@ class LenTest extends AllSetupTeardown
             $sheet->getCell('B1')->setValue('=LEN(A1)');
         }
         $result = $sheet->getCell('B1')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerLEN(): array

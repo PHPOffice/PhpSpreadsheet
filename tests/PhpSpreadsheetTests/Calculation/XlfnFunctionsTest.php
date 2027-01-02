@@ -123,17 +123,17 @@ class XlfnFunctionsTest extends \PHPUnit\Framework\TestCase
         );
         foreach ($formulas as $values) {
             $sheet = $rdobj->setActiveSheetIndexByName($values[0]);
-            self::assertEquals($values[3], $sheet->getCell($values[1])->getValue());
+            self::assertSame($values[3], $sheet->getCell($values[1])->getValue());
             if ($values[4] !== null) {
                 self::assertEquals($values[4], $sheet->getCell($values[1])->getCalculatedValue());
             }
         }
         $sheet = $rdobj->setActiveSheetIndexByName('2013');
         $cond = $sheet->getConditionalStyles('A3:A5');
-        self::assertEquals('ISOWEEKNUM(A3)<10', $cond[0]->getConditions()[0]);
-        self::assertEquals('ISOWEEKNUM(A3)>40', $cond[1]->getConditions()[0]);
+        self::assertSame('ISOWEEKNUM(A3)<10', $cond[0]->getConditions()[0]);
+        self::assertSame('ISOWEEKNUM(A3)>40', $cond[1]->getConditions()[0]);
         $cond = $sheet->getConditionalStyles('B3:B5');
-        self::assertEquals('ABS(B3)<2', $cond[0]->getConditions()[0]);
-        self::assertEquals('ABS(B3)>2', $cond[1]->getConditions()[0]);
+        self::assertSame('ABS(B3)<2', $cond[0]->getConditions()[0]);
+        self::assertSame('ABS(B3)>2', $cond[1]->getConditions()[0]);
     }
 }

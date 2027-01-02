@@ -45,7 +45,7 @@ class CommentTest extends TestCase
             'X11', 'AD11', 'AN11',
             'X12', 'AD12', 'AN12',
         ];
-        self::assertEquals($expectedComments, array_keys($sheet->getComments()));
+        self::assertSame($expectedComments, array_keys($sheet->getComments()));
         self::assertStringContainsString('.png', $sheet->getComment('X4')->getBackgroundImage()->getPath());
         self::assertStringContainsString('.jpeg', $sheet->getComment('AN12')->getBackgroundImage()->getPath());
         $spreadsheet->disconnectWorksheets();

@@ -37,6 +37,6 @@ class ColumnWidthTest extends AbstractFunctional
 
         self::assertArrayHasKey('A', $columnDimensions);
         $column = array_shift($columnDimensions);
-        self::assertEquals(20, $column->getWidth());
+        self::assertSame(20.0, $column->getWidth());
     }
 }

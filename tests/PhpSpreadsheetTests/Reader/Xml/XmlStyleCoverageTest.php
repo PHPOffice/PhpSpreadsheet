@@ -17,7 +17,7 @@ class XmlStyleCoverageTest extends TestCase
         $styles = Xml::XmlMappings();
         /** @var string[] */
         $borders = $styles['borderStyle'];
-        self::assertEquals($expectedResult, $borders[$style]);
+        self::assertSame($expectedResult, $borders[$style]);
     }
 
     public function testBorderStyleCoverage(): void
@@ -35,7 +35,7 @@ class XmlStyleCoverageTest extends TestCase
             $covered[$test[0]] = 1;
         }
         foreach ($covered as $key => $val) {
-            self::assertEquals(1, $val, "Borderstyle $key not tested");
+            self::assertSame(1, $val, "Borderstyle $key not tested");
         }
     }
 
@@ -45,7 +45,7 @@ class XmlStyleCoverageTest extends TestCase
         $styles = Xml::xmlMappings();
         /** @var string[] */
         $borders = $styles['fillType'];
-        self::assertEquals($expectedResult, $borders[$style]);
+        self::assertSame($expectedResult, $borders[$style]);
     }
 
     public function testFillTypeCoverage(): void
@@ -63,7 +63,7 @@ class XmlStyleCoverageTest extends TestCase
             $covered[$test[0]] = 1;
         }
         foreach ($covered as $key => $val) {
-            self::assertEquals(1, $val, "fillType $key not tested");
+            self::assertSame(1, $val, "fillType $key not tested");
         }
     }
 

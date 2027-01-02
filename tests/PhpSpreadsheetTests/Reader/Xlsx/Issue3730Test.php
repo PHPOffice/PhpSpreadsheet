@@ -31,11 +31,11 @@ class Issue3730Test extends \PHPUnit\Framework\TestCase
         $reader = new Xlsx();
         $workSheetInfo = $reader->listWorkSheetInfo(self::$testbook);
         $info1 = $workSheetInfo[0];
-        self::assertEquals('promedia postlogs wk 2-12', $info1['worksheetName']);
-        self::assertEquals('O', $info1['lastColumnLetter']);
-        self::assertEquals(14, $info1['lastColumnIndex']);
-        self::assertEquals(99, $info1['totalRows']);
-        self::assertEquals(15, $info1['totalColumns']);
+        self::assertSame('promedia postlogs wk 2-12', $info1['worksheetName']);
+        self::assertSame('O', $info1['lastColumnLetter']);
+        self::assertSame(14, $info1['lastColumnIndex']);
+        self::assertSame(99, $info1['totalRows']);
+        self::assertSame(15, $info1['totalColumns']);
     }
 
     public function testSheetNames(): void
@@ -45,7 +45,7 @@ class Issue3730Test extends \PHPUnit\Framework\TestCase
         $expected = [
             'promedia postlogs wk 2-12',
         ];
-        self::assertEquals($expected, $worksheetNames);
+        self::assertSame($expected, $worksheetNames);
     }
 
     public function testLoadXlsx(): void
@@ -57,7 +57,7 @@ class Issue3730Test extends \PHPUnit\Framework\TestCase
         $sheet = $spreadsheet->getSheetByNameOrThrow('promedia postlogs wk 2-12');
         self::assertSame('ProMedia Group - DR', $sheet->getCell('G7')->getValue());
         self::assertSame('Arial', $sheet->getStyle('G7')->getFont()->getName());
-        self::assertEquals(8, $sheet->getStyle('G7')->getFont()->getSize());
+        self::assertSame(8.0, $sheet->getStyle('G7')->getFont()->getSize());
         $spreadsheet->disconnectWorksheets();
     }
 }

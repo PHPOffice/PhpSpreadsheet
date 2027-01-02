@@ -21,7 +21,7 @@ class GnumericStylesTest extends TestCase
         $styles = Gnumeric::gnumericMappings();
         /** @var string[] */
         $borders = $styles['borderStyle'];
-        self::assertEquals($expectedResult, $borders[$style]);
+        self::assertSame($expectedResult, $borders[$style]);
     }
 
     public function testBorderStyleCoverage(): void
@@ -38,7 +38,7 @@ class GnumericStylesTest extends TestCase
             $covered[$test[0]] = 1;
         }
         foreach ($covered as $key => $val) {
-            self::assertEquals(1, $val, "Borderstyle $key not tested");
+            self::assertSame(1, $val, "Borderstyle $key not tested");
         }
     }
 
@@ -48,7 +48,7 @@ class GnumericStylesTest extends TestCase
         $styles = Gnumeric::gnumericMappings();
         /** @var string[] */
         $borders = $styles['fillType'];
-        self::assertEquals($expectedResult, $borders[$style]);
+        self::assertSame($expectedResult, $borders[$style]);
     }
 
     public function testFillTypeCoverage(): void
@@ -65,7 +65,7 @@ class GnumericStylesTest extends TestCase
             $covered[$test[0]] = 1;
         }
         foreach ($covered as $key => $val) {
-            self::assertEquals(1, $val, "fillType $key not tested");
+            self::assertSame(1, $val, "fillType $key not tested");
         }
     }
 
@@ -75,7 +75,7 @@ class GnumericStylesTest extends TestCase
         $styles = Gnumeric::gnumericMappings();
         /** @var string[] */
         $borders = $styles['horizontal'];
-        self::assertEquals($expectedResult, $borders[$style]);
+        self::assertSame($expectedResult, $borders[$style]);
     }
 
     public function testHorizontalCoverage(): void
@@ -92,7 +92,7 @@ class GnumericStylesTest extends TestCase
             $covered[$test[0]] = 1;
         }
         foreach ($covered as $key => $val) {
-            self::assertEquals(1, $val, "horizontal $key not tested");
+            self::assertSame(1, $val, "horizontal $key not tested");
         }
     }
 
@@ -102,7 +102,7 @@ class GnumericStylesTest extends TestCase
         $styles = Gnumeric::gnumericMappings();
         /** @var string[] */
         $borders = $styles['underline'];
-        self::assertEquals($expectedResult, $borders[$style]);
+        self::assertSame($expectedResult, $borders[$style]);
     }
 
     public function testUnderlineCoverage(): void
@@ -120,7 +120,7 @@ class GnumericStylesTest extends TestCase
             $covered[$test[0]] = 1;
         }
         foreach ($covered as $key => $val) {
-            self::assertEquals(1, $val, "underline $key not tested");
+            self::assertSame(1, $val, "underline $key not tested");
         }
     }
 
@@ -130,7 +130,7 @@ class GnumericStylesTest extends TestCase
         $styles = Gnumeric::gnumericMappings();
         /** @var mixed[] */
         $borders = $styles['vertical'];
-        self::assertEquals($expectedResult, $borders[$style]);
+        self::assertSame($expectedResult, $borders[$style]);
     }
 
     public function testVerticalCoverage(): void
@@ -148,7 +148,7 @@ class GnumericStylesTest extends TestCase
             $covered[$test[0]] = 1;
         }
         foreach ($covered as $key => $val) {
-            self::assertEquals(1, $val, "vertical $key not tested");
+            self::assertSame(1, $val, "vertical $key not tested");
         }
     }
 
@@ -158,7 +158,7 @@ class GnumericStylesTest extends TestCase
         $styles = Gnumeric::gnumericMappings();
         /** @var string[] */
         $borders = $styles['dataType'];
-        self::assertEquals($expectedResult, $borders[$style]);
+        self::assertSame($expectedResult, $borders[$style]);
     }
 
     public function testDataTypeCoverage(): void
@@ -178,7 +178,7 @@ class GnumericStylesTest extends TestCase
             $covered[$test[0]] = 1;
         }
         foreach ($covered as $key => $val) {
-            self::assertEquals(1, $val, "dataType $key not tested");
+            self::assertSame(1, $val, "dataType $key not tested");
         }
     }
 

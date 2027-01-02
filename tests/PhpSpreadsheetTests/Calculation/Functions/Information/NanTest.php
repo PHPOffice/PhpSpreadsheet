@@ -12,6 +12,6 @@ class NanTest extends TestCase
     public function testNAN(): void
     {
         $result = ExcelError::NAN();
-        self::assertEquals('#NUM!', $result);
+        self::assertSame('#NUM!', $result);
     }
 }

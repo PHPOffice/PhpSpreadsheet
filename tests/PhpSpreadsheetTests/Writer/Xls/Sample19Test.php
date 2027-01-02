@@ -23,8 +23,8 @@ class Sample19Test extends AbstractFunctional
         $robj = $this->writeAndReload($spreadsheet, 'Xls');
         $sheet0 = $robj->setActiveSheetIndex(0);
         // Xls parser eliminates unneeded whitespace
-        self::assertEquals('=B1&" "&B2', $sheet0->getCell('B3')->getValue());
-        self::assertEquals('Maarten Balliauw', $sheet0->getCell('B3')->getCalculatedValue());
-        self::assertEquals('Lastname:Fullname:Fullname:Lastname:Maarten', $sheet0->getCell('C1')->getCalculatedValue());
+        self::assertSame('=B1&" "&B2', $sheet0->getCell('B3')->getValue());
+        self::assertSame('Maarten Balliauw', $sheet0->getCell('B3')->getCalculatedValue());
+        self::assertSame('Lastname:Fullname:Fullname:Lastname:Maarten', $sheet0->getCell('C1')->getCalculatedValue());
     }
 }

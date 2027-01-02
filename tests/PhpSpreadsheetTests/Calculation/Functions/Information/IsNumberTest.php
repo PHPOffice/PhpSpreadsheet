@@ -21,7 +21,7 @@ class IsNumberTest extends TestCase
     public function testIsNumber(bool $expectedResult, mixed $value): void
     {
         $result = Value::isNumber($value);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerIsNumber(): array

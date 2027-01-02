@@ -114,7 +114,7 @@ class Dec2BinTest extends AllSetupTeardown
 
         $formula = "=DEC2BIN({$value})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerDec2BinArray(): array

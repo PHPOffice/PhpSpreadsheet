@@ -178,7 +178,7 @@ class ContentTest extends TestCase
                 foreach ($styles as $direction => $value) {
                     $query = 'string(//office:document-content/office:automatic-styles/style:style[@style:name="' . $idStyle . '"]/style:table-cell-properties/@fo:border-' . $direction . ')';
                     $style = $xmlPath->evaluate($query);
-                    self::assertEquals($style, $value);
+                    self::assertSame($style, $value);
                 }
             }
         }

@@ -37,7 +37,7 @@ class MidTest extends AllSetupTeardown
             $sheet->getCell('B1')->setValue('=MID(A1, A2, A3)');
         }
         $result = $sheet->getCell('B1')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerMID(): array
@@ -59,7 +59,7 @@ class MidTest extends AllSetupTeardown
         $this->setCell('A3', $characters);
         $sheet->getCell('B1')->setValue('=MID(A1, A2, A3)');
         $result = $sheet->getCell('B1')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerLocaleMID(): array
@@ -86,9 +86,9 @@ class MidTest extends AllSetupTeardown
         $this->setCell('B1', '=MID(A1, 3, 1)');
         $this->setCell('B2', '=MID(A2, A1, 1)');
         $this->setCell('B3', '=MID(A2, 2, A1)');
-        self::assertEquals($resultB1, $sheet->getCell('B1')->getCalculatedValue());
-        self::assertEquals($resultB2, $sheet->getCell('B2')->getCalculatedValue());
-        self::assertEquals($resultB3, $sheet->getCell('B3')->getCalculatedValue());
+        self::assertSame($resultB1, $sheet->getCell('B1')->getCalculatedValue());
+        self::assertSame($resultB2, $sheet->getCell('B2')->getCalculatedValue());
+        self::assertSame($resultB3, $sheet->getCell('B3')->getCalculatedValue());
     }
 
     public static function providerCalculationTypeMIDTrue(): array
@@ -125,9 +125,9 @@ class MidTest extends AllSetupTeardown
         $this->setCell('B1', '=MID(A1, 3, 1)');
         $this->setCell('B2', '=MID(A2, A1, 1)');
         $this->setCell('B3', '=MID(A2, 2, A1)');
-        self::assertEquals($resultB1, $sheet->getCell('B1')->getCalculatedValue());
-        self::assertEquals($resultB2, $sheet->getCell('B2')->getCalculatedValue());
-        self::assertEquals($resultB3, $sheet->getCell('B3')->getCalculatedValue());
+        self::assertSame($resultB1, $sheet->getCell('B1')->getCalculatedValue());
+        self::assertSame($resultB2, $sheet->getCell('B2')->getCalculatedValue());
+        self::assertSame($resultB3, $sheet->getCell('B3')->getCalculatedValue());
     }
 
     public static function providerCalculationTypeMIDFalse(): array
@@ -163,9 +163,9 @@ class MidTest extends AllSetupTeardown
         $this->setCell('B1', '=MID(A1, 3, 1)');
         $this->setCell('B2', '=MID(A2, A1, 1)');
         $this->setCell('B3', '=MID(A2, 2, A1)');
-        self::assertEquals($resultB1, $sheet->getCell('B1')->getCalculatedValue());
-        self::assertEquals($resultB2, $sheet->getCell('B2')->getCalculatedValue());
-        self::assertEquals($resultB3, $sheet->getCell('B3')->getCalculatedValue());
+        self::assertSame($resultB1, $sheet->getCell('B1')->getCalculatedValue());
+        self::assertSame($resultB2, $sheet->getCell('B2')->getCalculatedValue());
+        self::assertSame($resultB3, $sheet->getCell('B3')->getCalculatedValue());
     }
 
     public static function providerCalculationTypeMIDNull(): array

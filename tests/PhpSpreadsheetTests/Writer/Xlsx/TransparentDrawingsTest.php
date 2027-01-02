@@ -22,8 +22,8 @@ class TransparentDrawingsTest extends AbstractFunctional
         $drawing = new Drawing();
         $drawing->setName('Blue Square');
         $drawing->setPath('tests/data/Writer/XLSX/blue_square.png');
-        self::assertEquals($drawing->getWidth(), 100);
-        self::assertEquals($drawing->getHeight(), 100);
+        self::assertSame($drawing->getWidth(), 100);
+        self::assertSame($drawing->getHeight(), 100);
         $drawing->setCoordinates('A1');
         $drawing->setOffsetX(30);
         $drawing->setOffsetY(10);

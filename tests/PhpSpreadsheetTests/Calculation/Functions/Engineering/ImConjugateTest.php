@@ -90,7 +90,7 @@ class ImConjugateTest extends ComplexAssert
 
         $formula = "=IMCONJUGATE({$complex})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerImConjugateArray(): array

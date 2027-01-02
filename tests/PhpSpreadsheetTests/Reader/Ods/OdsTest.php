@@ -48,9 +48,9 @@ class OdsTest extends TestCase
     public function testLoadWorksheets(): void
     {
         $spreadsheet = $this->loadDataFile();
-        self::assertEquals(2, $spreadsheet->getSheetCount());
-        self::assertEquals('Sheet1', $spreadsheet->getSheet(0)->getTitle());
-        self::assertEquals('Second Sheet', $spreadsheet->getSheet(1)->getTitle());
+        self::assertSame(2, $spreadsheet->getSheetCount());
+        self::assertSame('Sheet1', $spreadsheet->getSheet(0)->getTitle());
+        self::assertSame('Second Sheet', $spreadsheet->getSheet(1)->getTitle());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -62,9 +62,9 @@ class OdsTest extends TestCase
         $reader->setLoadSheetsOnly([$names[0]]);
         $spreadsheet = $reader->load(self::ODS_DATA_FILE);
 
-        self::assertEquals(1, $spreadsheet->getSheetCount());
+        self::assertSame(1, $spreadsheet->getSheetCount());
 
-        self::assertEquals('Sheet1', $spreadsheet->getSheet(0)->getTitle());
+        self::assertSame('Sheet1', $spreadsheet->getSheet(0)->getTitle());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -74,9 +74,9 @@ class OdsTest extends TestCase
         $reader->setLoadSheetsOnly(['Second Sheet']);
         $spreadsheet = $reader->load(self::ODS_DATA_FILE);
 
-        self::assertEquals(1, $spreadsheet->getSheetCount());
+        self::assertSame(1, $spreadsheet->getSheetCount());
 
-        self::assertEquals('Second Sheet', $spreadsheet->getSheet(0)->getTitle());
+        self::assertSame('Second Sheet', $spreadsheet->getSheet(0)->getTitle());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -113,45 +113,45 @@ class OdsTest extends TestCase
         $firstSheet = $spreadsheet->getSheet(0);
 
         // 5 rows added to test file with this PR
-        self::assertEquals(34, $firstSheet->getHighestDataRow());
-        self::assertEquals('N', $firstSheet->getHighestDataColumn());
+        self::assertSame(34, $firstSheet->getHighestDataRow());
+        self::assertSame('N', $firstSheet->getHighestDataColumn());
 
         // Simple cell value
-        self::assertEquals('Test String 1', $firstSheet->getCell('A1')->getValue());
+        self::assertSame('Test String 1', $firstSheet->getCell('A1')->getValue());
 
         // Merged cell
-        self::assertEquals('BOX', $firstSheet->getCell('B18')->getValue());
+        self::assertSame('BOX', $firstSheet->getCell('B18')->getValue());
 
         // Comments/Annotations
-        self::assertEquals(
+        self::assertSame(
             'Test for a simple colour-formatted string',
             $firstSheet->getComment('A1')->getText()->getPlainText()
         );
 
         // Data types
-        self::assertEquals(DataType::TYPE_STRING, $firstSheet->getCell('A1')->getDataType());
-        self::assertEquals(DataType::TYPE_NUMERIC, $firstSheet->getCell('B1')->getDataType()); // Int
+        self::assertSame(DataType::TYPE_STRING, $firstSheet->getCell('A1')->getDataType());
+        self::assertSame(DataType::TYPE_NUMERIC, $firstSheet->getCell('B1')->getDataType()); // Int
 
-        self::assertEquals(DataType::TYPE_NUMERIC, $firstSheet->getCell('B6')->getDataType()); // Float
-        self::assertEquals(1.23, $firstSheet->getCell('B6')->getValue());
-        self::assertEquals(0, $firstSheet->getCell('G10')->getValue());
+        self::assertSame(DataType::TYPE_NUMERIC, $firstSheet->getCell('B6')->getDataType()); // Float
+        self::assertSame(1.23, $firstSheet->getCell('B6')->getValue());
+        self::assertSame(0, $firstSheet->getCell('G10')->getValue());
 
-        self::assertEquals(DataType::TYPE_NUMERIC, $firstSheet->getCell('A10')->getDataType()); // Date
-        self::assertEquals('19-Dec-1960', $firstSheet->getCell('A10')->getFormattedValue());
+        self::assertSame(DataType::TYPE_NUMERIC, $firstSheet->getCell('A10')->getDataType()); // Date
+        self::assertSame('19-Dec-1960', $firstSheet->getCell('A10')->getFormattedValue());
 
-        self::assertEquals(DataType::TYPE_NUMERIC, $firstSheet->getCell('A13')->getDataType()); // Time
-        self::assertEquals('2:30:00', $firstSheet->getCell('A13')->getFormattedValue());
+        self::assertSame(DataType::TYPE_NUMERIC, $firstSheet->getCell('A13')->getDataType()); // Time
+        self::assertSame('2:30:00', $firstSheet->getCell('A13')->getFormattedValue());
 
-        self::assertEquals(DataType::TYPE_NUMERIC, $firstSheet->getCell('A15')->getDataType()); // Date + Time
-        self::assertEquals('19-Dec-60 1:30:00', $firstSheet->getCell('A15')->getFormattedValue());
+        self::assertSame(DataType::TYPE_NUMERIC, $firstSheet->getCell('A15')->getDataType()); // Date + Time
+        self::assertSame('19-Dec-60 1:30:00', $firstSheet->getCell('A15')->getFormattedValue());
 
-        self::assertEquals(DataType::TYPE_NUMERIC, $firstSheet->getCell('A11')->getDataType()); // Fraction
+        self::assertSame(DataType::TYPE_NUMERIC, $firstSheet->getCell('A11')->getDataType()); // Fraction
 
-        self::assertEquals(DataType::TYPE_BOOL, $firstSheet->getCell('D6')->getDataType());
+        self::assertSame(DataType::TYPE_BOOL, $firstSheet->getCell('D6')->getDataType());
         self::assertTrue($firstSheet->getCell('D6')->getValue());
 
-        self::assertEquals(DataType::TYPE_FORMULA, $firstSheet->getCell('C6')->getDataType()); // Formula
-        self::assertEquals('=TRUE()', $firstSheet->getCell('C6')->getValue()); // Formula
+        self::assertSame(DataType::TYPE_FORMULA, $firstSheet->getCell('C6')->getDataType()); // Formula
+        self::assertSame('=TRUE()', $firstSheet->getCell('C6')->getValue()); // Formula
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -163,31 +163,31 @@ class OdsTest extends TestCase
 
         $firstSheet = $spreadsheet->getSheet(0);
 
-        self::assertEquals(DataType::TYPE_NUMERIC, $firstSheet->getCell('A1')->getDataType()); // Percentage (10%)
-        self::assertEquals(0.1, $firstSheet->getCell('A1')->getValue());
+        self::assertSame(DataType::TYPE_NUMERIC, $firstSheet->getCell('A1')->getDataType()); // Percentage (10%)
+        self::assertSame(0.1, $firstSheet->getCell('A1')->getValue());
         self::assertSame('10%', $firstSheet->getCell('A1')->getFormattedValue());
-        self::assertEquals(DataType::TYPE_NUMERIC, $firstSheet->getCell('A2')->getDataType()); // Percentage (10%)
-        self::assertEquals(0.1, $firstSheet->getCell('A2')->getValue());
+        self::assertSame(DataType::TYPE_NUMERIC, $firstSheet->getCell('A2')->getDataType()); // Percentage (10%)
+        self::assertSame(0.1, $firstSheet->getCell('A2')->getValue());
         self::assertSame('10.00%', $firstSheet->getCell('A2')->getFormattedValue());
 
-        self::assertEquals(DataType::TYPE_NUMERIC, $firstSheet->getCell('A2')->getDataType()); // Percentage (10.00%)
-        self::assertEquals(0.1, $firstSheet->getCell('A2')->getValue());
+        self::assertSame(DataType::TYPE_NUMERIC, $firstSheet->getCell('A2')->getDataType()); // Percentage (10.00%)
+        self::assertSame(0.1, $firstSheet->getCell('A2')->getValue());
 
-        self::assertEquals(DataType::TYPE_NUMERIC, $firstSheet->getCell('A4')->getDataType()); // Currency (€10.00)
+        self::assertSame(DataType::TYPE_NUMERIC, $firstSheet->getCell('A4')->getDataType()); // Currency (€10.00)
         self::assertSame(10.00, $firstSheet->getCell('A4')->getValue());
         self::assertSame('10.00 €', $firstSheet->getCell('A4')->getFormattedValue());
-        self::assertEquals(DataType::TYPE_NUMERIC, $firstSheet->getCell('B4')->getDataType()); // Currency ($10)
+        self::assertSame(DataType::TYPE_NUMERIC, $firstSheet->getCell('B4')->getDataType()); // Currency ($10)
         self::assertSame(10.00, $firstSheet->getCell('B4')->getValue());
         self::assertSame('$10 ', $firstSheet->getCell('B4')->getFormattedValue());
-        self::assertEquals(DataType::TYPE_NUMERIC, $firstSheet->getCell('C4')->getDataType()); // Currency (€10.12)
-        self::assertEquals(10.12, $firstSheet->getCell('C4')->getValue());
+        self::assertSame(DataType::TYPE_NUMERIC, $firstSheet->getCell('C4')->getDataType()); // Currency (€10.12)
+        self::assertSame(10.12, $firstSheet->getCell('C4')->getValue());
         self::assertSame('10.12 €', $firstSheet->getCell('C4')->getFormattedValue());
 
-        self::assertEquals(DataType::TYPE_NUMERIC, $firstSheet->getCell('A5')->getDataType()); // Currency ($20)
+        self::assertSame(DataType::TYPE_NUMERIC, $firstSheet->getCell('A5')->getDataType()); // Currency ($20)
         self::assertSame(20.00, $firstSheet->getCell('A5')->getValue());
         self::assertSame('$20 ', $firstSheet->getCell('A5')->getFormattedValue());
-        self::assertEquals(DataType::TYPE_NUMERIC, $firstSheet->getCell('C5')->getDataType()); // Currency ($20.34)
-        self::assertEquals(20.34, $firstSheet->getCell('C5')->getValue());
+        self::assertSame(DataType::TYPE_NUMERIC, $firstSheet->getCell('C5')->getDataType()); // Currency ($20.34)
+        self::assertSame(20.34, $firstSheet->getCell('C5')->getValue());
         self::assertSame('$20.34 ', $firstSheet->getCell('C5')->getFormattedValue());
         $spreadsheet->disconnectWorksheets();
     }
@@ -201,9 +201,9 @@ class OdsTest extends TestCase
 
         $style = $firstSheet->getCell('K3')->getStyle();
 
-        self::assertEquals('solid', $style->getFill()->getFillType());
-        self::assertEquals('FFff0000', $style->getFill()->getStartColor()->getARGB());
-        self::assertEquals('FF000000', $style->getFill()->getEndColor()->getARGB());
+        self::assertSame('solid', $style->getFill()->getFillType());
+        self::assertSame('FFff0000', $style->getFill()->getStartColor()->getARGB());
+        self::assertSame('FF000000', $style->getFill()->getEndColor()->getARGB());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -212,7 +212,7 @@ class OdsTest extends TestCase
         $spreadsheet = $this->loadOdsTestFile();
         $firstSheet = $spreadsheet->getSheet(0);
 
-        self::assertEquals(
+        self::assertSame(
             "I don't know if OOCalc supports Rich Text in the same way as Excel, "
             . 'And this row should be autofit height with text wrap',
             $firstSheet->getCell('A28')->getValue()
@@ -225,10 +225,10 @@ class OdsTest extends TestCase
         $spreadsheet = $this->loadDataFile();
         $firstSheet = $spreadsheet->getSheet(0);
 
-        self::assertEquals('This has    4 spaces before and 2 after  ', $firstSheet->getCell('A8')->getValue());
-        self::assertEquals('This only one after ', $firstSheet->getCell('A9')->getValue());
-        self::assertEquals('Test with DIFFERENT styles     and multiple spaces:  ', $firstSheet->getCell('A10')->getValue());
-        self::assertEquals("test with new \nLines", $firstSheet->getCell('A11')->getValue());
+        self::assertSame('This has    4 spaces before and 2 after  ', $firstSheet->getCell('A8')->getValue());
+        self::assertSame('This only one after ', $firstSheet->getCell('A9')->getValue());
+        self::assertSame('Test with DIFFERENT styles     and multiple spaces:  ', $firstSheet->getCell('A10')->getValue());
+        self::assertSame("test with new \nLines", $firstSheet->getCell('A11')->getValue());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -239,9 +239,9 @@ class OdsTest extends TestCase
 
         $hyperlink = $firstSheet->getCell('A29');
 
-        self::assertEquals(DataType::TYPE_STRING, $hyperlink->getDataType());
-        self::assertEquals('PhpSpreadsheet', $hyperlink->getValue());
-        self::assertEquals('https://github.com/PHPOffice/phpspreadsheet', $hyperlink->getHyperlink()->getUrl());
+        self::assertSame(DataType::TYPE_STRING, $hyperlink->getDataType());
+        self::assertSame('PhpSpreadsheet', $hyperlink->getValue());
+        self::assertSame('https://github.com/PHPOffice/phpspreadsheet', $hyperlink->getHyperlink()->getUrl());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -255,14 +255,14 @@ class OdsTest extends TestCase
         // Font styles
 
         $style = $firstSheet->getCell('A1')->getStyle();
-        self::assertEquals('FFff0000', $style->getFont()->getColor()->getARGB());
-        self::assertEquals(11, $style->getFont()->getSize());
-        self::assertEquals(Font::UNDERLINE_NONE, $style->getFont()->getUnderline());
+        self::assertSame('FFff0000', $style->getFont()->getColor()->getARGB());
+        self::assertSame(11.0, $style->getFont()->getSize());
+        self::assertSame(Font::UNDERLINE_NONE, $style->getFont()->getUnderline());
 
         $style = $firstSheet->getCell('A3')->getStyle();
-        self::assertEquals(Font::UNDERLINE_SINGLE, $style->getFont()->getUnderline());
+        self::assertSame(Font::UNDERLINE_SINGLE, $style->getFont()->getUnderline());
         $style = $firstSheet->getCell('A7')->getStyle();
-        self::assertEquals(Font::UNDERLINE_DOUBLE, $style->getFont()->getUnderline());
+        self::assertSame(Font::UNDERLINE_DOUBLE, $style->getFont()->getUnderline());
         self::assertFalse($style->getFont()->getStrikethrough());
         $style = $firstSheet->getStyle('A8');
         self::assertTrue($style->getFont()->getStrikethrough());

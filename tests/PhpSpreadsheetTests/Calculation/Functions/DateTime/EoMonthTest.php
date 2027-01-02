@@ -106,7 +106,7 @@ class EoMonthTest extends TestCase
         Functions::setReturnDateType(Functions::RETURNDATE_UNIX_TIMESTAMP);
 
         $result = Month::lastDay('2012-1-26', -1);
-        self::assertEquals(1325289600, $result);
+        self::assertSame(1325289600, $result);
     }
 
     public function testEOMONTHtoDateTimeObject(): void
@@ -118,7 +118,7 @@ class EoMonthTest extends TestCase
         //    ... of the correct type
         self::assertInstanceOf(DateTimeInterface::class, $result);
         //    ... with the correct value
-        self::assertSame($result->format('d-M-Y'), '31-Dec-2011');
+        self::assertSame('31-Dec-2011', $result->format('d-M-Y'));
     }
 
     /** @param mixed[] $expectedResult */

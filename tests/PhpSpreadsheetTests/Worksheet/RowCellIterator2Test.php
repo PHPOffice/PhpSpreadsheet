@@ -59,7 +59,7 @@ class RowCellIterator2Test extends TestCase
         if (isset($existing)) {
             $iterator->setIterateOnlyExistingCells($existing);
         }
-        self::assertSame($expectedResult, iterator_count($iterator));
+        self::assertCount($expectedResult, $iterator);
     }
 
     public static function providerEmptyRow(): array

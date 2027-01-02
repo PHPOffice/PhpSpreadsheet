@@ -90,7 +90,7 @@ class ImLnTest extends ComplexAssert
 
         $formula = "=IMLN({$complex})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerImLnArray(): array

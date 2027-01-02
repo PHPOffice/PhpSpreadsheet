@@ -30,18 +30,18 @@ class NamespaceOpenpyxl35Test extends \PHPUnit\Framework\TestCase
         $reader = new Xlsx();
         $workSheetInfo = $reader->listWorkSheetInfo(self::$testbook);
         $info0 = $workSheetInfo[0];
-        self::assertEquals('Shofar 5781', $info0['worksheetName']);
-        self::assertEquals('D', $info0['lastColumnLetter']);
-        self::assertEquals(3, $info0['lastColumnIndex']);
-        self::assertEquals(30, $info0['totalRows']);
-        self::assertEquals(4, $info0['totalColumns']);
+        self::assertSame('Shofar 5781', $info0['worksheetName']);
+        self::assertSame('D', $info0['lastColumnLetter']);
+        self::assertSame(3, $info0['lastColumnIndex']);
+        self::assertSame(30, $info0['totalRows']);
+        self::assertSame(4, $info0['totalColumns']);
     }
 
     public function testSheetNames(): void
     {
         $reader = new Xlsx();
         $worksheetNames = $reader->listWorksheetNames(self::$testbook);
-        self::assertEquals(['Shofar 5781', 'Shofar 5782', 'Shofar 5783'], $worksheetNames);
+        self::assertSame(['Shofar 5781', 'Shofar 5782', 'Shofar 5783'], $worksheetNames);
     }
 
     public function testActive(): void
@@ -71,7 +71,7 @@ class NamespaceOpenpyxl35Test extends \PHPUnit\Framework\TestCase
         $reader = new Xlsx();
         $spreadsheet = $reader->load(self::$testbook);
         $sheet = $spreadsheet->getSheet(0);
-        self::assertEquals('Shofar 5781', $sheet->getTitle());
+        self::assertSame('Shofar 5781', $sheet->getTitle());
         $expectedArray = [
             'Shofar 5781' => [
                 'A1' => 'Weekday',

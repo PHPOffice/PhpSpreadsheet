@@ -90,7 +90,7 @@ class ImSinhTest extends ComplexAssert
 
         $formula = "=IMSINH({$complex})";
         $result = $calculation->calculateFormula($formula);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerImSinHArray(): array

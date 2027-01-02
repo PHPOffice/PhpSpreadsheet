@@ -42,7 +42,7 @@ class RuleCustomTest extends SetupTeardown
                 3
             )
             ->setRuleType(Rule::AUTOFILTER_RULETYPE_CUSTOMFILTER);
-        self::assertEquals($expectedResult, $this->getVisible());
+        self::assertSame($expectedResult, $this->getVisible());
     }
 
     public static function providerCondition(): array

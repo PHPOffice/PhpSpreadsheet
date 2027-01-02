@@ -119,10 +119,10 @@ class AxisGlowTest extends AbstractFunctional
         $yAxis->setSoftEdges($softEdgesY);
         $softEdgesX = 5;
         $xAxis->setSoftEdges($softEdgesX);
-        self::assertEquals($yGlowSize, $yAxis->getGlowProperty('size'));
+        self::assertSame($yGlowSize, $yAxis->getGlowProperty('size'));
         self::assertEquals($expectedGlowColor, $yAxis->getGlowProperty('color'));
         self::assertSame($expectedGlowColor['value'], $yAxis->getGlowProperty(['color', 'value']));
-        self::assertEquals($softEdgesY, $yAxis->getSoftEdgesSize());
+        self::assertSame($softEdgesY, $yAxis->getSoftEdgesSize());
         self::assertEquals($softEdgesX, $xAxis->getSoftEdgesSize());
 
         // Set the position where the chart should appear in the worksheet
@@ -145,9 +145,9 @@ class AxisGlowTest extends AbstractFunctional
         $chart2 = $charts2[0];
         self::assertNotNull($chart2);
         $yAxis2 = $chart2->getChartAxisY();
-        self::assertEquals($yGlowSize, $yAxis2->getGlowProperty('size'));
+        self::assertSame($yGlowSize, $yAxis2->getGlowProperty('size'));
         self::assertEquals($expectedGlowColor, $yAxis2->getGlowProperty('color'));
-        self::assertEquals($softEdgesY, $yAxis2->getSoftEdgesSize());
+        self::assertSame($softEdgesY, $yAxis2->getSoftEdgesSize());
         $xAxis2 = $chart2->getChartAxisX();
         self::assertNull($xAxis2->getGlowProperty('size'));
         $reloadedSpreadsheet->disconnectWorksheets();
@@ -239,7 +239,7 @@ class AxisGlowTest extends AbstractFunctional
             'value' => 'accent1',
             'alpha' => 20,
         ];
-        self::assertEquals($yGlowSize, $yAxis->getGlowProperty('size'));
+        self::assertSame($yGlowSize, $yAxis->getGlowProperty('size'));
         self::assertEquals($expectedGlowColor, $yAxis->getGlowProperty('color'));
 
         // Set the position where the chart should appear in the worksheet
@@ -262,7 +262,7 @@ class AxisGlowTest extends AbstractFunctional
         $chart2 = $charts2[0];
         self::assertNotNull($chart2);
         $yAxis2 = $chart2->getChartAxisX(); // deliberate
-        self::assertEquals($yGlowSize, $yAxis2->getGlowProperty('size'));
+        self::assertSame($yGlowSize, $yAxis2->getGlowProperty('size'));
         self::assertEquals($expectedGlowColor, $yAxis2->getGlowProperty('color'));
         $xAxis2 = $chart2->getChartAxisY(); // deliberate
         self::assertNull($xAxis2->getGlowProperty('size'));

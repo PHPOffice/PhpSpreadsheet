@@ -21,7 +21,7 @@ class IsBlankTest extends TestCase
     public function testIsBlank(bool $expectedResult, mixed $value): void
     {
         $result = Value::isBlank($value);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerIsBlank(): array

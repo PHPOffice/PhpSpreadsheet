@@ -67,7 +67,7 @@ class ArrayTest extends AbstractFunctional
         self::assertTrue($sheet->getCell('B1')->isFormula());
         self::assertSame(1, $sheet->getCell('B1')->getOldCalculatedValue());
         self::assertNull($sheet->getCell('B3')->getValue());
-        self::assertEquals('=UNIQUE(A1:A3)', $sheet->getCell('B1')->getValue());
+        self::assertSame('=UNIQUE(A1:A3)', $sheet->getCell('B1')->getValue());
         $cellFormulaAttributes = $sheet->getCell('B1')->getFormulaAttributes();
         self::assertArrayHasKey('t', $cellFormulaAttributes);
         self::assertSame('array', $cellFormulaAttributes['t']);

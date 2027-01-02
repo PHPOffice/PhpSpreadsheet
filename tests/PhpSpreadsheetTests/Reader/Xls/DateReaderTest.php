@@ -53,7 +53,7 @@ class DateReaderTest extends TestCase
 
         $worksheet = $spreadsheet->getActiveSheet();
         $worksheet->getCell('A4')->setValue('=DATE(2023,1,1)');
-        self::assertEquals(44927, $worksheet->getCell('A4')->getCalculatedValue());
+        self::assertSame(44927.0, $worksheet->getCell('A4')->getCalculatedValue());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -65,7 +65,7 @@ class DateReaderTest extends TestCase
 
         $worksheet = $spreadsheet->getActiveSheet();
         $worksheet->getCell('A4')->setValue('=DATE(2023,1,1)');
-        self::assertEquals(43465, $worksheet->getCell('A4')->getCalculatedValue());
+        self::assertSame(43465.0, $worksheet->getCell('A4')->getCalculatedValue());
         $spreadsheet->disconnectWorksheets();
     }
 

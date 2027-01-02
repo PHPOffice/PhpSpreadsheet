@@ -29,7 +29,7 @@ class TextBeforeTest extends AllSetupTeardown
         $worksheet->getCell('B1')->setValue("=TEXTBEFORE({$args})");
 
         $result = $worksheet->getCell('B1')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerTEXTBEFORE(): array

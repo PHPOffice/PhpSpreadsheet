@@ -346,7 +346,7 @@ class ArrayFunctionsTest extends TestCase
         Calculation::getInstance($spreadsheet)->setInstanceArrayReturnType(Calculation::RETURN_ARRAY_AS_ARRAY);
         $writer = new XlsxWriter($spreadsheet);
         $writerMetadata = new XlsxWriter\Metadata($writer);
-        self::assertNotEquals('', $writerMetadata->writeMetaData());
+        self::assertNotSame('', $writerMetadata->writeMetaData());
         $writer->setUseCSEArrays(true);
         $writerMetadata2 = new XlsxWriter\Metadata($writer);
         self::assertSame('', $writerMetadata2->writeMetaData());

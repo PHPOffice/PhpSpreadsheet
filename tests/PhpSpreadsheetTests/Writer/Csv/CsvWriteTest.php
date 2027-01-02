@@ -24,15 +24,15 @@ class CsvWriteTest extends Functional\AbstractFunctional
         $sheet->setCellValue('A1', 'Third Sheet');
         $writer = new CsvWriter($spreadsheet);
         $writer->setSheetIndex(1);
-        self::assertEquals(1, $writer->getSheetIndex());
+        self::assertSame(1, $writer->getSheetIndex());
         $filename = File::temporaryFilename();
         $writer->save($filename);
         $reader = new CsvReader();
         $newspreadsheet = $reader->load($filename);
         unlink($filename);
         $sheet = $newspreadsheet->getActiveSheet();
-        self::assertEquals('Second Sheet', $sheet->getCell('A1')->getValue());
-        self::assertEquals(0, $newspreadsheet->getActiveSheetIndex());
+        self::assertSame('Second Sheet', $sheet->getCell('A1')->getValue());
+        self::assertSame(0, $newspreadsheet->getActiveSheetIndex());
     }
 
     public function testWriteEmptyFileName(): void
@@ -48,17 +48,17 @@ class CsvWriteTest extends Functional\AbstractFunctional
     {
         $spreadsheet = new Spreadsheet();
         $writer = new CsvWriter($spreadsheet);
-        self::assertEquals('"', $writer->getEnclosure());
+        self::assertSame('"', $writer->getEnclosure());
         $writer->setEnclosure('\'');
-        self::assertEquals('\'', $writer->getEnclosure());
+        self::assertSame('\'', $writer->getEnclosure());
         $writer->setEnclosure('');
-        self::assertEquals('', $writer->getEnclosure());
+        self::assertSame('', $writer->getEnclosure());
         $writer->setEnclosure();
-        self::assertEquals('"', $writer->getEnclosure());
-        self::assertEquals(PHP_EOL, $writer->getLineEnding());
+        self::assertSame('"', $writer->getEnclosure());
+        self::assertSame(PHP_EOL, $writer->getLineEnding());
         self::assertFalse($writer->getUseBOM());
         self::assertFalse($writer->getIncludeSeparatorLine());
         self::assertFalse($writer->getExcelCompatibility());
-        self::assertEquals(0, $writer->getSheetIndex());
+        self::assertSame(0, $writer->getSheetIndex());
     }
 }

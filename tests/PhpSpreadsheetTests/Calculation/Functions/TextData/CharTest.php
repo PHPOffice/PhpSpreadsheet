@@ -33,7 +33,7 @@ class CharTest extends AllSetupTeardown
             $sheet->getCell('B1')->setValue('=CHAR(A1)');
         }
         $result = $sheet->getCell('B1')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     #[DataProvider('providerCHAR')]
@@ -54,7 +54,7 @@ class CharTest extends AllSetupTeardown
             $sheet->getCell('B1')->setValue('=CHAR(A1)');
         }
         $result = $sheet->getCell('B1')->getCalculatedValue();
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerCHAR(): array

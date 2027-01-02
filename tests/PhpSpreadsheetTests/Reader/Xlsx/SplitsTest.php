@@ -30,8 +30,8 @@ class SplitsTest extends AbstractFunctional
         self::assertSame('G1', $sheet->getTopLeftCell());
         self::assertSame('E1', $sheet->getPaneTopLeftCell());
         self::assertSame('E1', $sheet->getSelectedCells());
-        self::assertNotEquals(0, $sheet->getXSplit());
-        self::assertEquals(0, $sheet->getYSplit());
+        self::assertNotSame(0, $sheet->getXSplit());
+        self::assertSame(0, $sheet->getYSplit());
         self::assertNotNull($sheet->getPane('topRight'));
 
         $sheet = $reloadedSpreadsheet->getSheetByNameOrThrow('SplitHorizontal');
@@ -39,8 +39,8 @@ class SplitsTest extends AbstractFunctional
         self::assertSame('A3', $sheet->getTopLeftCell());
         self::assertSame('A6', $sheet->getPaneTopLeftCell());
         self::assertSame('A7', $sheet->getSelectedCells());
-        self::assertEquals(0, $sheet->getXSplit());
-        self::assertNotEquals(0, $sheet->getYSplit());
+        self::assertSame(0, $sheet->getXSplit());
+        self::assertNotSame(0, $sheet->getYSplit());
         self::assertNotNull($sheet->getPane('bottomLeft'));
 
         $sheet = $reloadedSpreadsheet->getSheetByNameOrThrow('SplitBoth');
@@ -48,8 +48,8 @@ class SplitsTest extends AbstractFunctional
         self::assertSame('H3', $sheet->getTopLeftCell());
         self::assertSame('E19', $sheet->getPaneTopLeftCell());
         self::assertSame('E20', $sheet->getSelectedCells());
-        self::assertNotEquals(0, $sheet->getXSplit());
-        self::assertNotEquals(0, $sheet->getYSplit());
+        self::assertNotSame(0, $sheet->getXSplit());
+        self::assertNotSame(0, $sheet->getYSplit());
         self::assertNotNull($sheet->getPane('bottomLeft'));
         self::assertNotNull($sheet->getPane('bottomRight'));
         self::assertNotNull($sheet->getPane('topRight'));

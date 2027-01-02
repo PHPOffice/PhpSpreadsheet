@@ -38,7 +38,7 @@ class ExplicitDateTest extends \PHPUnit\Framework\TestCase
         // Date only
         $value = $sheet->getCell('B3')->getValue();
         $formatted = $sheet->getCell('B3')->getFormattedValue();
-        self::assertEquals(44561, $value);
+        self::assertSame(44561.0, $value);
         self::assertSame('2021-12-31', $formatted);
         // Time only
         $value = $sheet->getCell('C3')->getValue();

@@ -33,11 +33,11 @@ class EpochTest extends AbstractFunctional
         $sheet->getCell('A1')->setValue(1);
         $spreadsheet->getProperties()->setCreated($timestamp);
         $timestamp2 = preg_replace('/1-/', '2-', $timestamp);
-        self::AssertNotEquals($timestamp, $timestamp2);
+        self::assertNotSame($timestamp, $timestamp2);
         $spreadsheet->getProperties()->setModified($timestamp2);
         $timestamp3 = preg_replace('/1-/', '3-', $timestamp);
-        self::AssertNotEquals($timestamp, $timestamp3);
-        self::AssertNotEquals($timestamp2, $timestamp3);
+        self::assertNotSame($timestamp, $timestamp3);
+        self::assertNotSame($timestamp2, $timestamp3);
         $spreadsheet->getProperties()->setCustomProperty('cprop', $timestamp3, 'd');
         $reloadedSpreadsheet = $this->writeAndReload($spreadsheet, $format);
         $created = $reloadedSpreadsheet->getProperties()->getCreated();
