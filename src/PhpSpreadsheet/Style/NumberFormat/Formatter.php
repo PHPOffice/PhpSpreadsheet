@@ -23,6 +23,11 @@ class Formatter extends BaseFormatter
     private const SECTION_SPLIT = '/;(?=(?:[^"]*"[^"]*")*[^"]*\Z)/miu';
 
     /**
+     * Matches a section which has General, but no percent sign, outside its quoted text.
+     */
+    private const SECTION_WITH_GENERAL = '/^(?:[^"%]|"[^"]*")*General(?:[^"%]|"[^"]*")*$/iu';
+
+    /**
      * Characters that have a meaning in a format, and what stands for them while they are in a quoted string.
      */
     private const LITERAL_REPLACEMENTS = [
@@ -191,13 +196,7 @@ class Formatter extends BaseFormatter
         // For 'General' format code, we just pass the value although this is not entirely the way Excel does it,
         // it seems to round numbers to a total of 10 digits.
         if (($format === NumberFormat::FORMAT_GENERAL) || ($format === NumberFormat::FORMAT_TEXT)) {
-            if (is_float($value) && $lessFloatPrecision) {
-                return self::adjustSeparators((string) $value);
-            }
-
-            return self::adjustSeparators(
-                StringHelper::convertToString($value, lessFloatPrecision: $lessFloatPrecision)
-            );
+            return self::formatGeneral($value, $lessFloatPrecision);
         }
 
         // Ignore square-$-brackets prefix in format string, like "[$-411]ge.m.d", "[$-010419]0%", etc
@@ -244,6 +243,8 @@ class Formatter extends BaseFormatter
             $format = (string) preg_replace('/^((?:"[^"]*"|\[[^\]]*\]|[^0#?."\[])*)\.(?=[0#?])/u', '${1}#.', $format);
             if (str_starts_with($format, '"') && str_ends_with($format, '"') && substr_count($format, '"') === 2) {
                 $value = substr($format, 1, -1);
+            } elseif ($format !== NumberFormat::FORMAT_GENERAL && preg_match(self::SECTION_WITH_GENERAL, $format) === 1) {
+                $value = self::formatGeneralWithText(self::formatGeneral($value, $lessFloatPrecision), $format);
             } elseif (preg_match('/[0#, ]%/', $format)) {
                 // % number format - avoid weird '-0' problem
                 $temp = $value;
@@ -262,5 +263,30 @@ class Formatter extends BaseFormatter
         }
 
         return $value;
+    }
+
+    private static function formatGeneral(mixed $value, bool $lessFloatPrecision): string
+    {
+        if (is_float($value) && $lessFloatPrecision) {
+            return self::adjustSeparators((string) $value);
+        }
+
+        return self::adjustSeparators(
+            StringHelper::convertToString($value, lessFloatPrecision: $lessFloatPrecision)
+        );
+    }
+
+    /**
+     * Replace General with the formatted number, and quoted text and currency symbols with their content.
+     */
+    private static function formatGeneralWithText(string $number, string $format): string
+    {
+        return (string) preg_replace_callback(
+            '/"([^"]*)"|\[\$([^\]-]*)[^\]]*\]|\*|General/iu',
+            fn (array $matches): string => (strcasecmp($matches[0], NumberFormat::FORMAT_GENERAL) === 0)
+                ? $number
+                : ($matches[2] ?? $matches[1] ?? ''),
+            $format
+        );
     }
 }

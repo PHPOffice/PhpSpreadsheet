@@ -1847,6 +1847,66 @@ return [
         44000,
         'yyyy" (100%) "mm',
     ],
+    'General with quoted text' => [
+        '12 kg',
+        12,
+        'General" kg"',
+    ],
+    'General with quoted text, negative' => [
+        '-12.5 kg',
+        -12.5,
+        'General" kg"',
+    ],
+    'General with space before quoted text' => [
+        '12 kg',
+        12,
+        'General "kg"',
+    ],
+    'General with space before quoted text, negative' => [
+        '-12.5 kg',
+        -12.5,
+        'General "kg"',
+    ],
+    'General with escaped text' => [
+        '12 kg',
+        12,
+        'General\ \k\g',
+    ],
+    'General with escaped text, negative' => [
+        '-12.5 kg',
+        -12.5,
+        'General\ \k\g',
+    ],
+    'General with quoted prefix' => [
+        'approx 12',
+        12,
+        '"approx "General',
+    ],
+    'General with quoted prefix, negative' => [
+        'approx -12.5',
+        -12.5,
+        '"approx "General',
+    ],
+    'General with text in negative section' => [
+        'minus 12.5 kg',
+        -12.5,
+        'General" kg";"minus "General" kg"',
+    ],
+    'General with digits, dot and percent sign in quoted text' => [
+        '12 no. 10 %',
+        12,
+        'General" no. 10 %"',
+    ],
+    'General with currency symbol' => [
+        '12 €',
+        12,
+        'General [$€-407]',
+    ],
+    'General only in quoted text' => [
+        'General 12',
+        12,
+        '"General "0',
+    ],
     'starts with decimal point' => ['.50', 0.5, '.00'],
     'starts with decimal point, whole part' => ['1234.50', 1234.5, '.00'],
     'starts with decimal point, rounded to a whole number' => ['1.00', 0.999, '.00'],
