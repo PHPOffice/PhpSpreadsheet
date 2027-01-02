@@ -464,7 +464,7 @@ class BaseDrawing implements IComparable
             . $this->height
             . $this->rotation
             . $this->shadow->getHashCode()
-            . __CLASS__
+            . self::class
         );
     }
 

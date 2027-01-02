@@ -787,7 +787,7 @@ class Font extends Supervisor
                     (string) $this->cap,
                 ]
             )
-            . __CLASS__
+            . self::class
         );
     }
 

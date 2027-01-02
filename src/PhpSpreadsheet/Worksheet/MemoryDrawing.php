@@ -317,7 +317,7 @@ class MemoryDrawing extends BaseDrawing
             . $this->mimeType
             . $this->uniqueName
             . parent::getHashCode()
-            . __CLASS__
+            . self::class
         );
     }
 }

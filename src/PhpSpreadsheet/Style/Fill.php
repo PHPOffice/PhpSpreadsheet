@@ -306,7 +306,7 @@ class Fill extends Supervisor
             . ($this->getFillType() !== self::FILL_NONE ? $this->getStartColor()->getHashCode() : '')
             . ($this->getFillType() !== self::FILL_NONE ? $this->getEndColor()->getHashCode() : '')
             . ((string) $this->getColorsChanged())
-            . __CLASS__
+            . self::class
         );
     }
 
