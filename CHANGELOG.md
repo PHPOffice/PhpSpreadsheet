@@ -54,6 +54,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - `REPT()` treats an empty cell as a count of 0 and returns an error found in the count, instead of returning `#VALUE!` for both. [PR #5315](https://github.com/PHPOffice/PhpSpreadsheet/pull/5315)
 - Ods Writer separates the rows of an array constant with `|`, as OpenDocument does, so `{1,2;3,4}` is no longer saved as the single row `{1,2,3,4}`.
 - `PERCENTRANK()` and `PERCENTRANK.INC()` truncate the rank to the requested number of significant digits, as Excel does, instead of rounding it, so the rank of 4 in 13, 12, 11, 8, 4, 3, 2, 1, 1, 1 is 0.555, not 0.556.
+- Number formats with a separator other than a comma and text or a currency around the digits, such as `# ##0.00 €`, `#'##0.00 "CHF"` or `# ##0.00 "EUR"`, show the right number; 1234 was shown as `12340 000.00 €`. [PR #5221](https://github.com/PHPOffice/PhpSpreadsheet/pull/5221)
 
 ## 2026-12-27 - 5.14.0
 
