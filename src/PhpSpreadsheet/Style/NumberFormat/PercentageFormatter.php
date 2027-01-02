@@ -36,21 +36,27 @@ class PercentageFormatter extends BaseFormatter
             $placeHolders = str_repeat(' ', strlen($matches[1]) - $decimalPartSize);
         }
         // Number of digits to display before the decimal
+        $onlyOptionalWholeDigits = false;
         if (preg_match('/([#0,]+)\.?/u', $format, $matches)) {
             $firstZero = ltrim($matches[1], '#,');
             $wholePartSize = max($wholePartSize, strlen($firstZero));
+            $onlyOptionalWholeDigits = $firstZero === '';
         }
 
         $wholePartSize += $decimalPartSize + (int) ($decimalPartSize > 0);
-        // Argument number (1$) so that a format with more than one digit group, e.g. "0 0%", does not need more arguments than the one value.
-        // \$ is a literal dollar in the preg_replace replacement below.
-        $replacement = '1\$0' . "{$wholePartSize}.{$decimalPartSize}";
-        $mask = (string) preg_replace('/[#0,]+\.?[?#0,]*/ui', "%{$replacement}F{$placeHolders}", $format);
 
         /** @var float $valueFloat */
         $valueFloat = $value;
+        $number = sprintf("%0{$wholePartSize}.{$decimalPartSize}F", round($valueFloat, $decimalPartSize));
+        if ($onlyOptionalWholeDigits) {
+            // A whole part of 0 is not shown if there is no 0 before the decimal point
+            $number = (string) preg_replace('/^(-?)0(?!\d)/', '${1}', $number);
+        }
+        // Argument number (1$) so that a format with more than one digit group, e.g. "0 0%", does not need more arguments than the one value.
+        // \$ is a literal dollar in the preg_replace replacement below.
+        $mask = (string) preg_replace('/[#0,]+\.?[?#0,]*/ui', '%1\$s' . $placeHolders, $format);
 
-        return self::adjustSeparators(sprintf($mask, round($valueFloat, $decimalPartSize)));
+        return self::adjustSeparators(sprintf($mask, $number));
     }
 
     private static function hasSeveralDigitGroups(string $format): bool
@@ -83,6 +89,10 @@ class PercentageFormatter extends BaseFormatter
         $decSlots = (int) preg_match_all('/[#0?]/u', $decFormat);
         $digits = number_format(abs($value), $decSlots, '.', '');
         [$intDigits, $decDigits] = explode('.', $digits . '.');
+        if ($intDigits === '0') {
+            // A whole part of 0 is only shown by a 0 placeholder
+            $intDigits = '';
+        }
         $intDigits = str_pad($intDigits, $intSlots, ' ', STR_PAD_LEFT);
         // The leftmost placeholder takes the digits that do not fit the others.
         $keep = $intSlots - 1;
