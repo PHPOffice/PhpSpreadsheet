@@ -130,7 +130,7 @@ class Delimiter
             }
 
             // Add the new line to the line passed in
-            $line = $line . $newLine;
+            $line .= $newLine;
 
             // Drop everything that is enclosed to avoid counting false positives in enclosures
             $line = (string) preg_replace('/(' . $enclosure . '.*' . $enclosure . ')/Us', '', $line);

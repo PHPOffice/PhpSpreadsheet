@@ -245,8 +245,8 @@ abstract class Coordinate
         }
 
         if (ctype_alpha($rangeA) && ctype_alpha($rangeB)) {
-            $rangeA = $rangeA . '1';
-            $rangeB = $rangeB . AddressRange::MAX_ROW;
+            $rangeA .= '1';
+            $rangeB .= AddressRange::MAX_ROW;
         }
 
         // Calculate range outer borders

@@ -329,7 +329,7 @@ class Biff8 extends Xls
     protected static function readBIFF8CellRangeAddressB(string $subData, string $baseCell = 'A1'): string
     {
         [$baseCol, $baseRow] = Coordinate::indexesFromString($baseCell);
-        $baseCol = $baseCol - 1;
+        --$baseCol;
 
         // TODO: if cell range is just a single cell, should this function
         // not just return e.g. 'A1' and not 'A1:A1' ?

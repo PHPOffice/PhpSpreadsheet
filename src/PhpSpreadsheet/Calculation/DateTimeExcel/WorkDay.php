@@ -180,7 +180,7 @@ class WorkDay
 
         //    Add endDays
         $endDate = (float) $startDate + ((int) ($endDays / 5) * 7);
-        $endDays = $endDays % 5;
+        $endDays %= 5;
         while ($endDays > 0) {
             ++$endDate;
             //    Adjust the calculated end date if it falls over a weekend
@@ -244,7 +244,7 @@ class WorkDay
 
         //    Add endDays
         $endDate = (float) $startDate + ((int) ($endDays / 5) * 7);
-        $endDays = $endDays % 5;
+        $endDays %= 5;
         while ($endDays < 0) {
             --$endDate;
             //    Adjust the calculated end date if it falls over a weekend

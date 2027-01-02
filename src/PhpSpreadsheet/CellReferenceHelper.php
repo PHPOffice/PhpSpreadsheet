@@ -133,7 +133,7 @@ class CellReferenceHelper
                 $newRowIndex = $this->beforeRow + $this->numberOfRows - 1;
             }
         } elseif ($newRowIndex >= $this->beforeRow) {
-            $newRowIndex = $newRowIndex + $this->numberOfRows;
+            $newRowIndex += $this->numberOfRows;
         }
 
         return $newRowIndex;

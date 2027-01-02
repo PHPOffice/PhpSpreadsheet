@@ -492,7 +492,7 @@ class Xml extends BaseReader
                             $rowTo = $rowID;
                             if (isset($cell_ss['MergeDown'])) {
                                 $mergeDown = (int) $cell_ss['MergeDown'];
-                                $rowTo = $rowTo + $mergeDown;
+                                $rowTo += $mergeDown;
                             }
                             $mergedCells = (abs($mergeAcross) + 1) * (abs($mergeDown) + 1);
                             $cellRange .= ':' . $columnTo . $rowTo;

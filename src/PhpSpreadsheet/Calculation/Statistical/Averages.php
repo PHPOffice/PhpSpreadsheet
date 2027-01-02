@@ -171,7 +171,7 @@ class Averages extends AggregateBase
         $valueCount = count($aArgs);
         if ($valueCount > 0) {
             sort($aArgs, SORT_NUMERIC);
-            $valueCount = $valueCount / 2;
+            $valueCount /= 2;
             if ($valueCount == floor($valueCount)) {
                 $valueCount = (int) $valueCount;
                 $returnValue = ($aArgs[$valueCount--] + $aArgs[$valueCount]) / 2;
