@@ -6,11 +6,9 @@ namespace PhpOffice\PhpSpreadsheetTests\Cell;
 
 class StringableObject
 {
-    private int|string $value;
-
-    public function __construct(int|string $value = 'abc')
-    {
-        $this->value = $value;
+    public function __construct(
+        private int|string $value = 'abc',
+    ) {
     }
 
     public function __toString(): string

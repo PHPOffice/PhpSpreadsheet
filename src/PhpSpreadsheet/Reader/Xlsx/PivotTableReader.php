@@ -19,20 +19,11 @@ use SimpleXMLElement;
  */
 class PivotTableReader
 {
-    private Worksheet $worksheet;
-
-    private SimpleXMLElement $pivotTableXml;
-
-    private ?SimpleXMLElement $cacheDefinitionXml;
-
     public function __construct(
-        Worksheet $worksheet,
-        SimpleXMLElement $pivotTableXml,
-        ?SimpleXMLElement $cacheDefinitionXml = null
+        private Worksheet $worksheet,
+        private SimpleXMLElement $pivotTableXml,
+        private ?SimpleXMLElement $cacheDefinitionXml = null,
     ) {
-        $this->worksheet = $worksheet;
-        $this->pivotTableXml = $pivotTableXml;
-        $this->cacheDefinitionXml = $cacheDefinitionXml;
     }
 
     /**

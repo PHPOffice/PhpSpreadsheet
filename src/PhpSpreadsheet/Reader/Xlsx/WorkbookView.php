@@ -7,11 +7,9 @@ use SimpleXMLElement;
 
 class WorkbookView
 {
-    private Spreadsheet $spreadsheet;
-
-    public function __construct(Spreadsheet $spreadsheet)
-    {
-        $this->spreadsheet = $spreadsheet;
+    public function __construct(
+        private Spreadsheet $spreadsheet,
+    ) {
     }
 
     /** @param array<int, ?int> $mapSheetId */
