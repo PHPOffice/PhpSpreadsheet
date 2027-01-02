@@ -22,6 +22,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 ### Changed
 
 - Skip merging cell styles in the HTML writer when no enabled table or conditional formatting applies to the worksheet. [Issue #4807](https://github.com/PHPOffice/PhpSpreadsheet/issues/4807) [PR #5344](https://github.com/PHPOffice/PhpSpreadsheet/pull/5344)
+- `Spreadsheet::getCellXfByHashCode()` looks styles up in an index instead of rehashing every stored style, so the time to add each new distinct style no longer grows with the number of styles. Applying 1,000 distinct font colours went from 10.3s to 0.5s. A stored style changed in place after it was indexed is no longer matched by its new hash, so an identical style may be stored twice, which Excel accepts. [PR #5215](https://github.com/PHPOffice/PhpSpreadsheet/pull/5215)
 
 ### Moved
 
