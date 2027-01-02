@@ -69,9 +69,7 @@ class CsvChunk extends Csv
             return;
         }
         fclose($this->fileHandle);
-        if ($sourceHandle === null) {
-            $sourceHandle = fopen($filename, 'rb');
-        }
+        $sourceHandle ??= fopen($filename, 'rb');
         // Using php://temp instead of php://memory: spills to disk when data
         // exceeds 2MB, reducing peak memory for large files.
         $outputHandle = fopen('php://temp', 'r+b');

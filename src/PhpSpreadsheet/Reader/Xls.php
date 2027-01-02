@@ -4270,12 +4270,12 @@ class Xls extends XlsBase
         $formulaStrings = [];
         foreach ($tokens as $token) {
             // initialize spaces
-            $space0 = $space0 ?? ''; // spaces before next token, not tParen
-            $space1 = $space1 ?? ''; // carriage returns before next token, not tParen
-            $space2 = $space2 ?? ''; // spaces before opening parenthesis
-            $space3 = $space3 ?? ''; // carriage returns before opening parenthesis
-            $space4 = $space4 ?? ''; // spaces before closing parenthesis
-            $space5 = $space5 ?? ''; // carriage returns before closing parenthesis
+            $space0 ??= ''; // spaces before next token, not tParen
+            $space1 ??= ''; // carriage returns before next token, not tParen
+            $space2 ??= ''; // spaces before opening parenthesis
+            $space3 ??= ''; // carriage returns before opening parenthesis
+            $space4 ??= ''; // spaces before closing parenthesis
+            $space5 ??= ''; // carriage returns before closing parenthesis
             /** @var string */
             $tokenData = $token['data'] ?? '';
             switch ($token['name']) {

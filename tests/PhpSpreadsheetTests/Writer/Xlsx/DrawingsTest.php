@@ -463,9 +463,7 @@ class DrawingsTest extends AbstractFunctional
     #[\PHPUnit\Framework\Attributes\DataProvider('providerEditAs')]
     public function testTwoCellEditAs(string $editAs, ?string $expectedResult = null): void
     {
-        if ($expectedResult === null) {
-            $expectedResult = $editAs;
-        }
+        $expectedResult ??= $editAs;
         $spreadsheet = new Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
 

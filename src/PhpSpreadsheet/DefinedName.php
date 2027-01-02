@@ -49,9 +49,7 @@ abstract class DefinedName
         bool $localOnly = false,
         ?Worksheet $scope = null
     ) {
-        if ($worksheet === null) {
-            $worksheet = $scope;
-        }
+        $worksheet ??= $scope;
 
         // Set local members
         $this->name = $name;
@@ -65,7 +63,7 @@ abstract class DefinedName
         $this->value = (string) $value;
         $this->localOnly = $localOnly;
         // If local only, then the scope will be set to worksheet unless a scope is explicitly set
-        $this->scope = ($localOnly === true) ? (($scope === null) ? $worksheet : $scope) : null;
+        $this->scope = ($localOnly === true) ? ($scope ?? $worksheet) : null;
         // If the range string contains characters that aren't associated with the range definition (A-Z,1-9
         //      for cell references, and $, or the range operators (colon comma or space), quotes and ! for
         //      worksheet names

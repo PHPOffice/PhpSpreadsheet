@@ -55,9 +55,8 @@ class Week
 
         try {
             $method = self::validateMethod($method);
-            if ($dateValue === null) { // boolean not allowed
-                $dateValue = (SharedDateHelper::getExcelCalendar() === SharedDateHelper::CALENDAR_MAC_1904 || $method === Constants::DOW_SUNDAY) ? 0 : 1;
-            }
+            // boolean not allowed
+            $dateValue ??= (SharedDateHelper::getExcelCalendar() === SharedDateHelper::CALENDAR_MAC_1904 || $method === Constants::DOW_SUNDAY) ? 0 : 1;
             $dateValue = self::validateDateValue($dateValue);
             if (!$dateValue && self::buggyWeekNum1900($method)) {
                 // This seems to be an additional Excel bug.
@@ -254,9 +253,7 @@ class Week
      */
     private static function validateMethod(mixed $method): int
     {
-        if ($method === null) {
-            $method = Constants::STARTWEEK_SUNDAY;
-        }
+        $method ??= Constants::STARTWEEK_SUNDAY;
 
         if (!is_numeric($method)) {
             throw new Exception(ExcelError::VALUE());

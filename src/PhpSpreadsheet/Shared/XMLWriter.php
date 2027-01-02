@@ -30,9 +30,7 @@ class XMLWriter extends \XMLWriter
             $this->openMemory();
         } else {
             // Create temporary filename
-            if ($temporaryStorageFolder === null) {
-                $temporaryStorageFolder = File::sysGetTempDir();
-            }
+            $temporaryStorageFolder ??= File::sysGetTempDir();
             $this->tempFileName = (string) @tempnam($temporaryStorageFolder, 'xml');
 
             // Open storage

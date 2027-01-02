@@ -379,11 +379,9 @@ class Date
             $selected = $worksheet->getSelectedCells();
 
             try {
-                if ($value === null) {
-                    $value = Functions::flattenSingleValue(
-                        $cell->getCalculatedValue()
-                    );
-                }
+                $value ??= Functions::flattenSingleValue(
+                    $cell->getCalculatedValue()
+                );
                 if (is_numeric($value)) {
                     $result = self::isDateTimeFormat(
                         $worksheet->getStyle(

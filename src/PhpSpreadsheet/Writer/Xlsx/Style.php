@@ -646,9 +646,7 @@ class Style extends WriterPart
         // The remaining fills
         $aStyles = $this->allStyles($spreadsheet);
         foreach ($aStyles as $style) {
-            if (!isset($aFills[$style->getFill()->getHashCode()])) {
-                $aFills[$style->getFill()->getHashCode()] = $style->getFill();
-            }
+            $aFills[$style->getFill()->getHashCode()] ??= $style->getFill();
         }
 
         return $aFills;
@@ -666,9 +664,7 @@ class Style extends WriterPart
         $aStyles = $this->allStyles($spreadsheet);
 
         foreach ($aStyles as $style) {
-            if (!isset($aFonts[$style->getFont()->getHashCode()])) {
-                $aFonts[$style->getFont()->getHashCode()] = $style->getFont();
-            }
+            $aFonts[$style->getFont()->getHashCode()] ??= $style->getFont();
         }
 
         return $aFonts;
@@ -686,9 +682,7 @@ class Style extends WriterPart
         $aStyles = $this->allStyles($spreadsheet);
 
         foreach ($aStyles as $style) {
-            if (!isset($aBorders[$style->getBorders()->getHashCode()])) {
-                $aBorders[$style->getBorders()->getHashCode()] = $style->getBorders();
-            }
+            $aBorders[$style->getBorders()->getHashCode()] ??= $style->getBorders();
         }
 
         return $aBorders;
