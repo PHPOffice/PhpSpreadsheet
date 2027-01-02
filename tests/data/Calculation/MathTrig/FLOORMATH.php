@@ -31,4 +31,8 @@ return [
     [2, 'A3'],
     [-4, 'A4'],
     [-6, 'A5'],
+    'multiple of significance' => [0.3, '0.3, 0.1'],
+    'negative multiple of significance' => [-0.07, '-0.07, 0.01'],
+    'negative multiple of significance with mode' => [-0.3, '-0.3, 0.1, 1'],
+    'just below multiple of significance' => [0.2, '0.2999999, 0.1'],
 ];
