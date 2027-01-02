@@ -179,7 +179,7 @@ class Concatenate
                 return $value;
             }
 
-            if ($ignoreEmpty === true && ((is_string($arg) && trim($arg) === '') || $arg === null)) {
+            if ($ignoreEmpty === true && ($arg === '' || $arg === null)) {
                 unset($aArgs[$key]);
             } elseif (is_bool($arg)) {
                 $arg = Helpers::convertBooleanValue($arg);
