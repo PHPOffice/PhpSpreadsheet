@@ -45,7 +45,7 @@ class HLookupTest extends AllSetupTeardown
         $sheet->getCell('ZZ8')->setValue($lookup);
         if (is_array($rowIndex)) {
             $sheet->fromArray($rowIndex, null, 'ZZ10', true);
-            $indexarg = 'ZZ10:ZZ' . (string) (9 + count($rowIndex));
+            $indexarg = 'ZZ10:ZZ' . (9 + count($rowIndex));
         } else {
             $sheet->getCell('ZZ10')->setValue($rowIndex);
             $indexarg = 'ZZ10';

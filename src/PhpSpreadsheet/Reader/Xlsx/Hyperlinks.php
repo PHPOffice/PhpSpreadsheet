@@ -114,9 +114,9 @@ class Hyperlinks
         }
         if (isset($attributes['location'])) {
             if ($hyperlinkUrl === '') {
-                $hyperlinkUrl = 'sheet://' . (string) $attributes['location'];
+                $hyperlinkUrl = 'sheet://' . $attributes['location'];
             } else {
-                $hyperlinkUrl .= '#' . (string) $attributes['location'];
+                $hyperlinkUrl .= '#' . $attributes['location'];
             }
         }
         // read the attributes once, so that the cells of a range share

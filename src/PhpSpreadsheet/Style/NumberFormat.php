@@ -424,7 +424,7 @@ class NumberFormat extends Supervisor
     public static function builtInFormatCode(int $index): string
     {
         // Clean parameter
-        $index = (int) $index;
+        $index = $index;
 
         // Ensure built-in format codes are available
         self::fillBuiltInFormatCodes();

@@ -36,7 +36,7 @@ class Base
         }
 
         try {
-            $number = (float) floor(Helpers::validateNumericNullBool($number));
+            $number = floor(Helpers::validateNumericNullBool($number));
             $radix = (int) Helpers::validateNumericNullBool($radix);
         } catch (Exception $e) {
             return $e->getMessage();

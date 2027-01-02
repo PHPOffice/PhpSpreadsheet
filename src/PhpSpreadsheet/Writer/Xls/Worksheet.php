@@ -1273,7 +1273,7 @@ class Worksheet extends BIFFwriter
         }
 
         // convert to twips
-        $defaultRowHeight = (int) 20 * $defaultRowHeight;
+        $defaultRowHeight = 20 * $defaultRowHeight;
 
         $record = 0x0225; // Record identifier
         $length = 0x0004; // Number of bytes to follow

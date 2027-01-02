@@ -30,7 +30,7 @@ class ConcatenateTest extends AllSetupTeardown
                 $sheet->getCell('A3')->setValue(str_repeat('Ԁ', DataType::MAX_STRING_LENGTH - 5));
             } else {
                 self::assertTrue($arg === null || is_scalar($arg));
-                $finalArg .= '"' . (string) $arg . '"';
+                $finalArg .= '"' . $arg . '"';
             }
         }
         $this->setCell('B1', "=CONCATENATE($finalArg)");

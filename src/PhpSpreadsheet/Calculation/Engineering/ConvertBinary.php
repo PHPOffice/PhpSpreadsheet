@@ -98,7 +98,7 @@ class ConvertBinary extends ConvertBase
 
             return $xarr[$high2] . strtoupper(substr('0' . dechex((int) bindec($low8)), -2));
         }
-        $hexVal = (string) strtoupper(dechex((int) bindec($value)));
+        $hexVal = strtoupper(dechex((int) bindec($value)));
 
         return self::nbrConversionFormat($hexVal, $places);
     }
@@ -147,7 +147,7 @@ class ConvertBinary extends ConvertBase
         if (strlen($value) == 10 && $value[0] === '1') { //    Two's Complement
             return str_repeat('7', 6) . strtoupper(decoct((int) bindec("11$value")));
         }
-        $octVal = (string) decoct((int) bindec($value));
+        $octVal = decoct((int) bindec($value));
 
         return self::nbrConversionFormat($octVal, $places);
     }
