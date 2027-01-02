@@ -106,17 +106,15 @@ class Replace
             return $text;
         }
 
-        // Count complete matches, keeping the search and replacement offsets in bytes.
-        $length = strlen($fromText);
-        $offset = 0;
-        do {
-            $pos = strpos($text, $fromText, $offset);
+        $pos = -1;
+        while ($instance > 0) {
+            $pos = mb_strpos($text, $fromText, $pos + 1, 'UTF-8');
             if ($pos === false) {
                 return $text;
             }
-            $offset = $pos + $length;
-        } while (--$instance > 0);
+            --$instance;
+        }
 
-        return substr_replace($text, $toText, $pos, $length);
+        return StringHelper::convertToString(Functions::scalar(self::REPLACE($text, ++$pos, StringHelper::countCharacters($fromText), $toText)));
     }
 }
