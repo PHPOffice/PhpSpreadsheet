@@ -211,6 +211,11 @@ class Worksheet
     private array $mergeCells = [];
 
     /**
+     * Index of $mergeCells, built when a cell is first looked up.
+     */
+    private ?MergeRangeIndex $mergeRangeIndex = null;
+
+    /**
      * Collection of protected cell ranges.
      *
      * @var ProtectedRange[]
@@ -1910,7 +1915,10 @@ class Worksheet
             throw new Exception('Merge must be on a valid range of cells.');
         }
 
-        $this->mergeCells[$range] = $range;
+        if (!isset($this->mergeCells[$range])) {
+            $this->mergeRangeIndex?->add($range);
+            $this->mergeCells[$range] = $range;
+        }
         $firstRow = (int) $matches[2];
         $lastRow = (int) $matches[4];
         $firstColumn = $matches[1];
@@ -2027,6 +2035,7 @@ class Worksheet
 
         if (str_contains($range, ':')) {
             if (isset($this->mergeCells[$range])) {
+                $this->mergeRangeIndex?->remove($this->mergeCells[$range]);
                 unset($this->mergeCells[$range]);
             } else {
                 throw new Exception('Cell range ' . $range . ' not known as merged.');
@@ -2059,8 +2068,21 @@ class Worksheet
     public function setMergeCells(array $mergeCells): static
     {
         $this->mergeCells = $mergeCells;
+        $this->mergeRangeIndex = null;
 
         return $this;
+    }
+
+    /**
+     * Get the first merged range, in the order of getMergeCells(), that contains a cell.
+     *
+     * @internal
+     */
+    public function findMergeRange(int $column, int $row): false|string
+    {
+        $this->mergeRangeIndex ??= new MergeRangeIndex($this->mergeCells);
+
+        return $this->mergeRangeIndex->find($column, $row);
     }
 
     /**
@@ -2708,6 +2730,7 @@ class Worksheet
         foreach ($addKeys as $key) {
             $this->mergeCells[$key] = $key;
         }
+        $this->mergeRangeIndex = null;
 
         $holdRowDimensions = $this->removeRowDimensions($row, $numberOfRows);
         $highestRow = $this->getHighestDataRow();
@@ -2817,6 +2840,7 @@ class Worksheet
         foreach ($addKeys as $key) {
             $this->mergeCells[$key] = $key;
         }
+        $this->mergeRangeIndex = null;
 
         $highestColumn = $this->getHighestDataColumn();
         $highestColumnIndex = Coordinate::columnIndexFromString($highestColumn);

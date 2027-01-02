@@ -898,13 +898,12 @@ class Cell implements Stringable
      */
     public function getMergeRange()
     {
-        foreach ($this->getWorksheet()->getMergeCells() as $mergeRange) {
-            if ($this->isInRange($mergeRange)) {
-                return $mergeRange;
-            }
+        $worksheet = $this->getWorksheet();
+        if ($worksheet->getMergeCells() === []) {
+            return false;
         }
 
-        return false;
+        return $worksheet->findMergeRange(Coordinate::columnIndexFromString($this->getColumn()), $this->getRow());
     }
 
     /**
