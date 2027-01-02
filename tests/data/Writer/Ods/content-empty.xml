@@ -47,7 +47,7 @@
     </office:automatic-styles>
     <office:body>
         <office:spreadsheet>
-            <table:calculation-settings />
+            <table:calculation-settings table:use-regular-expressions="false" table:use-wildcards="true"/>
             <table:table table:name="Worksheet" table:style-name="ta1">
                 <office:forms />
             </table:table>

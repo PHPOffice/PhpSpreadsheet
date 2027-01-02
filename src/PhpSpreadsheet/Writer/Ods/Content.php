@@ -114,7 +114,7 @@ class Content extends WriterPart
 
         $objWriter->startElement('office:body');
         $objWriter->startElement('office:spreadsheet');
-        $objWriter->writeElement('table:calculation-settings');
+        $this->writeCalculationSettings($objWriter);
 
         $this->writeSheets($objWriter);
 
@@ -127,6 +127,17 @@ class Content extends WriterPart
         $objWriter->endElement();
 
         return $objWriter->getData();
+    }
+
+    /**
+     * Make * and ? wildcards in formulas, as in Excel. By default, OpenDocument uses regular expressions.
+     */
+    private function writeCalculationSettings(XMLWriter $objWriter): void
+    {
+        $objWriter->startElement('table:calculation-settings');
+        $objWriter->writeAttribute('table:use-regular-expressions', 'false');
+        $objWriter->writeAttribute('table:use-wildcards', 'true');
+        $objWriter->endElement();
     }
 
     /**
