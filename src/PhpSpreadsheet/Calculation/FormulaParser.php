@@ -215,13 +215,11 @@ class FormulaParser
 
             // scientific notation check
             if (str_contains(self::OPERATORS_SN, $this->formula[$index])) {
-                if (strlen($value) > 1) {
-                    if (preg_match('/^[1-9]{1}(\.\d+)?E{1}$/', $this->formula[$index]) != 0) {
-                        $value .= $this->formula[$index];
-                        ++$index;
+                if (preg_match('/^(\d+(\.\d*)?|\.\d+)E$/i', $value) === 1) {
+                    $value .= $this->formula[$index];
+                    ++$index;
 
-                        continue;
-                    }
+                    continue;
                 }
             }
 
