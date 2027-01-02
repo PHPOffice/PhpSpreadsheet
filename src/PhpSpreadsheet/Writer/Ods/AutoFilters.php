@@ -75,7 +75,7 @@ class AutoFilters
 
     protected function formatRange(Worksheet $worksheet, AutoFilter $autofilter): string
     {
-        $title = $worksheet->getTitle();
+        $title = str_replace("'", "''", $worksheet->getTitle());
         $range = $autofilter->getRange();
 
         return "'{$title}'.{$range}";
