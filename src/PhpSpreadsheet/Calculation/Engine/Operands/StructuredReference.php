@@ -30,7 +30,8 @@ final class StructuredReference implements Operand, Stringable
         self::ITEM_SPECIFIER_TOTALS,
     ];
 
-    private const TABLE_REFERENCE = '/([\p{L}_\\\][\p{L}\p{N}\._]+)?(\[(?:[^\]\[]+|(?R))*+\])/miu';
+    // Balanced brackets, apart from those that are escaped with an apostrophe because they belong to a column name
+    private const BRACKETS = "/\\G(\\[(?:[^\\[\\]']++|'['\\[\\]]?+|(?1))*+\\])/";
 
     private string $value;
 
@@ -59,6 +60,11 @@ final class StructuredReference implements Operand, Stringable
     /** @param string[] $matches */
     public static function fromParser(string $formula, int $index, array $matches): self
     {
+        $tableName = $matches[1];
+        if (preg_match(self::BRACKETS, $formula, $brackets, 0, $index + strlen($tableName)) === 1) {
+            return new self($tableName . $brackets[0]);
+        }
+
         $val = $matches[0];
 
         $srCount = substr_count($val, self::OPEN_BRACE)
@@ -100,7 +106,8 @@ final class StructuredReference implements Operand, Stringable
 
     private function isRowReference(): bool
     {
-        return str_contains($this->value, '[@')
+        // An escaped bracket belongs to a column name, such as Price [@20%]
+        return preg_match("/(?<!')\\[@/", $this->value) === 1
             || str_contains($this->value, '[' . self::ITEM_SPECIFIER_THIS_ROW . ']');
     }
 
@@ -110,13 +117,13 @@ final class StructuredReference implements Operand, Stringable
      */
     private function getTableStructure(Cell $cell): void
     {
-        preg_match(self::TABLE_REFERENCE, $this->value, $matches);
+        $openBrace = (int) strpos($this->value, self::OPEN_BRACE);
 
-        $this->tableName = $matches[1];
+        $this->tableName = substr($this->value, 0, $openBrace);
         $this->table = ($this->tableName === '')
             ? $this->getTableForCell($cell)
             : $this->getTableByName($cell);
-        $this->reference = $matches[2];
+        $this->reference = substr($this->value, $openBrace);
         $tableRange = Coordinate::getRangeBoundaries($this->table->getRange());
 
         $this->headersRow = ($this->table->getShowHeaderRow()) ? (int) $tableRange[0][1] : null;
@@ -217,7 +224,7 @@ final class StructuredReference implements Operand, Stringable
     {
         if ($columnName !== '') {
             $cellReference = $columnId . $cell->getRow();
-            $pattern1 = '/\[' . preg_quote($columnName, '/') . '\]/miu';
+            $pattern1 = '/\[' . self::getColumnPattern($columnName) . '\]/miu';
             $pattern2 = '/@' . preg_quote($columnName, '/') . '/miu';
             if (preg_match($pattern1, $reference) === 1) {
                 $reference = preg_replace($pattern1, $cellReference, $reference);
@@ -345,7 +352,7 @@ final class StructuredReference implements Operand, Stringable
             $cellFrom = "{$columnId}{$startRow}";
             $cellTo = "{$columnId}{$endRow}";
             $cellReference = ($cellFrom === $cellTo) ? $cellFrom : "{$cellFrom}:{$cellTo}";
-            $pattern = '/\[' . preg_quote($columnName, '/') . '\]/mui';
+            $pattern = '/\[' . self::getColumnPattern($columnName) . '\]/mui';
             if (preg_match($pattern, $reference) === 1) {
                 $columnsSelected = true;
                 $reference = preg_replace($pattern, $cellReference, $reference);
@@ -357,6 +364,18 @@ final class StructuredReference implements Operand, Stringable
         }
 
         return $reference;
+    }
+
+    /**
+     * In a formula, special characters in a column name are escaped with an apostrophe.
+     * Names without the escape are accepted too.
+     */
+    private static function getColumnPattern(string $columnName): string
+    {
+        $escapedName = (string) preg_replace("/['#\\[\\]]/", "'$0", $columnName);
+        $pattern = preg_quote($escapedName, '/') . '|' . preg_quote($columnName, '/');
+
+        return '(?:' . str_replace('@', "'?@", $pattern) . ')';
     }
 
     public function __toString(): string
