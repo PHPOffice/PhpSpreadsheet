@@ -145,7 +145,7 @@ class CalculationLocale extends CalculationBase
             foreach ($localeFunctions as $localeFunction) {
                 [$localeFunction] = explode('##', $localeFunction); //    Strip out comments
                 if (str_contains($localeFunction, '=')) {
-                    [$fName, $lfName] = array_map('trim', explode('=', $localeFunction));
+                    [$fName, $lfName] = array_map(trim(...), explode('=', $localeFunction));
                     if ($fName === 'FALSE') {
                         $falseTrueArray[0][] = $lfName;
                     } elseif ($fName === 'TRUE') {
@@ -199,7 +199,7 @@ class CalculationLocale extends CalculationBase
                 foreach ($localeFunctions as $localeFunction) {
                     [$localeFunction] = explode('##', $localeFunction); //    Strip out comments
                     if (str_contains($localeFunction, '=')) {
-                        [$fName, $lfName] = array_map('trim', explode('=', $localeFunction));
+                        [$fName, $lfName] = array_map(trim(...), explode('=', $localeFunction));
                         if ((str_starts_with($fName, '*') || isset($phpSpreadsheetFunctions[$fName])) && ($lfName != '') && ($fName != $lfName)) {
                             self::$localeFunctions[$fName] = $lfName;
                         }
@@ -223,7 +223,7 @@ class CalculationLocale extends CalculationBase
                 foreach ($localeSettings as $localeSetting) {
                     [$localeSetting] = explode('##', $localeSetting); //    Strip out comments
                     if (str_contains($localeSetting, '=')) {
-                        [$settingName, $settingValue] = array_map('trim', explode('=', $localeSetting));
+                        [$settingName, $settingValue] = array_map(trim(...), explode('=', $localeSetting));
                         $settingName = strtoupper($settingName);
                         if ($settingValue !== '') {
                             switch ($settingName) {

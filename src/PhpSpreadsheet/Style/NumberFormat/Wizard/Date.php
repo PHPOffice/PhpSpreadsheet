@@ -120,6 +120,6 @@ class Date extends DateTimeWizard
 
     public function format(): string
     {
-        return implode('', array_map([$this, 'intersperse'], $this->formatBlocks, $this->separators));
+        return implode('', array_map($this->intersperse(...), $this->formatBlocks, $this->separators));
     }
 }

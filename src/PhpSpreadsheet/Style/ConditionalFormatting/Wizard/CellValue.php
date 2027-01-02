@@ -96,7 +96,7 @@ class CellValue extends WizardAbstract implements WizardInterface
         if (!isset(self::RANGE_OPERATORS[$this->operator])) {
             unset($this->operand[1], $this->operandValueType[1]);
         }
-        $values = array_map([$this, 'wrapValue'], $this->operand, $this->operandValueType);
+        $values = array_map($this->wrapValue(...), $this->operand, $this->operandValueType);
 
         $conditional = new Conditional();
         $conditional->setConditionType(Conditional::CONDITION_CELLIS);

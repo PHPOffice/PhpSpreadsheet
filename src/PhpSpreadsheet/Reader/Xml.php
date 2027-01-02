@@ -54,8 +54,7 @@ class Xml extends BaseReader
     {
         parent::__construct();
         $this->securityScanner = XmlScanner::getInstance($this);
-        /** @var callable */
-        $unentity = [self::class, 'unentity'];
+        $unentity = self::unentity(...);
         $this->securityScanner->setAdditionalCallback($unentity);
     }
 

@@ -125,7 +125,7 @@ class Sec25mgTest extends TestCase
     public function testIsolated(string $entity): void
     {
         $scanner = new XmlScanner('<!DOCTYPE');
-        $scanner->setAdditionalCallback([XmlReader::class, 'unentity']);
+        $scanner->setAdditionalCallback(XmlReader::unentity(...));
         $input = $entity . '!DOCTYPE test';
         $pass1 = $scanner->scan($input);
         self::assertStringNotContainsString('<!DOCTYPE', $pass1);

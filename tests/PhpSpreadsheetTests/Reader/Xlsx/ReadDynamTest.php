@@ -31,8 +31,7 @@ class ReadDynamTest extends AbstractFunctional
             true
         );
         $sheetOld->setCellValue('A15', '=UNIQUE(A14:K14, TRUE)');
-        /** @var callable */
-        $callableWriter = [$this, 'writeCse'];
+        $callableWriter = $this->writeCse(...);
         $spreadsheet = $this->writeAndReload($spreadsheetOld, 'Xlsx', null, $callableWriter);
         $spreadsheetOld->disconnectWorksheets();
         $calc = Calculation::getInstance($spreadsheet);

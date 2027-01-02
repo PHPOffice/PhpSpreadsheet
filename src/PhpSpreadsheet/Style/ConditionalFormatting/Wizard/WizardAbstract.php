@@ -157,7 +157,7 @@ abstract class WizardAbstract
             if ($i) {
                 $value = (string) preg_replace_callback(
                     '/' . Calculation::CALCULATION_REGEXP_CELLREF_RELATIVE . '/i',
-                    [$this, 'conditionCellAdjustment'],
+                    $this->conditionCellAdjustment(...),
                     $value
                 );
             }
