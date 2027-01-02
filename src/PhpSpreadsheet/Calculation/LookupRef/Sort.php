@@ -325,9 +325,7 @@ class Sort extends LookupRefValidations
             $sortArguments[] = $sortOrder[$index] === self::ORDER_ASCENDING ? SORT_ASC : SORT_DESC;
         }
 
-        $sortData = self::executeVectorSortQuery($sortData, $sortArguments);
-
-        return $sortData;
+        return self::executeVectorSortQuery($sortData, $sortArguments);
     }
 
     /**

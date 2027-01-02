@@ -389,7 +389,5 @@ function dateRange(int $nrows, Spreadsheet $wrkbk, int $calendar): array
     $qtrEndStr = "$lastYr-$qtrEndMonth-$lastDOM";
     $ExcelQtrEndDateVal = SharedDate::convertIsoDate($qtrEndStr, $calendar);
 
-    $minMaxDates = ['min' => $ExcelQtrStartDateVal, 'max' => $ExcelQtrEndDateVal];
-
-    return $minMaxDates;
+    return ['min' => $ExcelQtrStartDateVal, 'max' => $ExcelQtrEndDateVal];
 }

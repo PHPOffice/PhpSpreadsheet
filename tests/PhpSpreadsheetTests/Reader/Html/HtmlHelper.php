@@ -38,8 +38,7 @@ class HtmlHelper
         if ($allowExternalImages !== null) {
             $html->setAllowExternalImages($allowExternalImages);
         }
-        $spreadsheet = $html->loadFromString($content);
 
-        return $spreadsheet;
+        return $html->loadFromString($content);
     }
 }

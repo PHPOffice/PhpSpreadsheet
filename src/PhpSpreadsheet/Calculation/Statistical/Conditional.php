@@ -358,9 +358,7 @@ class Conditional
             $valueRange = $range;
         }
 
-        $database = array_map(null, array_merge([self::CONDITION_COLUMN_NAME], $range), array_merge([self::VALUE_COLUMN_NAME], $valueRange));
-
-        return $database;
+        return array_map(null, array_merge([self::CONDITION_COLUMN_NAME], $range), array_merge([self::VALUE_COLUMN_NAME], $valueRange));
     }
 
     /**

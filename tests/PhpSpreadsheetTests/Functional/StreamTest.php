@@ -12,7 +12,7 @@ class StreamTest extends TestCase
 {
     public static function providerFormats(): array
     {
-        $providerFormats = [
+        return [
             ['Xls'],
             ['Xlsx'],
             ['Ods'],
@@ -22,8 +22,6 @@ class StreamTest extends TestCase
             ['Dompdf'],
             ['Tcpdf'],
         ];
-
-        return $providerFormats;
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('providerFormats')]
