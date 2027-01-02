@@ -35,7 +35,7 @@ class PageSetup2Test extends TestCase
         self::assertCount(1, $breaks);
         $break = $breaks['D1'] ?? null;
         self::assertNotNull($break);
-        self::assertSame($break, Worksheet::BREAK_COLUMN);
+        self::assertSame(Worksheet::BREAK_COLUMN, $break);
 
         $spreadsheet->disconnectWorksheets();
     }

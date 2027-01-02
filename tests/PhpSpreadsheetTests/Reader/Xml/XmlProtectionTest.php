@@ -47,10 +47,10 @@ class XmlProtectionTest extends TestCase
             EOT;
         $reader = new Xml();
         $spreadsheet = $reader->loadSpreadsheetFromString($xmldata);
-        self::assertEquals(1, $spreadsheet->getSheetCount());
+        self::assertSame(1, $spreadsheet->getSheetCount());
 
         $sheet = $spreadsheet->getActiveSheet();
-        self::assertEquals('sheet 1', $sheet->getTitle());
+        self::assertSame('sheet 1', $sheet->getTitle());
         self::assertTrue($sheet->getProtection()->isProtectionEnabled());
         self::assertSame('protected', $sheet->getCell('A1')->getStyle()->getProtection()->getLocked());
         self::assertSame('protected', $sheet->getCell('A1')->getStyle()->getProtection()->getHidden());

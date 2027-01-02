@@ -43,7 +43,7 @@ class ColumnCellIteratorTest extends TestCase
         $sheet = self::getPopulatedSheet($spreadsheet);
         $iterator = new ColumnCellIterator($sheet, 'A');
         $ColumnCellIndexResult = 1;
-        self::assertEquals($ColumnCellIndexResult, $iterator->key());
+        self::assertSame($ColumnCellIndexResult, $iterator->key());
 
         $values = [];
         foreach ($iterator as $key => $ColumnCell) {
@@ -62,7 +62,7 @@ class ColumnCellIteratorTest extends TestCase
         $sheet = self::getPopulatedSheet($spreadsheet);
         $iterator = new ColumnCellIterator($sheet, 'A', 2, 4);
         $ColumnCellIndexResult = 2;
-        self::assertEquals($ColumnCellIndexResult, $iterator->key());
+        self::assertSame($ColumnCellIndexResult, $iterator->key());
 
         $values = [];
         foreach ($iterator as $key => $ColumnCell) {
@@ -81,7 +81,7 @@ class ColumnCellIteratorTest extends TestCase
         $iterator = new ColumnCellIterator($sheet, 'A', 2, 4);
         $columnIndexResult = 4;
         $iterator->seek(4);
-        self::assertEquals($columnIndexResult, $iterator->key());
+        self::assertSame($columnIndexResult, $iterator->key());
 
         $values = [];
         while ($iterator->valid()) {

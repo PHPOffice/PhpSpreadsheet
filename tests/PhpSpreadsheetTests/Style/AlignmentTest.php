@@ -70,18 +70,18 @@ class AlignmentTest extends TestCase
         $cell1->setValue('X');
         $cell1->getStyle()->getAlignment()->setHorizontal(Alignment::HORIZONTAL_LEFT)->setIndent(1);
         self::assertEquals(Alignment::HORIZONTAL_LEFT, $cell1->getStyle()->getAlignment()->getHorizontal());
-        self::assertEquals(1, $cell1->getStyle()->getAlignment()->getIndent());
+        self::assertSame(1, $cell1->getStyle()->getAlignment()->getIndent());
         $cell2 = $sheet->getCell('A2');
         $cell2->setValue('Y');
         $cell2->getStyle()->getAlignment()->setHorizontal(Alignment::HORIZONTAL_RIGHT)->setIndent(2);
         self::assertEquals(Alignment::HORIZONTAL_RIGHT, $cell2->getStyle()->getAlignment()->getHorizontal());
-        self::assertEquals(2, $cell2->getStyle()->getAlignment()->getIndent());
+        self::assertSame(2, $cell2->getStyle()->getAlignment()->getIndent());
         $cell3 = $sheet->getCell('A3');
         $cell3->setValue('Z');
         // indent not supported for next style - changed to 0
         $cell3->getStyle()->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER_CONTINUOUS)->setIndent(3);
         self::assertEquals(Alignment::HORIZONTAL_CENTER_CONTINUOUS, $cell3->getStyle()->getAlignment()->getHorizontal());
-        self::assertEquals(0, $cell3->getStyle()->getAlignment()->getIndent());
+        self::assertSame(0, $cell3->getStyle()->getAlignment()->getIndent());
     }
 
     public function testJustifyLastLine(): void
@@ -102,16 +102,16 @@ class AlignmentTest extends TestCase
         $cell1 = $sheet->getCell('A1');
         $cell1->setValue('ABC');
         $cell1->getStyle()->getAlignment()->setReadOrder(0);
-        self::assertEquals(0, $cell1->getStyle()->getAlignment()->getReadOrder());
+        self::assertSame(0, $cell1->getStyle()->getAlignment()->getReadOrder());
         $cell1->getStyle()->getAlignment()->setReadOrder(1);
-        self::assertEquals(1, $cell1->getStyle()->getAlignment()->getReadOrder());
+        self::assertSame(1, $cell1->getStyle()->getAlignment()->getReadOrder());
         // following not supported - zero is used instead
         $cell1->getStyle()->getAlignment()->setReadOrder(-1);
-        self::assertEquals(0, $cell1->getStyle()->getAlignment()->getReadOrder());
+        self::assertSame(0, $cell1->getStyle()->getAlignment()->getReadOrder());
         $cell1->getStyle()->getAlignment()->setReadOrder(2);
-        self::assertEquals(2, $cell1->getStyle()->getAlignment()->getReadOrder());
+        self::assertSame(2, $cell1->getStyle()->getAlignment()->getReadOrder());
         // following not supported - zero is used instead
         $cell1->getStyle()->getAlignment()->setReadOrder(3);
-        self::assertEquals(0, $cell1->getStyle()->getAlignment()->getReadOrder());
+        self::assertSame(0, $cell1->getStyle()->getAlignment()->getReadOrder());
     }
 }

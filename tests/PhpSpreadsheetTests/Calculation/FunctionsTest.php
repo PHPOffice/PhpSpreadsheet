@@ -35,7 +35,7 @@ class FunctionsTest extends TestCase
         // Test for a true response for success
         self::assertTrue($result);
         // Test that mode has been changed
-        self::assertEquals(Functions::COMPATIBILITY_GNUMERIC, Functions::getCompatibilityMode());
+        self::assertSame(Functions::COMPATIBILITY_GNUMERIC, Functions::getCompatibilityMode());
     }
 
     public function testInvalidCompatibilityMode(): void
@@ -44,7 +44,7 @@ class FunctionsTest extends TestCase
         // Test for a false response for failure
         self::assertFalse($result);
         // Test that mode has not been changed
-        self::assertEquals(Functions::COMPATIBILITY_EXCEL, Functions::getCompatibilityMode());
+        self::assertSame(Functions::COMPATIBILITY_EXCEL, Functions::getCompatibilityMode());
     }
 
     public function testReturnDateType(): void
@@ -53,7 +53,7 @@ class FunctionsTest extends TestCase
         // Test for a true response for success
         self::assertTrue($result);
         // Test that mode has been changed
-        self::assertEquals(Functions::RETURNDATE_PHP_OBJECT, Functions::getReturnDateType());
+        self::assertSame(Functions::RETURNDATE_PHP_OBJECT, Functions::getReturnDateType());
     }
 
     public function testInvalidReturnDateType(): void
@@ -62,20 +62,20 @@ class FunctionsTest extends TestCase
         // Test for a false response for failure
         self::assertFalse($result);
         // Test that mode has not been changed
-        self::assertEquals(Functions::RETURNDATE_EXCEL, Functions::getReturnDateType());
+        self::assertSame(Functions::RETURNDATE_EXCEL, Functions::getReturnDateType());
     }
 
     public function testDUMMY(): void
     {
         $result = Functions::DUMMY();
-        self::assertEquals('#Not Yet Implemented', $result);
+        self::assertSame('#Not Yet Implemented', $result);
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('providerIfCondition')]
     public function testIfCondition(string $expectedResult, mixed $args): void
     {
         $result = Functions::ifCondition($args);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerIfCondition(): array

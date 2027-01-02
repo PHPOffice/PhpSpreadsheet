@@ -114,7 +114,7 @@ class CoordinateTest extends TestCase
             Coordinate::coordinateFromString($cellAddress);
         } catch (\Exception $e) {
             self::assertInstanceOf(Exception::class, $e);
-            self::assertEquals($e->getMessage(), 'Cell coordinate string can not be a range of cells');
+            self::assertSame('Cell coordinate string can not be a range of cells', $e->getMessage());
 
             return;
         }
@@ -129,7 +129,7 @@ class CoordinateTest extends TestCase
             Coordinate::coordinateFromString($cellAddress);
         } catch (\Exception $e) {
             self::assertInstanceOf(Exception::class, $e);
-            self::assertEquals($e->getMessage(), 'Cell coordinate can not be zero-length string');
+            self::assertSame('Cell coordinate can not be zero-length string', $e->getMessage());
 
             return;
         }
@@ -155,7 +155,7 @@ class CoordinateTest extends TestCase
     public function testAbsoluteCoordinateFromString(string $expectedResult, string $rangeSet): void
     {
         $result = Coordinate::absoluteCoordinate($rangeSet);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerAbsoluteCoordinates(): array
@@ -171,7 +171,7 @@ class CoordinateTest extends TestCase
             Coordinate::absoluteCoordinate($cellAddress);
         } catch (\Exception $e) {
             self::assertInstanceOf(Exception::class, $e);
-            self::assertEquals($e->getMessage(), 'Cell coordinate string can not be a range of cells');
+            self::assertSame('Cell coordinate string can not be a range of cells', $e->getMessage());
 
             return;
         }
@@ -198,7 +198,7 @@ class CoordinateTest extends TestCase
             Coordinate::absoluteReference($cellAddress);
         } catch (\Exception $e) {
             self::assertInstanceOf(Exception::class, $e);
-            self::assertEquals($e->getMessage(), 'Cell coordinate string can not be a range of cells');
+            self::assertSame('Cell coordinate string can not be a range of cells', $e->getMessage());
 
             return;
         }
@@ -294,7 +294,7 @@ class CoordinateTest extends TestCase
     public static function testCoordinateIsInsideRange(bool $expectedResult, string $range, string $coordinate): void
     {
         $result = Coordinate::coordinateIsInsideRange($range, $coordinate);
-        self::assertEquals($result, $expectedResult);
+        self::assertSame($result, $expectedResult);
     }
 
     public static function providerCoordinateIsInsideRange(): array

@@ -74,7 +74,7 @@ class RowCellIteratorTest extends TestCase
         $iterator = new RowCellIterator($sheet, 2, 'B', 'D');
         $RowCellIndexResult = 'D';
         $iterator->seek('D');
-        self::assertEquals($RowCellIndexResult, $iterator->key());
+        self::assertSame($RowCellIndexResult, $iterator->key());
 
         $values = [];
         while ($iterator->valid()) {
@@ -97,7 +97,7 @@ class RowCellIteratorTest extends TestCase
 
         $iterator = new RowCellIterator($sheet, 2, 'B', 'D');
         self::assertFalse($iterator->getIterateOnlyExistingCells());
-        self::assertEquals(2, $iterator->getCurrentColumnIndex());
+        self::assertSame(2, $iterator->getCurrentColumnIndex());
         $iterator->seek('A');
         $spreadsheet->disconnectWorksheets();
     }

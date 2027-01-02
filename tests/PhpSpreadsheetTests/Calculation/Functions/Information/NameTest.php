@@ -12,6 +12,6 @@ class NameTest extends TestCase
     public function testNAME(): void
     {
         $result = ExcelError::NAME();
-        self::assertEquals('#NAME?', $result);
+        self::assertSame('#NAME?', $result);
     }
 }

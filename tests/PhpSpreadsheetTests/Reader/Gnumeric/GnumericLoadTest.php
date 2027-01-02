@@ -23,13 +23,13 @@ class GnumericLoadTest extends TestCase
         $filename = 'samples/templates/GnumericTest.gnumeric';
         $reader = new Gnumeric();
         $spreadsheet = $reader->load($filename);
-        self::assertEquals(2, $spreadsheet->getSheetCount());
+        self::assertSame(2, $spreadsheet->getSheetCount());
 
         $sheet = $spreadsheet->getSheet(1);
         self::assertEquals('Report Data', $sheet->getTitle());
         self::assertEquals('BCD', $sheet->getCell('A4')->getValue());
         $props = $spreadsheet->getProperties();
-        self::assertEquals('Mark Baker', $props->getCreator());
+        self::assertSame('Mark Baker', $props->getCreator());
         $creationDate = $props->getCreated();
         $result = Date::formattedDateTimeFromTimestamp("$creationDate", 'Y-m-d\TH:i:s\Z', new DateTimeZone('UTC'));
         self::assertEquals('2010-09-02T20:48:39Z', $result);
@@ -139,12 +139,12 @@ class GnumericLoadTest extends TestCase
         $filter = new GnumericFilter();
         $reader->setReadFilter($filter);
         $spreadsheet = $reader->load($filename);
-        self::assertEquals(2, $spreadsheet->getSheetCount());
+        self::assertSame(2, $spreadsheet->getSheetCount());
         $sheet = $spreadsheet->getSheet(1);
-        self::assertEquals('Report Data', $sheet->getTitle());
+        self::assertSame('Report Data', $sheet->getTitle());
         self::assertEquals('', $sheet->getCell('A4')->getValue());
         $props = $spreadsheet->getProperties();
-        self::assertEquals('Mark Baker', $props->getCreator());
+        self::assertSame('Mark Baker', $props->getCreator());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -154,7 +154,7 @@ class GnumericLoadTest extends TestCase
         $reader = new Gnumeric();
         $spreadsheet = $reader->load($filename);
         $props = $spreadsheet->getProperties();
-        self::assertEquals('David Gilbert', $props->getCreator());
+        self::assertSame('David Gilbert', $props->getCreator());
         $spreadsheet->disconnectWorksheets();
     }
 
@@ -164,9 +164,9 @@ class GnumericLoadTest extends TestCase
         $reader = new Gnumeric();
         $reader->setLoadSheetsOnly(['Unknown Sheet', 'Report Data']);
         $spreadsheet = $reader->load($filename);
-        self::assertEquals(1, $spreadsheet->getSheetCount());
+        self::assertSame(1, $spreadsheet->getSheetCount());
         $sheet = $spreadsheet->getSheet(0);
-        self::assertEquals('Report Data', $sheet->getTitle());
+        self::assertSame('Report Data', $sheet->getTitle());
         self::assertEquals('Third Heading', $sheet->getCell('C2')->getValue());
 
         self::assertSame('A1', $sheet->getSelectedCells());

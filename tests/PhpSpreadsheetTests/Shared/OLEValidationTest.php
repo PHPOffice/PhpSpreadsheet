@@ -625,7 +625,7 @@ class OLEValidationTest extends TestCase
             self::assertTrue($ole->read($file));
             self::assertCount($entryCount - 2, $ole->root->children);
             self::assertSame($entryCount - 1, $ole->ppsTotal());
-            self::assertFalse(isset($ole->_list[1]));
+            self::assertArrayNotHasKey(1, $ole->_list);
             $lastChild = $ole->root->children[$entryCount - 3];
             self::assertInstanceOf(OLE\PPS::class, $lastChild);
             self::assertSame($entryCount - 1, $lastChild->No);

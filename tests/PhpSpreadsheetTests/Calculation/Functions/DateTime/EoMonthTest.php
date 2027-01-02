@@ -118,7 +118,7 @@ class EoMonthTest extends TestCase
         //    ... of the correct type
         self::assertInstanceOf(DateTimeInterface::class, $result);
         //    ... with the correct value
-        self::assertSame($result->format('d-M-Y'), '31-Dec-2011');
+        self::assertSame('31-Dec-2011', $result->format('d-M-Y'));
     }
 
     /** @param mixed[] $expectedResult */

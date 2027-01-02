@@ -128,7 +128,7 @@ class ColorTest extends TestCase
     public function testChangeBrightness(string $expectedResult, string $hexColorValue, float $adjustPercentages): void
     {
         $result = Color::changeBrightness($hexColorValue, $adjustPercentages);
-        self::assertEquals($expectedResult, $result);
+        self::assertSame($expectedResult, $result);
     }
 
     public static function providerColorChangeBrightness(): array
@@ -141,13 +141,13 @@ class ColorTest extends TestCase
         $color = new Color();
         $color->setARGB('FFFF0000');
         self::assertEquals('FFFF0000', $color->getARGB());
-        self::assertEquals('FF0000', $color->getRGB());
+        self::assertSame('FF0000', $color->getRGB());
         $color->setARGB('');
         self::assertEquals(Color::COLOR_BLACK, $color->getARGB());
         self::assertEquals('000000', $color->getRGB());
         $color->setARGB('FFFF0000');
         self::assertEquals('FFFF0000', $color->getARGB());
-        self::assertEquals('FF0000', $color->getRGB());
+        self::assertSame('FF0000', $color->getRGB());
         $color->setRGB('');
         self::assertEquals(Color::COLOR_BLACK, $color->getARGB());
         self::assertEquals('000000', $color->getRGB());
@@ -174,9 +174,9 @@ class ColorTest extends TestCase
         self::assertEquals(Color::COLOR_CYAN, $color->getARGB());
         $color->setRGB('123456ab');
         self::assertEquals('123456ab', $color->getARGB());
-        self::assertEquals('3456ab', $color->getRGB());
+        self::assertSame('3456ab', $color->getRGB());
         $color->setARGB('3456cd');
         self::assertEquals('FF3456cd', $color->getARGB());
-        self::assertEquals('3456cd', $color->getRGB());
+        self::assertSame('3456cd', $color->getRGB());
     }
 }

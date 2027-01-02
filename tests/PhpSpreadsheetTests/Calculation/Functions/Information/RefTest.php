@@ -12,6 +12,6 @@ class RefTest extends TestCase
     public function testREF(): void
     {
         $result = ExcelError::REF();
-        self::assertEquals('#REF!', $result);
+        self::assertSame('#REF!', $result);
     }
 }
