@@ -437,7 +437,7 @@ class StringHelper
     public static function UTF8toBIFF8UnicodeShort(string $textValue, array $arrcRuns = []): string
     {
         // character count
-        $ln = self::countCharacters($textValue, 'UTF-8');
+        $ln = self::countCharactersUtf16($textValue);
         // option flags
         if (empty($arrcRuns)) {
             $data = pack('CC', $ln, 0x0001);
@@ -503,6 +503,17 @@ class StringHelper
     public static function countCharacters(string $textValue, string $encoding = 'UTF-8'): int
     {
         return mb_strlen($textValue, $encoding);
+    }
+
+    /**
+     * Get character count in UTF-16 code units, as used in Xls files.
+     * A character outside the BMP, such as an emoji, counts as 2.
+     *
+     * @param string $textValue UTF-8 encoded string
+     */
+    public static function countCharactersUtf16(string $textValue): int
+    {
+        return intdiv(strlen(self::convertEncoding($textValue, 'UTF-16LE', 'UTF-8')), 2);
     }
 
     /**
