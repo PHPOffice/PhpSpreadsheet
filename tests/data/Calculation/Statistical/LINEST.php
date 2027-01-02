@@ -79,6 +79,20 @@ return [
         true,
         true,
     ],
+    'omitted x values' => [
+        [3.0, -4 / 3],
+        [2, 4, 8],
+        null,
+        true,
+        false,
+    ],
+    'omitted x values with a column of y values' => [
+        [3.0, -4 / 3],
+        [[2], [4], [8]],
+        null,
+        true,
+        false,
+    ],
     //        'multi-series' => [
     //            [
     //                [-234.2371645, 2553.21066, 12529.76817, 27.64138737, 52317.83051],

@@ -236,7 +236,7 @@ class Trends
         $const = ($const === null) ? true : (bool) Functions::flattenSingleValue($const);
         $stats = ($stats === null) ? false : (bool) Functions::flattenSingleValue($stats);
         if ($xValues === null) {
-            $xValues = $yValues;
+            $xValues = range(1, count(Functions::flattenArray($yValues)));
         }
 
         try {
@@ -297,7 +297,7 @@ class Trends
         $const = ($const === null) ? true : (bool) Functions::flattenSingleValue($const);
         $stats = ($stats === null) ? false : (bool) Functions::flattenSingleValue($stats);
         if ($xValues === null) {
-            $xValues = $yValues;
+            $xValues = range(1, count(Functions::flattenArray($yValues)));
         }
 
         try {
@@ -316,26 +316,30 @@ class Trends
         $bestFitExponential = Trend::calculate(Trend::TREND_EXPONENTIAL, $yValues, $xValues, $const);
 
         if ($stats === true) {
+            // Excel calculates the statistics for the straight line fitted to ln(y), not for the exponential curve
+            /** @var array<float|int> $yValues */
+            $bestFitLinear = Trend::calculate(Trend::TREND_LINEAR, array_map(log(...), $yValues), $xValues, $const);
+
             return [
                 [
                     $bestFitExponential->getSlope(),
                     $bestFitExponential->getIntersect(),
                 ],
                 [
-                    $bestFitExponential->getSlopeSE(),
-                    ($const === false) ? ExcelError::NA() : $bestFitExponential->getIntersectSE(),
+                    $bestFitLinear->getSlopeSE(),
+                    ($const === false) ? ExcelError::NA() : $bestFitLinear->getIntersectSE(),
                 ],
                 [
-                    $bestFitExponential->getGoodnessOfFit(),
-                    $bestFitExponential->getStdevOfResiduals(),
+                    $bestFitLinear->getGoodnessOfFit(),
+                    $bestFitLinear->getStdevOfResiduals(),
                 ],
                 [
-                    $bestFitExponential->getF(),
-                    $bestFitExponential->getDFResiduals(),
+                    $bestFitLinear->getF(),
+                    $bestFitLinear->getDFResiduals(),
                 ],
                 [
-                    $bestFitExponential->getSSRegression(),
-                    $bestFitExponential->getSSResiduals(),
+                    $bestFitLinear->getSSRegression(),
+                    $bestFitLinear->getSSResiduals(),
                 ],
             ];
         }
