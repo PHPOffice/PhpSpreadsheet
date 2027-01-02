@@ -416,7 +416,7 @@ class Csv extends BaseReader
         }
         $sheet = $spreadsheet->setActiveSheetIndex($this->sheetIndex);
         if ($this->sheetNameIsFileName) {
-            $sheet->setTitle(substr(basename($filename, '.csv'), 0, Worksheet::SHEET_TITLE_MAXIMUM_LENGTH));
+            $sheet->setTitle(StringHelper::substring(basename($filename, '.csv'), 0, Worksheet::SHEET_TITLE_MAXIMUM_LENGTH));
         }
 
         // Set our starting row based on whether we're in contiguous mode or not
