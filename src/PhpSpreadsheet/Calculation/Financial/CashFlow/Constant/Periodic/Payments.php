@@ -38,7 +38,7 @@ class Payments
 
         try {
             $interestRate = CashFlowValidations::validateRate($interestRate);
-            $numberOfPeriods = CashFlowValidations::validateInt($numberOfPeriods);
+            $numberOfPeriods = CashFlowValidations::validateFloat($numberOfPeriods);
             $presentValue = CashFlowValidations::validatePresentValue($presentValue);
             $futureValue = CashFlowValidations::validateFutureValue($futureValue);
             $type = CashFlowValidations::validatePeriodType($type);
