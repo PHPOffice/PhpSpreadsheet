@@ -60,4 +60,46 @@ class ColumnRowStyleTest extends TestCase
 
         $spreadsheet->disconnectWorksheets();
     }
+
+    public function testColumnStyleMergesIntoExistingCells(): void
+    {
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+        $sheet->setCellValue('B2', 1);
+        $sheet->setCellValue('C5', 2);
+        $sheet->setCellValue('D2', 3);
+        $sheet->getStyle('B2')->getFont()->setItalic(true);
+
+        $sheet->getStyle('B:C')->getFont()->setBold(true);
+
+        self::assertTrue($sheet->getStyle('B2')->getFont()->getBold());
+        self::assertTrue($sheet->getStyle('B2')->getFont()->getItalic());
+        self::assertTrue($sheet->getStyle('C5')->getFont()->getBold());
+        self::assertFalse($sheet->getStyle('C5')->getFont()->getItalic());
+        self::assertFalse($sheet->getStyle('D2')->getFont()->getBold());
+        self::assertSame(['B2', 'D2', 'C5'], $sheet->getCoordinates());
+
+        $spreadsheet->disconnectWorksheets();
+    }
+
+    public function testRowStyleMergesIntoExistingCells(): void
+    {
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+        $sheet->setCellValue('B2', 1);
+        $sheet->setCellValue('E3', 2);
+        $sheet->setCellValue('B4', 3);
+        $sheet->getStyle('B2')->getFont()->setItalic(true);
+
+        $sheet->getStyle('2:3')->getFont()->setBold(true);
+
+        self::assertTrue($sheet->getStyle('B2')->getFont()->getBold());
+        self::assertTrue($sheet->getStyle('B2')->getFont()->getItalic());
+        self::assertTrue($sheet->getStyle('E3')->getFont()->getBold());
+        self::assertFalse($sheet->getStyle('E3')->getFont()->getItalic());
+        self::assertFalse($sheet->getStyle('B4')->getFont()->getBold());
+        self::assertSame(['B2', 'E3', 'B4'], $sheet->getCoordinates());
+
+        $spreadsheet->disconnectWorksheets();
+    }
 }
