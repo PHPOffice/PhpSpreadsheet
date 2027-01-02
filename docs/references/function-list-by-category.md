@@ -143,7 +143,7 @@ DDB                      | \PhpOffice\PhpSpreadsheet\Calculation\Financial\Depre
 DISC                     | \PhpOffice\PhpSpreadsheet\Calculation\Financial\Securities\Rates::discount
 DOLLARDE                 | \PhpOffice\PhpSpreadsheet\Calculation\Financial\Dollar::decimal
 DOLLARFR                 | \PhpOffice\PhpSpreadsheet\Calculation\Financial\Dollar::fractional
-DURATION                 | **Not yet Implemented**
+DURATION                 | \PhpOffice\PhpSpreadsheet\Calculation\Financial\Securities\Duration::macaulay
 EFFECT                   | \PhpOffice\PhpSpreadsheet\Calculation\Financial\InterestRate::effective
 FV                       | \PhpOffice\PhpSpreadsheet\Calculation\Financial\CashFlow\Constant\Periodic::futureValue
 FVSCHEDULE               | \PhpOffice\PhpSpreadsheet\Calculation\Financial\CashFlow\Single::futureValue
@@ -151,7 +151,7 @@ INTRATE                  | \PhpOffice\PhpSpreadsheet\Calculation\Financial\Secur
 IPMT                     | \PhpOffice\PhpSpreadsheet\Calculation\Financial\CashFlow\Constant\Periodic\Interest::payment
 IRR                      | \PhpOffice\PhpSpreadsheet\Calculation\Financial\CashFlow\Variable\Periodic::rate
 ISPMT                    | \PhpOffice\PhpSpreadsheet\Calculation\Financial\CashFlow\Constant\Periodic\Interest::schedulePayment
-MDURATION                | **Not yet Implemented**
+MDURATION                | \PhpOffice\PhpSpreadsheet\Calculation\Financial\Securities\Duration::modified
 MIRR                     | \PhpOffice\PhpSpreadsheet\Calculation\Financial\CashFlow\Variable\Periodic::modifiedRate
 NOMINAL                  | \PhpOffice\PhpSpreadsheet\Calculation\Financial\InterestRate::nominal
 NPER                     | \PhpOffice\PhpSpreadsheet\Calculation\Financial\CashFlow\Constant\Periodic::periods
@@ -179,7 +179,7 @@ USDOLLAR                 | \PhpOffice\PhpSpreadsheet\Calculation\Financial\Dolla
 VDB                      | **Not yet Implemented**
 XIRR                     | \PhpOffice\PhpSpreadsheet\Calculation\Financial\CashFlow\Variable\NonPeriodic::rate
 XNPV                     | \PhpOffice\PhpSpreadsheet\Calculation\Financial\CashFlow\Variable\NonPeriodic::presentValue
-YIELD                    | **Not yet Implemented**
+YIELD                    | \PhpOffice\PhpSpreadsheet\Calculation\Financial\Securities\Yields::yieldPeriodic
 YIELDDISC                | \PhpOffice\PhpSpreadsheet\Calculation\Financial\Securities\Yields::yieldDiscounted
 YIELDMAT                 | \PhpOffice\PhpSpreadsheet\Calculation\Financial\Securities\Yields::yieldAtMaturity
 

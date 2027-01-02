@@ -744,7 +744,7 @@ class FunctionArray extends CalculationBase
         ],
         'DURATION' => [
             'category' => Category::CATEGORY_FINANCIAL,
-            'functionCall' => [Functions::class, 'DUMMY'],
+            'functionCall' => [Financial\Securities\Duration::class, 'macaulay'],
             'argumentCount' => '5,6',
         ],
         'DVAR' => [
@@ -1545,7 +1545,7 @@ class FunctionArray extends CalculationBase
         ],
         'MDURATION' => [
             'category' => Category::CATEGORY_FINANCIAL,
-            'functionCall' => [Functions::class, 'DUMMY'],
+            'functionCall' => [Financial\Securities\Duration::class, 'modified'],
             'argumentCount' => '5,6',
         ],
         'MEDIAN' => [
@@ -2658,7 +2658,7 @@ class FunctionArray extends CalculationBase
         ],
         'YIELD' => [
             'category' => Category::CATEGORY_FINANCIAL,
-            'functionCall' => [Functions::class, 'DUMMY'],
+            'functionCall' => [Financial\Securities\Yields::class, 'yieldPeriodic'],
             'argumentCount' => '6,7',
         ],
         'YIELDDISC' => [
