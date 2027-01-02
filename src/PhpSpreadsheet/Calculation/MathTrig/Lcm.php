@@ -27,7 +27,7 @@ class Lcm
                 }
             }
         }
-        if (!empty($factorArray)) {
+        if ($factorArray !== []) {
             rsort($factorArray);
             /** @var int[] $factorArray */
 

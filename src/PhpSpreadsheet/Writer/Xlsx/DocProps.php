@@ -190,7 +190,7 @@ class DocProps extends WriterPart
     public function writeDocPropsCustom(Spreadsheet $spreadsheet): ?string
     {
         $customPropertyList = $spreadsheet->getProperties()->getCustomProperties();
-        if (empty($customPropertyList)) {
+        if ($customPropertyList === []) {
             return null;
         }
 

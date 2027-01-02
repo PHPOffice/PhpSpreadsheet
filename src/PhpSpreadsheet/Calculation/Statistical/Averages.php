@@ -204,7 +204,7 @@ class Averages extends AggregateBase
         $aArgs = Functions::flattenArray($args);
         $aArgs = self::filterArguments($aArgs);
 
-        if (!empty($aArgs)) {
+        if ($aArgs !== []) {
             return self::modeCalc($aArgs);
         }
 

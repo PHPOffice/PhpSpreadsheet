@@ -195,7 +195,7 @@ class PPS
      */
     public static function savePpsSetPnt(array &$raList, mixed $to_save, int $depth = 0): int
     {
-        if (!is_array($to_save) || (empty($to_save))) {
+        if (!is_array($to_save) || $to_save === []) {
             return self::ALL_ONE_BITS;
         }
         /** @var self[] $to_save */

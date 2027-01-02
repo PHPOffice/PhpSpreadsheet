@@ -55,7 +55,7 @@ function setYearlyData(Worksheet $worksheet, string $year, array $yearlyData, ?s
         $worksheet->setCellValue("A{$row}", '=NEXT_MONTH');
     }
 
-    if (!empty($yearlyData)) {
+    if ($yearlyData !== []) {
         $worksheet->fromArray($yearlyData, null, 'B2');
     } else {
         for ($row = 2; $row <= 13; ++$row) {

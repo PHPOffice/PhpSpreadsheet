@@ -302,7 +302,7 @@ class Value
             } elseif (Functions::isMatrixValue($a)) {
                 return 64;
             }
-        } elseif (empty($value)) {
+        } elseif ($value === []) {
             //    Empty Cell
             return 1;
         }

@@ -34,7 +34,7 @@ abstract class LookupBase
         }
 
         // index_number must be less than or equal to the number of columns in lookupArray
-        if (empty($lookupArray)) {
+        if ($lookupArray === []) {
             throw new Exception(ExcelError::REF());
         }
 

@@ -1319,7 +1319,7 @@ class Xlsx extends BaseReader
                                             } elseif (Preg::isMatch('/ltr/i', $textbox)) {
                                                 $textboxDirection = Comment::TEXTBOX_DIRECTION_LTR;
                                             }
-                                            if (is_array($clientData) && !empty($clientData)) {
+                                            if (is_array($clientData) && $clientData !== []) {
                                                 /** @var SimpleXMLElement */
                                                 $clientData = $clientData[0];
 
@@ -1350,7 +1350,7 @@ class Xlsx extends BaseReader
                                             }
 
                                             $fillImageRelNode = $shape->xpath('.//v:fill/@o:relid');
-                                            if (is_array($fillImageRelNode) && !empty($fillImageRelNode)) {
+                                            if (is_array($fillImageRelNode) && $fillImageRelNode !== []) {
                                                 /** @var SimpleXMLElement */
                                                 $fillImageRelNode = $fillImageRelNode[0];
 
@@ -1360,7 +1360,7 @@ class Xlsx extends BaseReader
                                             }
 
                                             $fillImageTitleNode = $shape->xpath('.//v:fill/@o:title');
-                                            if (is_array($fillImageTitleNode) && !empty($fillImageTitleNode)) {
+                                            if (is_array($fillImageTitleNode) && $fillImageTitleNode !== []) {
                                                 /** @var SimpleXMLElement */
                                                 $fillImageTitleNode = $fillImageTitleNode[0];
 
@@ -3241,7 +3241,7 @@ class Xlsx extends BaseReader
         if (isset($attributes['ref'])) {
             $formulaAttributes['ref'] = (string) $attributes['ref'];
         }
-        if (!empty($formulaAttributes)) {
+        if ($formulaAttributes !== []) {
             $docSheet->getCell($r)->setFormulaAttributes($formulaAttributes);
         }
     }

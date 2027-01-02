@@ -458,13 +458,13 @@ class Chart extends WriterPart
             }
         }
         $stops = $plotArea->getGradientFillStops();
-        if ($plotArea->getNoFill() || !empty($stops)) {
+        if ($plotArea->getNoFill() || $stops !== []) {
             $objWriter->startElement('c:spPr');
             if ($plotArea->getNoFill()) {
                 $objWriter->startElement('a:noFill');
                 $objWriter->endElement(); // a:noFill
             }
-            if (!empty($stops)) {
+            if ($stops !== []) {
                 $objWriter->startElement('a:gradFill');
                 $objWriter->startElement('a:gsLst');
                 foreach ($stops as $stop) {

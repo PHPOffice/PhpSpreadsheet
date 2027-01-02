@@ -736,7 +736,7 @@ class Worksheet
         }
 
         // There is only something to do if there are some auto-size columns
-        if (!empty($autoSizes)) {
+        if ($autoSizes !== []) {
             $holdActivePane = $this->activePane;
             // build list of cells references that participate in a merge
             $isMergeCell = [];
@@ -775,7 +775,7 @@ class Worksheet
                         // Determine if we need to make an adjustment for the first row in an AutoFilter range that
                         //    has a column filter dropdown
                         $filterAdjustment = false;
-                        if (!empty($autoFilterIndentRanges)) {
+                        if ($autoFilterIndentRanges !== []) {
                             foreach ($autoFilterIndentRanges as $autoFilterFirstRowRange) {
                                 /** @var string $autoFilterFirstRowRange */
                                 if ($cell->isInRange($autoFilterFirstRowRange)) {
@@ -3405,7 +3405,7 @@ class Worksheet
         /** @var array<string, bool> */
         $hiddenColumns = [];
         $nullRow = $this->buildNullRow($nullValue, $minCol, $maxCol, $returnCellRef, $ignoreHidden, $hiddenColumns);
-        $hideColumns = !empty($hiddenColumns);
+        $hideColumns = $hiddenColumns !== [];
 
         $keys = $this->cellCollection->getSortedCoordinatesInt();
         $keysCount = count($keys);

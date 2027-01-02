@@ -111,7 +111,7 @@ abstract class IOFactory
     {
         /** @var class-string<IReader> */
         $className = $readerType;
-        $readers = empty($mergeArray) ? self::$readers : $mergeArray;
+        $readers = $mergeArray === [] ? self::$readers : $mergeArray;
         if (!in_array($readerType, $readers, true)) {
             if (!isset($readers[$readerType])) {
                 throw new Reader\Exception("No reader found for type $readerType");

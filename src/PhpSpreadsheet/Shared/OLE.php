@@ -425,7 +425,7 @@ class OLE
             if ($pps->Type == self::OLE_PPS_TYPE_DIR || $pps->Type == self::OLE_PPS_TYPE_ROOT) {
                 $nos = [$pps->DirPps];
                 $pps->children = [];
-                while (!empty($nos)) {
+                while ($nos !== []) {
                     $no = array_pop($nos);
                     if ($no != -1) {
                         if ($no === $pps->No || isset($childOwners[$no]) || !isset($this->_list[$no])) {

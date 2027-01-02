@@ -1583,7 +1583,7 @@ class Parser
     public function toReversePolish(array $tree = []): string
     {
         $polish = ''; // the string we are going to return
-        if (empty($tree)) { // If it's the first call use parseTree
+        if ($tree === []) { // If it's the first call use parseTree
             $tree = $this->parseTree;
         }
         if (!is_array($tree) || !isset($tree['left'], $tree['right'], $tree['value'])) {

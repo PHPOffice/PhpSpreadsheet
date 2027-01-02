@@ -58,7 +58,7 @@ class TextGrid
     {
         $this->gridDisplay = $this->isCli ? '' : ('<pre>' . PHP_EOL);
 
-        if (!empty($this->rows)) {
+        if ($this->rows !== []) {
             $maxRow = max($this->rows);
             $maxRowLength = $this->strlen((string) $maxRow) + 1;
             $columnWidths = $this->getColumnWidths();

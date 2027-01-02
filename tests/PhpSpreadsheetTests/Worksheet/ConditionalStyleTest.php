@@ -67,7 +67,7 @@ class ConditionalStyleTest extends TestCase
     {
         $cellHasConditionalStyles = $this->spreadsheet->getActiveSheet()->getConditionalStyles($cellReference);
 
-        self::assertSame($expectedGetConditionalStyles, !empty($cellHasConditionalStyles));
+        self::assertSame($expectedGetConditionalStyles, $cellHasConditionalStyles !== []);
     }
 
     public static function cellConditionalStylesProvider(): array

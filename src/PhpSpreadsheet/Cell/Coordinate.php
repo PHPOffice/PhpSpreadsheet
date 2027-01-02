@@ -197,7 +197,7 @@ abstract class Coordinate
     public static function buildRange(array $range): string
     {
         // Verify range
-        if (empty($range)) {
+        if ($range === []) {
             throw new Exception('Range does not contain any information');
         }
 
@@ -521,7 +521,7 @@ abstract class Coordinate
         /** @var mixed[] */
         $cells = self::processRangeSetOperators($operators, $cells);
 
-        if (empty($cells)) {
+        if ($cells === []) {
             return [];
         }
 

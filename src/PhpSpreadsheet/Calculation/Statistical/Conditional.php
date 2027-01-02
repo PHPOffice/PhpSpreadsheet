@@ -63,7 +63,7 @@ class Conditional
      */
     public static function AVERAGEIFS(mixed ...$args): null|int|float|string
     {
-        if (empty($args)) {
+        if ($args === []) {
             return 0.0;
         }
         if (count($args) === 3) {
@@ -132,7 +132,7 @@ class Conditional
      */
     public static function COUNTIFS(mixed ...$args): int|string
     {
-        if (empty($args)) {
+        if ($args === []) {
             return 0;
         } elseif (count($args) === 2) {
             return self::COUNTIF(...$args);
@@ -156,7 +156,7 @@ class Conditional
      */
     public static function MAXIFS(mixed ...$args): null|float|string
     {
-        if (empty($args)) {
+        if ($args === []) {
             return 0.0;
         }
 
@@ -178,7 +178,7 @@ class Conditional
      */
     public static function MINIFS(mixed ...$args): null|float|string
     {
-        if (empty($args)) {
+        if ($args === []) {
             return 0.0;
         }
 
@@ -233,7 +233,7 @@ class Conditional
      */
     public static function SUMIFS(mixed ...$args): null|float|string
     {
-        if (empty($args)) {
+        if ($args === []) {
             return 0.0;
         } elseif (count($args) === 3) {
             return self::SUMIF($args[1], $args[2], $args[0]);
@@ -354,7 +354,7 @@ class Conditional
     {
         $valueRange = Functions::flattenArray(self::alignValueRange($range, $valueRange));
         $range = Functions::flattenArray($range);
-        if (empty($valueRange)) {
+        if ($valueRange === []) {
             $valueRange = $range;
         }
 

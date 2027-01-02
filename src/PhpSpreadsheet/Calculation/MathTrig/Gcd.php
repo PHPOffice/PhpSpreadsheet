@@ -58,7 +58,7 @@ class Gcd
         $gcd = (int) array_pop($arrayArgs);
         do {
             $gcd = self::evaluateGCD($gcd, (int) array_pop($arrayArgs));
-        } while (!empty($arrayArgs));
+        } while ($arrayArgs !== []);
 
         return $gcd;
     }

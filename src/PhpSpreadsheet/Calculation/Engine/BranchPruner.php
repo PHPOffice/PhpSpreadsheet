@@ -67,7 +67,7 @@ class BranchPruner
         $this->currentOnlyIf = null;
         $this->currentOnlyIfNot = null;
         $this->previousStoreKey = null;
-        $this->pendingStoreKey = empty($this->storeKeysStack) ? null : end($this->storeKeysStack);
+        $this->pendingStoreKey = $this->storeKeysStack === [] ? null : end($this->storeKeysStack);
 
         if ($this->branchPruningEnabled) {
             $this->initialiseCondition();

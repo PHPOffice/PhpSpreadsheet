@@ -621,7 +621,7 @@ class Worksheet extends WriterPart
         if (
             $conditional->getConditionType() == Conditional::CONDITION_CELLIS
             || $conditional->getConditionType() == Conditional::CONDITION_EXPRESSION
-            || !empty($conditions)
+            || $conditions !== []
         ) {
             foreach ($conditions as $formula) {
                 // Formula
@@ -1023,7 +1023,7 @@ class Worksheet extends WriterPart
         $dataValidationCollection = $worksheet->getDataValidationCollection();
 
         // Write data validations?
-        if (!empty($dataValidationCollection)) {
+        if ($dataValidationCollection !== []) {
             $objWriter->startElement('dataValidations');
             $objWriter->writeAttribute('count', (string) count($dataValidationCollection));
 
@@ -1088,7 +1088,7 @@ class Worksheet extends WriterPart
         $relationId = 1;
 
         // Write hyperlinks?
-        if (!empty($hyperlinkCollection)) {
+        if ($hyperlinkCollection !== []) {
             $objWriter->startElement('hyperlinks');
 
             foreach ($hyperlinkCollection as $coordinate => $hyperlink) {
@@ -1339,7 +1339,7 @@ class Worksheet extends WriterPart
         }
 
         // rowBreaks
-        if (!empty($aRowBreaks)) {
+        if ($aRowBreaks !== []) {
             $objWriter->startElement('rowBreaks');
             $objWriter->writeAttribute('count', (string) count($aRowBreaks));
             $objWriter->writeAttribute('manualBreakCount', (string) count($aRowBreaks));
@@ -1364,7 +1364,7 @@ class Worksheet extends WriterPart
         }
 
         // Second, write column breaks
-        if (!empty($aColumnBreaks)) {
+        if ($aColumnBreaks !== []) {
             $objWriter->startElement('colBreaks');
             $objWriter->writeAttribute('count', (string) count($aColumnBreaks));
             $objWriter->writeAttribute('manualBreakCount', (string) count($aColumnBreaks));

@@ -589,7 +589,7 @@ abstract class JpGraphRendererBase implements IRenderer
                 $dataValues[$plotOrder[$i]][$j] = $dataValueX;
             }
         }
-        if (empty($dataValues)) {
+        if ($dataValues === []) {
             return;
         }
 
