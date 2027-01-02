@@ -548,6 +548,11 @@ class Workbook extends BIFFwriter
             $definedRange = substr($definedRange, 0, $offset) . $newRange . substr($definedRange, $offset + $length);
         }
 
+        // the parser expects a range without the equal sign
+        if (!$definedName->isFormula() && str_starts_with($definedRange, '=')) {
+            $definedRange = substr($definedRange, 1);
+        }
+
         return $definedRange;
     }
 
