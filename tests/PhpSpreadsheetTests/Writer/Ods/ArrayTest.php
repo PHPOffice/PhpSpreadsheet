@@ -9,15 +9,15 @@ use PhpOffice\PhpSpreadsheet\Calculation\Functions;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Ods;
 use PhpOffice\PhpSpreadsheet\Writer\Ods\Content;
+use PhpOffice\PhpSpreadsheet\Writer\Ods\Formula;
 use PhpOffice\PhpSpreadsheetTests\Functional\AbstractFunctional;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class ArrayTest extends AbstractFunctional
 {
     private string $samplesPath = 'tests/data/Writer/Ods';
 
     private string $compatibilityMode;
-
-    protected bool $skipInline = true;
 
     protected function setUp(): void
     {
@@ -80,9 +80,6 @@ class ArrayTest extends AbstractFunctional
 
     public function testInlineArrays(): void
     {
-        if ($this->skipInline) {
-            self::markTestIncomplete('Ods Reader/Writer alter commas and semi-colons within formulas, interfering with inline arrays');
-        }
         $spreadsheet = new Spreadsheet();
         Calculation::getInstance($spreadsheet)->setInstanceArrayReturnType(Calculation::RETURN_ARRAY_AS_ARRAY);
         $sheet = $spreadsheet->getActiveSheet();
@@ -92,7 +89,7 @@ class ArrayTest extends AbstractFunctional
         $spreadsheet->disconnectWorksheets();
         $rsheet = $reloadedSpreadsheet->getActiveSheet();
         $expected = [
-            ['=UNIQUE({1,1,2,1,3,2,4,4,4})', null, null, '=UNIQUE({1,1,2,1,3,2,4,4,4},true)', 2, 3, 4],
+            ['=UNIQUE({1;1;2;1;3;2;4;4;4})', null, null, '=UNIQUE({1,1,2,1,3,2,4,4,4},true)', 2, 3, 4],
             [2, null, null, null, null, null, null],
             [3, null, null, null, null, null, null],
             [4, null, null, null, null, null, null],
@@ -101,5 +98,37 @@ class ArrayTest extends AbstractFunctional
         self::assertSame('1', $rsheet->getCell('A1')->getCalculatedValueString());
         self::assertSame('1', $rsheet->getCell('D1')->getCalculatedValueString());
         $reloadedSpreadsheet->disconnectWorksheets();
+    }
+
+    #[DataProvider('arrayConstantProvider')]
+    public function testArrayConstant(string|int $expected, string $formula, string $expectedXml): void
+    {
+        $spreadsheet = new Spreadsheet();
+        $spreadsheet->getActiveSheet()->getCell('A1')->setValue($formula);
+        $content = new Content(new Ods($spreadsheet));
+        self::assertStringContainsString('table:formula="' . htmlspecialchars($expectedXml) . '"', $content->write());
+
+        $reloadedSpreadsheet = $this->writeAndReload($spreadsheet, 'Ods');
+        $spreadsheet->disconnectWorksheets();
+        $cell = $reloadedSpreadsheet->getActiveSheet()->getCell('A1');
+        self::assertSame($formula, $cell->getValue());
+        self::assertSame($expected, $cell->getCalculatedValue());
+        $reloadedSpreadsheet->disconnectWorksheets();
+    }
+
+    public static function arrayConstantProvider(): array
+    {
+        return [
+            'rows and columns' => [3, '=INDEX({1,2;3,4},2,1)', 'of:=INDEX({1;2|3;4};2;1)'],
+            'one column' => [3, '=ROWS({1;2;3})', 'of:=ROWS({1|2|3})'],
+            'separators in text are kept' => ['c,d', '=VLOOKUP(2,{1,"a;b";2,"c,d"},2,FALSE)', 'of:=VLOOKUP(2;{1;"a;b"|2;"c,d"};2;FALSE)'],
+        ];
+    }
+
+    public function testSeparatorsInWorksheetNames(): void
+    {
+        $converter = new Formula([]);
+        self::assertSame("of:=SUM('A;B'!C:C;{1|2})", $converter->convertFormula("=SUM('A;B'!C:C,{1;2})", 'Main'));
+        self::assertSame("of:=SUM('A,B'!C:C;['Main'.D1])", $converter->convertFormula("=SUM('A,B'!C:C,D1)", 'Main'));
     }
 }
