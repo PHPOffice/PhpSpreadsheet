@@ -42,6 +42,13 @@ class ValueTest extends AllSetupTeardown
         return require 'tests/data/Calculation/TextData/VALUE.php';
     }
 
+    public function testValueOfNegativeDollar(): void
+    {
+        $sheet = $this->getSheet();
+        $sheet->getCell('A1')->setValue('=VALUE(DOLLAR(-1234.5))');
+        self::assertSame(-1234.5, $sheet->getCell('A1')->getCalculatedValue());
+    }
+
     /** @param mixed[] $expectedResult */
     #[DataProvider('providerValueArray')]
     public function testValueArray(array $expectedResult, string $argument): void

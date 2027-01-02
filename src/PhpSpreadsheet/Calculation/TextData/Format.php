@@ -194,16 +194,33 @@ class Format
         }
         if (!is_numeric($value)) {
             $value = StringHelper::convertToString($value);
+            // The sign can be outside the currency symbol, "-$5", or be given by parentheses, "($5)".
+            $unsigned = trim($value);
+            $sign = '';
+            $inParentheses = false;
+            if (str_starts_with($unsigned, '(') && str_ends_with($unsigned, ')')) {
+                $sign = '-';
+                $inParentheses = true;
+                $unsigned = substr($unsigned, 1, -1);
+            } elseif (str_starts_with($unsigned, '-') || str_starts_with($unsigned, '+')) {
+                $sign = $unsigned[0];
+                $unsigned = substr($unsigned, 1);
+            }
+            $spaces = " \t\n\r\0\x0B";
+            $spacesAndCurrency = $spaces . StringHelper::getCurrencyCode();
+            // Inside parentheses Excel only takes the currency symbol before the number.
             $numberValue = str_replace(
                 StringHelper::getThousandsSeparator(),
                 '',
-                trim($value, " \t\n\r\0\x0B" . StringHelper::getCurrencyCode())
+                $inParentheses
+                    ? rtrim(ltrim($unsigned, $spacesAndCurrency), $spaces)
+                    : trim($unsigned, $spacesAndCurrency)
             );
             if ($numberValue === '') {
                 return ExcelError::VALUE();
             }
-            if (is_numeric($numberValue)) {
-                return (float) $numberValue;
+            if (is_numeric($sign . $numberValue)) {
+                return (float) ($sign . $numberValue);
             }
             // A percentage, such as "50%", as the formula engine reads it.
             $percentValue = $value;
