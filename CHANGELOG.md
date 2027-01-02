@@ -84,6 +84,7 @@ Some earlier branches remain supported and security fixes are applied to them; i
 - Sheet names that are numerically equal, such as `1.1` and `1.10`, are no longer taken for the same sheet by `setLoadSheetsOnly()` and `Worksheet::setTitle()`. [PR #5260](https://github.com/PHPOffice/PhpSpreadsheet/pull/5260)
 - A structured reference to a single cell of a table on another sheet, such as `=One[rate]` for a table with one data row, reads the cell from the table's sheet instead of the formula's sheet. [Issue #5296](https://github.com/PHPOffice/PhpSpreadsheet/issues/5296) [PR #5298](https://github.com/PHPOffice/PhpSpreadsheet/pull/5298)
 - Xls Reader opens workbooks with many text boxes again. Drawing data after a text box was skipped, which since 5.13.0 stopped the file from loading with "Invalid Escher record length" and before that lost pictures and comments. [Issue #5304](https://github.com/PHPOffice/PhpSpreadsheet/issues/5304)
+- Xls Writer stores `^` and a leading sign in the order of operations of Excel, so `=100*1.05^3` and `=-A1+B1` no longer show a wrong result. [Issue #5308](https://github.com/PHPOffice/PhpSpreadsheet/issues/5308) [PR #5309](https://github.com/PHPOffice/PhpSpreadsheet/pull/5309)
 
 ## 2026-12-13 - 5.13.0
 
