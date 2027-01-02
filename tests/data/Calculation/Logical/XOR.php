@@ -74,4 +74,9 @@ return [
         'ABCD',
         1,
     ],
+    'error among arguments' => [
+        '#DIV/0!',
+        true,
+        '=5/0',
+    ],
 ];

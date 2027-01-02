@@ -118,4 +118,9 @@ return [
         -2,
         0,
     ],
+    'error among arguments' => [
+        '#DIV/0!',
+        true,
+        '=5/0',
+    ],
 ];
