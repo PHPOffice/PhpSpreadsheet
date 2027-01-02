@@ -84,6 +84,8 @@ return [
     '0 instance' => ['#VALUE!', 'abcdefg', 'def', 123, 0],
     '1 instance' => ['abc123g', 'abcdefg', 'def', 123, 1],
     'past last instance' => ['abcdefg', 'abcdefg', 'def', 123, 2],
+    'empty search string' => ['ORDER-07', 'ORDER-07', '', '?', 2],
+    'empty search past end of text' => ['A', 'A', '', '!', 3],
     'bool false instance' => ['#VALUE!', 'abcdefg', 'def', '123', false],
     'bool true instance' => ['#VALUE!', 'abcdefg', 'def', '123', true],
     'bool text' => ['FA-SE', false, 'L', '-'],
