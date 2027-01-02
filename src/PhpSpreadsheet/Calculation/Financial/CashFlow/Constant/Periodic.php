@@ -19,7 +19,7 @@ class Periodic
      *        FV(rate,nper,pmt[,pv[,type]])
      *
      * @param mixed $rate The interest rate per period
-     * @param mixed $numberOfPeriods Total number of payment periods in an annuity as an integer
+     * @param mixed $numberOfPeriods Total number of payment periods in an annuity
      * @param mixed $payment The payment made each period: it cannot change over the
      *                            life of the annuity. Typically, pmt contains principal
      *                            and interest but no other fees or taxes.
@@ -44,7 +44,7 @@ class Periodic
 
         try {
             $rate = CashFlowValidations::validateRate($rate);
-            $numberOfPeriods = CashFlowValidations::validateInt($numberOfPeriods);
+            $numberOfPeriods = CashFlowValidations::validateFloat($numberOfPeriods);
             $payment = CashFlowValidations::validateFloat($payment);
             $presentValue = CashFlowValidations::validatePresentValue($presentValue);
             $type = CashFlowValidations::validatePeriodType($type);
@@ -61,7 +61,7 @@ class Periodic
      * Returns the Present Value of a cash flow with constant payments and interest rate (annuities).
      *
      * @param mixed $rate Interest rate per period
-     * @param mixed $numberOfPeriods Number of periods as an integer
+     * @param mixed $numberOfPeriods Number of periods
      * @param mixed $payment Periodic payment (annuity)
      * @param mixed $futureValue Future Value
      * @param mixed $type Payment type: 0 = at the end of each period, 1 = at the beginning of each period
@@ -83,7 +83,7 @@ class Periodic
 
         try {
             $rate = CashFlowValidations::validateRate($rate);
-            $numberOfPeriods = CashFlowValidations::validateInt($numberOfPeriods);
+            $numberOfPeriods = CashFlowValidations::validateFloat($numberOfPeriods);
             $payment = CashFlowValidations::validateFloat($payment);
             $futureValue = CashFlowValidations::validateFutureValue($futureValue);
             $type = CashFlowValidations::validatePeriodType($type);
@@ -145,7 +145,7 @@ class Periodic
 
     private static function calculateFutureValue(
         float $rate,
-        int $numberOfPeriods,
+        float $numberOfPeriods,
         float $payment,
         float $presentValue,
         int $type
@@ -161,7 +161,7 @@ class Periodic
 
     private static function calculatePresentValue(
         float $rate,
-        int $numberOfPeriods,
+        float $numberOfPeriods,
         float $payment,
         float $futureValue,
         int $type
