@@ -106,9 +106,11 @@ class Replace
             return $text;
         }
 
-        $pos = -1;
+        // Excel also counts matches that overlap. Calc and Gnumeric continue after the end of the last match.
+        $step = Functions::getCompatibilityMode() === Functions::COMPATIBILITY_EXCEL ? 1 : StringHelper::countCharacters($fromText);
+        $pos = -$step;
         while ($instance > 0) {
-            $pos = mb_strpos($text, $fromText, $pos + 1, 'UTF-8');
+            $pos = mb_strpos($text, $fromText, $pos + $step, 'UTF-8');
             if ($pos === false) {
                 return $text;
             }
